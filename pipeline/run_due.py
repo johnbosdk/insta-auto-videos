@@ -112,7 +112,11 @@ def main():
     a = ap.parse_args()
     cfg = load_config()
     if a.file:
-        process(Path(a.file), cfg, dry_run=a.dry_run)
+        if a.dry_run:  # test render of any script file, nothing is moved or posted
+            from render import render
+            print(render(a.file, OUT))
+        else:
+            process(Path(a.file), cfg)
         return
     path, reason = pick_due(cfg)
     if a.check:

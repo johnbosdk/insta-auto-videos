@@ -9,6 +9,10 @@ on:
         description: "Render only, don't post"
         type: boolean
         default: false
+      test_file:
+        description: "Optional: render this script file only (e.g. samples/sample-en.json)"
+        type: string
+        default: ""
 
 permissions:
   contents: write
@@ -26,7 +30,11 @@ jobs:
 
       - name: Anything due?
         id: check
-        run: python3 pipeline/run_due.py --check
+        env:
+          TEST_FILE: ${{ inputs.test_file }}
+        run: |
+          if [ -n "$TEST_FILE" ]; then echo "due=true" >> "$GITHUB_OUTPUT"; echo "test render"; exit 0; fi
+          python3 pipeline/run_due.py --check
 
       - uses: actions/setup-python@v5
         if: steps.check.outputs.due == 'true'
@@ -56,7 +64,10 @@ jobs:
         if: steps.check.outputs.due == 'true'
         env:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
-        run: python pipeline/run_due.py ${{ inputs.dry_run && '--dry-run' || '' }}
+          TEST_FILE: ${{ inputs.test_file }}
+        run: |
+          if [ -n "$TEST_FILE" ]; then python pipeline/run_due.py --file "$TEST_FILE" --dry-run; exit 0; fi
+          python pipeline/run_due.py ${{ inputs.dry_run && '--dry-run' || '' }}
 
       - name: Save state
         if: always() && steps.check.outputs.due == 'true'
