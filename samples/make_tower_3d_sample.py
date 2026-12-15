@@ -129,8 +129,9 @@ script = {
     "label": "Jaano Kyun",
     "title": "Oonche tower par laal batti kyun jalti hai?",
     "scenes": scenes,
-    "send_prompt": "Ye us dost ko bhejo jo raat ko city lights dekhta hai",
-    "caption": "Oonche tower par laal batti kyun jalti hai? 🔴 Ye hamare liye nahi, pilots ke liye hai!\n\nKya aapko pata tha? Comment mein batao 👇\nUs dost ko bhejo jo raat ko terrace se city dekhta hai.",
+    "caption": "Oonche tower par laal batti kyun jalti hai? 🔴 Ye hamare liye nahi, pilots ke liye hai!
+
+Inhe aviation obstruction lights kehte hain: raat mein laal, din mein safed flash, taaki pilot ko door se hi tower dikh jaaye.",
     "hashtags": ["#aviation", "#jaanokyun", "#facts", "#hinglish", "#didyouknow"],
     "sources": ["https://en.wikipedia.org/wiki/Aviation_obstruction_lighting",
                 "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap2_section_2.html"],

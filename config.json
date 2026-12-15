@@ -4,7 +4,7 @@
   "timezone_offset_minutes": 330,
   "posts_per_day": 3,
   "max_posts_per_day": 10,
-  "min_gap_minutes": 90,
+  "min_gap_minutes": 30,
   "stale_after_hours": 20,
   "max_attempts": 3,
   "languages": [

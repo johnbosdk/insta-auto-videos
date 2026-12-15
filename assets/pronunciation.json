@@ -260,7 +260,16 @@
   "हिस्ट्री": "history",
   "हेलीकॉप्टर": "helicopter",
   "हॉस्पिटल": "hospital",
-  "होटल": "hotel"
+  "होटल": "hotel",
+  "लैंड": "land",
+  "लैंडिंग": "landing",
+  "ऑटोपायलट": "autopilot",
+  "सर्टिफ़ाइड": "certified",
+  "फ़्लाइट": "flight",
+  "फ्लाइट": "flight",
+  "कैट": "cat",
+  "थ्री": "three",
+  "रेडियो": "radio"
  },
  "hi_rules": [
   [

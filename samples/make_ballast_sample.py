@@ -224,8 +224,9 @@ script = {
          "say": "तो अगली बार ट्रेन में बैठो, तो याद रखना, ये पत्थर कचरा नहीं, इंजीनियरिंग है।",
          "say_roman": "Toh agli baar train mein baitho, toh yaad rakhna, ye patthar kachra nahi, engineering hai."},
     ],
-    "send_prompt": "Ye us dost ko bhejo jo train ka fan hai",
-    "caption": "Railway track par patthar kyun hote hain? 🚆 Ye kachra nahi, engineering hai!\n\nKya aapko pata tha? Comment mein batao 👇\nUs dost ko bhejo jo har train journey mein window seat leta hai.",
+    "caption": "Railway track par patthar kyun hote hain? 🚆 Ye kachra nahi, engineering hai!
+
+Ballast ke nukile patthar ek doosre mein fanskar track ko jagah par rakhte hain aur baarish ka paani nikaal dete hain.",
     "hashtags": ["#indianrailways", "#engineering", "#jaanokyun", "#facts", "#hinglish"],
     "sources": ["https://en.wikipedia.org/wiki/Track_ballast", "https://en.wikipedia.org/wiki/Railroad_tie"],
 }
