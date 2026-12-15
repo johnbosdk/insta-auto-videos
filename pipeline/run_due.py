@@ -146,6 +146,8 @@ def process(path, cfg, dry_run=False):
     rec["posted_at"] = now_utc().isoformat()
     rec["duration"] = meta["duration"]
     rec["photo_credits"] = meta.get("photo_credits", [])
+    rec["unclear_words"] = [{"scene": x["scene"], "words": x["unclear_words"], "heard": x["heard"]}
+                            for x in (meta.get("listen_back") or []) if x.get("unclear_words")]
     rec.pop("last_error", None)
     write_json(POSTED / path.name, rec)
     path.unlink()

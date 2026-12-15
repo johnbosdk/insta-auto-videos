@@ -22,6 +22,8 @@ unoriginal or reposted content. Every rule below serves these signals.
    language, hour and label, plus follower countries.
 4. Read the last 14 days of `posted/` (to avoid repeats and see what worked) and everything in
    `failed/` (fix the cause if a script was rejected).
+   Each posted record has `unclear_words`: words the listen-back check heard wrong. Fix each one for
+   future videos (see "Pronunciation" below) before writing new scripts.
 5. Delete any `queue/` file whose `post_at` is in the past. Those topics are stale.
 
 ## 2. Decide how many videos, which languages, which times
@@ -207,6 +209,26 @@ For `"lang": "hinglish"`, each scene needs:
 
 `show`, callouts, `send_prompt`, `label` and the caption are in Roman Hinglish too.
 
+### Pronunciation (every language)
+
+Every word must be said the way a native speaker says it. The voice text is fixed automatically, and
+captions always keep your normal spelling:
+- **English words inside Hindi / Hinglish** (pilot, light, tower) are given to the bilingual voice
+  in English letters and marked as Indian English, so it says "pilot", not "pai-lot". This works for
+  words in `assets/pronunciation.json` → `en_words`. When you use an English word in Devanagari
+  that isn't listed there, add it (`"पायलट": "pilot"`). Don't add words that are also Hindi words
+  (बस, बार, पास, सेल, मेल, डोर…).
+- **Hindi sound rules** (`hi_rules`): a word that ends in a consonant before a helper verb keeps
+  its ending short, e.g. उड़ रहा is said "ud raha", not "uda raha". If a listen-back report shows a
+  new word with an added vowel (heard "उड़ा" where you wrote "उड़"), add the word to the rule.
+- **Names and unusual words in any language** (people, places, missions, brands): add a
+  `"pronounce"` list to the script with how to say each one, e.g.
+  `"pronounce": {"Chandrayaan": "Chun-druh-yaan", "Nvidia": "En-vidia"}`. Use it for English
+  scripts too, whenever a name isn't English.
+- Write numbers as digits and units as symbols (110 km/h, 40°C) or words. Both are read in full.
+- After each test render, read the `[listen-back]` lines (or `listen_back` in the meta) and fix
+  every flagged word before posting more scripts.
+
 ### Copyright rules (never break these)
 
 - **Words:** write every script, caption and on-screen line yourself. Never quote song
@@ -247,6 +269,7 @@ File: `queue/<id>.json`, where `id` = `YYYY-MM-DD-NN-short-slug` (lowercase, das
   "id": "2026-12-16-01-why-plane-windows-round",
   "post_at": "2026-12-16T09:00:00+05:30",
   "lang": "en",
+  "pronounce": {},
   "label": "Explained",
   "title": "Why plane windows are never square",
   "scenes": [

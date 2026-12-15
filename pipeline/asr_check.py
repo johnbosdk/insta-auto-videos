@@ -19,6 +19,11 @@ FOLD = str.maketrans({
     "ष": "स", "श": "स", "ण": "न", "ी": "ि", "ू": "ु", "ै": "े", "ौ": "ो", "ॉ": "ो", "ॅ": "े", "व": "ब", "ओ": "उ", "ई": "इ",
     "ऊ": "उ", "ऐ": "ए", "औ": "उ", "आ": "अ", "ा": "", "ं": "", "ँ": "", "्": "", "़": "", "ृ": "र",
 })
+# voicing and vowel-length mix-ups that speech recognition makes all the time (रात / राद, गवर / ग़ौर)
+FOLD.update(str.maketrans({"द": "त", "ग": "क", "ड": "ट", "ब": "प", "ज": "च", "य": "इ", "-": "",
+                           "ि": "इ", "ी": "इ", "ु": "उ", "ू": "उ", "े": "ए", "ै": "ए", "ॅ": "ए",
+                           "ो": "उ", "ौ": "उ", "ॉ": "उ", "ा": "ा", "आ": "ा"}))
+END_VOWELS = ("ा", "इ", "उ", "ए")
 
 
 def load_model():
@@ -62,21 +67,31 @@ def transcribe(clip, lang, sr=24000):
 
 
 def unclear(expected, heard, spoken=None):
-    """Expected words (caption spelling) that don't clearly appear in what was heard."""
-    from tts import english_for
+    """Expected words (caption spelling) that don't clearly come back, compared in order."""
+    from tts import english_for, hindi_for
+    exp = _words(expected)
     got = [fold(g) for g in _words(heard)]
-    spoken_words = {w.lower() for w in _words(spoken or "")}
+    alts = []
+    for w in exp:
+        e = english_for(w) if re.search("[\u0900-\u097F]", w) else hindi_for(w)
+        alts.append({fold(w)} | ({fold(e)} if e else set()))
+    sm = difflib.SequenceMatcher(None, [min(a) for a in alts], got, autojunk=False)
     flagged = []
-    for w in _words(expected):
-        alts = {fold(w)}
-        e = english_for(w) if re.search("[ऀ-ॿ]", w) else None
-        if e:
-            alts.add(fold(e))
-        if len(fold(w)) <= 1:
+    for tag, i1, i2, j1, j2 in sm.get_opcodes():
+        if tag == "equal":
             continue
-        best = max((difflib.SequenceMatcher(None, a, g).ratio() for a in alts for g in got), default=0)
-        if best < (0.5 if len(fold(w)) <= 2 else 0.6):
-            flagged.append(w)
+        lo, hi = max(0, j1 - 1), min(len(got), j2 + 1)
+        span = got[lo:hi]
+        cands = span + ["".join(span[k:k + 2]) for k in range(len(span) - 1)]   # words split or merged by ASR
+        for i in range(i1, i2):
+            base = min(alts[i], key=len)
+            if len(base) <= 1:
+                continue
+            best = max((difflib.SequenceMatcher(None, a, c).ratio() for a in alts[i] for c in cands), default=0)
+            extra_vowel = any(c == a + v for a in alts[i] for c in span for v in END_VOWELS) and \
+                not any(c in alts[i] for c in span)                         # उड़ → "उड़ा": the voice added a vowel
+            if extra_vowel or best < (0.75 if len(base) <= 2 else 0.6):
+                flagged.append(exp[i])
     return flagged
 
 

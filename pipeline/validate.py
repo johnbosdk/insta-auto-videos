@@ -148,6 +148,10 @@ def problems(script, path=None):
                 p.append(f"scene {i}: every callout needs numeric x and y (or an anchor in 3D scenes)")
             if len(co.get("title", "")) > 18 or len(co.get("text", "")) > 40:
                 p.append(f"scene {i}: callout title max 18 and text max 40 characters")
+    pron = script.get("pronounce", {})
+    if not isinstance(pron, dict) or not all(isinstance(k, str) and isinstance(x, str) and k.strip() and x.strip()
+                                             for k, x in pron.items()):
+        p.append('"pronounce" must be a list of words like {"Chandrayaan": "Chun-druh-yaan"}')
     sp = script.get("send_prompt", "")
     if sp and len(sp) > 70:
         p.append("send_prompt must be 70 characters or fewer")

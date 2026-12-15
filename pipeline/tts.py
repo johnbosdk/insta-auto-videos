@@ -67,6 +67,21 @@ def english_for(word):
     return None
 
 
+def hindi_for(english):
+    """Hindi-script spelling of an English word from the dictionary (for the listen-back check)."""
+    pr = _pron()
+    if "_rev" not in pr:
+        pr["_rev"] = {}
+        for k, v in pr.get("en_words", {}).items():
+            pr["_rev"].setdefault(v.lower(), k)
+    e = english.lower()
+    if e in pr["_rev"]:
+        return pr["_rev"][e]
+    if e.endswith("s") and e[:-1] in pr["_rev"]:
+        return pr["_rev"][e[:-1]] + "ों"
+    return None
+
+
 def _replace_words(text, mapping):
     for word, spoken in mapping.items():
         if re.search(f"[{DEV}]", word):
@@ -234,13 +249,21 @@ def _add_usage(key, n):
     USAGE.write_text(json.dumps(u, indent=1))
 
 
-def to_ssml(text, rate=None):
-    """Turn a narration line (with optional [pause] / <breath> tags) into SSML with human pauses."""
-    t = escape(text)
-    t = re.sub(r"&lt;breath&gt;|\[breath\]", '<break time="250ms"/>', t, flags=re.I)
-    t = re.sub(r"\[(long pause|pause)\]|&lt;long pause&gt;", '<break time="550ms"/>', t, flags=re.I)
-    t = re.sub(r"\[short pause\]|&lt;short pause&gt;", '<break time="300ms"/>', t, flags=re.I)
+def to_ssml(text, rate=None, lang=None):
+    """Turn a narration line (with optional [pause] / <breath> tags) into SSML with human pauses.
+
+    In Hindi / Hinglish, English words (written in English letters by voice_text) are marked as Indian English,
+    so the bilingual voice says them the English way ("pilot", not "pai-lot").
+    """
+    t = re.sub(r"<breath>|\[breath\]", "\x10", text, flags=re.I)
+    t = re.sub(r"\[(long pause|pause)\]|<long pause>|<pause>", "\x11", t, flags=re.I)
+    t = re.sub(r"\[short pause\]|<short pause>", "\x12", t, flags=re.I)
     t = TAG.sub(" ", t)
+    if lang in ("hi", "hinglish"):
+        t = re.sub(r"[A-Za-z][A-Za-z'’]*(?:[ -][A-Za-z][A-Za-z'’]*)*", lambda m: "\x13" + m.group(0) + "\x14", t)
+    t = escape(t)
+    t = (t.replace("\x10", '<break time="250ms"/>').replace("\x11", '<break time="550ms"/>')
+          .replace("\x12", '<break time="300ms"/>').replace("\x13", '<lang xml:lang="en-IN">').replace("\x14", "</lang>"))
     t = re.sub(r"(\.\.\.|…)", r'\1<break time="380ms"/>', t)                 # suspense dots
     t = re.sub(r"([?!।])(\s+)", r'\1<break time="320ms"/>\2', t)            # after questions / sentences
     t = re.sub(r"(\.)(\s+)", r'\1<break time="260ms"/>\2', t)
@@ -269,8 +292,8 @@ def polly_tts(text, lang, vc, pace=None):
     client = boto3.client("polly", region_name=os.environ.get("AWS_REGION", "us-east-1"))
     kw = dict(VoiceId=voice, Engine=engine, LanguageCode=code, OutputFormat="mp3", SampleRate="24000")
     rate = PACE.get(pace or "normal") or vc["polly"].get("rate")
-    attempts = [dict(Text=to_ssml(text, rate), TextType="ssml"), dict(Text=to_ssml(text), TextType="ssml"),
-                dict(Text=plain)]
+    attempts = [dict(Text=to_ssml(text, rate, lang), TextType="ssml"), dict(Text=to_ssml(text, None, lang), TextType="ssml"),
+                dict(Text=to_ssml(text), TextType="ssml"), dict(Text=plain)]
     last = None
     for a in attempts:                                                    # some voices reject parts of SSML
         try:
