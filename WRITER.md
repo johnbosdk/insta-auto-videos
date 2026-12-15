@@ -184,6 +184,19 @@ topic is a specific real place or thing that a drawing can't show.
 - **Never draw** copyrighted characters, mascots, logos, brand designs, or another creator's
   artwork or video frames. Take inspiration only from the general style.
 
+### Write it to be *spoken* like a storyteller (the voice follows your punctuation)
+
+The voice is a free AI voice. It sounds human only if the script is written the way a person
+talks to a friend.
+- Talk to the viewer: "Socho…", "Kabhi notice kiya hai?", "Aur sabse mazedaar baat?", "Ab suno…".
+- Use short sentences. Ask questions and then answer them.
+- Use `…` for suspense before a reveal.
+- Use `[short pause]` before a surprising fact, `[pause]` for a dramatic beat, and `<breath>`
+  before a new idea. About 1–3 tags per scene is enough. They become real pauses; they are never read aloud.
+- `"pace": "fast"` suits hooks and quick lists, `"pace": "slow"` suits the one key fact.
+  Leave `pace` out for normal speed.
+- Every sentence ends with `.`, `?`, `!` or `।` so the voice takes a natural breath.
+
 ### Hinglish scripts
 
 For `"lang": "hinglish"`, each scene needs:

@@ -94,7 +94,7 @@ def synth_voice(scenes, lc, lang="en"):
     from tts import speak
     out = []
     for sc in scenes:
-        audio, eng = speak(sc["say"], lang, lc)
+        audio, eng = speak(sc["say"], lang, lc, pace=sc.get("pace"))
         VOICE_USED.append(eng)
         out.append(trim(np.asarray(audio, dtype=np.float32)))
     return out

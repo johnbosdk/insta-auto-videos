@@ -11,8 +11,9 @@
     "shot": "hook"
    },
    "show": "Tower pe *laal batti* kyun?",
-   "say": "रात को ऊँचे टावर और बिल्डिंग के ऊपर ये लाल बत्ती क्यों जलती है?",
-   "say_roman": "Raat ko oonche tower aur building ke upar ye laal batti kyun jalti hai?",
+   "pace": "fast",
+   "say": "रात को कभी गौर किया है… ऊँचे टावर के ऊपर ये लाल बत्ती क्यों जलती रहती है?",
+   "say_roman": "Raat ko kabhi gaur kiya hai… oonche tower ke upar ye laal batti kyun jalti rehti hai?",
    "callouts": [
     {
      "anchor": "top",
@@ -30,8 +31,8 @@
    },
    "cut": true,
    "show": "Ye light *pilots* ke liye hai",
-   "say": "असल में ये लाइट हमारे लिए नहीं, बल्कि पायलट के लिए है।",
-   "say_roman": "Asal mein ye light hamare liye nahi, balki pilot ke liye hai."
+   "say": "[short pause] असल में, ये लाइट हमारे लिए है ही नहीं। ये पायलट के लिए है!",
+   "say_roman": "Asal mein, ye light hamare liye hai hi nahi. Ye pilot ke liye hai!"
   },
   {
    "same_as": 0,
@@ -40,8 +41,8 @@
    },
    "cut": true,
    "show": "Andhere mein *tower* gayab",
-   "say": "रात के अंधेरे में ऊँचा टावर दिखता नहीं, पर ये लाल रोशनी दूर से दिख जाती है।",
-   "say_roman": "Raat ke andhere mein ooncha tower dikhta nahi, par ye laal roshni door se dikh jaati hai.",
+   "say": "<breath> सोचो… रात के अंधेरे में प्लेन उड़ रहा है, और नीचे ऊँचा टावर दिखता ही नहीं। लेकिन ये लाल रोशनी, दूर से दिख जाती है।",
+   "say_roman": "Socho… raat ke andhere mein plane ud raha hai, aur neeche ooncha tower dikhta hi nahi. Lekin ye laal roshni, door se dikh jaati hai.",
    "callouts": [
     {
      "anchor": "top",
@@ -59,8 +60,9 @@
    },
    "cut": true,
    "show": "Naam: *obstruction light*",
-   "say": "इसे एविएशन ऑब्स्ट्रक्शन लाइट कहते हैं, यानी रास्ते की रुकावट की चेतावनी।",
-   "say_roman": "Ise aviation obstruction light kehte hain, yaani raaste ki rukaavat ki chetaavni.",
+   "pace": "slow",
+   "say": "इसे कहते हैं, एविएशन ऑब्स्ट्रक्शन लाइट। [short pause] यानी, आगे रुकावट है, सावधान!",
+   "say_roman": "Ise kehte hain, aviation obstruction light. Yaani, aage rukaavat hai, saavdhaan!",
    "callouts": [
     {
      "anchor": "top",
@@ -78,8 +80,8 @@
    },
    "cut": true,
    "show": "Din mein *orange-safed*",
-   "say": "दिन में ऐसे टावर ऑरेंज और सफ़ेद रंग से रंगे जाते हैं, और कुछ पर सफ़ेद फ़्लैश लाइट चमकती है।",
-   "say_roman": "Din mein aise tower orange aur safed rang se range jaate hain, aur kuch par safed flash light chamakti hai.",
+   "say": "<breath> और दिन में? ऐसे टावर ऑरेंज और सफ़ेद रंग से रंगे जाते हैं, और कुछ पर सफ़ेद फ़्लैश चमकती है।",
+   "say_roman": "Aur din mein? Aise tower orange aur safed rang se range jaate hain, aur kuch par safed flash chamakti hai.",
    "callouts": [
     {
      "anchor": "top",
@@ -97,8 +99,8 @@
    },
    "cut": true,
    "show": "Ab *samajh* aaya?",
-   "say": "तो अगली बार ये लाल बत्ती ब्लिंक करे, तो समझ जाना, कोई पायलट सुरक्षित उड़ रहा है।",
-   "say_roman": "Toh agli baar ye laal batti blink kare, toh samajh jaana, koi pilot surakshit ud raha hai."
+   "say": "तो अगली बार ये लाल बत्ती ब्लिंक करे… [short pause] समझ जाना, कोई पायलट सुरक्षित उड़ रहा है।",
+   "say_roman": "Toh agli baar ye laal batti blink kare… samajh jaana, koi pilot surakshit ud raha hai."
   }
  ],
  "send_prompt": "Ye us dost ko bhejo jo raat ko city lights dekhta hai",

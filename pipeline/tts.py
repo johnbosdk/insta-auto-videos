@@ -41,7 +41,11 @@ DEFAULTS = {
                          "take natural breaths and pause where a human would.")},
     # Polly: Arjun / Kiara are Hindi generative voices; Kajal (neural) speaks Hindi + Indian English
     "polly": {"hi": ["Arjun", "generative", "hi-IN"], "hinglish": ["Arjun", "generative", "hi-IN"],
-              "en": ["Matthew", "generative", "en-US"], "rate": "108%"},
+              "en": ["Matthew", "generative", "en-US"], "rate": None,
+              # stay inside AWS's free monthly amounts: generative first, then neural Kajal, then the free voice
+              "monthly_free_chars": {"generative": 95000, "neural": 950000},
+              "over_limit": {"hi": ["Kajal", "neural", "hi-IN"], "hinglish": ["Kajal", "neural", "hi-IN"],
+                             "en": ["Kajal", "neural", "en-IN"]}},
     "google": {"hi": "hi-IN-Chirp3-HD-Charon", "hinglish": "hi-IN-Chirp3-HD-Charon", "en": "en-IN-Chirp3-HD-Charon",
                "rate": 1.08},
     "azure": {"hi": "hi-IN-MadhurNeural", "hinglish": "hi-IN-MadhurNeural", "en": "en-IN-PrabhatNeural",
@@ -133,20 +137,76 @@ def azure_tts(text, lang, vc):
     return _to_sr(audio, sr)
 
 
-def polly_tts(text, lang, vc):
+PACE = {"slow": "92%", "normal": None, "fast": "112%"}
+USAGE = ROOT / "state" / "voice_usage.json"
+
+
+def _usage():
+    from datetime import datetime, timezone
+    month = datetime.now(timezone.utc).strftime("%Y-%m")
+    try:
+        u = json.loads(USAGE.read_text())
+    except Exception:  # noqa: BLE001
+        u = {}
+    if u.get("month") != month:
+        u = {"month": month}
+    return u
+
+
+def _add_usage(key, n):
+    u = _usage()
+    u[key] = u.get(key, 0) + n
+    USAGE.parent.mkdir(parents=True, exist_ok=True)
+    USAGE.write_text(json.dumps(u, indent=1))
+
+
+def to_ssml(text, rate=None):
+    """Turn a narration line (with optional [pause] / <breath> tags) into SSML with human pauses."""
+    t = escape(text)
+    t = re.sub(r"&lt;breath&gt;|\[breath\]", '<break time="300ms"/>', t, flags=re.I)
+    t = re.sub(r"\[(long pause|pause)\]|&lt;long pause&gt;", '<break time="650ms"/>', t, flags=re.I)
+    t = re.sub(r"\[short pause\]|&lt;short pause&gt;", '<break time="350ms"/>', t, flags=re.I)
+    t = TAG.sub(" ", t)
+    t = re.sub(r"(\.\.\.|…)", r'\1<break time="450ms"/>', t)                 # suspense dots
+    t = re.sub(r"([?!।])(\s+)", r'\1<break time="380ms"/>\2', t)            # after questions / sentences
+    t = re.sub(r"(\.)(\s+)", r'\1<break time="300ms"/>\2', t)
+    t = re.sub(r"(,)(\s+)", r'\1<break time="140ms"/>\2', t)
+    if rate:
+        t = f'<prosody rate="{rate}">{t}</prosody>'
+    return f"<speak>{t}</speak>"
+
+
+def polly_tts(text, lang, vc, pace=None):
     if not os.environ.get("AWS_ACCESS_KEY_ID"):
         raise RuntimeError("AWS keys not set")
     import subprocess
     import boto3
     voice, engine, code = vc["polly"][lang]
+    plain = strip_tags(text)
+    limit = vc["polly"].get("monthly_free_chars", {}).get(engine)
+    if limit and _usage().get(f"polly_{engine}", 0) + len(plain) > limit:
+        fb = vc["polly"].get("over_limit")                                # e.g. Kajal neural (bigger free tier)
+        if not fb:
+            raise RuntimeError(f"monthly free {engine} characters used up")
+        voice, engine, code = fb[lang] if isinstance(fb, dict) else fb
+        limit2 = vc["polly"].get("monthly_free_chars", {}).get(engine)
+        if limit2 and _usage().get(f"polly_{engine}", 0) + len(plain) > limit2:
+            raise RuntimeError("monthly free Polly characters used up")
     client = boto3.client("polly", region_name=os.environ.get("AWS_REGION", "us-east-1"))
-    rate = vc["polly"].get("rate")
-    ssml = f'<speak><prosody rate="{rate}">{escape(text)}</prosody></speak>' if rate else None
     kw = dict(VoiceId=voice, Engine=engine, LanguageCode=code, OutputFormat="mp3", SampleRate="24000")
-    try:
-        r = client.synthesize_speech(Text=ssml, TextType="ssml", **kw) if ssml else client.synthesize_speech(Text=text, **kw)
-    except Exception:  # noqa: BLE001  (some voices ignore prosody in SSML: retry as plain text)
-        r = client.synthesize_speech(Text=text, **kw)
+    rate = PACE.get(pace) or vc["polly"].get("rate")
+    attempts = [dict(Text=to_ssml(text, rate), TextType="ssml"), dict(Text=to_ssml(text), TextType="ssml"),
+                dict(Text=plain)]
+    last = None
+    for a in attempts:                                                    # some voices reject parts of SSML
+        try:
+            r = client.synthesize_speech(**a, **kw)
+            break
+        except Exception as e:  # noqa: BLE001
+            last = e
+    else:
+        raise last
+    _add_usage(f"polly_{engine}", len(plain))
     mp3 = r["AudioStream"].read()
     pcm = subprocess.run(["ffmpeg", "-v", "error", "-i", "pipe:0", "-f", "f32le", "-ac", "1", "-ar", str(SR), "pipe:1"],
                          input=mp3, capture_output=True, check=True).stdout
@@ -182,7 +242,7 @@ def engines_in_order(vc):
     return [e] + (["kokoro"] if e != "kokoro" else [])
 
 
-def speak(text, lang, lc, log=print):
+def speak(text, lang, lc, log=print, pace=None):
     """Returns (float32 mono audio at 24 kHz, engine name)."""
     vc = voice_config()
     errors = []
@@ -192,7 +252,7 @@ def speak(text, lang, lc, log=print):
                 return gemini_tts(text, lang, vc), eng
             text_plain = strip_tags(text)
             if eng == "polly":
-                return polly_tts(text_plain, lang, vc), eng
+                return polly_tts(text, lang, vc, pace), eng
             if eng == "google":
                 return google_tts(text_plain, lang, vc), eng
             if eng == "azure":
