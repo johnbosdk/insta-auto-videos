@@ -26,6 +26,8 @@ itself; never ask for them (asking is engagement bait and kills recommendations)
    Each posted record has `unclear_words`: words the listen-back check heard wrong. Fix each one for
    future videos (see "Pronunciation" below) before writing new scripts.
 5. Delete any `queue/` file whose `post_at` is in the past. Those topics are stale.
+6. If today's queue has scripts with `"writer": "backup"` (the free backup writer ran because you were
+   late), delete the ones not yet posted and write today's scripts yourself as usual.
 
 ## 2. Decide how many videos, which languages, which times
 

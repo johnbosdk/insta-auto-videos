@@ -33,6 +33,17 @@ licences to worry about.
    Name it `IG_ACCESS_TOKEN` and paste the token as the value. You never need to change it again.
 4. Set `"instagram_connected": true` in `config.json`. Until then nothing is written or posted.
 
+## Backup writer (no Claude needed)
+
+Claude writes the day's scripts at 06:38 IST. If no scripts for today are in `queue/` by 07:50 IST
+(for example because the Claude subscription ended), `.github/workflows/backup-writer.yml` writes
+them with Google's free Gemini API: topics from Google Trends and Wikipedia's most-read list, facts
+only from the Wikipedia article, visuals from the ready-made 3D worlds in `pipeline/backup_templates.py`
+plus free-licence photos. It needs one repository secret, `GEMINI_WRITER_KEY` (a free key from
+aistudio.google.com). Do not name it `GEMINI_API_KEY`: that name switches the video voice to Gemini.
+Switch it off with `"backup_writer": {"enabled": false}` in `config.json`. Test it any time from the
+Actions tab ("Backup script writer", Run workflow, dry run on).
+
 ## Controls
 
 | What | How |
