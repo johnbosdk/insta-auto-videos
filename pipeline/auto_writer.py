@@ -97,36 +97,41 @@ def wiki_article(title):
 class Gemini:
     def __init__(self, key, model=None):
         self.key, self.last = key, 0.0
-        self.model = model or self.pick_model()
-        print(f"gemini model: {self.model}")
+        self.models = [model] if model else self.ranked_models()
+        self.i = 0
+        print(f"gemini models, best first: {self.models[:4]}")
 
-    def pick_model(self):
+    @property
+    def model(self):
+        return self.models[self.i % len(self.models)]
+
+    def ranked_models(self):
         data = get_json(f"{GEMINI}/models?pageSize=200", {"x-goog-api-key": self.key})
-        names = [m["name"] for m in data.get("models", [])
+        names = [m["name"].split("/", 1)[-1] for m in data.get("models", [])
                  if "generateContent" in (m.get("supportedGenerationMethods") or [])]
 
-        def score(n, allow_preview):
+        def score(n):
             low = n.lower()
             if "gemini" not in low or "flash" not in low:
                 return None
-            if any(b in low for b in ("image", "tts", "live", "audio", "embedding", "thinking-exp", "robotics")):
+            if any(b in low for b in ("image", "tts", "live", "audio", "embedding", "robotics")):
                 return None
-            if not allow_preview and ("preview" in low or "exp" in low):
-                return None
-            ver = [int(x) for x in re.findall(r"gemini-(\d+)(?:\.(\d+))?", low)[0] if x] if re.search(r"gemini-\d", low) else [0]
-            return (0 if "lite" in low else 1, ver, -len(low))
+            m = re.search(r"gemini-(\d+)(?:\.(\d+))?", low)
+            ver = (int(m.group(1)), int(m.group(2) or 0)) if m else (0, 0)
+            stable = 0 if ("preview" in low or "exp" in low) else 1
+            return (stable, 0 if "lite" in low else 1, ver, -len(low))
 
-        for allow_preview in (False, True):
-            ranked = sorted((s, n) for n in names if (s := score(n, allow_preview)) is not None)
-            if ranked:
-                return ranked[-1][1].split("/", 1)[-1]
-        raise RuntimeError("no Gemini Flash model is available to this key")
+        ranked = [n for _, n in sorted(((score(n), n) for n in names if score(n) is not None), reverse=True)]
+        if not ranked:
+            raise RuntimeError("no Gemini Flash model is available to this key")
+        return ranked[:6]
 
     def ask(self, system, prompt, temperature=0.7):
         body = {"systemInstruction": {"parts": [{"text": system}]},
                 "contents": [{"role": "user", "parts": [{"text": prompt}]}],
                 "generationConfig": {"responseMimeType": "application/json", "temperature": temperature}}
-        for attempt in range(5):
+        fails = 0
+        for attempt in range(8):
             wait = 13 - (time.time() - self.last)          # the free tier allows only a few requests a minute
             if wait > 0:
                 time.sleep(wait)
@@ -136,24 +141,38 @@ class Gemini:
                                          headers={"Content-Type": "application/json", "x-goog-api-key": self.key,
                                                   "User-Agent": UA})
             try:
-                with urllib.request.urlopen(req, timeout=180) as r:
+                with urllib.request.urlopen(req, timeout=240) as r:
                     d = json.loads(r.read().decode("utf-8"))
                 parts = d["candidates"][0]["content"]["parts"]
                 text = "".join(p.get("text", "") for p in parts if not p.get("thought"))
                 return json.loads(re.sub(r"^```(json)?|```$", "", text.strip()).strip())
             except urllib.error.HTTPError as e:
                 msg = e.read().decode("utf-8", "replace")[:300]
-                if e.code in (429, 500, 503) and attempt < 4:
-                    print(f"gemini busy ({e.code}), waiting")
-                    time.sleep(30 * (attempt + 1))
-                    continue
-                raise RuntimeError(f"gemini {e.code}: {msg}") from None
+                if e.code not in (429, 500, 502, 503, 504):
+                    raise RuntimeError(f"gemini {e.code}: {msg}") from None
+                why = f"busy ({e.code})"
+            except (TimeoutError, urllib.error.URLError, ConnectionError) as e:
+                why = f"no answer ({e})"
             except (KeyError, IndexError, json.JSONDecodeError) as e:
-                if attempt < 2:
-                    print(f"gemini gave no usable JSON ({e}), asking again")
-                    continue
-                raise
+                why = f"no usable JSON ({e})"
+            fails += 1
+            if fails % 2 == 0 and len(self.models) > 1:     # this model keeps failing: try the next free one
+                self.i += 1
+                print(f"gemini {why}; switching to {self.model}")
+            else:
+                print(f"gemini {why}; waiting")
+                time.sleep(20 * fails)
         raise RuntimeError("gemini did not answer")
+
+
+def photo_available(query):
+    """True if Wikimedia Commons has a photo for this query that the renderer may use."""
+    try:
+        import images
+        return any(images.check(p)[0] for p in images._candidates(query=query))
+    except Exception as e:  # noqa: BLE001
+        print(f"photo check failed for '{query}': {e}")
+        return False
 
 
 # ------------------------------------------------------------------ prompts
@@ -238,7 +257,7 @@ def assemble(draft, topic, facts, lang, sid, post_at, seed):
             sc["pace"] = s["pace"]
         if lang != "hinglish":
             sc.pop("say_roman", None)
-        if i in photo_slots and s.get("image_query"):
+        if i in photo_slots and s.get("image_query") and photo_available(str(s["image_query"])[:60]):
             sc["image_query"] = str(s["image_query"])[:60]
         else:
             sc.update(vis)
