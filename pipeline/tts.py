@@ -1,10 +1,12 @@
 """Voice engines. Picks the most realistic one that is set up, falls back to Kokoro.
 
 config.json "voice": {"engine": "auto" | "google" | "azure" | "kokoro", ...}
+  polly:  Amazon Polly generative / neural voices (secrets AWS_ACCESS_KEY_ID + AWS_SECRET_ACCESS_KEY,
+          optional AWS_REGION, default us-east-1)
   google: Google Cloud Text-to-Speech, Chirp 3 HD voices (secret GOOGLE_TTS_KEY)
   azure:  Azure AI Speech neural voices (secrets AZURE_SPEECH_KEY + AZURE_SPEECH_REGION)
   kokoro: free open-source voice that runs on the computer itself (no account)
-"auto" tries google, then azure, then kokoro. A failing cloud call never stops a video:
+"auto" tries polly, google, azure (whichever has keys), then kokoro. A failing cloud call never stops a video:
 that scene falls back to the next engine.
 """
 import base64
@@ -23,6 +25,9 @@ ROOT = Path(__file__).resolve().parent.parent
 
 DEFAULTS = {
     "engine": "auto",
+    # Polly: Arjun / Kiara are Hindi generative voices; Kajal (neural) speaks Hindi + Indian English
+    "polly": {"hi": ["Arjun", "generative", "hi-IN"], "hinglish": ["Arjun", "generative", "hi-IN"],
+              "en": ["Matthew", "generative", "en-US"], "rate": "108%"},
     "google": {"hi": "hi-IN-Chirp3-HD-Charon", "hinglish": "hi-IN-Chirp3-HD-Charon", "en": "en-IN-Chirp3-HD-Charon",
                "rate": 1.08},
     "azure": {"hi": "hi-IN-MadhurNeural", "hinglish": "hi-IN-MadhurNeural", "en": "en-IN-PrabhatNeural",
@@ -93,6 +98,26 @@ def azure_tts(text, lang, vc):
     return _to_sr(audio, sr)
 
 
+def polly_tts(text, lang, vc):
+    if not os.environ.get("AWS_ACCESS_KEY_ID"):
+        raise RuntimeError("AWS keys not set")
+    import subprocess
+    import boto3
+    voice, engine, code = vc["polly"][lang]
+    client = boto3.client("polly", region_name=os.environ.get("AWS_REGION", "us-east-1"))
+    rate = vc["polly"].get("rate")
+    ssml = f'<speak><prosody rate="{rate}">{escape(text)}</prosody></speak>' if rate else None
+    kw = dict(VoiceId=voice, Engine=engine, LanguageCode=code, OutputFormat="mp3", SampleRate="24000")
+    try:
+        r = client.synthesize_speech(Text=ssml, TextType="ssml", **kw) if ssml else client.synthesize_speech(Text=text, **kw)
+    except Exception:  # noqa: BLE001  (some voices ignore prosody in SSML: retry as plain text)
+        r = client.synthesize_speech(Text=text, **kw)
+    mp3 = r["AudioStream"].read()
+    pcm = subprocess.run(["ffmpeg", "-v", "error", "-i", "pipe:0", "-f", "f32le", "-ac", "1", "-ar", str(SR), "pipe:1"],
+                         input=mp3, capture_output=True, check=True).stdout
+    return np.frombuffer(pcm, dtype=np.float32).copy()
+
+
 _kokoro = None
 
 
@@ -110,6 +135,8 @@ def engines_in_order(vc):
     e = vc.get("engine", "auto")
     if e == "auto":
         order = []
+        if os.environ.get("AWS_ACCESS_KEY_ID"):
+            order.append("polly")
         if os.environ.get("GOOGLE_TTS_KEY"):
             order.append("google")
         if os.environ.get("AZURE_SPEECH_KEY"):
@@ -124,6 +151,8 @@ def speak(text, lang, lc, log=print):
     errors = []
     for eng in engines_in_order(vc):
         try:
+            if eng == "polly":
+                return polly_tts(text, lang, vc), eng
             if eng == "google":
                 return google_tts(text, lang, vc), eng
             if eng == "azure":
