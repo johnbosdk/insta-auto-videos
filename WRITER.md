@@ -9,6 +9,7 @@ directly and never touches secrets or the pipeline code.
 
 1. `git pull`.
 2. Read `config.json`. If `"paused": true`, stop and report "paused".
+   If `"instagram_connected": false`, stop and report "waiting for Instagram setup".
 3. Read `stats/summary.json` if it exists (views, reach, watch time by
    language, hour and label; follower countries).
 4. Read the last 14 days of `posted/` (to avoid repeats) and everything in

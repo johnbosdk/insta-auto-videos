@@ -30,6 +30,8 @@ def pick_due(cfg):
     """Return (script_path or None, reason)."""
     if cfg.get("paused"):
         return None, "paused in config.json"
+    if not cfg.get("instagram_connected"):
+        return None, "Instagram not connected yet"
     now = now_utc()
     tz = local_tz(cfg)
     recs = posted_records()

@@ -27,6 +27,7 @@ licences to worry about.
    `instagram_business_content_publish` and `instagram_business_manage_insights` permissions.
 3. GitHub: in this repository go to **Settings → Secrets and variables → Actions → New repository secret**.
    Name it `IG_ACCESS_TOKEN` and paste the token as the value. You never need to change it again.
+4. Set `"instagram_connected": true` in `config.json`. Until then nothing is written or posted.
 
 ## Controls
 
