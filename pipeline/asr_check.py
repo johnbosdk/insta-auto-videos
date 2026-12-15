@@ -42,8 +42,7 @@ def load_model():
 
 def fold(w):
     # speech recognition often writes the flap ड़ / ढ़ as र (उड़ → "उर"); treat them as the same sound
-    w = unicodedata.normalize("NFC", w).replace("\u095C", "र").replace("\u095D", "र")
-    w = unicodedata.normalize("NFD", w.lower())
+    w = unicodedata.normalize("NFD", w.lower()).replace("\u0921\u093C", "र").replace("\u0922\u093C", "र")
     return w.translate(FOLD)
 
 
