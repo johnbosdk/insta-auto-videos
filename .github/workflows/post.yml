@@ -50,7 +50,7 @@ jobs:
         if: steps.check.outputs.due == 'true'
         run: |
           sudo apt-get update -q
-          sudo apt-get install -y -q ffmpeg fonts-noto-color-emoji
+          sudo apt-get install -y -q ffmpeg fonts-noto-color-emoji libcairo2
           pip install -q -r requirements.txt
 
       - name: Voice model cache

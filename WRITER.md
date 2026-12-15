@@ -34,9 +34,12 @@ in `posted/`. Only step up when the last 7 days look healthy:
 If the week looks unhealthy, hold or step down one level. Write the
 number you chose back to `posts_per_day`.
 
-**Language mix** (the user asked for this to be decided from the audience):
-- For the first 14 days, or until each language has at least 5 posted
-  videos, make two-thirds English and one-third Hindi.
+**Language mix** (the user asked for this to be decided from the audience). There are three
+languages: `hinglish` (spoken Hindi with Roman-script captions, the style of the most successful
+Indian explainer Reels), `en` and `hi` (Devanagari).
+- For the first 14 days, or until each language has at least 5 posted videos, make about half
+  Hinglish, a third English and a sixth Hindi. At 3 a day that's 2 Hinglish + 1 English, with
+  Hindi replacing one of them every other day.
 - After that, compare `by_language` average watch time, shares and reach. Shift
   toward the stronger language, but keep at least one video a day in the other language
   unless it does under half as well for two weeks in a row.
@@ -99,6 +102,48 @@ by at least two reliable sources.
    the first line "Plane windows are never square." Don't end with a spoken "follow me": the
    video shows the share prompt on screen instead.
 
+### Visual style: illustrated by default
+
+Draw every scene yourself as an original flat vector illustration (SVG), the way popular
+explainer Reels look: a dark night-blue background, simple bold shapes, glowing lights,
+and labelled callouts that point at the important part. Use photos (next section) only when the
+topic is a specific real place or thing that a drawing can't show.
+
+- **Canvas:** each `svg` is a complete `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920">`.
+  - Draw the background over the whole canvas.
+  - Keep the main subject between y = 520 and y = 1250 and x = 80–1000. Above y = 500 is the
+    headline, around y = 1300–1400 are the captions, and below y = 1450 the Instagram buttons cover the screen.
+  - Under 80 KB per drawing. Everything must be drawn: no `<image>`, no links, no external fonts or files.
+- **Style:**
+  - Background: a deep navy gradient (#070d22 → #14224a) with a few small stars, or a scene-appropriate dark tone.
+  - Objects: flat fills with a 2–3 px darker outline, and one bright accent colour per scene.
+  - Avoid text inside the drawing. Labels go in `callouts`.
+- **Motion:**
+  - `class="glow"` makes an element pulse softly: use it for lights, arrows, highlights and water.
+  - `class="blink"` makes it flash like a strobe: use it for warning lights or stars.
+- **Camera:** `"focus": {"x": 760, "y": 1010, "zoom": 1.5}` zooms into a point.
+  - To zoom into a detail of the previous drawing, reuse it with `"same_as": <earlier scene index, 0-based>`
+    plus a new `focus`. The camera glides there smoothly, which saves drawing and looks cinematic.
+- **Callouts:** `"callouts": [{"x": 330, "y": 1330, "title": "Ballast", "text": "kachra nahi, engineering", "at": 0.9, "side": "up"}]`.
+  - `x`/`y`: the point in the drawing (canvas coordinates).
+  - `title`: up to 18 characters. `text`: up to 40, in the video's language/script.
+  - `at`: seconds into the scene. `side`: up / down / left / right.
+  - Use 1–2 callouts per scene, timed to the moment the narration names that thing.
+- It's fine to write a short Python script that builds the SVGs (random stones, stars, repeated
+  parts). See `samples/make_ballast_sample.py` for a complete example of this style.
+- **Never draw** copyrighted characters, mascots, logos, brand designs, or another creator's
+  artwork or video frames. Take inspiration only from the general style.
+
+### Hinglish scripts
+
+For `"lang": "hinglish"`, each scene needs:
+- `say`: the narration in **Devanagari**, used by the voice. English words are written in
+  Devanagari, e.g. "स्ट्रोब लाइट".
+- `say_roman`: exactly the same sentence in Roman-script Hinglish, used for the captions,
+  e.g. "Ye strobe light hai".
+
+`show`, callouts, `send_prompt`, `label` and the caption are in Roman Hinglish too.
+
 ### Copyright rules (never break these)
 
 - **Words:** write every script, caption and on-screen line yourself. Never quote song
@@ -115,9 +160,9 @@ by at least two reliable sources.
   Never add links to download, re-upload or embed anyone else's clips.
 - If a topic can't be illustrated within these rules, use emoji scenes with no photos.
 
-### Pictures
+### Photos (only when a drawing can't show it)
 
-Every scene that can have a real photo should have one. Photos come from **Wikimedia Commons**.
+Photos come from **Wikimedia Commons**.
 Credits are added automatically: a line in the caption plus a full page in `credits/`.
 - Best: find a fitting photo on commons.wikimedia.org and give its exact file name:
   `"image": "File:Exact name.jpg"`. Check that the page exists and that its licence is CC0,
@@ -128,7 +173,7 @@ Credits are added automatically: a line in the caption plus a full page in `cred
   Search results are less reliable than an exact file you checked.
 - Prefer objects, places, machines, nature, maps and diagrams. Avoid photos of private
   people and anything gruesome. Scenes with no image get a coloured background and the emoji.
-- At least half the scenes must have an `image` or `image_query`.
+- At least half the scenes must have a drawing (`svg` / `same_as`) or a photo (`image` / `image_query`).
 
 ### File format
 

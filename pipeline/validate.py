@@ -11,7 +11,27 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import POSTED, QUEUE, parse_time, read_json  # noqa: E402
 
-LANGS = {"en", "hi"}
+LANGS = {"en", "hi", "hinglish"}
+DEVANAGARI = re.compile(r"[\u0900-\u097F]")
+
+
+def svg_problems(svg):
+    """Drawings must be self-contained originals: no outside images, links or scripts."""
+    import xml.etree.ElementTree as ET
+    out = []
+    if len(svg) > 80_000:
+        out.append("svg is larger than 80 KB, simplify it")
+    if 'viewBox="0 0 1080 1920"' not in svg:
+        out.append('svg needs viewBox="0 0 1080 1920"')
+    low = svg.lower()
+    if "<image" in low or "<script" in low or "<foreignobject" in low or re.search(r'href\s*=\s*["\'](?!#)', low) \
+            or "url(http" in low or "@import" in low:
+        out.append("svg must not embed images, scripts, fonts or links (draw everything yourself)")
+    try:
+        ET.fromstring(svg)
+    except ET.ParseError as e:
+        out.append(f"svg is not valid XML: {e}")
+    return out
 
 
 def problems(script, path=None):
@@ -50,8 +70,27 @@ def problems(script, path=None):
                 p.append(f"scene {i}: {k} must be text")
     if scenes and not 60 <= total <= 125:
         p.append(f"narration should total 60-125 words (has {total}); shorter videos get watched to the end")
-    if scenes and sum(1 for sc in scenes if sc.get("image") or sc.get("image_query")) < len(scenes) / 2:
-        p.append("give at least half the scenes an image or image_query")
+    visual = sum(1 for sc in scenes if sc.get("image") or sc.get("image_query") or sc.get("svg") or "same_as" in sc)
+    if scenes and visual < len(scenes) / 2:
+        p.append("give at least half the scenes a drawing (svg / same_as) or a photo (image / image_query)")
+    for i, sc in enumerate(scenes, 1):
+        if script.get("lang") == "hinglish":
+            if not sc.get("say_roman"):
+                p.append(f"scene {i}: Hinglish needs 'say_roman' (Roman-script captions)")
+            if not DEVANAGARI.search(sc.get("say", "")):
+                p.append(f"scene {i}: Hinglish 'say' must be written in Devanagari for the voice")
+        if "same_as" in sc:
+            ref = sc["same_as"]
+            if not isinstance(ref, int) or not 0 <= ref < i - 1 or not (scenes[ref].get("svg") or "same_as" in scenes[ref]):
+                p.append(f"scene {i}: same_as must point to an earlier scene that has a drawing")
+        svg = sc.get("svg")
+        if svg:
+            p += [f"scene {i}: {m}" for m in svg_problems(svg)]
+        for co in sc.get("callouts") or []:
+            if not isinstance(co.get("x"), (int, float)) or not isinstance(co.get("y"), (int, float)):
+                p.append(f"scene {i}: every callout needs numeric x and y")
+            if len(co.get("title", "")) > 18 or len(co.get("text", "")) > 40:
+                p.append(f"scene {i}: callout title max 18 and text max 40 characters")
     sp = script.get("send_prompt", "")
     if sp and len(sp) > 70:
         p.append("send_prompt must be 70 characters or fewer")

@@ -8,6 +8,7 @@
   "stale_after_hours": 20,
   "max_attempts": 3,
   "languages": [
+    "hinglish",
     "en",
     "hi"
   ],

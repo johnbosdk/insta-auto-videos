@@ -36,6 +36,10 @@ LANGS = {
     "en": {"voice": "am_michael", "kokoro_lang": "en-us", "speed": 1.1,
            "head_font": "ArchivoBlack-Regular.ttf", "ui_font": "Poppins-Bold.ttf",
            "cap_font": "Poppins", "cap_size": 116, "chunk_chars": 16},
+    # Hinglish: spoken Hindi (Devanagari "say" for the voice), Roman-script captions ("say_roman")
+    "hinglish": {"voice": "hm_omega", "kokoro_lang": "hi", "speed": 1.08,
+                 "head_font": "ArchivoBlack-Regular.ttf", "ui_font": "Poppins-Bold.ttf",
+                 "cap_font": "Poppins", "cap_size": 108, "chunk_chars": 17},
     "hi": {"voice": "hm_omega", "kokoro_lang": "hi", "speed": 1.05,
            "head_font": "NotoSansDevanagari-ExtraBold.ttf", "ui_font": "NotoSansDevanagari-Bold.ttf",
            "cap_font": "Noto Sans Devanagari", "cap_size": 118, "chunk_chars": 14},
@@ -239,7 +243,7 @@ def build_ass(scenes, clips, starts, total, lc, accent, path):
         dur = len(clip) / SR
         scene_end = starts[i + 1] if i + 1 < len(starts) else total
         groups, cur = [], []
-        for w, t in word_times(sc["say"], st + 0.02, dur - 0.05):
+        for w, t in word_times(sc.get("say_roman") or sc["say"], st + 0.02, dur - 0.05):
             if cur and len(" ".join(x[0] for x in cur + [(w, t)])) > lc["chunk_chars"]:
                 groups.append(cur)
                 cur = []
@@ -273,6 +277,9 @@ def shade_map():
 
 
 SHADE = None
+_a = (np.clip(1 - np.linspace(0, 1, 600), 0, 1) ** 1.6 * 170).astype(np.uint8)
+TOP_SCRIM = np.zeros((600, W, 4), np.uint8)
+TOP_SCRIM[..., 3] = _a[:, None]
 
 
 def cover_fit(img, w, h):
@@ -366,7 +373,7 @@ def emoji_image(ch, size):
 
 
 def layout_words(text, font_path, max_w, max_lines, start_size, min_size=52):
-    tokens = [(raw.strip("*"), raw.startswith("*") or raw.endswith("*")) for raw in text.split()]
+    tokens = [(raw.replace("*", ""), "*" in raw) for raw in text.split()]
     size = start_size
     while True:
         f = ImageFont.truetype(str(font_path), size)
@@ -423,7 +430,7 @@ def scene_card(sc, lc, accent, photo_mode, send_prompt=None, handle=None):
         if ei is not None:
             card.alpha_composite(ei, ((cw - ei.width) // 2, y))
             y += ei.height + 46
-    big = 104 if photo_mode != "framed" else 90
+    big = {"framed": 90, "svg": 84}.get(photo_mode, 104)
     font, lines, sp, size = layout_words(sc["show"], FONTS / lc["head_font"], 940, 3, big)
     line_h = int(size * 1.2)
     text_layer = Image.new("RGBA", (cw, ch), (0, 0, 0, 0))
@@ -484,10 +491,126 @@ def blend(dst, bgra, x, y, mult=1.0):
 
 def view(canvas, zoom, px, py):
     """Crop an oversized canvas with sub-pixel zoom/pan (smooth Ken Burns)."""
-    M = np.float32([[1 / zoom, 0, BW / 2 + px - W / (2 * zoom)],
-                    [0, 1 / zoom, BH / 2 + py - H / (2 * zoom)]])
+    ch_, cw_ = canvas.shape[:2]
+    M = np.float32([[1 / zoom, 0, cw_ / 2 + px - W / (2 * zoom)],
+                    [0, 1 / zoom, ch_ / 2 + py - H / (2 * zoom)]])
     return cv2.warpAffine(canvas, M, (W, H), flags=cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP,
                           borderMode=cv2.BORDER_REFLECT)
+
+
+# ================================================================= illustrated scenes (SVG)
+
+def _svg_with_css(svg, css):
+    i = svg.find(">", svg.find("<svg"))
+    return svg[:i + 1] + f"<style>{css}</style>" + svg[i + 1:]
+
+
+def prep_svg(svg):
+    """Rasterise an original 1080x1920 SVG drawing at the oversized canvas size.
+
+    class="glow" elements pulse softly, class="blink" elements flash like a strobe.
+    """
+    import cairosvg
+
+    def rast(css):
+        png = cairosvg.svg2png(bytestring=_svg_with_css(svg, css).encode("utf-8"),
+                               output_width=W, output_height=H, background_color="#000000")
+        return cv2.imdecode(np.frombuffer(png, np.uint8), cv2.IMREAD_COLOR)
+
+    has_glow = 'class="glow' in svg or "class='glow" in svg or " glow" in svg
+    has_blink = 'blink' in svg
+    off = ".glow{opacity:.28}.blink{opacity:0}"
+    return {"base": rast(off),
+            "glow": rast(".blink{opacity:0}") if has_glow else None,
+            "blink": rast(".glow{opacity:.28}") if has_blink else None}
+
+
+def svg_frame(layers, t):
+    canvas = layers["base"]
+    if layers["glow"] is not None:
+        g = 0.5 + 0.5 * math.sin(2 * math.pi * t / 1.4)
+        canvas = cv2.addWeighted(layers["base"], 1 - g, layers["glow"], g, 0)
+    if layers["blink"] is not None:
+        ph = t % 1.1
+        if ph < 0.09 or 0.2 < ph < 0.27:            # double flash, like an aircraft strobe
+            canvas = cv2.max(canvas, layers["blink"])
+    return canvas
+
+
+def callout_sprite(co, lc, accent):
+    title = co.get("title", "").upper()
+    text = co.get("text", "")
+    ft = ImageFont.truetype(str(FONTS / "ArchivoBlack-Regular.ttf"), 50)
+    fs = ImageFont.truetype(str(FONTS / lc["ui_font"]), 36)
+    lines = wrap_simple(text, fs, 520) if text else []
+    tw = max([ft.getlength(title)] + [fs.getlength(l) for l in lines]) if (title or lines) else 100
+    bw_ = int(tw + 64)
+    a1, d1 = ft.getmetrics()
+    a2, d2 = fs.getmetrics()
+    th = (a1 + d1 + 20) if title else 0
+    sh = (len(lines) * (a2 + d2 + 4) + 24) if lines else 0
+    im = Image.new("RGBA", (bw_ + 20, th + sh + 20), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    y = 10
+    if title:
+        d.rounded_rectangle((10, y, 10 + bw_, y + th), radius=18, fill=(245, 245, 245, 250))
+        d.text((10 + bw_ / 2, y + th / 2 + 2), title, font=ft, fill=(20, 22, 30, 255), anchor="mm")
+        y += th - 6
+    if lines:
+        d.rounded_rectangle((10, y, 10 + bw_, y + sh), radius=16, fill=(18, 20, 30, 240),
+                            outline=accent + (255,), width=3)
+        yy = y + 12
+        for ln in lines:
+            d.text((10 + bw_ / 2, yy + (a2 + d2) / 2), ln, font=fs, fill=accent + (255,), anchor="mm")
+            yy += a2 + d2 + 4
+    return cv2.cvtColor(np.array(im), cv2.COLOR_RGBA2BGRA)
+
+
+def place_box(ax, ay, bw_, bh_, side):
+    gap = 170
+    if side == "down":
+        cx, cy = ax, ay + gap + bh_ / 2
+    elif side == "left":
+        cx, cy = ax - gap - bw_ / 2, ay - 60
+    elif side == "right":
+        cx, cy = ax + gap + bw_ / 2, ay - 60
+    else:
+        cx, cy = ax, ay - gap - bh_ / 2
+    cx = min(max(cx, 40 + bw_ / 2), W - 40 - bw_ / 2)
+    cy = min(max(cy, 530 + bh_ / 2), 1230 - bh_ / 2)
+    return cx, cy
+
+
+def draw_callouts(frame, sprites, callouts, ts, to_screen, accent_bgr):
+    placed = []
+    for spr, co in zip(sprites, callouts):
+        ax, ay = to_screen(co["x"], co["y"])
+        bh_, bw_ = spr.shape[:2]
+        cx, cy = place_box(ax, ay, bw_, bh_, co.get("side", "up"))
+        for _ in range(12):                      # nudge apart boxes that would overlap
+            hit = [q for q in placed if abs(q[0] - cx) < (q[2] + bw_) / 2 + 16 and abs(q[1] - cy) < (q[3] + bh_) / 2 + 12]
+            if not hit:
+                break
+            q = hit[0]
+            cx += 40 if cx >= q[0] else -40
+            cx = min(max(cx, 40 + bw_ / 2), W - 40 - bw_ / 2)
+            if abs(q[0] - cx) < (q[2] + bw_) / 2 + 16 and (cx <= 40 + bw_ / 2 or cx >= W - 40 - bw_ / 2):
+                cy = q[1] + (q[3] + bh_) / 2 + 16 if cy >= q[1] else q[1] - (q[3] + bh_) / 2 - 16
+        placed.append((cx, cy, bw_, bh_))
+        t0 = float(co.get("at", 0.3))
+        if ts < t0:
+            continue
+        k = min(1.0, (ts - t0) / 0.32)
+        # leader line grows from the point to the box
+        ex, ey = ax + (cx - ax) * k, ay + (cy - ay) * k
+        cv2.line(frame, (int(ax), int(ay)), (int(ex), int(ey)), (255, 255, 255), 4, cv2.LINE_AA)
+        r = int(14 + 6 * math.sin(ts * 6))
+        cv2.circle(frame, (int(ax), int(ay)), r + 8, accent_bgr, 3, cv2.LINE_AA)
+        cv2.circle(frame, (int(ax), int(ay)), 10, (255, 255, 255), -1, cv2.LINE_AA)
+        if k > 0.35:
+            sc_ = 0.7 + 0.3 * ease_out_back(min(1.0, (k - 0.35) / 0.65))
+            img = cv2.resize(spr, None, fx=sc_, fy=sc_, interpolation=cv2.INTER_LINEAR)
+            blend(frame, img, int(cx - img.shape[1] / 2), int(cy - img.shape[0] / 2))
 
 
 # ================================================================= main
@@ -497,6 +620,9 @@ def load_photos(scenes, out_dir):
     cache = Path(out_dir) / "images"
     for sc in scenes:
         img, cred = None, None
+        if sc.get("svg") or "same_as" in sc:
+            photos.append(None)
+            continue
         if sc.get("image_file") and Path(sc["image_file"]).exists():
             img = cv2.imread(sc["image_file"])
         elif sc.get("image") or sc.get("image_query"):
@@ -533,9 +659,32 @@ def render(script_path, out_dir, crf=18):
     sf.write(work / "audio.wav", mix, SR)
     build_ass(scenes, clips, starts, total, lc, accent, work / "caps.ass")
 
+    svgs, cont = [], []
+    for i, sc in enumerate(scenes):
+        ref = sc.get("same_as")
+        if sc.get("svg"):
+            svgs.append(prep_svg(sc["svg"]))
+            cont.append(False)
+        elif ref is not None and 0 <= int(ref) < i and svgs[int(ref)] is not None:
+            svgs.append(svgs[int(ref)])
+            cont.append(int(ref) == i - 1 or svgs[i - 1] is svgs[int(ref)])
+        else:
+            svgs.append(None)
+            cont.append(False)
     photos, credits = load_photos(scenes, out_dir)
     grad = gradient_bg(theme, seed)
-    modes = ["none" if p is None else ("framed" if p[1] is not None else "full") for p in photos]
+    modes = ["svg" if svgs[i] is not None else
+             ("none" if p is None else ("framed" if p[1] is not None else "full"))
+             for i, p in enumerate(photos)]
+    callouts = [sc.get("callouts") or [] for sc in scenes]
+    co_sprites = [[callout_sprite(co, lc, accent) for co in cs] for cs in callouts]
+    cams, prev_end = [], (540.0, 960.0, 1.0)
+    for i, sc in enumerate(scenes):
+        f = sc.get("focus") or {}
+        tgt = (float(f.get("x", 540)), float(f.get("y", 960)), max(1.0, float(f.get("zoom", 1.0))))
+        start = prev_end if cont[i] else tgt
+        cams.append((start, tgt))
+        prev_end = (tgt[0], tgt[1], tgt[2] * 1.035)
     cards = [scene_card(sc, lc, accent, modes[i],
                         send_prompt=script.get("send_prompt") if i == len(scenes) - 1 else None,
                         handle=handle if i == len(scenes) - 1 else None)
@@ -569,7 +718,20 @@ def render(script_path, out_dir, crf=18):
         punch_k = 1 - ease_out(min(1.0, ts / 0.32))
         punch = 1 + 0.08 * punch_k                                       # zoom punch on every cut
         direction, pan_x, pan_y = kb[si]
-        if photos[si] is not None:
+        to_screen = None
+        if svgs[si] is not None:
+            (sx, sy, sz), (tx, ty, tz) = cams[si]
+            e = ease_out(min(1.0, ts / 0.9))
+            fx_, fy_ = sx + (tx - sx) * e, sy + (ty - sy) * e
+            zz = (sz + (tz - sz) * e) * (1 + 0.035 * prog) * (1 if cont[si] else punch)
+            mx, my = (W - W / zz) / 2, (H - H / zz) / 2
+            px = min(max(fx_ - W / 2, -mx), mx)
+            py = min(max(fy_ - H / 2, -my), my)
+            frame = view(svg_frame(svgs[si], t), zz, px, py)
+            blend(frame, TOP_SCRIM, 0, 0)            # keeps the headline readable on any drawing
+            offx, offy = W / 2 + px - W / (2 * zz), H / 2 + py - H / (2 * zz)
+            to_screen = (lambda x, y, ox=offx, oy=offy, z=zz: ((x - ox) * z, (y - oy) * z))
+        elif photos[si] is not None:
             bg, photo_card = photos[si]
             z = (1.0 + 0.10 * smooth(prog)) if direction > 0 else (1.10 - 0.10 * smooth(prog))
             frame = view(bg, z * punch, pan_x * (prog - 0.5) * 2, pan_y * (prog - 0.5) * 2)
@@ -591,14 +753,18 @@ def render(script_path, out_dir, crf=18):
         if si + 1 < len(scenes):
             alpha *= min(1.0, max(0.0, (ends[si] - t) / 0.1))
         img = cv2.resize(card, None, fx=sc_, fy=sc_, interpolation=cv2.INTER_LINEAR) if abs(sc_ - 1) > 0.004 else card
-        if modes[si] == "framed":                     # headline sits above the framed photo
+        if callouts[si] and to_screen is not None:
+            draw_callouts(frame, co_sprites[si], callouts[si], ts, to_screen, accent_bgr)
+        if modes[si] == "svg":                        # headline at the top, drawing below
+            cy = 300 + card.shape[0] / 2
+        elif modes[si] == "framed":                   # headline sits above the framed photo
             cy = max(300 + card.shape[0] / 2, 665 - card.shape[0] / 2)
         else:
             cy = 760 if modes[si] == "full" else 790
         cx = box[0] + card.shape[1] / 2
         blend(frame, img, int(cx - img.shape[1] / 2), int(cy - img.shape[0] / 2), alpha)
 
-        if si > 0 and ts < 0.07:                      # quick flash on the cut
+        if si > 0 and ts < 0.07 and not cont[si]:     # quick flash on a real cut
             frame = cv2.addWeighted(frame, 0.78, white, 0.22, 0)
         cv2.rectangle(frame, (0, 0), (int(W * t / total), 10), accent_bgr, -1)
         if cover is None and t >= cover_t:
