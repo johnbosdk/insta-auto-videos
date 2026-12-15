@@ -199,7 +199,7 @@ def normalize_loudness(x, target=-14.0):
             x = x * (10 ** ((target - lufs) / 20))
     except Exception:  # noqa: BLE001
         x = x / max(1e-6, np.max(np.abs(x))) * 0.8
-    lim = 0.82                                                     # about -1.7 dBFS (AAC adds a little)
+    lim = 0.72                                                     # about -2.9 dBFS (AAC adds a little)
     over = np.abs(x) > lim
     x[over] = np.sign(x[over]) * (lim + (1 - lim) * np.tanh((np.abs(x[over]) - lim) / (1 - lim)))
     return x.astype(np.float32)
