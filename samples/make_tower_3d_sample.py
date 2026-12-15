@@ -98,8 +98,8 @@ export default function build({THREE, kit, params}) {
 scenes = [
     {"three": WORLD.strip(), "params": {"shot": "hook"}, "show": "Tower pe *laal batti* kyun?",
      "pace": "fast",
-     "say": "रात को कभी गौर किया है… ऊँचे टावर के ऊपर ये लाल बत्ती क्यों जलती रहती है?",
-     "say_roman": "Raat ko kabhi gaur kiya hai… oonche tower ke upar ye laal batti kyun jalti rehti hai?",
+     "say": "रात को कभी गौर किया है… ऊँचे टावर के ऊपर ये लाल बत्ती क्यों जलती है?",
+     "say_roman": "Raat ko kabhi gaur kiya hai… oonche tower ke upar ye laal batti kyun jalti hai?",
      "callouts": [{"anchor": "top", "title": "Laal batti", "text": "har raat blink karti hai", "at": 1.8, "side": "down"}]},
     {"same_as": 0, "params": {"shot": "plane"}, "cut": True, "show": "Ye light *pilots* ke liye hai",
      "say": "[short pause] असल में, ये लाइट हमारे लिए है ही नहीं। ये पायलट के लिए है!",
