@@ -1,0 +1,17 @@
+{
+  "paused": false,
+  "timezone_offset_minutes": 330,
+  "posts_per_day": 3,
+  "max_posts_per_day": 10,
+  "min_gap_minutes": 90,
+  "stale_after_hours": 20,
+  "max_attempts": 3,
+  "languages": ["en", "hi"],
+  "ramp": [
+    {"after_days": 0, "posts_per_day": 3},
+    {"after_days": 14, "posts_per_day": 5},
+    {"after_days": 21, "posts_per_day": 7},
+    {"after_days": 28, "posts_per_day": 10}
+  ],
+  "default_post_times_ist": ["09:00", "14:00", "20:00", "11:30", "17:00", "22:00", "07:30", "12:45", "15:30", "18:30"]
+}

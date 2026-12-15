@@ -1,0 +1,78 @@
+name: Post due videos
+
+on:
+  schedule:
+    - cron: "12 * * * *"   # every hour; posts only what is due
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Render only, don't post"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: repo-write
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Anything due?
+        id: check
+        run: python3 pipeline/run_due.py --check
+
+      - uses: actions/setup-python@v5
+        if: steps.check.outputs.due == 'true'
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install tools
+        if: steps.check.outputs.due == 'true'
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q ffmpeg fonts-noto-color-emoji
+          pip install -q -r requirements.txt
+
+      - name: Voice model cache
+        if: steps.check.outputs.due == 'true'
+        uses: actions/cache@v4
+        with:
+          path: models
+          key: kokoro-v1.0
+
+      - name: Download voice model
+        if: steps.check.outputs.due == 'true'
+        run: python pipeline/get_models.py
+
+      - name: Render and post
+        if: steps.check.outputs.due == 'true'
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+        run: python pipeline/run_due.py ${{ inputs.dry_run && '--dry-run' || '' }}
+
+      - name: Save state
+        if: always() && steps.check.outputs.due == 'true'
+        run: |
+          git config user.name "insta-bot"
+          git config user.email "insta-bot@users.noreply.github.com"
+          git add -A queue posted failed state
+          if ! git diff --cached --quiet; then
+            git commit -q -m "bot: posting update"
+            git pull -q --rebase && git push -q
+          fi
+
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.check.outputs.due == 'true'
+        with:
+          name: videos-${{ github.run_id }}
+          path: out/*.mp4
+          retention-days: 7
+          if-no-files-found: ignore

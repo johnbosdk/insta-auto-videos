@@ -1,0 +1,24 @@
+{
+  "id": "sample-en-plane-windows",
+  "lang": "en",
+  "label": "Explained",
+  "title": "Why are airplane windows round?",
+  "scenes": [
+    {"emoji": "✈️", "show": "Why are plane windows *ROUND?*",
+     "say": "Why are airplane windows always round? It's not about looks. It's about survival."},
+    {"emoji": "🎈", "show": "The cabin is *pressurized*",
+     "say": "At cruising height, the cabin is pressurized, so the plane's body stretches a little on every single flight."},
+    {"emoji": "⚠️", "show": "Sharp corners = *weak spots*",
+     "say": "A sharp corner focuses all that stress on one tiny spot. Over thousands of flights, that is where cracks begin."},
+    {"emoji": "📅", "show": "1954: the *Comet* crashes",
+     "say": "In 1954, two de Havilland Comet jets broke apart in the air. Investigators traced it to metal fatigue cracks at sharp-cornered openings."},
+    {"emoji": "🔵", "show": "Curves *spread* the stress",
+     "say": "A curved edge spreads the stress evenly, so no single point has to take all the force."},
+    {"emoji": "🛡️", "show": "Every window today is *rounded*",
+     "say": "That's why every window you look through on a plane today has rounded corners."},
+    {"emoji": "👉", "show": "Follow for a new *explainer* every day",
+     "say": "Follow for a new explainer every day."}
+  ],
+  "caption": "Ever noticed plane windows are never square? ✈️ It's a lesson engineers learned the hard way in 1954.\n\nFollow for a new explainer every day.",
+  "hashtags": ["#aviation", "#engineering", "#didyouknow", "#explained", "#facts"]
+}
