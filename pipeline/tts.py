@@ -27,6 +27,26 @@ ROOT = Path(__file__).resolve().parent.parent
 TAG = re.compile(r"\[[^\]]{1,40}\]|<(?:breath|short pause|long pause|pause|sigh|laugh|chuckle|gasp)>", re.I)
 
 
+_PRON = None
+
+
+def fix_pronunciation(text, lang):
+    """Respell words the Hindi voices get wrong (assets/pronunciation.json). Captions are not affected."""
+    global _PRON
+    if lang not in ("hi", "hinglish"):
+        return text
+    if _PRON is None:
+        try:
+            _PRON = json.loads((ROOT / "assets" / "pronunciation.json").read_text(encoding="utf-8"))
+        except Exception:  # noqa: BLE001
+            _PRON = {}
+    for pat, rep in _PRON.get("hi_rules", []):
+        text = re.sub(pat, rep, text)
+    for word, spoken in _PRON.get("hi", {}).items():
+        text = re.sub(rf"(?<![\u0900-\u097F]){re.escape(word)}(?![\u0900-\u097F])", spoken, text)
+    return text
+
+
 def strip_tags(text):
     """Delivery tags like [short pause] or <breath> are only for expressive engines."""
     return re.sub(r"\s{2,}", " ", TAG.sub(" ", text)).strip()
@@ -245,6 +265,7 @@ def engines_in_order(vc):
 def speak(text, lang, lc, log=print, pace=None):
     """Returns (float32 mono audio at 24 kHz, engine name)."""
     vc = voice_config()
+    text = fix_pronunciation(text, lang)
     errors = []
     for eng in engines_in_order(vc):
         try:

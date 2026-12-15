@@ -834,6 +834,13 @@ def render(script_path, out_dir, crf=18):
     # performance contour: hooks and quick lists a little louder, the key fact a little softer
     energy = {"fast": 1.19, "slow": 0.84}
     clips = [c * energy.get(sc.get("pace"), 1.0) for c, sc in zip(clips, scenes)]
+    asr = None
+    if os.environ.get("ASR_CHECK") == "1":
+        try:
+            from asr_check import check
+            asr = check(clips, scenes, script.get("lang", "en"))
+        except Exception as e:  # noqa: BLE001
+            print(f"listen-back check skipped: {e}")
     mix, starts, total, loud = build_audio(clips, seed)
     sf.write(work / "audio.wav", mix, SR)
     build_ass(scenes, clips, starts, total, lc, accent, work / "caps.ass")
@@ -1045,7 +1052,7 @@ def render(script_path, out_dir, crf=18):
         cv2.imwrite(str(out_dir / f"{sid}.jpg"), cover, [cv2.IMWRITE_JPEG_QUALITY, 90])
     meta = {"id": sid, "duration": round(total, 2), "thumb_offset_ms": int(cover_t * 1000),
             "lang": script.get("lang", "en"), "video": mp4.name, "photo_credits": credits,
-            "voice_engine": sorted(set(VOICE_USED)),
+            "voice_engine": sorted(set(VOICE_USED)), "listen_back": asr,
             "layouts": modes}
     (out_dir / f"{sid}.meta.json").write_text(json.dumps(meta, indent=2, ensure_ascii=False))
     return meta

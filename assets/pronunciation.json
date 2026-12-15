@@ -1,0 +1,13 @@
+{
+  "_about": "Spellings that make the Hindi voices pronounce words correctly. Add a word whenever a mistake is heard. Captions always keep the normal spelling.",
+  "hi": {
+    "पायलट": "पाइलट",
+    "पायलटों": "पाइलटों"
+  },
+  "hi_rules": [
+    [
+      "(उड़|पढ़|लड़|बढ़|चढ़|पकड़|जकड़|छोड़|तोड़|जोड़|मोड़|दौड़)(\\s+)(रहा|रही|रहे|सकता|सकती|सकते|जाता|जाती|जाते|गया|गई|गए|दो|दे|लो|ले)",
+      "\\1्\\2\\3"
+    ]
+  ]
+}

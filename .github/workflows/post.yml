@@ -64,6 +64,13 @@ jobs:
         if: steps.check.outputs.due == 'true'
         run: python pipeline/get_models.py
 
+      - name: Listen-back model cache
+        if: steps.check.outputs.due == 'true'
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: whisper-small-v1
+
       - name: Render and post
         if: steps.check.outputs.due == 'true'
         env:
@@ -76,6 +83,7 @@ jobs:
           AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
           AZURE_SPEECH_REGION: ${{ vars.AZURE_SPEECH_REGION || 'centralindia' }}
           TEST_FILE: ${{ inputs.test_file }}
+          ASR_CHECK: "1"
         run: |
           if [ -n "$TEST_FILE" ]; then python pipeline/run_due.py --file "$TEST_FILE" --dry-run; exit 0; fi
           python pipeline/run_due.py ${{ inputs.dry_run && '--dry-run' || '' }}
