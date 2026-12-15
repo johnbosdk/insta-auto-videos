@@ -28,7 +28,7 @@ TAG = re.compile(r"\[[^\]]{1,40}\]|<(?:breath|short pause|long pause|pause|sigh|
 
 
 _PRON = None
-DEV = "\u0900-\u097F"
+DEV = "\u0900-\u0963\u0966-\u097F"                       # Hindi letters, not the । ॥ full stops
 LATIN_VOICES = ("polly", "google", "azure", "gemini")   # bilingual: read English letters inside Hindi as English
 LAST_SPOKEN = []                                         # what the voice was actually given, per scene
 
