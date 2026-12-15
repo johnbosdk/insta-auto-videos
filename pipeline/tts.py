@@ -13,6 +13,7 @@ import base64
 import io
 import json
 import os
+import re
 from pathlib import Path
 from xml.sax.saxutils import escape
 
@@ -23,8 +24,21 @@ import soundfile as sf
 SR = 24000
 ROOT = Path(__file__).resolve().parent.parent
 
+TAG = re.compile(r"\[[^\]]{1,40}\]|<(?:breath|short pause|long pause|pause|sigh|laugh|chuckle|gasp)>", re.I)
+
+
+def strip_tags(text):
+    """Delivery tags like [short pause] or <breath> are only for expressive engines."""
+    return re.sub(r"\s{2,}", " ", TAG.sub(" ", text)).strip()
+
+
 DEFAULTS = {
     "engine": "auto",
+    # Gemini TTS: acted, expressive narration (style direction + inline [pause]/<breath> tags)
+    "gemini": {"model": "gemini-2.5-flash-preview-tts", "voice": "Charon",
+               "style": ("You are a warm, curious Indian storyteller narrating a short explainer to a friend. "
+                         "Sound genuinely amazed at the surprising parts, slow down slightly for key facts, "
+                         "take natural breaths and pause where a human would.")},
     # Polly: Arjun / Kiara are Hindi generative voices; Kajal (neural) speaks Hindi + Indian English
     "polly": {"hi": ["Arjun", "generative", "hi-IN"], "hinglish": ["Arjun", "generative", "hi-IN"],
               "en": ["Matthew", "generative", "en-US"], "rate": "108%"},
@@ -58,6 +72,27 @@ def _to_sr(audio, sr):
         n = int(math.ceil(len(audio) * SR / sr))
         audio = np.interp(np.linspace(0, len(audio) - 1, n), np.arange(len(audio)), audio).astype(np.float32)
     return audio
+
+
+def gemini_tts(text, lang, vc):
+    key = os.environ.get("GEMINI_API_KEY")
+    if not key:
+        raise RuntimeError("GEMINI_API_KEY not set")
+    g = vc["gemini"]
+    lang_hint = {"hi": "Speak in natural Hindi.", "hinglish": "Speak in natural, conversational Hindi (Hinglish).",
+                 "en": "Speak in clear Indian English."}.get(lang, "")
+    prompt = f"{g['style']} {lang_hint}\n\n{text}"
+    body = {"contents": [{"parts": [{"text": prompt}]}],
+            "generationConfig": {"responseModalities": ["AUDIO"],
+                                 "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": g["voice"]}}}}}
+    r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{g['model']}:generateContent",
+                      params={"key": key}, json=body, timeout=120)
+    if r.status_code != 200:
+        raise RuntimeError(f"gemini tts {r.status_code}: {r.text[:200]}")
+    part = r.json()["candidates"][0]["content"]["parts"][0]["inlineData"]
+    pcm = np.frombuffer(base64.b64decode(part["data"]), dtype="<i2").astype(np.float32) / 32768
+    m = re.search(r"rate=(\d+)", part.get("mimeType", ""))
+    return _to_sr(pcm, int(m.group(1)) if m else 24000)
 
 
 def google_tts(text, lang, vc):
@@ -135,6 +170,8 @@ def engines_in_order(vc):
     e = vc.get("engine", "auto")
     if e == "auto":
         order = []
+        if os.environ.get("GEMINI_API_KEY"):
+            order.append("gemini")
         if os.environ.get("AWS_ACCESS_KEY_ID"):
             order.append("polly")
         if os.environ.get("GOOGLE_TTS_KEY"):
@@ -151,13 +188,16 @@ def speak(text, lang, lc, log=print):
     errors = []
     for eng in engines_in_order(vc):
         try:
+            if eng == "gemini":
+                return gemini_tts(text, lang, vc), eng
+            text_plain = strip_tags(text)
             if eng == "polly":
-                return polly_tts(text, lang, vc), eng
+                return polly_tts(text_plain, lang, vc), eng
             if eng == "google":
-                return google_tts(text, lang, vc), eng
+                return google_tts(text_plain, lang, vc), eng
             if eng == "azure":
-                return azure_tts(text, lang, vc), eng
-            return kokoro_tts(text, lc), "kokoro"
+                return azure_tts(text_plain, lang, vc), eng
+            return kokoro_tts(text_plain, lc), "kokoro"
         except Exception as e:  # noqa: BLE001
             errors.append(f"{eng}: {e}")
             print(f"voice engine {eng} failed, trying the next one: {str(e)[:300]}")

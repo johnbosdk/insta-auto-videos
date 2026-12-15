@@ -264,7 +264,8 @@ def build_ass(scenes, clips, starts, total, lc, accent, path):
         dur = len(clip) / SR
         scene_end = starts[i + 1] if i + 1 < len(starts) else total
         groups, cur = [], []
-        for w, t in word_times(sc.get("say_roman") or sc["say"], st + 0.02, dur - 0.05):
+        from tts import strip_tags
+        for w, t in word_times(strip_tags(sc.get("say_roman") or sc["say"]), st + 0.02, dur - 0.05):
             if cur and len(" ".join(x[0] for x in cur + [(w, t)])) > lc["chunk_chars"]:
                 groups.append(cur)
                 cur = []
