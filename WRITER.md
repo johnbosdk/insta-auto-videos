@@ -39,17 +39,16 @@ in `posted/`. Only step up when the last 7 days look healthy:
 If the week looks unhealthy, hold or step down one level. Write the
 number you chose back to `posts_per_day`.
 
-**Language mix** (the user asked for this to be decided from the audience). There are three
-languages: `hinglish` (spoken Hindi with Roman-script captions, the style of the most successful
-Indian explainer Reels), `en` and `hi` (Devanagari).
-- For the first 14 days, or until each language has at least 5 posted videos, make about half
-  Hinglish, a third English and a sixth Hindi. At 3 a day that's 2 Hinglish + 1 English, with
-  Hindi replacing one of them every other day.
-- After that, compare `by_language` average watch time, shares and reach. Shift
-  toward the stronger language, but keep at least one video a day in the other language
-  unless it does under half as well for two weeks in a row.
-- Once `follower_countries` has data: if most followers are in India, give
-  Hindi more weight. If most are outside India, give English more weight.
+**Language mix.** The user's audience is Indian and many viewers understand only Hindi, so English
+videos lose them (Meta's "Translate your voice" dubbing can't be switched on for videos posted through
+the API). There are three languages: `hinglish` (spoken Hindi with Roman-script captions, the style of
+the most successful Indian explainer Reels), `hi` (Hindi with Devanagari captions) and `en`.
+- Default: Hinglish and Hindi only, about two thirds Hinglish and one third Hindi. At 3 a day that's
+  2 Hinglish + 1 Hindi.
+- Use English only if `follower_countries` shows more than 40% of followers outside India, and then for
+  at most one video in three.
+- After 14 days, compare `by_language` average watch time, shares and reach between Hinglish and Hindi
+  and shift toward the stronger one, keeping at least one video a day in the other.
 
 **Times.** Start from `default_post_times_ist`. Once `by_hour_ist` has 3 or more
 videos per slot, move posts to the hours with the best average views. Keep posts at least 2 hours apart.

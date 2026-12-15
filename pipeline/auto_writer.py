@@ -30,7 +30,7 @@ from common import POSTED, QUEUE, ROOT, load_config, local_tz, now_utc, parse_ti
 
 UA = "insta-auto-videos-backup-writer/1.0 (https://github.com/johnbosdk/insta-auto-videos)"
 GEMINI = "https://generativelanguage.googleapis.com/v1beta"
-LANG_CYCLE = ["hinglish", "en", "hinglish", "hi", "en", "hinglish", "en", "hinglish", "hi", "en"]
+LANG_CYCLE = ["hinglish", "hi", "hinglish", "hinglish", "hi", "hinglish", "hinglish", "hi", "hinglish", "hi"]  # Hindi-speaking audience
 BLOCK = re.compile(r"\b(death|dies|died|dead|killed|murder|shooting|attack|war|terror|bomb|crash|disaster|earthquake|flood|"
                    r"election|minister|party|politic|president|prime minister|parliament|religio|temple|mosque|church|caste|"
                    r"vaccine|disease|cancer|covid|drug|crypto|bitcoin|betting|lottery|stock tip|sex|porn|nude|affair|divorce|"
@@ -357,8 +357,6 @@ def main():
     written, seq, used = [], list(prev_cats), set()
     doy = today.timetuple().tm_yday
     langs = LANG_CYCLE[:len(slots)]
-    if doy % 2 and "hi" not in langs and "hinglish" in langs:   # Hindi replaces one Hinglish every other day
-        langs[len(langs) - 1 - langs[::-1].index("hinglish")] = "hi"
     for topic in topics:
         if len(written) >= len(slots):
             break
