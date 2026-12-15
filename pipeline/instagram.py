@@ -170,9 +170,16 @@ def publish_reel(token, ig_id, video_path, caption, thumb_offset_ms=0, trial=Fal
         raise IGError("could not create the media container")
     cid, uri = c["id"], c.get("uri") or f"https://rupload.facebook.com/ig-api-upload/{VER}/{c['id']}"
     log(f"container {cid}, uploading {size / 1e6:.1f} MB")
-    with open(video_path, "rb") as fh:
-        r = requests.post(uri, data=fh, timeout=600, headers={
-            "Authorization": f"OAuth {token}", "offset": "0", "file_size": str(size)})
+    fallback = f"https://rupload.facebook.com/ig-api-upload/{VER}/{cid}"
+    tries = [uri, fallback, uri] if fallback != uri else [uri, uri, uri]
+    for n, u in enumerate(tries):   # Meta's upload host sometimes fails once ("ProcessingFailedError")
+        with open(video_path, "rb") as fh:
+            r = requests.post(u, data=fh, timeout=600, headers={
+                "Authorization": f"OAuth {token}", "offset": "0", "file_size": str(size)})
+        if r.ok or n == len(tries) - 1:
+            break
+        log(f"upload attempt {n + 1} refused ({r.status_code}: {r.text[:160]}), retrying")
+        time.sleep(10 * (n + 1))
     _check(r)
     for _ in range(60):  # up to ~15 minutes of processing
         s = get(cid, token, fields="status_code,status")
