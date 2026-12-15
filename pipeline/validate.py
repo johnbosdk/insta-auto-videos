@@ -73,8 +73,38 @@ def svg_problems(svg):
     return out
 
 
+# subject areas: every post must be in a different one from the 2 posts before it
+CATEGORIES = {"space", "science", "tech", "transport", "nature", "money", "sport", "food", "history", "places",
+              "everyday"}
+
+
+def variety_problems():
+    """{queue file: [issue]} when a script repeats the subject area of one of the 2 posts before it."""
+    seq = []
+    for r in sorted((read_json(f) for f in POSTED.glob("*.json")), key=lambda r: r.get("posted_at", "")):
+        if r.get("category"):
+            seq.append(("posted " + r.get("id", ""), r["category"]))
+    queued = []
+    for f in QUEUE.glob("*.json"):
+        try:
+            s = read_json(f)
+            queued.append((parse_time(s["post_at"]), str(f), s.get("category")))
+        except Exception:  # noqa: BLE001
+            continue
+    out = {}
+    for _, f, cat in sorted(queued):
+        prev = [c for _, c in seq[-2:]]
+        if cat and cat in prev:
+            out.setdefault(f, []).append(f"category '{cat}' repeats one of the 2 posts before it ({', '.join(prev)}): "
+                                         "pick a different subject area")
+        seq.append((f, cat))
+    return out
+
+
 def problems(script, path=None):
     p = []
+    if script.get("category") not in CATEGORIES:
+        p.append(f"category must be one of {sorted(CATEGORIES)}")
     sid = script.get("id", "")
     if not re.fullmatch(r"[a-z0-9][a-z0-9-]{3,80}", sid):
         p.append("id must be lowercase letters, digits and dashes")
@@ -187,9 +217,10 @@ def problems(script, path=None):
 def main(files):
     files = files or sorted(str(f) for f in QUEUE.glob("*.json"))
     bad = 0
+    variety = {str(Path(k).resolve()): v for k, v in variety_problems().items()}
     for f in files:
         try:
-            issues = problems(read_json(f), f)
+            issues = problems(read_json(f), f) + variety.get(str(Path(f).resolve()), [])
         except Exception as e:  # noqa: BLE001
             issues = [f"not valid JSON: {e}"]
         if issues:

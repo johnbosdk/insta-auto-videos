@@ -132,8 +132,10 @@ DEFAULTS = {
     # Polly: Arjun / Kiara are Hindi generative voices; Kajal (neural) speaks Hindi + Indian English
     "polly": {"hi": ["Arjun", "generative", "hi-IN"], "hinglish": ["Arjun", "generative", "hi-IN"],
               "en": ["Matthew", "generative", "en-US"], "rate": None,
-              # stay inside AWS's free monthly amounts: generative first, then neural Kajal, then the free voice
-              "monthly_free_chars": {"generative": 95000, "neural": 950000},
+              # budget: at most $95 of AWS credits over the 183-day Free Plan (to 15 June 2027), so at most
+              # ~$13 a month: generative ($30 per 1M chars) up to 380k chars, then neural Kajal ($16 per 1M)
+              # up to 100k chars, then the free voice. 7 calendar months x $13 = $91 maximum.
+              "monthly_free_chars": {"generative": 380000, "neural": 100000},
               "over_limit": {"hi": ["Kajal", "neural", "hi-IN"], "hinglish": ["Kajal", "neural", "hi-IN"],
                              "en": ["Kajal", "neural", "en-IN"]}},
     "google": {"hi": "hi-IN-Chirp3-HD-Charon", "hinglish": "hi-IN-Chirp3-HD-Charon", "en": "en-IN-Chirp3-HD-Charon",
@@ -285,11 +287,11 @@ def polly_tts(text, lang, vc, pace=None):
     if limit and _usage().get(f"polly_{engine}", 0) + len(plain) > limit:
         fb = vc["polly"].get("over_limit")                                # e.g. Kajal neural (bigger free tier)
         if not fb:
-            raise RuntimeError(f"monthly free {engine} characters used up")
+            raise RuntimeError(f"monthly {engine} voice budget used up")
         voice, engine, code = fb[lang] if isinstance(fb, dict) else fb
         limit2 = vc["polly"].get("monthly_free_chars", {}).get(engine)
         if limit2 and _usage().get(f"polly_{engine}", 0) + len(plain) > limit2:
-            raise RuntimeError("monthly free Polly characters used up")
+            raise RuntimeError("monthly Polly voice budget used up")
     client = boto3.client("polly", region_name=os.environ.get("AWS_REGION", "us-east-1"))
     kw = dict(VoiceId=voice, Engine=engine, LanguageCode=code, OutputFormat="mp3", SampleRate="24000")
     rate = PACE.get(pace or "normal") or vc["polly"].get("rate")

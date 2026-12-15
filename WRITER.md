@@ -71,9 +71,15 @@ in 30 seconds. Good angles: "what is it / why is everyone talking about it / why
 clearly yes: a surprising fact, something useful, a "wait, really?" moment, or something
 tied to a shared experience (travel, phones, food, money basics, exams, cricket rules, space).
 
-Spread the topics across tech, science, space, money basics, sport (rules and records, not
-footage), culture, viral phenomena and inventions. Never two scripts on the same topic in one
-day, or on a topic posted in the last 14 days unless there is real new news.
+**Change the subject on every post (the user asked for this).** Each script has a `category`, one of:
+`space`, `science`, `tech`, `transport`, `nature`, `money`, `sport`, `food`, `history`, `places`, `everyday`.
+- A script's category must differ from the categories of the **2 posts before it**: the last posted
+  videos (in `posted/`) and the earlier scripts in today's queue. The validator rejects repeats.
+- Within a week, use at least 6 different categories, so no single subject takes over the channel.
+- Even inside different categories, avoid near-repeats (two plane videos in a row, even if one is
+  "transport" and one is "tech", is still a repeat).
+- Never two scripts on the same topic in one day, or on a topic posted in the last 14 days unless
+  there is real new news.
 
 **Never pick:** deaths, disasters with casualties, crime or violence, wars,
 elections, politicians or parties, religion or caste, health, medical or
@@ -281,6 +287,7 @@ File: `queue/<id>.json`, where `id` = `YYYY-MM-DD-NN-short-slug` (lowercase, das
   "id": "2026-12-16-01-why-plane-windows-round",
   "post_at": "2026-12-16T09:00:00+05:30",
   "lang": "en",
+  "category": "transport",
   "pronounce": {},
   "label": "Explained",
   "title": "Why plane windows are never square",
@@ -300,6 +307,7 @@ File: `queue/<id>.json`, where `id` = `YYYY-MM-DD-NN-short-slug` (lowercase, das
 
 - `show`: 2–6 words, with one key word wrapped in `*stars*` for the accent colour.
 - `emoji`: one common emoji per scene (used when the scene has no photo).
+- `category`: the subject area (see "Change the subject on every post"). Required.
 - `label`: a short tag such as Explained, Trending, Science, Tech, Space or Money.
   In Hindi: जानिए, ट्रेंडिंग or विज्ञान.
 - No `send_prompt`. Never ask viewers to send, share, comment, like, tag, save or follow, anywhere:
