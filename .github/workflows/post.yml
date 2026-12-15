@@ -91,7 +91,12 @@ jobs:
           TEST_FILE: ${{ inputs.test_file }}
           ASR_CHECK: "1"
         run: |
-          if [ "${{ inputs.pron_lab }}" = "true" ]; then python pipeline/pron_lab.py; exit 0; fi
+          if [ "${{ inputs.pron_lab }}" = "true" ]; then
+            sudo apt-get install -y -q espeak-ng
+            pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+            pip install -q transformers phonemizer
+            python pipeline/pron_lab.py; exit 0
+          fi
           if [ -n "$TEST_FILE" ]; then python pipeline/run_due.py --file "$TEST_FILE" --dry-run; exit 0; fi
           python pipeline/run_due.py ${{ inputs.dry_run && '--dry-run' || '' }}
 

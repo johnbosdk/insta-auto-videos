@@ -1,20 +1,17 @@
 {
- "_about": "Test lines for the pronunciation lab (workflow input pron_lab). Each group says the same line several ways; the lab transcribes each with speech recognition.",
+ "_about": "Test lines for the pronunciation lab (workflow input pron_lab). Each case is said by the real voice, transcribed, written as sounds (IPA), and put into a numbered clip for listening.",
+ "carrier": "ये {w} के लिए है।",
  "cases": [
-  {"group": "pilot", "lang": "hinglish", "label": "Hindi spelling (old)", "text": "समझ जाना, कोई पायलट सुरक्षित उड़ रहा है।"},
-  {"group": "pilot", "lang": "hinglish", "label": "Hindi respelling", "text": "समझ जाना, कोई पाइलट सुरक्षित उड़् रहा है।"},
-  {"group": "pilot", "lang": "hinglish", "label": "English letters (new)", "text": "समझ जाना, कोई pilot सुरक्षित उड़् रहा है।"},
-  {"group": "pilot", "lang": "hinglish", "label": "English + lang tag", "ssml": "<speak>समझ जाना, कोई <lang xml:lang=\"en-IN\">pilot</lang> सुरक्षित उड़् रहा है।</speak>"},
-  {"group": "light", "lang": "hinglish", "label": "Hindi spelling (old)", "text": "असल में, ये लाइट हमारे लिए है ही नहीं। ये पायलट के लिए है!"},
-  {"group": "light", "lang": "hinglish", "label": "English letters (new)", "text": "असल में, ये light हमारे लिए है ही नहीं। ये pilot के लिए है!"},
-  {"group": "aviation", "lang": "hinglish", "label": "Hindi spelling (old)", "text": "इसे कहते हैं, एविएशन ऑब्स्ट्रक्शन लाइट। यानी, आगे रुकावट है, सावधान!"},
-  {"group": "aviation", "lang": "hinglish", "label": "English letters (new)", "text": "इसे कहते हैं, aviation obstruction light। यानी, आगे रुकावट है, सावधान!"},
-  {"group": "ud", "lang": "hinglish", "label": "plain उड़ रहा", "text": "रात के अंधेरे में प्लेन उड़ रहा है।"},
-  {"group": "ud", "lang": "hinglish", "label": "halant उड़् रहा (new)", "text": "रात के अंधेरे में plane उड़् रहा है।"},
-  {"group": "hindi", "lang": "hi", "label": "Hindi spelling (old)", "text": "हवाई जहाज़ धीरे धीरे रनवे पर उतरा, और पायलटों ने राहत की साँस ली।"},
-  {"group": "hindi", "lang": "hi", "label": "English letters (new)", "text": "हवाई जहाज़ धीरे धीरे runway पर उतरा, और pilots ने राहत की साँस ली।"},
-  {"group": "english", "lang": "en", "label": "as written", "text": "Chandrayaan 3 landed near the Moon's south pole, and ISRO's team cheered."},
-  {"group": "english", "lang": "en", "label": "respelled names", "text": "Chundrayaan 3 landed near the Moon's south pole, and Isro's team cheered."},
-  {"group": "english", "lang": "en", "label": "symbols", "text": "A cheetah hits ~110 km/h, vs 45 km/h for the fastest human."}
+  {"label": "Hindi spelling पायलट", "w": "पायलट"},
+  {"label": "English 'pilot' (last video)", "w": "<lang xml:lang=\"en-IN\">pilot</lang>"},
+  {"label": "पाइलट", "w": "पाइलट"},
+  {"label": "पाय्लट", "w": "पाय्लट"},
+  {"label": "पाइलट्", "w": "पाइलट्"},
+  {"label": "पायलट्", "w": "पायलट्"},
+  {"label": "sounds paa-y-lut", "w": "<phoneme alphabet=\"ipa\" ph=\"paːjləʈ\">पायलट</phoneme>"},
+  {"label": "sounds pai-lut", "w": "<phoneme alphabet=\"ipa\" ph=\"paɪləʈ\">पायलट</phoneme>"},
+  {"label": "English 'pylut'", "w": "<lang xml:lang=\"en-IN\">pylut</lang>"},
+  {"label": "Roman 'paaylat'", "w": "paaylat"},
+  {"label": "English sounds pai-lət", "w": "<lang xml:lang=\"en-IN\"><phoneme alphabet=\"ipa\" ph=\"ˈpaɪlət\">pilot</phoneme></lang>"}
  ]
 }
