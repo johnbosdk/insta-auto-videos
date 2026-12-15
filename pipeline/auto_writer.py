@@ -293,7 +293,15 @@ def main():
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--date", help="plan this day (YYYY-MM-DD) instead of today, for tests")
+    ap.add_argument("--check-sources", action="store_true", help="only test the topic and fact sources")
     a = ap.parse_args()
+    if a.check_sources:
+        c = google_trends("IN") + google_trends("US") + wiki_most_read()
+        ok = [x for x in c if not BLOCK.search(json.dumps(x))]
+        print(f"{len(c)} candidates, {len(ok)} after the safety filter; sample: {[x['title'] for x in ok[:8]]}")
+        art = wiki_article("Rayleigh scattering")
+        print("wikipedia article:", (art[0], art[1], len(art[2])) if art else None)
+        return 0 if ok and art else 1
     cfg = load_config()
     bw = cfg.get("backup_writer") or {}
     if cfg.get("paused") or not cfg.get("instagram_connected") or bw.get("enabled") is False:

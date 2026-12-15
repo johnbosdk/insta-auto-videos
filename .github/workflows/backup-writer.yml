@@ -20,6 +20,10 @@ on:
         description: "Optional: plan this day (YYYY-MM-DD) instead of today"
         type: string
         default: ""
+      check_sources:
+        description: "Only test the topic and fact sources (no key needed)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -47,6 +51,7 @@ jobs:
           if [ "${{ inputs.dry_run }}" = "true" ]; then args="$args --dry-run"; fi
           if [ "${{ inputs.force }}" = "true" ]; then args="$args --force"; fi
           if [ -n "${{ inputs.date }}" ]; then args="$args --date ${{ inputs.date }}"; fi
+          if [ "${{ inputs.check_sources }}" = "true" ]; then args="--check-sources"; fi
           python pipeline/auto_writer.py $args
       - name: Queue them
         if: success() && inputs.dry_run != true
