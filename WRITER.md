@@ -102,7 +102,35 @@ by at least two reliable sources.
    the first line "Plane windows are never square." Don't end with a spoken "follow me": the
    video shows the share prompt on screen instead.
 
-### Visual style: illustrated by default
+### Visual style: 3D animation by default
+
+Make every video as a low-poly **3D animation**, the style of the most successful explainer
+Reels: a stylised 3D world, soft moonlit lighting, glowing lights, smooth camera moves and
+labelled callouts. The scenes are code using the 3D kit. Read `web/KIT.md` for the full kit
+reference; `samples/make_tower_3d_sample.py` is a complete example.
+
+- **One world, many shots.**
+  - Write ONE `build()` in scene 0's `"three"`, with `"params": {"shot": "hook"}`.
+  - Every later scene reuses it with `"same_as": 0`, its own `"params": {"shot": "..."}`
+    and `"cut": true`.
+  - In `update(t)`, branch on `params.shot` to set the camera and what moves.
+- **Something must move in every shot**: a vehicle, the camera, a light blinking, water, a rocket.
+  Time the motion to the narration. Use `params.start + t` for motion that continues across cuts.
+- **Camera:** use `kit.shots`, `kit.orbit` or `kit.look`.
+  - Frame the subject in the centre, lower-middle of the portrait frame.
+  - Keep the camera clear of buildings (use `city({clear: ...})`).
+- **Callouts** in 3D scenes use `"anchor": "<name>"` (a name in the `anchors` returned by
+  `build()`) instead of x/y. They follow the object automatically.
+- **Check before saving (required):** run `python3 pipeline/preview.py queue/<id>.json`.
+  - Open the image it writes (`out/<id>-preview.jpg`): start, middle and end of every scene, with anchors marked.
+  - Fix anything that's empty, too dark, blown out by glow, badly framed or broken, and preview again.
+  - Fix every reported error.
+- **No outside assets.** Draw everything from the kit and three.js primitives: no imports,
+  loaders, textures from files, or URLs.
+- Use the 2D illustrated style (next section) only for things 3D can't show well, like charts and
+  diagrams. Use photos only for specific real places.
+
+### Visual style: 2D illustrated (for diagrams)
 
 Draw every scene yourself as an original flat vector illustration (SVG), the way popular
 explainer Reels look: a dark night-blue background, simple bold shapes, glowing lights,

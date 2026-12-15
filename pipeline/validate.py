@@ -28,6 +28,22 @@ def top_level_ids(svg):
     return {el.get("id") for el in root if el.get("id")}
 
 
+def three_problems(code):
+    """3D scene code must be a self-contained build() using only THREE and the kit."""
+    out = []
+    if len(code) > 60_000:
+        out.append("3D code is larger than 60 KB, simplify it")
+    if "export default" not in code:
+        out.append("3D code must 'export default function build({THREE, kit, params}) {...}'")
+    low = code.lower()
+    for bad in ("fetch(", "xmlhttprequest", "import(", "import ", "<script", "http://", "https://", "eval(",
+                "new function", "localstorage", "websocket", "textureloader", "gltfloader"):
+        if bad in low:
+            out.append(f"3D code must not use '{bad.strip()}': build everything from THREE + kit")
+            break
+    return out
+
+
 def svg_problems(svg):
     """Drawings must be self-contained originals: no outside images, links or scripts."""
     import xml.etree.ElementTree as ET
@@ -83,7 +99,8 @@ def problems(script, path=None):
                 p.append(f"scene {i}: {k} must be text")
     if scenes and not 60 <= total <= 125:
         p.append(f"narration should total 60-125 words (has {total}); shorter videos get watched to the end")
-    visual = sum(1 for sc in scenes if sc.get("image") or sc.get("image_query") or sc.get("svg") or "same_as" in sc)
+    visual = sum(1 for sc in scenes if sc.get("image") or sc.get("image_query") or sc.get("svg")
+                 or sc.get("three") or "same_as" in sc)
     if scenes and visual < len(scenes) / 2:
         p.append("give at least half the scenes a drawing (svg / same_as) or a photo (image / image_query)")
     for i, sc in enumerate(scenes, 1):
@@ -94,8 +111,17 @@ def problems(script, path=None):
                 p.append(f"scene {i}: Hinglish 'say' must be written in Devanagari for the voice")
         if "same_as" in sc:
             ref = sc["same_as"]
-            if not isinstance(ref, int) or not 0 <= ref < i - 1 or not (scenes[ref].get("svg") or "same_as" in scenes[ref]):
-                p.append(f"scene {i}: same_as must point to an earlier scene that has a drawing")
+            if not isinstance(ref, int) or not 0 <= ref < i - 1 or not (
+                    scenes[ref].get("svg") or scenes[ref].get("three") or "same_as" in scenes[ref]):
+                p.append(f"scene {i}: same_as must point to an earlier scene that has a drawing or 3D scene")
+        code = sc.get("three")
+        if code:
+            p += [f"scene {i}: {m}" for m in three_problems(code)]
+        for co in sc.get("callouts") or []:
+            is3d = bool(code) or ("same_as" in sc and isinstance(sc["same_as"], int)
+                                  and 0 <= sc["same_as"] < len(scenes) and scenes[sc["same_as"]].get("three"))
+            if is3d and not co.get("anchor"):
+                p.append(f"scene {i}: callouts in 3D scenes need an 'anchor' name returned by build()")
         svg = sc.get("svg")
         if svg:
             p += [f"scene {i}: {m}" for m in svg_problems(svg)]
@@ -118,8 +144,8 @@ def problems(script, path=None):
                 if bad:
                     p.append(f"scene {i}: unknown anim keys {sorted(bad)}")
         for co in sc.get("callouts") or []:
-            if not isinstance(co.get("x"), (int, float)) or not isinstance(co.get("y"), (int, float)):
-                p.append(f"scene {i}: every callout needs numeric x and y")
+            if not co.get("anchor") and (not isinstance(co.get("x"), (int, float)) or not isinstance(co.get("y"), (int, float))):
+                p.append(f"scene {i}: every callout needs numeric x and y (or an anchor in 3D scenes)")
             if len(co.get("title", "")) > 18 or len(co.get("text", "")) > 40:
                 p.append(f"scene {i}: callout title max 18 and text max 40 characters")
     sp = script.get("send_prompt", "")

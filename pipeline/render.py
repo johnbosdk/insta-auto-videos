@@ -435,7 +435,7 @@ def scene_card(sc, lc, accent, photo_mode, send_prompt=None, handle=None):
         if ei is not None:
             card.alpha_composite(ei, ((cw - ei.width) // 2, y))
             y += ei.height + 46
-    big = {"framed": 90, "svg": 84}.get(photo_mode, 104)
+    big = {"framed": 90, "svg": 84, "3d": 84}.get(photo_mode, 104)
     font, lines, sp, size = layout_words(sc["show"], FONTS / lc["head_font"], 940, 3, big)
     line_h = int(size * 1.2)
     text_layer = Image.new("RGBA", (cw, ch), (0, 0, 0, 0))
@@ -722,10 +722,13 @@ def place_box(ax, ay, bw_, bh_, side):
     return cx, cy
 
 
-def draw_callouts(frame, sprites, callouts, ts, to_screen, accent_bgr, avoid=()):
+def draw_callouts(frame, sprites, callouts, ts, where, accent_bgr, avoid=()):
     placed = list(avoid)
     for spr, co in zip(sprites, callouts):
-        ax, ay = to_screen(co["x"], co["y"])
+        pt = where(co)
+        if pt is None:
+            continue
+        ax, ay = pt
         bh_, bw_ = spr.shape[:2]
         cx, cy = place_box(ax, ay, bw_, bh_, co.get("side", "up"))
         for _ in range(12):                      # nudge apart boxes that would overlap
@@ -839,7 +842,17 @@ def render(script_path, out_dir, crf=18):
         m_states = render_states(210)
     photos, credits = load_photos(scenes, out_dir)
     grad = gradient_bg(theme, seed)
-    modes = ["svg" if svgs[i] is not None else
+    codes = []
+    for i, sc in enumerate(scenes):
+        ref = sc.get("same_as")
+        if sc.get("three"):
+            codes.append(sc["three"])
+        elif ref is not None and 0 <= int(ref) < i and codes[int(ref)] is not None:
+            codes.append(codes[int(ref)])
+            cont[i] = cont[i] or (i > 0 and codes[i - 1] is codes[int(ref)] and not sc.get("cut"))
+        else:
+            codes.append(None)
+    modes = ["3d" if codes[i] is not None else "svg" if svgs[i] is not None else
              ("none" if p is None else ("framed" if p[1] is not None else "full"))
              for i, p in enumerate(photos)]
     callouts = [sc.get("callouts") or [] for sc in scenes]
@@ -874,6 +887,12 @@ def render(script_path, out_dir, crf=18):
            "-movflags", "+faststart", "-shortest", "video.mp4"]
     proc = subprocess.Popen(cmd, stdin=subprocess.PIPE, cwd=work)
     cover_t, cover, si = 0.4, None, 0
+    stage, loaded = None, None
+    if any(c is not None for c in codes):
+        from render3d import Stage
+        stage = Stage(int(os.environ.get("R3D_W", 720)), int(os.environ.get("R3D_H", 1280))).__enter__()
+        import atexit
+        atexit.register(lambda: stage.__exit__(None, None, None))
     for fi in range(nframes):
         t = fi / FPS
         while si + 1 < len(scenes) and t >= vis_starts[si + 1]:
@@ -884,8 +903,24 @@ def render(script_path, out_dir, crf=18):
         punch_k = 1 - ease_out(min(1.0, ts / 0.32))
         punch = 1 + 0.08 * punch_k                                       # zoom punch on every cut
         direction, pan_x, pan_y = kb[si]
-        to_screen = None
-        if svgs[si] is not None:
+        to_screen, where = None, None
+        if codes[si] is not None:
+            if loaded != si:
+                stage.load(codes[si], dict(scenes[si].get("params") or {}, start=vis_starts[si],
+                                           duration=ends[si] - vis_starts[si]))
+                loaded = si
+            canvas, anchors = stage.frame(ts)
+            zz = 1 if cont[si] else punch
+            frame = view(canvas, zz, 0, 0) if zz > 1.001 else canvas
+            blend(frame, TOP_SCRIM, 0, 0)
+            sx3 = 1080 / stage.w
+
+            def where(co, A=anchors, z=zz, k=sx3):
+                a = A.get(co.get("anchor", ""))
+                if not a or not a[2]:
+                    return None
+                return ((a[0] * k - W / 2) * z + W / 2, (a[1] * k - H / 2) * z + H / 2)
+        elif svgs[si] is not None:
             (sx, sy, sz), (tx, ty, tz) = cams[si]
             e = ease_out(min(1.0, ts / 0.9))
             fx_, fy_ = sx + (tx - sx) * e, sy + (ty - sy) * e
@@ -909,6 +944,7 @@ def render(script_path, out_dir, crf=18):
             blend(frame, TOP_SCRIM, 0, 0)            # keeps the headline readable on any drawing
             offx, offy = W / 2 + px - W / (2 * zz), H / 2 + py - H / (2 * zz)
             to_screen = (lambda x, y, ox=offx, oy=offy, z=zz: ((x - ox) * z, (y - oy) * z))
+            where = (lambda co, f=to_screen: f(co["x"], co["y"]) if "x" in co else None)
         elif photos[si] is not None:
             bg, photo_card = photos[si]
             z = (1.0 + 0.10 * smooth(prog)) if direction > 0 else (1.10 - 0.10 * smooth(prog))
@@ -941,10 +977,10 @@ def render(script_path, out_dir, crf=18):
                 mimg = cv2.resize(mimg, None, fx=msc, fy=msc, interpolation=cv2.INTER_LINEAR)
             bob = 7 * math.sin(2 * math.pi * t / 1.3)
             blend(frame, mimg, int(145 - mimg.shape[1] / 2), int(1140 + bob - mimg.shape[0] / 2))
-        if callouts[si] and to_screen is not None:
-            draw_callouts(frame, co_sprites[si], callouts[si], ts, to_screen, accent_bgr,
+        if callouts[si] and where is not None:
+            draw_callouts(frame, co_sprites[si], callouts[si], ts, where, accent_bgr,
                           avoid=[(145, 1140, 240, 240)] if show_m[si] else [])
-        if modes[si] == "svg":                        # headline at the top, drawing below
+        if modes[si] in ("svg", "3d"):                # headline at the top, picture below
             cy = 300 + card.shape[0] / 2
         elif modes[si] == "framed":                   # headline sits above the framed photo
             cy = max(300 + card.shape[0] / 2, 665 - card.shape[0] / 2)
@@ -960,6 +996,11 @@ def render(script_path, out_dir, crf=18):
             cover = frame.copy()
         proc.stdin.write(frame.tobytes())
     proc.stdin.close()
+    if stage is not None:
+        try:
+            stage.__exit__(None, None, None)
+        except Exception:  # noqa: BLE001
+            pass
     if proc.wait() != 0:
         raise RuntimeError("ffmpeg failed")
 

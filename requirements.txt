@@ -6,3 +6,4 @@ Pillow>=10.4
 requests>=2.31
 cryptography>=42
 cairosvg>=2.7
+playwright>=1.45
