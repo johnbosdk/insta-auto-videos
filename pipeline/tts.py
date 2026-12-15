@@ -160,4 +160,5 @@ def speak(text, lang, lc, log=print):
             return kokoro_tts(text, lc), "kokoro"
         except Exception as e:  # noqa: BLE001
             errors.append(f"{eng}: {e}")
+            print(f"voice engine {eng} failed, trying the next one: {str(e)[:300]}")
     raise RuntimeError("all voice engines failed: " + "; ".join(errors))
