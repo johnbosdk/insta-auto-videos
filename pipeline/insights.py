@@ -19,6 +19,10 @@ def main():
     tz = local_tz(cfg)
     tok = ig.refresh_token()["token"]
     acct = ig.account(tok)
+    quota = ig.publishing_quota(tok, acct["ig_id"])
+    print(f"connected: @{acct.get('username')} ({acct.get('followers_count', 0)} followers, "
+          f"{acct.get('media_count', 0)} posts), {'unified' if ig.is_unified(tok) else 'instagram'} login, "
+          f"publishing quota used today: {quota.get('quota_usage', '?')}")
     cutoff = now_utc() - timedelta(days=45)
     videos = []
     for r in posted_records():

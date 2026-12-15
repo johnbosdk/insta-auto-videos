@@ -1,9 +1,16 @@
-"""Instagram's official API (Instagram API with Instagram Login).
+"""Instagram's official API.
 
-Secrets: IG_ACCESS_TOKEN is the token you pasted into GitHub once. It never
-changes there. Refreshed tokens are kept in state/ig_token.enc, encrypted
-with a key derived from that secret, so the public repo never shows a usable
-token and you never have to paste a new one.
+Works with both token types Meta hands out:
+  * Unified login (new apps, since late 2026): a "Business Integration System User" token
+    (starts with EAA...). Calls go to graph.facebook.com, the token never expires, and the
+    Instagram account comes from /me/assigned_instagram_accounts.
+  * Instagram login (older apps): an Instagram user token (starts with IG...). Calls go to
+    graph.instagram.com and the token is refreshed every few days; refreshed tokens are kept in
+    state/ig_token.enc, encrypted with a key derived from the secret, so the public repo never
+    shows a usable token.
+
+Secret: IG_ACCESS_TOKEN (pasted into GitHub once). Optional: IG_USER_ID if the token can reach
+more than one Instagram account.
 """
 import base64
 import hashlib
@@ -17,9 +24,18 @@ from cryptography.fernet import Fernet, InvalidToken
 
 from common import STATE
 
-GRAPH = os.environ.get("IG_GRAPH", "https://graph.instagram.com")
 VER = os.environ.get("IG_API_VERSION", "v25.0")
 TOKEN_FILE = STATE / "ig_token.enc"
+
+
+def is_unified(token):
+    return not token.startswith("IG")
+
+
+def host(token):
+    if os.environ.get("IG_GRAPH"):
+        return os.environ["IG_GRAPH"]
+    return "https://graph.facebook.com" if is_unified(token) else "https://graph.instagram.com"
 
 
 class IGError(RuntimeError):
@@ -51,10 +67,15 @@ def save_token(data):
 
 
 def refresh_token(min_age_days=6):
+    seed = os.environ.get("IG_ACCESS_TOKEN", "")
+    if not seed:
+        raise IGError("IG_ACCESS_TOKEN secret is missing")
+    if is_unified(seed):                      # system-user token: never expires, nothing to refresh
+        return {"token": seed, "refreshed_at": 0}
     data = load_token()
     if time.time() - data.get("refreshed_at", 0) < min_age_days * 86400:
         return data
-    r = requests.get(f"{GRAPH}/refresh_access_token",
+    r = requests.get(f"{host(data['token'])}/refresh_access_token",
                      params={"grant_type": "ig_refresh_token", "access_token": data["token"]}, timeout=30)
     if r.status_code != 200:
         # Instagram refuses to refresh tokens younger than 24 hours; the
@@ -78,17 +99,33 @@ def _check(r):
 
 def get(path, token, **params):
     params["access_token"] = token
-    return _check(requests.get(f"{GRAPH}/{VER}/{path}", params=params, timeout=60))
+    return _check(requests.get(f"{host(token)}/{VER}/{path}", params=params, timeout=60))
 
 
 def post(path, token, **data):
     data["access_token"] = token
-    return _check(requests.post(f"{GRAPH}/{VER}/{path}", data=data, timeout=120))
+    return _check(requests.post(f"{host(token)}/{VER}/{path}", data=data, timeout=120))
 
 
 def account(token):
-    me = get("me", token, fields="user_id,username,account_type,followers_count,media_count")
-    me["ig_id"] = me.get("user_id") or me["id"]
+    if not is_unified(token):
+        me = get("me", token, fields="user_id,username,account_type,followers_count,media_count")
+        me["ig_id"] = me.get("user_id") or me["id"]
+        return me
+    accts = get("me/assigned_instagram_accounts", token, fields="id,username").get("data", [])
+    want = os.environ.get("IG_USER_ID", "").strip()
+    if want:
+        accts = [a for a in accts if a.get("id") == want] or accts
+    if not accts:
+        raise IGError("the token can't reach any Instagram account: add the account to the login "
+                      "configuration and generate the token again")
+    if len(accts) > 1 and not want:
+        print(f"note: token reaches {len(accts)} Instagram accounts, using @{accts[0].get('username')}"
+              " (set IG_USER_ID to choose)")
+    ig_id = accts[0]["id"]
+    me = get(ig_id, token, fields="id,username,followers_count,media_count")
+    me["ig_id"] = ig_id
+    me.setdefault("account_type", "PROFESSIONAL")
     return me
 
 

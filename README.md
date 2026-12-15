@@ -21,10 +21,14 @@ licences to worry about.
 ## One-time setup
 
 1. Instagram: use a **Creator** or **Business** account.
-2. Meta for Developers: create an app with the **Instagram** product
-   ("API setup with Instagram login"). Add your Instagram account and
-   generate an access token with the `instagram_business_basic`,
-   `instagram_business_content_publish` and `instagram_business_manage_insights` permissions.
+2. Meta for Developers (new apps use **Unified login**): create an app with the
+   "Manage messaging & content on Instagram" use case, linked to your business portfolio.
+   Add the permissions `instagram_basic`, `instagram_content_publish` and `instagram_manage_insights`,
+   create a Facebook Login for Business configuration (system-user token, never expires,
+   Instagram account required, those three permissions), add your Instagram account as an
+   **Instagram Tester** and accept the invite, then in **API setup with Unified login → Generate
+   access tokens → Add account** create the token. (Older apps with an `IG...` Instagram-login token
+   work too; the code detects which kind it has.)
 3. GitHub: in this repository go to **Settings → Secrets and variables → Actions → New repository secret**.
    Name it `IG_ACCESS_TOKEN` and paste the token as the value. You never need to change it again.
 4. Set `"instagram_connected": true` in `config.json`. Until then nothing is written or posted.
