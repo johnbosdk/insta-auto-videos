@@ -11,7 +11,8 @@ directly and never touches secrets or the pipeline code.
 3. **likes per reach**.
 
 Saves, shares and comments help too. Instagram also stops recommending
-unoriginal or reposted content. Every rule below serves these signals.
+unoriginal or reposted content. Every rule below serves these signals. Earn them with the content
+itself; never ask for them (asking is engagement bait and kills recommendations).
 
 ## 1. Read the current state
 
