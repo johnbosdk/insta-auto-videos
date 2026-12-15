@@ -13,6 +13,8 @@ from common import POSTED, QUEUE, parse_time, read_json  # noqa: E402
 
 LANGS = {"en", "hi", "hinglish"}
 DEVANAGARI = re.compile(r"[\u0900-\u097F]")
+# delivery tags ([short pause], <breath>) are not words; same pattern as tts.TAG
+TAG = re.compile(r"\[[^\]]{1,40}\]|<(?:breath|short pause|long pause|pause|sigh|laugh|chuckle|gasp)>", re.I)
 
 
 ANIM_KEYS = {"id", "from", "to", "ease", "loop", "move", "path", "rotate", "spin", "scale", "fade",
@@ -84,7 +86,7 @@ def problems(script, path=None):
     total = 0
     for i, sc in enumerate(scenes, 1):
         say, show = sc.get("say", ""), sc.get("show", "")
-        n = len(say.split())
+        n = len(TAG.sub(" ", say).split())
         total += n
         if not 3 <= n <= 45:
             p.append(f"scene {i}: 'say' should be 3-45 words (has {n})")
