@@ -51,5 +51,9 @@
   "mascot": true,
   "voice": {
     "engine": "auto"
+  },
+  "facebook": {
+    "enabled": true,
+    "page_name": "Its Ai Abhishek"
   }
 }

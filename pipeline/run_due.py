@@ -141,8 +141,12 @@ def process(path, cfg, dry_run=False):
             return fail(path, script, f"publish failed {script['attempts']} times: {e}")
         write_json(path, script)
         raise
+    import facebook
+    fb = facebook.maybe_publish(cfg, OUT / meta["video"], caption)
     rec = dict(script)
     rec.update(res)
+    if fb is not None:
+        rec["facebook"] = fb
     rec["posted_at"] = now_utc().isoformat()
     rec["duration"] = meta["duration"]
     rec["photo_credits"] = meta.get("photo_credits", [])
