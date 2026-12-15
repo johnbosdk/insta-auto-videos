@@ -1,0 +1,145 @@
+{
+ "id": "2026-12-15-03-geminids-asteroid",
+ "post_at": "2026-12-15T23:10:00+05:30",
+ "lang": "en",
+ "style": "3d",
+ "pronounce": {
+  "Phaethon": "Fay-a-thon"
+ },
+ "label": "Space",
+ "title": "Why this week's shooting stars come from an asteroid",
+ "scenes": [
+  {
+   "three": "export default function build({THREE, kit, params}) {\n  const shot = params.shot || 'hook';\n  const inSpace = shot === 'stream' || shot === 'mystery';\n  const {scene, camera} = kit.world({sky: 'night', top: '#02051a', bottom: '#1a2a5c', fogDensity: 0.0032,\n                                     starCount: 2600, fov: 44});\n  kit.seed(11);\n  const nightBg = scene.background, nightFog = scene.fog, spaceBg = new THREE.Color(0x01020a);\n\n  // ---------------- on the ground: a dark hill, two stargazers, a small lamp\n  const land = new THREE.Group(); scene.add(land);\n  land.add(kit.ground({color: 0x0e1830, bumpy: 1.2}));\n  for (let i = 0; i < 12; i++) {\n    const m = kit.mountain({r: kit.rand(50, 90), h: kit.rand(30, 70), color: 0x0f1838});\n    m.position.set(kit.rand(-320, 320), 0, kit.rand(-470, -290)); land.add(m);\n  }\n  for (let i = 0; i < 26; i++) {\n    const tr = kit.tree({h: kit.rand(3, 6)});\n    tr.position.set(kit.rand(-70, 70), 0, kit.rand(-85, -22)); land.add(tr);\n  }\n  const p1 = kit.person({shirt: 0xf59e0b}); p1.position.set(-0.7, 0, 0); p1.head.rotation.x = 0.75; land.add(p1);\n  const p2 = kit.person({shirt: 0x38bdf8, hair: 0x2a1a10}); p2.position.set(0.8, 0, 0.2);\n  p2.head.rotation.x = 0.7; p2.armR.rotation.x = 2.5; land.add(p2);\n  const lamp = kit.glowLight(0xffa64d, {size: 0.3, intensity: 5, distance: 9}); lamp.position.set(0.1, 0.35, -0.9); land.add(lamp);\n\n  // meteors: yellow streaks flying away from the radiant in Gemini\n  const R = new THREE.Vector3(-30, 240, -430);\n  const radiant = new THREE.Object3D(); radiant.position.copy(R); land.add(radiant);\n  const Y = new THREE.Vector3(0, 1, 0);\n  const makeMeteor = (width, color) => {\n    const m = new THREE.MeshBasicMaterial({color, transparent: true, opacity: 0, blending: THREE.AdditiveBlending,\n                                           depthWrite: false, fog: false});\n    const tail = new THREE.Mesh(new THREE.CylinderGeometry(width, width * 0.12, 1, 6, 1, true), m);\n    const head = kit.halo(0xfff4c2, width * 10, 0); head.material.fog = false;\n    const g = kit.group(tail, head); land.add(g);\n    return {g, tail, head, m};\n  };\n  const meteors = [];\n  for (let i = 0; i < 18; i++) {\n    const d = new THREE.Vector3(kit.rand(-1, 1), kit.rand(-0.95, 0.1), kit.rand(-0.1, 0.5)).normalize();\n    const mt = makeMeteor(kit.rand(0.5, 0.9), 0xffd65a);\n    Object.assign(mt, {d, start: R.clone().addScaledVector(d, kit.rand(30, 170)), period: kit.rand(1.5, 3.4),\n                       phase: kit.rand(0, 3.4), life: kit.rand(0.55, 0.85), speed: kit.rand(110, 170), len: kit.rand(28, 55)});\n    mt.tail.quaternion.setFromUnitVectors(Y, d);\n    meteors.push(mt);\n  }\n  const hero = makeMeteor(1.5, 0xffe27a);\n  Object.assign(hero, {d: new THREE.Vector3(1, -0.32, 0.06).normalize(), start: new THREE.Vector3(-150, 175, -280)});\n  hero.tail.quaternion.setFromUnitVectors(Y, hero.d);\n  const flyMeteor = (mt, p, len, bright) => {\n    if (p < 0 || p > 1) { mt.g.visible = false; return; }\n    mt.g.visible = true;\n    const headPos = mt.start.clone().addScaledVector(mt.d, p * mt.speed);\n    const L = len * Math.min(1, p * 2.2);\n    mt.tail.scale.set(1, Math.max(0.01, L), 1);\n    mt.tail.position.copy(headPos).addScaledVector(mt.d, -L / 2);\n    mt.head.position.copy(headPos);\n    const a = Math.min(1, Math.sin(Math.PI * p) * 1.3) * bright;\n    mt.m.opacity = 0.9 * a; mt.head.material.opacity = Math.min(1, a);\n  };\n\n  // ---------------- in space: the Sun, Earth's orbit, Phaethon's long orbit and its trail of grit\n  const space = new THREE.Group(); scene.add(space);\n  const sunG = kit.sun({r: 5}); space.add(sunG);\n  const sunLight = new THREE.PointLight(0xfff0d0, 2.6, 0, 0); space.add(sunLight);\n  const A = 160, e = 0.89, B = A * Math.sqrt(1 - e * e);\n  const ell = E => new THREE.Vector3(A * Math.cos(E) - A * e, 0, B * Math.sin(E));\n  const line = (fn, color, op) => {\n    const pts = []; for (let i = 0; i <= 240; i++) pts.push(fn(i / 240 * Math.PI * 2));\n    return new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),\n                          new THREE.LineBasicMaterial({color, transparent: true, opacity: op}));\n  };\n  const RE = 120;\n  space.add(line(ell, 0xd9b38c, 0.4), line(th => new THREE.Vector3(RE * Math.cos(th), 0, RE * Math.sin(th)), 0x4f9dff, 0.4));\n  const E0 = Math.acos((1 - RE / A) / e);                 // where Earth's orbit crosses the trail\n  const pos = [];\n  for (let i = 0; i < 9000; i++) {\n    const E = i < 5000 ? kit.rand(0, Math.PI * 2) : E0 + kit.rand(-0.12, 0.12);\n    const p = ell(E);\n    pos.push(p.x + kit.rand(-2.6, 2.6), kit.rand(-1.6, 1.6), p.z + kit.rand(-2.6, 2.6));\n  }\n  const sg = new THREE.BufferGeometry(); sg.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));\n  const dust = new THREE.Points(sg, new THREE.PointsMaterial({color: 0xf0d49c, size: 0.32, transparent: true, opacity: 0.95,\n                                                              depthWrite: false, blending: THREE.AdditiveBlending}));\n  space.add(dust);\n  const cross = ell(E0), thE = Math.atan2(cross.z, cross.x);\n  const earth = kit.planet({r: 3.2}); space.add(earth);\n  const streamMark = new THREE.Object3D(); streamMark.position.copy(ell(E0 + 0.05)); space.add(streamMark);\n\n  const rg = new THREE.IcosahedronGeometry(3, 1), rp = rg.attributes.position, v = new THREE.Vector3();\n  for (let i = 0; i < rp.count; i++) {\n    v.fromBufferAttribute(rp, i);\n    const f = 1 + 0.16 * Math.sin(v.x * 3.1 + v.y * 1.7) * Math.cos(v.z * 2.3 + v.x);\n    rp.setXYZ(i, v.x * f, v.y * f, v.z * f);\n  }\n  rg.computeVertexNormals();\n  const rock = kit.mesh(rg, kit.mat(0x5a4e44, {rough: 1}));\n  rock.position.copy(ell(0.6)); space.add(rock);\n\n  return {\n    scene, camera,\n    bloom: {strength: shot === 'mystery' ? 0.45 : inSpace ? 0.7 : 1.0, radius: 0.6, threshold: 0.75},\n    anchors: {radiant, hero: hero.head, stream: streamMark, earth, phaethon: rock},\n    update(t) {\n      const T = t + (params.start || 0);\n      land.visible = !inSpace; space.visible = inSpace;\n      scene.background = inSpace ? spaceBg : nightBg;\n      scene.fog = inSpace ? null : nightFog;\n      dust.visible = shot === 'stream';\n      sunLight.intensity = shot === 'mystery' ? 1.3 : 2.6;\n      sunG.children[1].material.opacity = shot === 'mystery' ? 0.45 : 0.9;\n      lamp.setOn(0.75 + 0.25 * kit.pulse(T, 2.3));\n      const boost = shot === 'bright' ? 1.5 : 1;\n      meteors.forEach(mt => {\n        const per = shot === 'bright' ? mt.period * 0.6 : mt.period;\n        flyMeteor(mt, ((T + mt.phase) % per) / mt.life, mt.len * (shot === 'bright' ? 1.3 : 1), boost);\n      });\n      hero.speed = 300;\n      flyMeteor(hero, shot === 'speed' ? kit.prog(t, 0.4, 5.6) : -1, 120, 1.4);\n\n      if (shot === 'hook') {\n        kit.shots(camera, [{t: 0, pos: [0.6, 1.0, 11], target: [-6, 30, -90]},\n                           {t: 6, pos: [0.4, 1.1, 9.5], target: [-6, 34, -90]}], t);\n      } else if (shot === 'name') {\n        kit.shots(camera, [{t: 0, pos: [1, 1.0, 13], target: [-8, 40, -100]},\n                           {t: 7, pos: [-1, 1.4, 15], target: [-14, 62, -120]}], t);\n      } else if (shot === 'speed') {\n        kit.shots(camera, [{t: 0, pos: [0, 1.2, 12], target: [-20, 40, -100]},\n                           {t: 7, pos: [0, 1.2, 12], target: [20, 34, -100]}], t);\n      } else if (shot === 'bright') {\n        kit.shots(camera, [{t: 0, pos: [7, 0.8, 11], target: [-6, 28, -80]},\n                           {t: 7, pos: [-5, 1.0, 11], target: [-12, 30, -80]}], t);\n      } else if (shot === 'stream') {\n        const th = thE - 0.045 + 0.009 * t;\n        earth.position.set(RE * Math.cos(th), 0, RE * Math.sin(th));\n        earth.rotation.y = T * 0.5;\n        const ep = earth.position;\n        kit.look(camera, [ep.x + 13, ep.y + 7, ep.z + 21], [ep.x - 3, ep.y - 1, ep.z - 4]);\n      } else if (shot === 'mystery') {\n        rock.rotation.set(T * 0.25, T * 0.4, 0);\n        kit.orbit(camera, rock.position, 16, 4, -34 - t * 1.2);\n      } else {\n        kit.shots(camera, [{t: 0, pos: [0.4, 1.1, 9.5], target: [-6, 34, -90]},\n                           {t: 6, pos: [0.6, 1.0, 11], target: [-6, 30, -90]}], t);\n      }\n    },\n  };\n}",
+   "params": {
+    "shot": "hook"
+   },
+   "show": "Shooting stars from an *asteroid*",
+   "pace": "fast",
+   "say": "This week's shooting stars aren't from a comet. [short pause] They're from an asteroid."
+  },
+  {
+   "same_as": 0,
+   "params": {
+    "shot": "name"
+   },
+   "cut": true,
+   "show": "The *Geminids*",
+   "say": "It's the Geminid shower, on until December 17. <breath> And one part is still a mystery.",
+   "callouts": [
+    {
+     "anchor": "radiant",
+     "title": "Gemini",
+     "text": "they seem to start here",
+     "at": 2.4,
+     "side": "down"
+    }
+   ]
+  },
+  {
+   "same_as": 0,
+   "params": {
+    "shot": "stream"
+   },
+   "cut": true,
+   "show": "Earth hits a *rocky trail*",
+   "say": "Each December, Earth crosses a trail of rocky bits from asteroid Phaethon.",
+   "callouts": [
+    {
+     "anchor": "stream",
+     "title": "Phaethon's trail",
+     "text": "rocky bits, every December",
+     "at": 1.2,
+     "side": "up"
+    }
+   ]
+  },
+  {
+   "same_as": 0,
+   "params": {
+    "shot": "speed"
+   },
+   "cut": true,
+   "show": "*35 km* every second",
+   "say": "Each bit hits our air at 35 kilometres a second… [short pause] and burns up as a streak.",
+   "callouts": [
+    {
+     "anchor": "hero",
+     "title": "35 km/s",
+     "text": "then it burns up",
+     "at": 1.6,
+     "side": "down"
+    }
+   ]
+  },
+  {
+   "same_as": 0,
+   "params": {
+    "shot": "bright"
+   },
+   "cut": true,
+   "show": "Up to *120* an hour",
+   "say": "Rocky bits are bigger than comet dust, so Geminids burn brighter. Up to 120 an hour, in dark skies.",
+   "callouts": [
+    {
+     "anchor": "radiant",
+     "title": "Brighter",
+     "text": "rocky bits are bigger",
+     "at": 1.0,
+     "side": "down"
+    }
+   ]
+  },
+  {
+   "same_as": 0,
+   "params": {
+    "shot": "mystery"
+   },
+   "cut": true,
+   "show": "Phaethon has *no tail*",
+   "pace": "slow",
+   "say": "The mystery? [short pause] Phaethon has no dusty tail. So how does it shed so much rock?",
+   "callouts": [
+    {
+     "anchor": "phaethon",
+     "title": "Phaethon",
+     "text": "about 5 km wide, no dusty tail",
+     "at": 1.8,
+     "side": "down"
+    }
+   ]
+  },
+  {
+   "same_as": 0,
+   "params": {
+    "shot": "end"
+   },
+   "cut": true,
+   "show": "Look up after *midnight*",
+   "say": "So look up after midnight… because this week's shooting stars aren't from a comet.",
+   "callouts": [
+    {
+     "anchor": "radiant",
+     "title": "Best time",
+     "text": "after midnight, away from city lights",
+     "at": 1.0,
+     "side": "down"
+    }
+   ]
+  }
+ ],
+ "caption": "Geminid meteor shower: why this week's shooting stars come from an asteroid ☄️\n\nMost meteor showers come from comets, but the Geminids come from asteroid 3200 Phaethon. The shower stays active until December 17, best after midnight away from city lights.",
+ "hashtags": [
+  "#geminids",
+  "#meteorshower",
+  "#astronomy",
+  "#space",
+  "#didyouknow"
+ ],
+ "sources": [
+  "https://science.nasa.gov/solar-system/meteors-meteorites/geminids/",
+  "https://earthsky.org/astronomy-essentials/everything-you-need-to-know-geminid-meteor-shower/",
+  "https://www.futura-sciences.com/en/the-geminids-peak-on-the-night-of-december-13-this-year-a-thin-crescent-moon-sets-right-after-the-sun-c1_904128/",
+  "https://abc7.com/story/geminid-meteor-shower-peaks-weekend-what-know/20147787/"
+ ]
+}
