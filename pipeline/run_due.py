@@ -67,6 +67,24 @@ def fail(path, script, reason):
     print(f"moved to failed/: {reason}")
 
 
+def build_caption(script, meta):
+    cap = script["caption"].strip() + "\n\n" + " ".join(script["hashtags"])
+    credits = meta.get("photo_credits") or []
+    if credits:
+        lines = [f"📷 {c['artist']}, {c['license']}" for c in credits[:6]]
+        cap += "\n\nPhotos via Wikimedia Commons:\n" + "\n".join(lines)
+    return cap[:2150]
+
+
+def use_trial(cfg, acct, sid):
+    """Post a share of videos as Trial Reels once the account qualifies."""
+    tr = cfg.get("trial_reels", {})
+    if not tr.get("enabled") or (acct.get("followers_count") or 0) < tr.get("min_followers", 1000):
+        return False
+    import hashlib
+    return int(hashlib.sha1(sid.encode()).hexdigest()[:4], 16) / 0xFFFF < tr.get("share", 0.25)
+
+
 def process(path, cfg, dry_run=False):
     from render import render  # heavy imports only when needed
     from validate import problems
@@ -86,9 +104,11 @@ def process(path, cfg, dry_run=False):
     import instagram as ig
     tok = ig.refresh_token()["token"]
     acct = ig.account(tok)
-    caption = script["caption"].strip() + "\n\n" + " ".join(script["hashtags"])
+    caption = build_caption(script, meta)
+    trial = use_trial(cfg, acct, script["id"])
     try:
-        res = ig.publish_reel(tok, acct["ig_id"], OUT / meta["video"], caption, meta["thumb_offset_ms"])
+        res = ig.publish_reel(tok, acct["ig_id"], OUT / meta["video"], caption, meta["thumb_offset_ms"],
+                              trial=trial)
     except Exception as e:  # noqa: BLE001
         script["attempts"] = script.get("attempts", 0) + 1
         script["last_error"] = str(e)[:500]
@@ -100,6 +120,7 @@ def process(path, cfg, dry_run=False):
     rec.update(res)
     rec["posted_at"] = now_utc().isoformat()
     rec["duration"] = meta["duration"]
+    rec["photo_credits"] = meta.get("photo_credits", [])
     rec.pop("last_error", None)
     write_json(POSTED / path.name, rec)
     path.unlink()

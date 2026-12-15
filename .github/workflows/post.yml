@@ -13,6 +13,10 @@ on:
         description: "Optional: render this script file only (e.g. samples/sample-en.json)"
         type: string
         default: ""
+      preview:
+        description: "With test_file: also push the video and stills to the 'previews' branch"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -79,6 +83,23 @@ jobs:
             git commit -q -m "bot: posting update"
             git pull -q --rebase && git push -q
           fi
+
+      - name: Publish preview to the 'previews' branch
+        if: inputs.test_file != '' && inputs.preview
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p /tmp/prev
+          cp out/*.mp4 out/*.meta.json /tmp/prev/
+          for f in out/*.mp4; do
+            ffmpeg -v error -y -i "$f" -vf "fps=1/3,scale=270:-1,tile=6x2" -frames:v 1 "/tmp/prev/$(basename "$f" .mp4)-sheet.jpg"
+          done
+          cd /tmp/prev
+          git init -q -b previews
+          git config user.name "insta-bot"
+          git config user.email "insta-bot@users.noreply.github.com"
+          git add . && git commit -q -m "preview ${{ github.run_id }}"
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" previews
 
       - uses: actions/upload-artifact@v4
         if: always() && steps.check.outputs.due == 'true'

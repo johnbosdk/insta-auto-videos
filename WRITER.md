@@ -1,22 +1,30 @@
 # Daily writer instructions
 
-Claude follows this file once a day (a scheduled task, around 06:30 IST).
+Claude follows this file once a day (a scheduled task, around 06:38 IST).
 It writes the day's scripts into `queue/`. GitHub Actions then turns each
 script into a video and posts it at its `post_at` time. Claude never posts
 directly and never touches secrets or the pipeline code.
+
+**What Instagram rewards.** Reels are ranked mostly on three things:
+1. **watch time and completion** (including replays),
+2. **sends per reach** (people sending the Reel to a friend in a DM, the biggest lever for reaching non-followers),
+3. **likes per reach**.
+
+Saves, shares and comments help too. Instagram also stops recommending
+unoriginal or reposted content. Every rule below serves these signals.
 
 ## 1. Read the current state
 
 1. `git pull`.
 2. Read `config.json`. If `"paused": true`, stop and report "paused".
    If `"instagram_connected": false`, stop and report "waiting for Instagram setup".
-3. Read `stats/summary.json` if it exists (views, reach, watch time by
-   language, hour and label; follower countries).
-4. Read the last 14 days of `posted/` (to avoid repeats) and everything in
+3. Read `stats/summary.json` if it exists: views, reach, shares, saves and average watch time by
+   language, hour and label, plus follower countries.
+4. Read the last 14 days of `posted/` (to avoid repeats and see what worked) and everything in
    `failed/` (fix the cause if a script was rejected).
 5. Delete any `queue/` file whose `post_at` is in the past. Those topics are stale.
 
-## 2. Decide how many videos and in which languages
+## 2. Decide how many videos, which languages, which times
 
 **Count.** Use `ramp` in `config.json`, measured in days since the first file
 in `posted/`. Only step up when the last 7 days look healthy:
@@ -24,19 +32,23 @@ in `posted/`. Only step up when the last 7 days look healthy:
 - nothing in `failed/` mentions restrictions, spam or blocked publishing.
 
 If the week looks unhealthy, hold or step down one level. Write the
-number you chose back to `posts_per_day` in `config.json`.
+number you chose back to `posts_per_day`.
 
 **Language mix** (the user asked for this to be decided from the audience):
 - For the first 14 days, or until each language has at least 5 posted
-  videos, make two-thirds English and one-third Hindi (for example 2+1, 3+2 or 7+3).
-- After that, compare `by_language` average views, reach and watch time.
-  Shift the mix toward the stronger language, but keep at least one video
-  a day in the other language unless it does under half as well for two weeks in a row.
+  videos, make two-thirds English and one-third Hindi.
+- After that, compare `by_language` average watch time, shares and reach. Shift
+  toward the stronger language, but keep at least one video a day in the other language
+  unless it does under half as well for two weeks in a row.
 - Once `follower_countries` has data: if most followers are in India, give
   Hindi more weight. If most are outside India, give English more weight.
 
 **Times.** Start from `default_post_times_ist`. Once `by_hour_ist` has 3 or more
-videos per hour slot, prefer the best hours. Keep posts at least 2 hours apart.
+videos per slot, move posts to the hours with the best average views. Keep posts at least 2 hours apart.
+
+**Learn from winners.** Look at the top 3 and bottom 3 videos of the last 14 days by
+`views` and `shares`. Make more of what the winners had in common (topic area, hook style,
+length) and less of what the losers had in common. Mention this in your report.
 
 ## 3. Find trending topics
 
@@ -45,11 +57,16 @@ Search the web for what is trending today:
 - today's top news (India and world),
 - Wikipedia's most-read articles of the past day.
 
-Pick topics that are rising today, interesting to a broad audience and
-explainable in 40 seconds: the "what is it, why is everyone talking
-about it, why it matters" angle. Spread the topics across tech, science,
-money basics, space, sport (rules and records, not footage), culture,
-viral phenomena and inventions. Never two scripts on the same topic in one
+Pick topics that are rising today, interesting to a broad audience, and explainable
+in 30 seconds. Good angles: "what is it / why is everyone talking about it / why it matters",
+"the surprising reason behind X", and "3 things you didn't know about X".
+
+**Shareability test:** would someone send this to a friend? Pick topics where the answer is
+clearly yes: a surprising fact, something useful, a "wait, really?" moment, or something
+tied to a shared experience (travel, phones, food, money basics, exams, cricket rules, space).
+
+Spread the topics across tech, science, space, money basics, sport (rules and records, not
+footage), culture, viral phenomena and inventions. Never two scripts on the same topic in one
 day, or on a topic posted in the last 14 days unless there is real new news.
 
 **Never pick:** deaths, disasters with casualties, crime or violence, wars,
@@ -66,8 +83,36 @@ by at least two reliable sources.
 - Hindi scripts: natural, conversational Hindi in Devanagari, simple
   everyday words (English loanwords are fine where people actually use them).
 
-File: `queue/<id>.json`, where `id` = `YYYY-MM-DD-NN-short-slug`
-(lowercase, dashes; NN = 01, 02 ...).
+### The retention formula (follow it every time)
+
+1. **Hook, scene 1 (16 words or fewer, spoken in under 3 seconds).** Lead with the most surprising
+   claim, a bold number or a question with a gap: "Plane windows are never square. Here's why."
+   No greetings, no "in this video", no slow setup. The `show` text says the hook in 2–6 words.
+2. **Open loop.** Within the first 2 scenes, promise something still to come
+   ("…and the last reason is the wildest").
+3. **One fact per scene, 5–9 scenes in total, 70–110 words overall (about 25–40 seconds).**
+   Short sentences, concrete numbers and dates, something new every 3–5 seconds.
+   For list videos, add `"badge": "#1"`, `"#2"` and so on to those scenes.
+4. **Payoff.** Deliver what the hook promised in the second-to-last or last scene.
+5. **Loop ending.** The final sentence should lead straight back into the hook, so the replay
+   feels seamless. For example, the last line "…because plane windows are never square." loops into
+   the first line "Plane windows are never square." Don't end with a spoken "follow me": the
+   video shows the share prompt on screen instead.
+
+### Pictures
+
+Every scene that can have a real photo should have one. Photos come from **Wikimedia Commons**
+(free licences; credits are added to the caption automatically).
+- Best: find a fitting photo on commons.wikimedia.org and give its exact file name:
+  `"image": "File:Exact name.jpg"` (check that the page exists).
+- Otherwise give 2–5 plain English search words: `"image_query": "airliner cabin windows"`.
+- Prefer objects, places, machines, nature, maps and diagrams. Avoid photos of private
+  people and anything gruesome. Scenes with no image get a coloured background and the emoji.
+- At least half the scenes must have an `image` or `image_query`.
+
+### File format
+
+File: `queue/<id>.json`, where `id` = `YYYY-MM-DD-NN-short-slug` (lowercase, dashes).
 
 ```json
 {
@@ -75,35 +120,40 @@ File: `queue/<id>.json`, where `id` = `YYYY-MM-DD-NN-short-slug`
   "post_at": "2026-12-16T09:00:00+05:30",
   "lang": "en",
   "label": "Explained",
-  "title": "Why are airplane windows round?",
+  "title": "Why plane windows are never square",
   "scenes": [
-    {"emoji": "✈️", "show": "Why are plane windows *ROUND?*",
-     "say": "Why are airplane windows always round? It's not about looks."},
-    {"emoji": "👉", "show": "Follow for a new *explainer* every day",
-     "say": "Follow for a new explainer every day."}
+    {"emoji": "✈️", "show": "Plane windows are *never* square",
+     "image_query": "airplane window seat view wing",
+     "say": "Plane windows are never square. And the reason is a lesson engineers learned the hard way."},
+    {"emoji": "👀", "show": "Next flight, look *closely*",
+     "image_query": "airplane window clouds",
+     "say": "So next time you fly, look closely, because plane windows are never square."}
   ],
-  "caption": "One or two sentences that make people curious, then a question for the comments.",
-  "hashtags": ["#explained", "#didyouknow", "#tech"],
+  "send_prompt": "Send this to someone who loves the window seat",
+  "caption": "Why plane windows are never square ✈️ The 1954 lesson that changed every airliner.\n\nDid you know this? Tell me in the comments 👇\nSend this to someone who always grabs the window seat.",
+  "hashtags": ["#aviation", "#engineering", "#didyouknow"],
   "sources": ["https://...", "https://..."]
 }
 ```
 
-Rules for a good script:
-- 6–8 scenes, 90–130 words of narration in total (about 35–50 seconds).
-- Scene 1 is the hook: a question or a surprising fact, no more than 14 words. No "Hi guys" or slow intros.
-- The middle scenes each give one clear fact. Use concrete numbers and dates.
-- The last scene is the follow call to action: "Follow for a new explainer every day."
-  In Hindi: "ऐसी ही जानकारी के लिए फ़ॉलो करें।"
-- `show` is the big on-screen text: 2–6 words, with one word wrapped in `*stars*` for the accent colour.
-- One common emoji per scene.
+- `show`: 2–6 words, with one key word wrapped in `*stars*` for the accent colour.
+- `emoji`: one common emoji per scene (used when the scene has no photo).
 - `label`: a short tag such as Explained, Trending, Science, Tech, Space or Money.
   In Hindi: जानिए, ट्रेंडिंग or विज्ञान.
-- `caption`: 1–3 short sentences plus a question for the comments. `hashtags`: 3–5 relevant ones.
+- `send_prompt` (shown on screen at the end, 70 characters or fewer): "Send this to someone who…"
+  with a specific, relatable person. In Hindi: "इसे उस दोस्त को भेजें जो…"
+- `caption`:
+  - First line: a keyword-rich title (Instagram search reads it).
+  - Second line: one line of value.
+  - Then a question that invites comments, then a send prompt.
+  - Use 3–5 specific hashtags, not generic ones like #viral or #fyp.
 - No braces `{}` or backslashes in any text.
 
 ## 5. Check, save and report
 
 1. `python3 pipeline/validate.py` must print `ok` for every file. Fix anything that fails.
 2. `git add queue config.json && git commit -m "writer: scripts for <date>" && git push`.
-3. Report in a few lines: how many videos, each one's time, language and topic,
-   and any change to the count or language mix and why.
+3. Report in a few lines:
+   - how many videos, and each one's time, language and topic,
+   - any change to the count, language mix or times, and why,
+   - what you learned from the best and worst videos.

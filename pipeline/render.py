@@ -1,9 +1,15 @@
 #!/usr/bin/env python3
 """Render one script (queue/*.json) into a vertical Instagram Reel.
 
-Output: out/<id>.mp4, out/<id>.jpg (cover still) and out/<id>.meta.json.
-Everything here is free and runs offline: Kokoro voice (open source),
-generated background music, fonts bundled under assets/fonts.
+Built for watch time:
+- the hook is on screen from the very first frame (it doubles as the cover),
+- a real photo per scene (Wikimedia Commons, credited) with slow zoom and pan,
+  a zoom "punch", flash and whoosh on every cut,
+- word-by-word captions that pop on the spoken word,
+- a generated beat (no music licences needed) that ducks under the voice,
+- a short tail so the video loops straight back into the hook.
+
+Output: out/<id>.mp4, out/<id>.jpg (cover) and out/<id>.meta.json (incl. photo credits).
 """
 import argparse
 import hashlib
@@ -12,7 +18,6 @@ import math
 import os
 import re
 import subprocess
-import sys
 from pathlib import Path
 
 import cv2
@@ -21,28 +26,22 @@ import soundfile as sf
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 W, H, FPS, SR = 1080, 1920, 30, 24000
+BW, BH = int(W * 1.18), int(H * 1.18)          # oversized canvas for zoom/pan
 ROOT = Path(__file__).resolve().parent.parent
 FONTS = ROOT / "assets" / "fonts"
 MODELS = Path(os.environ.get("KOKORO_DIR", ROOT / "models"))
-EMOJI_FONTS = [
-    "/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf",
-    str(FONTS / "NotoColorEmoji.ttf"),
-]
+EMOJI_FONTS = ["/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf", str(FONTS / "NotoColorEmoji.ttf")]
 
 LANGS = {
-    "en": {
-        "voice": "am_michael", "kokoro_lang": "en-us", "speed": 1.05,
-        "head_font": "ArchivoBlack-Regular.ttf",
-        "cap_font": "Poppins", "cap_size": 116, "chunk_chars": 16,
-    },
-    "hi": {
-        "voice": "hm_omega", "kokoro_lang": "hi", "speed": 1.0,
-        "head_font": "NotoSansDevanagari-ExtraBold.ttf",
-        "cap_font": "Noto Sans Devanagari", "cap_size": 118, "chunk_chars": 14,
-    },
+    "en": {"voice": "am_michael", "kokoro_lang": "en-us", "speed": 1.1,
+           "head_font": "ArchivoBlack-Regular.ttf", "ui_font": "Poppins-Bold.ttf",
+           "cap_font": "Poppins", "cap_size": 116, "chunk_chars": 16},
+    "hi": {"voice": "hm_omega", "kokoro_lang": "hi", "speed": 1.05,
+           "head_font": "NotoSansDevanagari-ExtraBold.ttf", "ui_font": "NotoSansDevanagari-Bold.ttf",
+           "cap_font": "Noto Sans Devanagari", "cap_size": 118, "chunk_chars": 14},
 }
 
-# (background top, background bottom, accent, second blob colour)
+# (background top, background bottom, accent, blob colour)
 THEMES = [
     ("#0b1026", "#1d3b8f", "#ffd60a", "#3a86ff"),
     ("#160a2b", "#5b21b6", "#22d3ee", "#c026d3"),
@@ -52,7 +51,9 @@ THEMES = [
     ("#111827", "#065f46", "#a3e635", "#10b981"),
 ]
 
-LEAD, GAP, TAIL = 0.35, 0.22, 0.7
+LEAD, GAP, TAIL = 0.08, 0.12, 0.35
+CAP_MARGIN_V = 540            # caption baseline ~y=1380, inside Instagram's safe area
+PHOTO_CY = 965                # centre of the framed photo card (between headline and captions)
 
 
 def hex2rgb(h):
@@ -60,9 +61,22 @@ def hex2rgb(h):
     return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
 
 
-# ----------------------------------------------------------------- audio
+def ease_out(x):
+    return 1 - (1 - x) ** 3
 
-def trim(a, thr=0.012, pad=int(0.04 * SR)):
+
+def ease_out_back(x, s=1.7):
+    x -= 1
+    return x * x * ((s + 1) * x + s) + 1
+
+
+def smooth(x):
+    return x * x * (3 - 2 * x)
+
+
+# ================================================================= audio
+
+def trim(a, thr=0.012, pad=int(0.03 * SR)):
     idx = np.where(np.abs(a) > thr)[0]
     if len(idx) == 0:
         return a
@@ -72,51 +86,88 @@ def trim(a, thr=0.012, pad=int(0.04 * SR)):
 def synth_voice(scenes, lc):
     from kokoro_onnx import Kokoro
     k = Kokoro(str(MODELS / "kokoro-v1.0.onnx"), str(MODELS / "voices-v1.0.bin"))
-    clips = []
+    out = []
     for sc in scenes:
-        audio, sr = k.create(sc["say"], voice=lc["voice"], speed=lc["speed"],
-                             lang=lc["kokoro_lang"])
+        audio, sr = k.create(sc["say"], voice=lc["voice"], speed=lc["speed"], lang=lc["kokoro_lang"])
         assert sr == SR, sr
-        clips.append(trim(np.asarray(audio, dtype=np.float32)))
-    return clips
+        out.append(trim(np.asarray(audio, dtype=np.float32)))
+    return out
 
 
-def make_music(total, seed):
-    """Soft generated pad (Am-F-C-G) so there is never a music licence issue."""
+PROGS = [[[57, 60, 64], [53, 57, 60], [48, 52, 55], [55, 59, 62]],   # Am F C G
+         [[50, 53, 57], [46, 50, 53], [53, 57, 60], [48, 52, 55]],   # Dm Bb F C
+         [[52, 55, 59], [48, 52, 55], [55, 59, 62], [50, 54, 57]],   # Em C G D
+         [[45, 48, 52], [53, 57, 60], [48, 52, 55], [55, 59, 62]]]   # Am F C G (low)
+
+
+def make_beat(total, seed):
+    """Light, modern beat: kick, clap, hats, bass and a soft chord pad."""
     rng = np.random.default_rng(seed)
-    n = int(total * SR)
-    t = np.arange(n) / SR
-    progs = [[[57, 60, 64], [53, 57, 60], [48, 52, 55], [55, 59, 62]],
-             [[50, 53, 57], [46, 50, 53], [53, 57, 60], [48, 52, 55]],
-             [[52, 55, 59], [48, 52, 55], [55, 59, 62], [50, 54, 57]]]
-    chords = progs[int(rng.integers(len(progs)))]
-    seg = 4.0
-    out = np.zeros(n, dtype=np.float32)
-    for ci in range(int(total / seg) + 1):
-        s = int(ci * seg * SR)
+    bpm = int(rng.integers(94, 112))
+    beat = 60 / bpm
+    n = int(total * SR) + SR
+    drums = np.zeros(n, np.float32)
+    tonal = np.zeros(n, np.float32)
+
+    def add(buf, sig, t, gain):
+        i = int(t * SR)
+        if 0 <= i < n:
+            seg = sig[: n - i]
+            buf[i:i + len(seg)] += seg * gain
+
+    kt = np.arange(int(0.32 * SR)) / SR
+    kick = (np.sin(2 * np.pi * np.cumsum(48 + 95 * np.exp(-kt * 32)) / SR) * np.exp(-kt * 10)).astype(np.float32)
+    st = np.arange(int(0.2 * SR)) / SR
+    nz = rng.standard_normal(len(st)).astype(np.float32)
+    nz -= np.convolve(nz, np.ones(5) / 5, "same").astype(np.float32)
+    clap = ((nz * 0.8 + 0.25 * np.sin(2 * np.pi * 200 * st)) * np.exp(-st * 24)).astype(np.float32)
+    ht = np.arange(int(0.045 * SR)) / SR
+    hn = rng.standard_normal(len(ht)).astype(np.float32)
+    hn -= np.convolve(hn, np.ones(3) / 3, "same").astype(np.float32)
+    hat = (hn * np.exp(-ht * 90)).astype(np.float32)
+
+    chords = PROGS[int(rng.integers(len(PROGS)))]
+    nbeats = int(total / beat) + 2
+    for b in range(nbeats):
+        t = b * beat
+        pos = b % 4
+        if pos in (0, 2):
+            add(drums, kick, t, 0.6)
+        if pos == 3 and rng.random() < 0.35:
+            add(drums, kick, t + beat / 2, 0.4)
+        if pos in (1, 3):
+            add(drums, clap, t, 0.2)
+        add(drums, hat, t + beat / 2, 0.08)
+        add(drums, hat, t, 0.035)
+        root = chords[(b // 4) % 4][0] - 24
+        f = 440 * 2 ** ((root - 69) / 12)
+        bt = np.arange(int(beat * 0.9 * SR)) / SR
+        bass = ((np.sin(2 * np.pi * f * bt) + 0.3 * np.sin(4 * np.pi * f * bt)) * np.exp(-bt * 3.5)).astype(np.float32)
+        if pos in (0, 2) or rng.random() < 0.25:
+            add(tonal, bass, t, 0.22)
+    bar = 4 * beat
+    tt_all = np.arange(n) / SR
+    for ci in range(int(total / bar) + 2):
+        s = int(ci * bar * SR)
         if s >= n:
             break
-        e = min(n, int(((ci + 1) * seg + 1.2) * SR))
-        tt = t[s:e] - ci * seg
-        env = np.minimum(1, tt / 1.4) * np.clip((seg + 1.2 - tt) / 1.4, 0, 1)
+        e = min(n, int(((ci + 1) * bar + 0.6) * SR))
+        tt = tt_all[s:e] - ci * bar
+        env = np.minimum(1, tt / 0.5) * np.clip((bar + 0.6 - tt) / 0.6, 0, 1)
         for note in chords[ci % 4]:
-            f = 440 * 2 ** ((note - 69) / 12)
-            for det in (-0.7, 0.7):
-                out[s:e] += (np.sin(2 * np.pi * (f + det) * tt) * env * 0.045).astype(np.float32)
-        f0 = 440 * 2 ** ((chords[ci % 4][0] - 12 - 69) / 12)
-        out[s:e] += (np.sin(2 * np.pi * f0 * tt) * env * 0.06).astype(np.float32)
-    return out
+            fr = 440 * 2 ** ((note - 69) / 12)
+            for det in (-0.8, 0.8):
+                tonal[s:e] += (np.sin(2 * np.pi * (fr + det) * tt) * env * 0.03).astype(np.float32)
+    return (drums + tonal)[: int(total * SR)]
 
 
 def whoosh(seed):
     rng = np.random.default_rng(seed)
-    n = int(0.35 * SR)
-    noise = rng.standard_normal(n).astype(np.float32)
-    k = np.ones(24, dtype=np.float32) / 24
-    noise = np.convolve(noise, k, mode="same")
+    n = int(0.32 * SR)
+    noise = np.convolve(rng.standard_normal(n).astype(np.float32), np.ones(20) / 20, mode="same")
     tt = np.arange(n) / SR
-    env = np.minimum(1, tt / 0.08) * np.exp(-np.maximum(0, tt - 0.08) / 0.09)
-    return noise * env * 0.35
+    env = np.minimum(1, tt / 0.1) * np.exp(-np.maximum(0, tt - 0.1) / 0.07)
+    return (noise * env * 0.45).astype(np.float32)
 
 
 def build_audio(clips, seed):
@@ -126,28 +177,28 @@ def build_audio(clips, seed):
         t += len(c) / SR + GAP
     total = t - GAP + TAIL
     n = int(total * SR)
-    voice = np.zeros(n, dtype=np.float32)
+    voice = np.zeros(n, np.float32)
     for s, c in zip(starts, clips):
         i = int(s * SR)
         voice[i:i + len(c)] += c[: n - i]
-    peak = np.max(np.abs(voice)) or 1.0
-    voice *= 0.85 / peak
-    music = make_music(total, seed)
-    # duck music under the voice
-    env = np.convolve(np.abs(voice), np.ones(2400) / 2400, mode="same")
+    voice *= 0.85 / (np.max(np.abs(voice)) or 1.0)
+    music = make_beat(total, seed)
+    music = np.pad(music, (0, max(0, n - len(music))))[:n]
+    music *= 0.07 / (np.sqrt(np.mean(music ** 2)) or 1.0)          # ~ -23 dBFS bed
+    env = np.convolve(np.abs(voice), np.ones(1800) / 1800, mode="same")
     env = np.clip(env / (np.max(env) or 1) * 3, 0, 1)
-    music *= (1 - 0.55 * env)
-    fx = np.zeros(n, dtype=np.float32)
+    music *= (1 - 0.5 * env).astype(np.float32)                    # duck under speech
+    fx = np.zeros(n, np.float32)
     w = whoosh(seed)
     for s in starts[1:]:
-        i = max(0, int((s - 0.12) * SR))
+        i = max(0, int((s - 0.1) * SR))
         fx[i:i + len(w)] += w[: n - i]
-    mix = voice + music * 0.55 + fx
+    mix = voice + music + fx
     mix /= max(1.0, np.max(np.abs(mix)) / 0.97)
     return mix, starts, total
 
 
-# ----------------------------------------------------------------- captions (ASS)
+# ================================================================= captions (ASS)
 
 def ass_time(t):
     cs = int(round(max(0, t) * 100))
@@ -163,11 +214,11 @@ def word_times(text, start, dur):
     words = text.split()
     weights = [len(w) + 2 + (3 if re.search(r"[,.!?;:।]$", w) else 0) for w in words]
     tot = sum(weights) or 1
-    times, t = [], start
+    out, t = [], start
     for w, wt in zip(words, weights):
-        times.append((w, t))
+        out.append((w, t))
         t += dur * wt / tot
-    return times
+    return out
 
 
 def build_ass(scenes, clips, starts, total, lc, accent, path):
@@ -180,16 +231,15 @@ def build_ass(scenes, clips, starts, total, lc, accent, path):
         "Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, "
         "Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",
         f"Style: Cap,{lc['cap_font']},{lc['cap_size']},&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,"
-        "-1,0,0,0,100,100,0,0,1,7,3,2,60,60,540,1",
+        f"-1,0,0,0,100,100,0,0,1,8,3,2,60,60,{CAP_MARGIN_V},1",
         "", "[Events]",
         "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text",
     ]
     for i, (sc, clip, st) in enumerate(zip(scenes, clips, starts)):
         dur = len(clip) / SR
         scene_end = starts[i + 1] if i + 1 < len(starts) else total
-        wt = word_times(sc["say"], st + 0.03, dur - 0.06)
         groups, cur = [], []
-        for w, t in wt:
+        for w, t in word_times(sc["say"], st + 0.02, dur - 0.05):
             if cur and len(" ".join(x[0] for x in cur + [(w, t)])) > lc["chunk_chars"]:
                 groups.append(cur)
                 cur = []
@@ -199,45 +249,102 @@ def build_ass(scenes, clips, starts, total, lc, accent, path):
                 cur = []
         if cur:
             groups.append(cur)
-        flat_next = [g[0][1] for g in groups[1:]] + [scene_end]
-        for g, g_end in zip(groups, flat_next):
+        g_ends = [g[0][1] for g in groups[1:]] + [scene_end]
+        for g, g_end in zip(groups, g_ends):
             clean = [re.sub(r"[{}\\]", "", re.sub(r"[,.;:]+$", "", w)) for w, _ in g]
             for j, (_, t0) in enumerate(g):
                 t1 = g[j + 1][1] if j + 1 < len(g) else g_end
-                parts = []
-                for k2, word in enumerate(clean):
-                    if k2 == j:
-                        parts.append(r"{\c" + hl + r"&\fscx112\fscy112}" + word + r"{\r}")
-                    else:
-                        parts.append(word)
+                parts = [(r"{\c" + hl + r"&\fscx124\fscy124\t(0,110,\fscx110\fscy110)}" + wd + r"{\r}")
+                         if k == j else wd for k, wd in enumerate(clean)]
                 lines.append(f"Dialogue: 0,{ass_time(t0)},{ass_time(t1)},Cap,,0,0,0,,{' '.join(parts)}")
     Path(path).write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
-# ----------------------------------------------------------------- visuals
+# ================================================================= visuals
+
+def shade_map():
+    """Darkening profile so text stays readable on any photo."""
+    y = np.linspace(0, 1, BH, dtype=np.float32)[:, None]
+    x = np.linspace(-1, 1, BW, dtype=np.float32)[None, :]
+    s = (0.86 - 0.26 * np.exp(-((y - 0.40) / 0.17) ** 2) - 0.24 * np.exp(-((y - 0.71) / 0.07) ** 2)
+         - 0.32 * np.clip((0.12 - y) / 0.12, 0, 1) - 0.4 * np.clip((y - 0.86) / 0.14, 0, 1))
+    s = s * (1 - 0.18 * x ** 2)
+    return np.clip(s, 0.18, 1)[:, :, None].astype(np.float32)
+
+
+SHADE = None
+
+
+def cover_fit(img, w, h):
+    ih, iw = img.shape[:2]
+    s = max(w / iw, h / ih)
+    img = cv2.resize(img, (max(w, int(iw * s + 0.5)), max(h, int(ih * s + 0.5))),
+                     interpolation=cv2.INTER_AREA if s < 1 else cv2.INTER_CUBIC)
+    y0, x0 = (img.shape[0] - h) // 2, (img.shape[1] - w) // 2
+    return img[y0:y0 + h, x0:x0 + w]
+
+
+def grade(img, sat=1.15):
+    hsv = cv2.cvtColor(img, cv2.COLOR_BGR2HSV)
+    hsv[..., 1] = cv2.convertScaleAbs(hsv[..., 1], alpha=sat)
+    return cv2.cvtColor(hsv, cv2.COLOR_HSV2BGR)
+
+
+def rounded_mask(w, h, r):
+    m = np.zeros((h, w), np.uint8)
+    cv2.rectangle(m, (r, 0), (w - r - 1, h - 1), 255, -1)
+    cv2.rectangle(m, (0, r), (w - 1, h - r - 1), 255, -1)
+    for cx, cy in ((r, r), (w - r - 1, r), (r, h - r - 1), (w - r - 1, h - r - 1)):
+        cv2.circle(m, (cx, cy), r, 255, -1, cv2.LINE_AA)
+    return m
+
+
+def prep_photo(img, framed):
+    """Returns (background canvas BW x BH, optional BGRA photo card for the framed layout)."""
+    global SHADE
+    if SHADE is None:
+        SHADE = shade_map()
+    img = grade(img)
+    if not framed:
+        bg = cover_fit(img, BW, BH)
+        return (bg.astype(np.float32) * SHADE).astype(np.uint8), None
+    # landscape photo: blurred full-bleed background + sharp framed photo card
+    small = cv2.GaussianBlur(cover_fit(img, BW // 4, BH // 4), (0, 0), 9)
+    bg = cv2.resize(small, (BW, BH), interpolation=cv2.INTER_CUBIC)
+    bg = (bg.astype(np.float32) * SHADE * 0.62).astype(np.uint8)
+    ih, iw = img.shape[:2]
+    chh = int(min(540, 980 * ih / iw))
+    cw = int(min(980, chh * iw / ih))
+    photo = cover_fit(img, cw, chh)
+    pad = 40
+    mask = rounded_mask(cw, chh, 34)
+    card = np.zeros((chh + 2 * pad, cw + 2 * pad, 4), np.uint8)
+    shadow = np.zeros(card.shape[:2], np.uint8)
+    shadow[pad + 14:pad + 14 + chh, pad:pad + cw] = mask
+    card[..., 3] = (cv2.GaussianBlur(shadow, (0, 0), 16).astype(np.float32) * 0.75).astype(np.uint8)
+    inner = card[pad:pad + chh, pad:pad + cw]
+    m = mask[..., None].astype(np.float32) / 255
+    inner[..., :3] = (photo * m).astype(np.uint8)
+    inner[..., 3] = np.maximum(inner[..., 3], mask)
+    return bg, card
+
 
 def gradient_bg(theme, seed):
     top, bot, accent, blob2 = map(hex2rgb, theme)
-    bw, bh = int(W * 1.14), int(H * 1.14)
-    yy = np.linspace(0, 1, bh, dtype=np.float32)[:, None, None]
-    grad = (np.array(top, np.float32) * (1 - yy) + np.array(bot, np.float32) * yy)
-    img = np.repeat(grad, bw, axis=1)
-    # soft glowing blobs, drawn at quarter size then upscaled
+    yy = np.linspace(0, 1, BH, dtype=np.float32)[:, None, None]
+    img = np.repeat(np.array(top, np.float32) * (1 - yy) + np.array(bot, np.float32) * yy, BW, axis=1)
     rng = np.random.default_rng(seed)
-    q = np.zeros((bh // 4, bw // 4, 3), np.float32)
+    q = np.zeros((BH // 4, BW // 4, 3), np.float32)
     for col, r in ((accent, 95), (blob2, 120), (blob2, 80)):
         cx, cy = int(rng.uniform(0.1, 0.9) * q.shape[1]), int(rng.uniform(0.1, 0.9) * q.shape[0])
         layer = np.zeros_like(q)
         cv2.circle(layer, (cx, cy), r, tuple(float(c) for c in col), -1, cv2.LINE_AA)
         q += cv2.GaussianBlur(layer, (0, 0), 45) * 0.28
-    q = cv2.resize(q, (bw, bh), interpolation=cv2.INTER_CUBIC)
-    img = np.clip(img + q, 0, 255).astype(np.uint8)
-    # vignette
-    vy = np.linspace(-1, 1, bh)[:, None]
-    vx = np.linspace(-1, 1, bw)[None, :]
-    vig = (1 - 0.45 * np.clip(vx ** 2 * 0.6 + vy ** 2, 0, 1)).astype(np.float32)
-    img = (img.astype(np.float32) * vig[:, :, None]).astype(np.uint8)
-    return cv2.cvtColor(img, cv2.COLOR_RGB2BGR)
+    img = np.clip(img + cv2.resize(q, (BW, BH), interpolation=cv2.INTER_CUBIC), 0, 255)
+    vy = np.linspace(-1, 1, BH)[:, None]
+    vx = np.linspace(-1, 1, BW)[None, :]
+    img *= (1 - 0.45 * np.clip(vx ** 2 * 0.6 + vy ** 2, 0, 1))[:, :, None]
+    return cv2.cvtColor(img.astype(np.uint8), cv2.COLOR_RGB2BGR)
 
 
 def emoji_image(ch, size):
@@ -253,18 +360,15 @@ def emoji_image(ch, size):
                 im = im.crop(bbox)
                 s = size / max(im.size)
                 return im.resize((max(1, int(im.width * s)), max(1, int(im.height * s))), Image.LANCZOS)
-            except Exception:
+            except Exception:  # noqa: BLE001
                 return None
     return None
 
 
-def layout_words(text, font_path, max_w, max_lines, start_size):
-    tokens = []
-    for raw in text.split():
-        acc = raw.startswith("*") or raw.endswith("*")
-        tokens.append((raw.strip("*"), acc))
+def layout_words(text, font_path, max_w, max_lines, start_size, min_size=52):
+    tokens = [(raw.strip("*"), raw.startswith("*") or raw.endswith("*")) for raw in text.split()]
     size = start_size
-    while size >= 56:
+    while True:
         f = ImageFont.truetype(str(font_path), size)
         sp = f.getlength(" ")
         lines, cur, cur_w = [], [], 0
@@ -277,59 +381,92 @@ def layout_words(text, font_path, max_w, max_lines, start_size):
             cur.append((word, acc, ww))
         if cur:
             lines.append((cur, cur_w))
-        if len(lines) <= max_lines and all(w <= max_w for _, w in lines):
+        if (len(lines) <= max_lines and all(w <= max_w for _, w in lines)) or size <= min_size:
             return f, lines, sp, size
         size -= 6
-    return f, lines, sp, size
 
 
-def scene_card(sc, lc, accent):
-    """Big on-screen text + emoji for one scene, as a cropped BGRA array."""
-    cw, ch = W, 1000
+def pill(draw, cx, y, text, font, fill, color, pad_x=34, pad_y=16):
+    tw = font.getlength(text)
+    asc, desc = font.getmetrics()
+    h = asc + desc + 2 * pad_y
+    x0 = cx - tw / 2 - pad_x
+    draw.rounded_rectangle((x0, y, x0 + tw + 2 * pad_x, y + h), radius=h / 2, fill=fill)
+    draw.text((cx, y + h / 2), text, font=font, fill=color, anchor="mm")
+    return h
+
+
+def wrap_simple(text, font, max_w):
+    out, cur = [], ""
+    for w in text.split():
+        t = (cur + " " + w).strip()
+        if cur and font.getlength(t) > max_w:
+            out.append(cur)
+            cur = w
+        else:
+            cur = t
+    if cur:
+        out.append(cur)
+    return out[:2]
+
+
+def scene_card(sc, lc, accent, photo_mode, send_prompt=None, handle=None):
+    """Headline (+ emoji when there's no photo, + badge, + share prompt) as a cropped BGRA array."""
+    cw, ch = W, 1150
     card = Image.new("RGBA", (cw, ch), (0, 0, 0, 0))
-    y = 40
-    em = sc.get("emoji")
-    if em:
-        ei = emoji_image(em, 210)
+    y = 30
+    if sc.get("badge"):
+        y += pill(ImageDraw.Draw(card), cw / 2, y, sc["badge"],
+                  ImageFont.truetype(str(FONTS / lc["ui_font"]), 46), accent + (255,), (15, 15, 20, 255)) + 30
+    if photo_mode == "none" and sc.get("emoji"):
+        ei = emoji_image(sc["emoji"], 210)
         if ei is not None:
             card.alpha_composite(ei, ((cw - ei.width) // 2, y))
-            y += ei.height + 50
-    font, lines, sp, size = layout_words(sc["show"], FONTS / lc["head_font"], 900, 4, 112)
-    line_h = int(size * 1.22)
+            y += ei.height + 46
+    big = 104 if photo_mode != "framed" else 90
+    font, lines, sp, size = layout_words(sc["show"], FONTS / lc["head_font"], 940, 3, big)
+    line_h = int(size * 1.2)
     text_layer = Image.new("RGBA", (cw, ch), (0, 0, 0, 0))
     shadow = Image.new("RGBA", (cw, ch), (0, 0, 0, 0))
     dt, ds = ImageDraw.Draw(text_layer), ImageDraw.Draw(shadow)
     for words, lw in lines:
         x = (cw - lw) / 2
         for word, acc, ww in words:
-            col = accent + (255,) if acc else (255, 255, 255, 255)
-            ds.text((x + 6, y + 8), word, font=font, fill=(0, 0, 0, 170))
-            dt.text((x, y), word, font=font, fill=col)
+            ds.text((x + 4, y + 7), word, font=font, fill=(0, 0, 0, 215))
+            ds.text((x, y), word, font=font, fill=(0, 0, 0, 150), stroke_width=10, stroke_fill=(0, 0, 0, 150))
+            dt.text((x, y), word, font=font, fill=(accent + (255,)) if acc else (255, 255, 255, 255))
             x += ww + sp
         y += line_h
-    shadow = shadow.filter(ImageFilter.GaussianBlur(10))
-    card.alpha_composite(shadow)
+    if send_prompt:
+        y += 34
+        f2 = ImageFont.truetype(str(FONTS / lc["ui_font"]), 46)
+        lns = wrap_simple(send_prompt, f2, 800)
+        asc, desc = f2.getmetrics()
+        lh = asc + desc + 6
+        bw_ = max(f2.getlength(ln) for ln in lns) + 80
+        bh_ = lh * len(lns) + 40
+        dt.rounded_rectangle((cw / 2 - bw_ / 2, y, cw / 2 + bw_ / 2, y + bh_), radius=30,
+                             fill=(255, 255, 255, 242))
+        for k, ln in enumerate(lns):
+            dt.text((cw / 2, y + 20 + lh * k + lh / 2), ln, font=f2, fill=(15, 15, 20, 255), anchor="mm")
+        y += bh_ + 10
+        if handle:
+            f3 = ImageFont.truetype(str(FONTS / "Poppins-Bold.ttf"), 40)
+            dt.text((cw / 2, y + 40), f"Follow @{handle}", font=f3, fill=accent + (255,), anchor="mm",
+                    stroke_width=6, stroke_fill=(0, 0, 0, 200))
+            y += 80
+    card.alpha_composite(shadow.filter(ImageFilter.GaussianBlur(12)))
     card.alpha_composite(text_layer)
     bbox = card.getbbox() or (0, 0, cw, ch)
-    card = card.crop(bbox)
-    arr = cv2.cvtColor(np.array(card), cv2.COLOR_RGBA2BGRA)
-    return arr, bbox
+    return cv2.cvtColor(np.array(card.crop(bbox)), cv2.COLOR_RGBA2BGRA), bbox
 
 
-def static_overlay(label, accent):
-    """Topic pill near the top (inside Instagram's safe area)."""
-    im = Image.new("RGBA", (W, 300), (0, 0, 0, 0))
-    d = ImageDraw.Draw(im)
-    f = ImageFont.truetype(str(FONTS / "Poppins-Bold.ttf"), 40)
-    label = label.upper()
-    tw = f.getlength(label)
-    pw, ph = tw + 64, 78
-    x0, y0 = (W - pw) / 2, 190
-    d.rounded_rectangle((x0, y0, x0 + pw, y0 + ph), radius=39, fill=accent + (235,))
-    d.text((W / 2, y0 + ph / 2 + 2), label, font=f, fill=(15, 15, 20, 255), anchor="mm")
+def top_label(label, accent, lc):
+    im = Image.new("RGBA", (W, 320), (0, 0, 0, 0))
+    font = ImageFont.truetype(str(FONTS / lc["ui_font"]), 40)
+    pill(ImageDraw.Draw(im), W / 2, 196, label.upper(), font, accent + (235,), (15, 15, 20, 255), pad_x=32, pad_y=12)
     bbox = im.getbbox()
-    im = im.crop(bbox)
-    return cv2.cvtColor(np.array(im), cv2.COLOR_RGBA2BGRA), bbox
+    return cv2.cvtColor(np.array(im.crop(bbox)), cv2.COLOR_RGBA2BGRA), bbox
 
 
 def blend(dst, bgra, x, y, mult=1.0):
@@ -345,82 +482,125 @@ def blend(dst, bgra, x, y, mult=1.0):
     roi[:] = ((src[:, :, :3].astype(np.uint16) * a + roi.astype(np.uint16) * (255 - a)) // 255).astype(np.uint8)
 
 
-def ease_out_back(x, s=1.6):
-    x -= 1
-    return x * x * ((s + 1) * x + s) + 1
+def view(canvas, zoom, px, py):
+    """Crop an oversized canvas with sub-pixel zoom/pan (smooth Ken Burns)."""
+    M = np.float32([[1 / zoom, 0, BW / 2 + px - W / (2 * zoom)],
+                    [0, 1 / zoom, BH / 2 + py - H / (2 * zoom)]])
+    return cv2.warpAffine(canvas, M, (W, H), flags=cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP,
+                          borderMode=cv2.BORDER_REFLECT)
 
 
-# ----------------------------------------------------------------- main
+# ================================================================= main
+
+def load_photos(scenes, out_dir):
+    credits, photos = [], []
+    cache = Path(out_dir) / "images"
+    for sc in scenes:
+        img, cred = None, None
+        if sc.get("image_file") and Path(sc["image_file"]).exists():
+            img = cv2.imread(sc["image_file"])
+        elif sc.get("image") or sc.get("image_query"):
+            from images import fetch
+            img, cred = fetch(title=sc.get("image"), query=sc.get("image_query"), cache=cache)
+        if img is None:
+            photos.append(None)
+            continue
+        ih, iw = img.shape[:2]
+        photos.append(prep_photo(img, framed=(ih / iw) < 1.15))
+        if cred and cred not in credits:
+            credits.append(cred)
+    return photos, credits
+
 
 def render(script_path, out_dir, crf=20):
     script = json.loads(Path(script_path).read_text(encoding="utf-8"))
     sid = script["id"]
-    lang = script.get("lang", "en")
-    lc = LANGS[lang]
+    lc = LANGS[script.get("lang", "en")]
     scenes = script["scenes"]
     seed = int(hashlib.sha1(sid.encode()).hexdigest()[:8], 16)
     theme = THEMES[script["theme"] % len(THEMES)] if "theme" in script else THEMES[seed % len(THEMES)]
     accent = hex2rgb(theme[2])
-
     out_dir = Path(out_dir)
     work = out_dir / f"{sid}.work"
     work.mkdir(parents=True, exist_ok=True)
+    try:
+        handle = json.loads((ROOT / "config.json").read_text()).get("handle") or None
+    except Exception:  # noqa: BLE001
+        handle = None
 
     clips = synth_voice(scenes, lc)
     mix, starts, total = build_audio(clips, seed)
     sf.write(work / "audio.wav", mix, SR)
     build_ass(scenes, clips, starts, total, lc, accent, work / "caps.ass")
 
-    bg = gradient_bg(theme, seed)
-    bh, bw = bg.shape[:2]
-    cards = [scene_card(sc, lc, accent) for sc in scenes]
-    pill, pill_box = static_overlay(script.get("label", "Explained"), accent)
-    card_center_y = 800
-    ends = starts[1:] + [total]
+    photos, credits = load_photos(scenes, out_dir)
+    grad = gradient_bg(theme, seed)
+    modes = ["none" if p is None else ("framed" if p[1] is not None else "full") for p in photos]
+    cards = [scene_card(sc, lc, accent, modes[i],
+                        send_prompt=script.get("send_prompt") if i == len(scenes) - 1 else None,
+                        handle=handle if i == len(scenes) - 1 else None)
+             for i, sc in enumerate(scenes)]
+    label, label_box = top_label(script.get("label", "Explained"), accent, lc)
     vis_starts = [0.0] + starts[1:]
+    ends = starts[1:] + [total]
+    white = np.full((H, W, 3), 255, np.uint8)
+    accent_bgr = (accent[2], accent[1], accent[0])
+    rng = np.random.default_rng(seed)
+    kb = [(rng.choice([-1, 1]), rng.uniform(-50, 50), rng.uniform(-40, 40)) for _ in scenes]
 
     nframes = int(math.ceil(total * FPS))
-    cmd = [
-        "ffmpeg", "-y", "-loglevel", "error",
-        "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
-        "-i", "audio.wav",
-        "-vf", f"ass=caps.ass:fontsdir={FONTS}:shaping=complex",
-        "-c:v", "libx264", "-preset", "veryfast", "-crf", str(crf), "-pix_fmt", "yuv420p",
-        "-profile:v", "high", "-r", str(FPS),
-        "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-c:a", "aac", "-b:a", "160k", "-ar", "48000",
-        "-movflags", "+faststart", "-shortest", "video.mp4",
-    ]
+    cmd = ["ffmpeg", "-y", "-loglevel", "error",
+           "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
+           "-i", "audio.wav",
+           "-vf", f"ass=caps.ass:fontsdir={FONTS}:shaping=complex",
+           "-c:v", "libx264", "-preset", "veryfast", "-crf", str(crf), "-pix_fmt", "yuv420p",
+           "-profile:v", "high", "-r", str(FPS),
+           "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-c:a", "aac", "-b:a", "160k", "-ar", "48000",
+           "-movflags", "+faststart", "-shortest", "video.mp4"]
     proc = subprocess.Popen(cmd, stdin=subprocess.PIPE, cwd=work)
-    accent_bgr = (accent[2], accent[1], accent[0])
-    cover_t = min(total - 0.1, vis_starts[0] + 1.2)
-    cover = None
-    si = 0
+    cover_t, cover, si = 0.4, None, 0
     for fi in range(nframes):
         t = fi / FPS
         while si + 1 < len(scenes) and t >= vis_starts[si + 1]:
             si += 1
-        z = 1.0 + 0.025 * math.sin(2 * math.pi * t / 19)
-        ox = (bw - W / z) / 2 + 40 * math.sin(2 * math.pi * t / 15)
-        oy = (bh - H / z) / 2 + 55 * math.cos(2 * math.pi * t / 18)
-        M = np.float32([[1 / z, 0, ox], [0, 1 / z, oy]])
-        frame = cv2.warpAffine(bg, M, (W, H), flags=cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP,
-                               borderMode=cv2.BORDER_REFLECT)
-        blend(frame, pill, pill_box[0], pill_box[1])
-        card, box = cards[si]
         ts = t - vis_starts[si]
-        alpha = min(1.0, ts / 0.22)
-        if si + 1 < len(scenes):
-            alpha *= min(1.0, max(0.0, (ends[si] - t) / 0.16))
-        sc = 0.82 + 0.18 * ease_out_back(min(1.0, ts / 0.42))
-        if abs(sc - 1) > 0.004:
-            img = cv2.resize(card, None, fx=sc, fy=sc, interpolation=cv2.INTER_LINEAR)
+        sd = max(0.5, ends[si] - vis_starts[si])
+        prog = min(1.0, ts / sd)
+        punch_k = 1 - ease_out(min(1.0, ts / 0.32))
+        punch = 1 + 0.08 * punch_k                                       # zoom punch on every cut
+        direction, pan_x, pan_y = kb[si]
+        if photos[si] is not None:
+            bg, photo_card = photos[si]
+            z = (1.0 + 0.10 * smooth(prog)) if direction > 0 else (1.10 - 0.10 * smooth(prog))
+            frame = view(bg, z * punch, pan_x * (prog - 0.5) * 2, pan_y * (prog - 0.5) * 2)
+            if photo_card is not None:
+                s = (1.0 + 0.045 * prog) * (1 + 0.04 * punch_k)
+                img = cv2.resize(photo_card, None, fx=s, fy=s, interpolation=cv2.INTER_LINEAR)
+                blend(frame, img, int(W / 2 - img.shape[1] / 2), int(PHOTO_CY - img.shape[0] / 2))
         else:
-            img = card
+            z = 1.0 + 0.025 * math.sin(2 * math.pi * t / 19)
+            frame = view(grad, z * punch, 40 * math.sin(2 * math.pi * t / 15), 55 * math.cos(2 * math.pi * t / 18))
+        blend(frame, label, label_box[0], label_box[1])
+
+        card, box = cards[si]
+        if si == 0:                                   # hook fully visible from frame 1 (it's the cover)
+            alpha, sc_ = 1.0, 1.0 + 0.05 * (1 - ease_out(min(1.0, ts / 0.5)))
+        else:
+            alpha = min(1.0, ts / 0.12)
+            sc_ = 0.84 + 0.16 * ease_out_back(min(1.0, ts / 0.36))
+        if si + 1 < len(scenes):
+            alpha *= min(1.0, max(0.0, (ends[si] - t) / 0.1))
+        img = cv2.resize(card, None, fx=sc_, fy=sc_, interpolation=cv2.INTER_LINEAR) if abs(sc_ - 1) > 0.004 else card
+        if modes[si] == "framed":                     # headline sits above the framed photo
+            cy = max(300 + card.shape[0] / 2, 665 - card.shape[0] / 2)
+        else:
+            cy = 760 if modes[si] == "full" else 790
         cx = box[0] + card.shape[1] / 2
-        cy = card_center_y
         blend(frame, img, int(cx - img.shape[1] / 2), int(cy - img.shape[0] / 2), alpha)
-        # progress bar along the very top
-        cv2.rectangle(frame, (0, 0), (int(W * t / total), 12), accent_bgr, -1)
+
+        if si > 0 and ts < 0.07:                      # quick flash on the cut
+            frame = cv2.addWeighted(frame, 0.78, white, 0.22, 0)
+        cv2.rectangle(frame, (0, 0), (int(W * t / total), 10), accent_bgr, -1)
         if cover is None and t >= cover_t:
             cover = frame.copy()
         proc.stdin.write(frame.tobytes())
@@ -433,8 +613,9 @@ def render(script_path, out_dir, crf=20):
     if cover is not None:
         cv2.imwrite(str(out_dir / f"{sid}.jpg"), cover, [cv2.IMWRITE_JPEG_QUALITY, 90])
     meta = {"id": sid, "duration": round(total, 2), "thumb_offset_ms": int(cover_t * 1000),
-            "lang": lang, "video": mp4.name}
-    (out_dir / f"{sid}.meta.json").write_text(json.dumps(meta, indent=2))
+            "lang": script.get("lang", "en"), "video": mp4.name, "photo_credits": credits,
+            "layouts": modes}
+    (out_dir / f"{sid}.meta.json").write_text(json.dumps(meta, indent=2, ensure_ascii=False))
     return meta
 
 
@@ -442,5 +623,5 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("script")
     ap.add_argument("--out", default=str(ROOT / "out"))
-    args = ap.parse_args()
-    print(json.dumps(render(args.script, args.out)))
+    a = ap.parse_args()
+    print(json.dumps(render(a.script, a.out), ensure_ascii=False))

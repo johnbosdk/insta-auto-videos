@@ -100,11 +100,26 @@ def publishing_quota(token, ig_id):
         return {}
 
 
-def publish_reel(token, ig_id, video_path, caption, thumb_offset_ms=0, log=print):
-    """Resumable upload straight to Meta, so the video never needs public hosting."""
+def publish_reel(token, ig_id, video_path, caption, thumb_offset_ms=0, trial=False, log=print):
+    """Resumable upload straight to Meta, so the video never needs public hosting.
+
+    trial=True posts it as a Trial Reel: shown to non-followers first, and
+    Instagram shares it with followers automatically if it performs well.
+    """
     size = Path(video_path).stat().st_size
-    c = post(f"{ig_id}/media", token, media_type="REELS", upload_type="resumable",
-             caption=caption, share_to_feed="true", thumb_offset=str(int(thumb_offset_ms)))
+    fields = dict(media_type="REELS", upload_type="resumable", caption=caption,
+                  share_to_feed="true", thumb_offset=str(int(thumb_offset_ms)))
+    if trial:
+        fields["trial_params"] = json.dumps({"graduation_strategy": "SS_PERFORMANCE"})
+    try:
+        c = post(f"{ig_id}/media", token, **fields)
+    except IGError as e:
+        if not trial:
+            raise
+        log(f"trial reel refused, posting normally: {str(e)[:200]}")
+        fields.pop("trial_params")
+        trial = False
+        c = post(f"{ig_id}/media", token, **fields)
     cid, uri = c["id"], c.get("uri") or f"https://rupload.facebook.com/ig-api-upload/{VER}/{c['id']}"
     log(f"container {cid}, uploading {size / 1e6:.1f} MB")
     with open(video_path, "rb") as fh:
@@ -124,7 +139,8 @@ def publish_reel(token, ig_id, video_path, caption, thumb_offset_ms=0, log=print
     m = post(f"{ig_id}/media_publish", token, creation_id=cid)
     media_id = m["id"]
     info = get(media_id, token, fields="permalink,timestamp")
-    return {"media_id": media_id, "permalink": info.get("permalink"), "timestamp": info.get("timestamp")}
+    return {"media_id": media_id, "permalink": info.get("permalink"), "timestamp": info.get("timestamp"),
+            "trial": trial}
 
 
 def media_insights(token, media_id):

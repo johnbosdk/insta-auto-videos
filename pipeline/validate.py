@@ -30,8 +30,8 @@ def problems(script, path=None):
     except Exception as e:  # noqa: BLE001
         p.append(f"post_at: {e}")
     scenes = script.get("scenes") or []
-    if not 4 <= len(scenes) <= 10:
-        p.append("needs 4-10 scenes")
+    if not 5 <= len(scenes) <= 9:
+        p.append("needs 5-9 scenes")
     total = 0
     for i, sc in enumerate(scenes, 1):
         say, show = sc.get("say", ""), sc.get("show", "")
@@ -43,8 +43,18 @@ def problems(script, path=None):
             p.append(f"scene {i}: 'show' must be 1-60 characters")
         if re.search(r"[{}\\]", say + show):
             p.append(f"scene {i}: no braces or backslashes")
-    if scenes and not 60 <= total <= 170:
-        p.append(f"narration should total 60-170 words (has {total})")
+        if i == 1 and n > 16:
+            p.append("scene 1 (the hook) must be 16 words or fewer")
+        for k in ("image", "image_query", "badge", "emoji"):
+            if k in sc and not isinstance(sc[k], str):
+                p.append(f"scene {i}: {k} must be text")
+    if scenes and not 60 <= total <= 125:
+        p.append(f"narration should total 60-125 words (has {total}); shorter videos get watched to the end")
+    if scenes and sum(1 for sc in scenes if sc.get("image") or sc.get("image_query")) < len(scenes) / 2:
+        p.append("give at least half the scenes an image or image_query")
+    sp = script.get("send_prompt", "")
+    if sp and len(sp) > 70:
+        p.append("send_prompt must be 70 characters or fewer")
     cap = script.get("caption", "")
     if not cap or len(cap) > 1900:
         p.append("caption must be 1-1900 characters")
