@@ -67,15 +67,33 @@ def transcribe(clip, lang, sr=24000):
     return " ".join(s.text.strip() for s in segs)
 
 
+_UNITS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve",
+          "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty"]
+_ORD = ["zeroth", "first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth", "ninth", "tenth",
+        "eleventh", "twelfth", "thirteenth", "fourteenth", "fifteenth", "sixteenth", "seventeenth", "eighteenth",
+        "nineteenth", "twentieth"]
+NUMS = {w: str(i) for i, w in enumerate(_UNITS)} | {w: str(i) for i, w in enumerate(_ORD)}
+NUMS.update({"thirty": "30", "forty": "40", "fifty": "50", "hundred": "100", "thousand": "1000",
+             "एक": "1", "दो": "2", "तीन": "3", "चार": "4", "पाँच": "5", "पांच": "5", "छह": "6", "सात": "7",
+             "आठ": "8", "नौ": "9", "दस": "10", "सौ": "100", "हज़ार": "1000", "हजार": "1000"})
+ORDINAL = re.compile(r"^(\d+)(st|nd|rd|th)$")
+
+
+def _num(w):
+    """'three', 'तीन', '3' and '3rd' all become '3' (the recogniser writes numbers either way)."""
+    w = ORDINAL.sub(r"\1", w.lower())
+    return NUMS.get(w, w)
+
+
 def unclear(expected, heard, spoken=None):
     """Expected words (caption spelling) that don't clearly come back, compared in order."""
     from tts import english_for, hindi_for
     exp = _words(expected)
-    got = [fold(g) for g in _words(heard)]
+    got = [fold(_num(g)) for g in _words(heard)]
     alts = []
     for w in exp:
         e = english_for(w) if re.search("[\u0900-\u097F]", w) else hindi_for(w)
-        alts.append({fold(w)} | ({fold(e)} if e else set()))
+        alts.append({fold(w), fold(_num(w))} | ({fold(e), fold(_num(e))} if e else set()))
     sm = difflib.SequenceMatcher(None, [min(a) for a in alts], got, autojunk=False)
     flagged = []
     for tag, i1, i2, j1, j2 in sm.get_opcodes():
