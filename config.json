@@ -1,5 +1,5 @@
 {
-  "instagram_connected": false,
+  "instagram_connected": true,
   "paused": false,
   "timezone_offset_minutes": 330,
   "posts_per_day": 3,
@@ -42,7 +42,7 @@
     "15:30",
     "18:30"
   ],
-  "handle": "",
+  "handle": "its.ai.abhishek",
   "trial_reels": {
     "enabled": true,
     "min_followers": 1000,
