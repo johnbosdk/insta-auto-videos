@@ -90,12 +90,16 @@ def trim(a, thr=0.012, pad=int(0.03 * SR)):
 VOICE_USED = []
 
 
-def synth_voice(scenes, lc, lang="en"):
-    from tts import speak
+SPOKEN = []
+
+
+def synth_voice(scenes, lc, lang="en", extra=None):
+    import tts
     out = []
     for sc in scenes:
-        audio, eng = speak(sc["say"], lang, lc, pace=sc.get("pace"))
+        audio, eng = tts.speak(sc["say"], lang, lc, pace=sc.get("pace"), extra=extra)
         VOICE_USED.append(eng)
+        SPOKEN.append(tts.LAST_SPOKEN[-1])
         out.append(trim(np.asarray(audio, dtype=np.float32)))
     return out
 
@@ -830,7 +834,7 @@ def render(script_path, out_dir, crf=18):
     except Exception:  # noqa: BLE001
         handle = None
 
-    clips = [polish_voice(c) for c in synth_voice(scenes, lc, script.get("lang", "en"))]
+    clips = [polish_voice(c) for c in synth_voice(scenes, lc, script.get("lang", "en"), script.get("pronounce"))]
     # performance contour: hooks and quick lists a little louder, the key fact a little softer
     energy = {"fast": 1.19, "slow": 0.84}
     clips = [c * energy.get(sc.get("pace"), 1.0) for c, sc in zip(clips, scenes)]
@@ -838,7 +842,7 @@ def render(script_path, out_dir, crf=18):
     if os.environ.get("ASR_CHECK") == "1":
         try:
             from asr_check import check
-            asr = check(clips, scenes, script.get("lang", "en"))
+            asr = check(clips, scenes, script.get("lang", "en"), SPOKEN[-len(scenes):])
         except Exception as e:  # noqa: BLE001
             print(f"listen-back check skipped: {e}")
     mix, starts, total, loud = build_audio(clips, seed)

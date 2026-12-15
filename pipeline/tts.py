@@ -28,23 +28,77 @@ TAG = re.compile(r"\[[^\]]{1,40}\]|<(?:breath|short pause|long pause|pause|sigh|
 
 
 _PRON = None
+DEV = "\u0900-\u097F"
+LATIN_VOICES = ("polly", "google", "azure", "gemini")   # bilingual: read English letters inside Hindi as English
+LAST_SPOKEN = []                                         # what the voice was actually given, per scene
 
 
-def fix_pronunciation(text, lang):
-    """Respell words the Hindi voices get wrong (assets/pronunciation.json). Captions are not affected."""
+def _pron():
     global _PRON
-    if lang not in ("hi", "hinglish"):
-        return text
     if _PRON is None:
         try:
             _PRON = json.loads((ROOT / "assets" / "pronunciation.json").read_text(encoding="utf-8"))
         except Exception:  # noqa: BLE001
             _PRON = {}
-    for pat, rep in _PRON.get("hi_rules", []):
-        text = re.sub(pat, rep, text)
-    for word, spoken in _PRON.get("hi", {}).items():
-        text = re.sub(rf"(?<![\u0900-\u097F]){re.escape(word)}(?![\u0900-\u097F])", spoken, text)
+        _PRON["_en_norm"] = {_norm(k): v for k, v in _PRON.get("en_words", {}).items()}
+    return _PRON
+
+
+def _norm(w):
+    """Lookup key that ignores nukta dots and zero-width joiners (फ़/फ, ज़/ज)."""
+    import unicodedata
+    w = unicodedata.normalize("NFD", w)
+    return re.sub("[\u093C\u200C\u200D]", "", w)
+
+
+def _plural(e):
+    return e + ("es" if re.search(r"(s|sh|ch|x)$", e) else "s")
+
+
+def english_for(word):
+    """English spelling for an English word written in Hindi script, or None."""
+    m = _pron()["_en_norm"]
+    k = _norm(word)
+    if k in m:
+        return m[k]
+    for suf in ("ों", "ें"):                                   # टावरों → towers, लाइटें → lights
+        if k.endswith(suf) and k[: -len(suf)] in m:
+            return _plural(m[k[: -len(suf)]])
+    return None
+
+
+def _replace_words(text, mapping):
+    for word, spoken in mapping.items():
+        if re.search(f"[{DEV}]", word):
+            text = re.sub(rf"(?<![{DEV}]){re.escape(word)}(?![{DEV}])", spoken, text)
+        else:
+            text = re.sub(rf"(?<!\w){re.escape(word)}(?!\w)", spoken, text)
     return text
+
+
+def voice_text(text, lang, engine="polly", extra=None):
+    """What the voice should read, so every word is pronounced right. Captions keep the original text.
+
+    extra: the script's own "pronounce" words ({"word": "how to say it"}), applied first.
+    """
+    pr = _pron()
+    if extra:
+        text = _replace_words(text, extra)
+    if lang == "en":
+        for pat, rep in pr.get("en_fix", []):
+            text = re.sub(pat, rep, text)
+        return text
+    for pat, rep in pr.get("hi_rules", []):                      # उड़ रहा → उड़् रहा ("ud raha")
+        text = re.sub(pat, rep, text)
+    if engine in LATIN_VOICES:
+        text = re.sub(f"[{DEV}]+", lambda m: english_for(m.group(0)) or m.group(0), text)
+    else:
+        text = _replace_words(text, pr.get("hi_respell", {}))
+    return text
+
+
+def fix_pronunciation(text, lang, engine="polly", extra=None):
+    return voice_text(text, lang, engine, extra)
 
 
 def strip_tags(text):
@@ -262,12 +316,14 @@ def engines_in_order(vc):
     return [e] + (["kokoro"] if e != "kokoro" else [])
 
 
-def speak(text, lang, lc, log=print, pace=None):
-    """Returns (float32 mono audio at 24 kHz, engine name)."""
+def speak(text, lang, lc, log=print, pace=None, extra=None):
+    """Returns (float32 mono audio at 24 kHz, engine name). extra: the script's "pronounce" words."""
     vc = voice_config()
-    text = fix_pronunciation(text, lang)
+    original = text
     errors = []
     for eng in engines_in_order(vc):
+        text = voice_text(original, lang, eng, extra)
+        LAST_SPOKEN.append(text)
         try:
             if eng == "gemini":
                 return gemini_tts(text, lang, vc), eng
