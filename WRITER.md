@@ -218,6 +218,10 @@ captions always keep your normal spelling:
   words in `assets/pronunciation.json` → `en_words`. When you use an English word in Devanagari
   that isn't listed there, add it (`"पायलट": "pilot"`). Don't add words that are also Hindi words
   (बस, बार, पास, सेल, मेल, डोर…).
+- **Spellings picked by ear** (`hi_say`) win over everything else, e.g. पायलट is always said as
+  पाइलट. Never remove one. When a word keeps sounding wrong, run the pronunciation lab
+  (`assets/pron_lab.json` + workflow input `pron_lab`) to make a numbered clip of versions and
+  ask the user which number is right, then add their pick here.
 - **Hindi sound rules** (`hi_rules`): a word that ends in a consonant before a helper verb keeps
   its ending short, e.g. उड़ रहा is said "ud raha", not "uda raha". If a listen-back report shows a
   new word with an added vowel (heard "उड़ा" where you wrote "उड़"), add the word to the rule.

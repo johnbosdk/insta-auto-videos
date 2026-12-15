@@ -1,5 +1,10 @@
 {
- "_about": "How the voice should say words. Captions always keep the normal spelling. en_words: English words written in Hindi script are given to the voice in English letters, so the bilingual Indian voices say them the English way (pilot, not 'pilaut'). Plurals with -ों / -ें are handled. hi_rules: Hindi sound rules (e.g. उड़ रहा → 'ud raha', not 'uda raha'). hi_respell: spellings for the offline backup voice, which can't read English letters inside Hindi. en_fix: English clean-ups (symbols and short forms read in full). A video can add its own words in its script: \"pronounce\": {\"word\": \"how to say it\"}.",
+ "_about": "How the voice should say words. Captions always keep the normal spelling. en_words: English words written in Hindi script are given to the voice in English letters, so the bilingual Indian voices say them the English way (pilot, not 'pilaut'). Plurals with -ों / -ें are handled. hi_rules: Hindi sound rules (e.g. उड़ रहा → 'ud raha', not 'uda raha'). hi_respell: spellings for the offline backup voice, which can't read English letters inside Hindi. en_fix: English clean-ups (symbols and short forms read in full). A video can add its own words in its script: \"pronounce\": {\"word\": \"how to say it\"}. hi_say: Hindi-script spellings picked by ear (used by every voice, before en_words), e.g. पायलट is said as पाइलट (choice 3 in the pilot test).",
+ "hi_say": {
+  "पायलट": "पाइलट",
+  "पायलटों": "पाइलटों",
+  "पायलट्स": "पाइलट्स"
+ },
  "en_words": {
   "अलर्ट": "alert",
   "अलार्म": "alarm",

@@ -105,6 +105,7 @@ def voice_text(text, lang, engine="polly", extra=None):
         return text
     for pat, rep in pr.get("hi_rules", []):                      # उड़ रहा → उड़् रहा ("ud raha")
         text = re.sub(pat, rep, text)
+    text = _replace_words(text, pr.get("hi_say", {}))            # spellings picked by ear (पायलट → पाइलट)
     if engine in LATIN_VOICES:
         text = re.sub(f"[{DEV}]+", lambda m: english_for(m.group(0)) or m.group(0), text)
     else:
