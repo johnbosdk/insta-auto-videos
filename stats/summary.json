@@ -1,0 +1,21 @@
+{
+  "updated_at": "2026-12-15T12:07:11.923779+00:00",
+  "account": {
+    "username": "its.ai.abhishek",
+    "followers_count": 0,
+    "media_count": 0,
+    "account_type": "PROFESSIONAL"
+  },
+  "follower_countries": {},
+  "publishing_quota": {
+    "quota_usage": 0,
+    "config": {
+      "quota_total": 100,
+      "quota_duration": 86400
+    }
+  },
+  "by_language": {},
+  "by_hour_ist": {},
+  "by_label": {},
+  "videos": []
+}
