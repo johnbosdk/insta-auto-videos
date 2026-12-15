@@ -105,7 +105,10 @@ Every scene that can have a real photo should have one. Photos come from **Wikim
 (free licences; credits are added to the caption automatically).
 - Best: find a fitting photo on commons.wikimedia.org and give its exact file name:
   `"image": "File:Exact name.jpg"` (check that the page exists).
+  Open the file page and make sure the photo really shows the thing the scene talks about.
+  It shouldn't be a toy, a model, an unrelated close-up or a blurry shot.
 - Otherwise give 2–5 plain English search words: `"image_query": "airliner cabin windows"`.
+  Search results are less reliable than an exact file you checked.
 - Prefer objects, places, machines, nature, maps and diagrams. Avoid photos of private
   people and anything gruesome. Scenes with no image get a coloured background and the emoji.
 - At least half the scenes must have an `image` or `image_query`.

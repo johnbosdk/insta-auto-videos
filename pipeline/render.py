@@ -512,7 +512,7 @@ def load_photos(scenes, out_dir):
     return photos, credits
 
 
-def render(script_path, out_dir, crf=20):
+def render(script_path, out_dir, crf=18):
     script = json.loads(Path(script_path).read_text(encoding="utf-8"))
     sid = script["id"]
     lc = LANGS[script.get("lang", "en")]
