@@ -99,12 +99,29 @@ by at least two reliable sources.
    the first line "Plane windows are never square." Don't end with a spoken "follow me": the
    video shows the share prompt on screen instead.
 
+### Copyright rules (never break these)
+
+- **Words:** write every script, caption and on-screen line yourself. Never quote song
+  lyrics, poems, book or article passages, film or TV dialogue, or slogans. Facts are fine;
+  someone else's wording isn't.
+- **Pictures:** only Wikimedia Commons files under **CC0, public domain or plain CC BY**.
+  Never use CC BY-SA, GFDL or anything with extra restrictions. The renderer rejects these
+  automatically, but don't pick them in the first place.
+  - Never use logos, posters, film or TV stills, screenshots, game footage, album or book covers,
+    cartoons or characters, artworks or sculptures, or photos of private people.
+  - For films, games, brands and celebrities, show a related generic photo (a cinema, a game
+    controller, a city) or no photo at all.
+- **No outside video or audio.** The system only uses its own generated music and AI voice.
+  Never add links to download, re-upload or embed anyone else's clips.
+- If a topic can't be illustrated within these rules, use emoji scenes with no photos.
+
 ### Pictures
 
-Every scene that can have a real photo should have one. Photos come from **Wikimedia Commons**
-(free licences; credits are added to the caption automatically).
+Every scene that can have a real photo should have one. Photos come from **Wikimedia Commons**.
+Credits are added automatically: a line in the caption plus a full page in `credits/`.
 - Best: find a fitting photo on commons.wikimedia.org and give its exact file name:
-  `"image": "File:Exact name.jpg"` (check that the page exists).
+  `"image": "File:Exact name.jpg"`. Check that the page exists and that its licence is CC0,
+  public domain or CC BY.
   Open the file page and make sure the photo really shows the thing the scene talks about.
   It shouldn't be a toy, a model, an unrelated close-up or a blurry shot.
 - Otherwise give 2–5 plain English search words: `"image_query": "airliner cabin windows"`.

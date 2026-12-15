@@ -53,3 +53,25 @@ licences to worry about.
 pip install -r requirements.txt && python pipeline/get_models.py
 python pipeline/render.py samples/sample-en.json      # -> out/sample-en-plane-windows.mp4
 ```
+
+## Copyright and licences
+
+Everything in each video is either made by this project or used under a licence that allows it:
+
+| Part | Source | Licence |
+|---|---|---|
+| Script, captions, on-screen text | written fresh for every video | original |
+| Voice | Kokoro AI voice model | Apache-2.0 |
+| Music and sound effects | generated in code (`pipeline/render.py`), no recordings | original |
+| Fonts | Archivo Black, Poppins, Noto Sans Devanagari | SIL Open Font License |
+| Emoji | Noto Color Emoji | SIL Open Font License |
+| Photos | Wikimedia Commons | CC0, public domain or CC BY only |
+
+**Photo safety checks** (`pipeline/images.py`). A photo is rejected if:
+- its licence is share-alike, GFDL, non-commercial or no-derivatives,
+- the file page lists extra restrictions (trademark, personality rights),
+- it was uploaded less than 30 days ago,
+- its name suggests a logo, poster, screenshot, cover, film still, cartoon or artwork.
+
+Each posted video gets a credits page in `credits/` (title, author, source, licence link,
+changes made), and the caption links to it.
