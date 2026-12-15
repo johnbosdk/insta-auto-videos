@@ -83,3 +83,24 @@ def maybe_publish(cfg, video_path, caption, log=print):
     except Exception as e:  # noqa: BLE001
         log(f"facebook: not posted ({str(e)[:300]})")
         return {"error": str(e)[:300]}
+
+
+def check(cfg, log=print):
+    """Connection check for the daily stats job: can the key reach the Page and post there?"""
+    token = os.environ.get("FB_PAGE_TOKEN", "").strip()
+    if not token:
+        log("facebook: not connected (no FB_PAGE_TOKEN)")
+        return None
+    try:
+        page = page_access(token, cfg.get("facebook") or {})
+        info = _check(requests.get(f"{GRAPH}/{VER}/{page['id']}", timeout=60, params={
+            "fields": "name,followers_count,fan_count", "access_token": page["access_token"]}))
+        perms = _check(requests.get(f"{GRAPH}/{VER}/me/permissions", timeout=60,
+                                    params={"access_token": token})).get("data", [])
+        granted = sorted(p["permission"] for p in perms if p.get("status") == "granted")
+        log(f"facebook: connected to Page '{info.get('name')}' ({page['id']}), "
+            f"{info.get('followers_count', info.get('fan_count', 0))} followers, permissions: {', '.join(granted)}")
+        return info
+    except Exception as e:  # noqa: BLE001
+        log(f"facebook: check failed ({str(e)[:300]})")
+        return None

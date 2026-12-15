@@ -17,6 +17,11 @@ from common import STATS, load_config, local_tz, now_utc, parse_time, posted_rec
 def main():
     cfg = load_config()
     tz = local_tz(cfg)
+    try:
+        import facebook
+        facebook.check(cfg)
+    except Exception as e:  # noqa: BLE001
+        print(f"facebook check skipped: {e}")
     tok = ig.refresh_token()["token"]
     acct = ig.account(tok)
     quota = ig.publishing_quota(tok, acct["ig_id"])
