@@ -1,0 +1,134 @@
+"""Voice engines. Picks the most realistic one that is set up, falls back to Kokoro.
+
+config.json "voice": {"engine": "auto" | "google" | "azure" | "kokoro", ...}
+  google: Google Cloud Text-to-Speech, Chirp 3 HD voices (secret GOOGLE_TTS_KEY)
+  azure:  Azure AI Speech neural voices (secrets AZURE_SPEECH_KEY + AZURE_SPEECH_REGION)
+  kokoro: free open-source voice that runs on the computer itself (no account)
+"auto" tries google, then azure, then kokoro. A failing cloud call never stops a video:
+that scene falls back to the next engine.
+"""
+import base64
+import io
+import json
+import os
+from pathlib import Path
+from xml.sax.saxutils import escape
+
+import numpy as np
+import requests
+import soundfile as sf
+
+SR = 24000
+ROOT = Path(__file__).resolve().parent.parent
+
+DEFAULTS = {
+    "engine": "auto",
+    "google": {"hi": "hi-IN-Chirp3-HD-Charon", "hinglish": "hi-IN-Chirp3-HD-Charon", "en": "en-IN-Chirp3-HD-Charon",
+               "rate": 1.08},
+    "azure": {"hi": "hi-IN-MadhurNeural", "hinglish": "hi-IN-MadhurNeural", "en": "en-IN-PrabhatNeural",
+              "rate": "+8%", "style": None},
+}
+
+
+def voice_config():
+    try:
+        cfg = json.loads((ROOT / "config.json").read_text(encoding="utf-8")).get("voice", {})
+    except Exception:  # noqa: BLE001
+        cfg = {}
+    out = json.loads(json.dumps(DEFAULTS))
+    for k, v in cfg.items():
+        if isinstance(v, dict):
+            out.setdefault(k, {}).update(v)
+        else:
+            out[k] = v
+    return out
+
+
+def _to_sr(audio, sr):
+    audio = np.asarray(audio, dtype=np.float32)
+    if audio.ndim > 1:
+        audio = audio.mean(axis=1)
+    if sr != SR:
+        import math
+        n = int(math.ceil(len(audio) * SR / sr))
+        audio = np.interp(np.linspace(0, len(audio) - 1, n), np.arange(len(audio)), audio).astype(np.float32)
+    return audio
+
+
+def google_tts(text, lang, vc):
+    key = os.environ.get("GOOGLE_TTS_KEY")
+    if not key:
+        raise RuntimeError("GOOGLE_TTS_KEY not set")
+    name = vc["google"][lang]
+    body = {"input": {"text": text},
+            "voice": {"languageCode": "-".join(name.split("-")[:2]), "name": name},
+            "audioConfig": {"audioEncoding": "LINEAR16", "sampleRateHertz": SR,
+                            "speakingRate": vc["google"].get("rate", 1.0)}}
+    r = requests.post(f"https://texttospeech.googleapis.com/v1/text:synthesize?key={key}", json=body, timeout=60)
+    if r.status_code != 200:
+        raise RuntimeError(f"google tts {r.status_code}: {r.text[:200]}")
+    audio, sr = sf.read(io.BytesIO(base64.b64decode(r.json()["audioContent"])), dtype="float32")
+    return _to_sr(audio, sr)
+
+
+def azure_tts(text, lang, vc):
+    key, region = os.environ.get("AZURE_SPEECH_KEY"), os.environ.get("AZURE_SPEECH_REGION", "centralindia")
+    if not key:
+        raise RuntimeError("AZURE_SPEECH_KEY not set")
+    name = vc["azure"][lang]
+    loc = "-".join(name.split("-")[:2])
+    inner = f'<prosody rate="{vc["azure"].get("rate", "+0%")}">{escape(text)}</prosody>'
+    if vc["azure"].get("style"):
+        inner = f'<mstts:express-as style="{vc["azure"]["style"]}">{inner}</mstts:express-as>'
+    ssml = (f'<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" '
+            f'xmlns:mstts="https://www.w3.org/2001/mstts" xml:lang="{loc}">'
+            f'<voice name="{name}">{inner}</voice></speak>')
+    r = requests.post(f"https://{region}.tts.speech.microsoft.com/cognitiveservices/v1", data=ssml.encode("utf-8"),
+                      headers={"Ocp-Apim-Subscription-Key": key, "Content-Type": "application/ssml+xml",
+                               "X-Microsoft-OutputFormat": "riff-24khz-16bit-mono-pcm",
+                               "User-Agent": "insta-auto-videos"}, timeout=60)
+    if r.status_code != 200:
+        raise RuntimeError(f"azure tts {r.status_code}: {r.text[:200]}")
+    audio, sr = sf.read(io.BytesIO(r.content), dtype="float32")
+    return _to_sr(audio, sr)
+
+
+_kokoro = None
+
+
+def kokoro_tts(text, lc):
+    global _kokoro
+    if _kokoro is None:
+        from kokoro_onnx import Kokoro
+        models = Path(os.environ.get("KOKORO_DIR", ROOT / "models"))
+        _kokoro = Kokoro(str(models / "kokoro-v1.0.onnx"), str(models / "voices-v1.0.bin"))
+    audio, sr = _kokoro.create(text, voice=lc["voice"], speed=lc["speed"], lang=lc["kokoro_lang"])
+    return _to_sr(audio, sr)
+
+
+def engines_in_order(vc):
+    e = vc.get("engine", "auto")
+    if e == "auto":
+        order = []
+        if os.environ.get("GOOGLE_TTS_KEY"):
+            order.append("google")
+        if os.environ.get("AZURE_SPEECH_KEY"):
+            order.append("azure")
+        return order + ["kokoro"]
+    return [e] + (["kokoro"] if e != "kokoro" else [])
+
+
+def speak(text, lang, lc, log=print):
+    """Returns (float32 mono audio at 24 kHz, engine name)."""
+    vc = voice_config()
+    errors = []
+    for eng in engines_in_order(vc):
+        try:
+            if eng == "google":
+                return google_tts(text, lang, vc), eng
+            if eng == "azure":
+                return azure_tts(text, lang, vc), eng
+            return kokoro_tts(text, lc), "kokoro"
+        except Exception as e:  # noqa: BLE001
+            errors.append(f"{eng}: {e}")
+    raise RuntimeError("all voice engines failed: " + "; ".join(errors))

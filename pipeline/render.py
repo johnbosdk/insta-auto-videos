@@ -87,15 +87,31 @@ def trim(a, thr=0.012, pad=int(0.03 * SR)):
     return a[max(0, idx[0] - pad): min(len(a), idx[-1] + pad)]
 
 
-def synth_voice(scenes, lc):
-    from kokoro_onnx import Kokoro
-    k = Kokoro(str(MODELS / "kokoro-v1.0.onnx"), str(MODELS / "voices-v1.0.bin"))
+VOICE_USED = []
+
+
+def synth_voice(scenes, lc, lang="en"):
+    from tts import speak
     out = []
     for sc in scenes:
-        audio, sr = k.create(sc["say"], voice=lc["voice"], speed=lc["speed"], lang=lc["kokoro_lang"])
-        assert sr == SR, sr
+        audio, eng = speak(sc["say"], lang, lc)
+        VOICE_USED.append(eng)
         out.append(trim(np.asarray(audio, dtype=np.float32)))
     return out
+
+
+def polish_voice(v):
+    """Gentle broadcast-style polish: remove rumble, add presence, even out loud and soft words."""
+    import scipy.signal as ss
+    b, a = ss.butter(2, 80 / (SR / 2), "highpass")
+    v = ss.lfilter(b, a, v).astype(np.float32)
+    b, a = ss.butter(2, [2500 / (SR / 2), 6000 / (SR / 2)], "bandpass")
+    v = v + 0.18 * ss.lfilter(b, a, v).astype(np.float32)          # a touch of clarity
+    env = np.maximum(np.convolve(np.abs(v), np.ones(240) / 240, mode="same"), 1e-4)
+    thr = np.percentile(env, 90) * 0.6
+    gain = np.where(env > thr, (thr / env) ** 0.45, 1.0)            # soft compression
+    gain = np.convolve(gain, np.ones(120) / 120, mode="same")
+    return (v * gain).astype(np.float32)
 
 
 PROGS = [[[57, 60, 64], [53, 57, 60], [48, 52, 55], [55, 59, 62]],   # Am F C G
@@ -798,7 +814,7 @@ def render(script_path, out_dir, crf=18):
     except Exception:  # noqa: BLE001
         handle = None
 
-    clips = synth_voice(scenes, lc)
+    clips = [polish_voice(c) for c in synth_voice(scenes, lc, script.get("lang", "en"))]
     mix, starts, total, loud = build_audio(clips, seed)
     sf.write(work / "audio.wav", mix, SR)
     build_ass(scenes, clips, starts, total, lc, accent, work / "caps.ass")
@@ -1010,6 +1026,7 @@ def render(script_path, out_dir, crf=18):
         cv2.imwrite(str(out_dir / f"{sid}.jpg"), cover, [cv2.IMWRITE_JPEG_QUALITY, 90])
     meta = {"id": sid, "duration": round(total, 2), "thumb_offset_ms": int(cover_t * 1000),
             "lang": script.get("lang", "en"), "video": mp4.name, "photo_credits": credits,
+            "voice_engine": sorted(set(VOICE_USED)),
             "layouts": modes}
     (out_dir / f"{sid}.meta.json").write_text(json.dumps(meta, indent=2, ensure_ascii=False))
     return meta

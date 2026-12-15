@@ -48,5 +48,8 @@
     "min_followers": 1000,
     "share": 0.25
   },
-  "mascot": true
+  "mascot": true,
+  "voice": {
+    "engine": "auto"
+  }
 }
