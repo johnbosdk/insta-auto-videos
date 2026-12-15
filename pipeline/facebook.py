@@ -52,9 +52,16 @@ def publish_reel(page, video_path, description, log=print):
     with open(video_path, "rb") as fh:
         _check(requests.post(url, data=fh, timeout=600, headers={
             "Authorization": f"OAuth {ptok}", "offset": "0", "file_size": str(size)}))
-    _check(requests.post(f"{GRAPH}/{VER}/{pid}/video_reels", timeout=60, data={
-        "upload_phase": "finish", "video_id": vid, "video_state": "PUBLISHED",
-        "description": description, "access_token": ptok}))
+    fin = {"upload_phase": "finish", "video_id": vid, "video_state": "PUBLISHED",
+           "description": description, "access_token": ptok, "is_ai_generated": "true"}   # AI info label
+    try:
+        _check(requests.post(f"{GRAPH}/{VER}/{pid}/video_reels", timeout=60, data=fin))
+    except FBError as e:
+        if "is_ai_generated" not in str(e) and "(#100)" not in str(e):
+            raise
+        log(f"facebook: AI label parameter refused, publishing without it: {str(e)[:200]}")
+        fin.pop("is_ai_generated")
+        _check(requests.post(f"{GRAPH}/{VER}/{pid}/video_reels", timeout=60, data=fin))
     for _ in range(40):  # up to ~10 minutes
         st = _check(requests.get(f"{GRAPH}/{VER}/{vid}", timeout=60,
                                  params={"fields": "status,permalink_url", "access_token": ptok}))

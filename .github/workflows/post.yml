@@ -21,6 +21,10 @@ on:
         description: "Run the pronunciation lab only (results go to the 'previews' branch)"
         type: boolean
         default: false
+      publish_check:
+        description: "Check that posting would work, without posting anything"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -32,7 +36,7 @@ concurrency:
 jobs:
   post:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 70
     steps:
       - uses: actions/checkout@v4
 
@@ -41,8 +45,15 @@ jobs:
         env:
           TEST_FILE: ${{ inputs.test_file }}
           PRON_LAB: ${{ inputs.pron_lab }}
+          IG_ACCESS_TOKEN: ${{ inputs.publish_check && secrets.IG_ACCESS_TOKEN || '' }}
+          FB_PAGE_TOKEN: ${{ inputs.publish_check && secrets.FB_PAGE_TOKEN || '' }}
         run: |
           if [ "$PRON_LAB" = "true" ]; then echo "due=true" >> "$GITHUB_OUTPUT"; echo "pronunciation lab"; exit 0; fi
+          if [ "${{ inputs.publish_check }}" = "true" ]; then
+            pip install -q requests cryptography
+            python3 pipeline/publish_check.py
+            echo "due=false" >> "$GITHUB_OUTPUT"; exit 0
+          fi
           if [ -n "$TEST_FILE" ]; then echo "due=true" >> "$GITHUB_OUTPUT"; echo "test render"; exit 0; fi
           python3 pipeline/run_due.py --check
 

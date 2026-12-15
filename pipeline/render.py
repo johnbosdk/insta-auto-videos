@@ -485,24 +485,12 @@ def scene_card(sc, lc, accent, photo_mode, send_prompt=None, handle=None):
             dt.text((x, y), word, font=font, fill=(accent + (255,)) if acc else (255, 255, 255, 255))
             x += ww + sp
         y += line_h
-    if send_prompt:
-        y += 34
-        f2 = ImageFont.truetype(str(FONTS / lc["ui_font"]), 46)
-        lns = wrap_simple(send_prompt, f2, 800)
-        asc, desc = f2.getmetrics()
-        lh = asc + desc + 6
-        bw_ = max(f2.getlength(ln) for ln in lns) + 80
-        bh_ = lh * len(lns) + 40
-        dt.rounded_rectangle((cw / 2 - bw_ / 2, y, cw / 2 + bw_ / 2, y + bh_), radius=30,
-                             fill=(255, 255, 255, 242))
-        for k, ln in enumerate(lns):
-            dt.text((cw / 2, y + 20 + lh * k + lh / 2), ln, font=f2, fill=(15, 15, 20, 255), anchor="mm")
-        y += bh_ + 10
-        if handle:
-            f3 = ImageFont.truetype(str(FONTS / "Poppins-Bold.ttf"), 40)
-            dt.text((cw / 2, y + 40), f"Follow @{handle}", font=f3, fill=accent + (255,), anchor="mm",
-                    stroke_width=6, stroke_fill=(0, 0, 0, 200))
-            y += 80
+    if handle:   # quiet channel tag only: no "share", "send" or "follow" requests (engagement bait)
+        y += 30
+        f3 = ImageFont.truetype(str(FONTS / "Poppins-Bold.ttf"), 38)
+        dt.text((cw / 2, y + 30), f"@{handle}", font=f3, fill=accent + (255,), anchor="mm",
+                stroke_width=6, stroke_fill=(0, 0, 0, 200))
+        y += 70
     card.alpha_composite(shadow.filter(ImageFilter.GaussianBlur(12)))
     card.alpha_composite(text_layer)
     bbox = card.getbbox() or (0, 0, cw, ch)

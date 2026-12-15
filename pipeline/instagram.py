@@ -137,7 +137,7 @@ def publishing_quota(token, ig_id):
         return {}
 
 
-def publish_reel(token, ig_id, video_path, caption, thumb_offset_ms=0, trial=False, log=print):
+def publish_reel(token, ig_id, video_path, caption, thumb_offset_ms=0, trial=False, log=print, ai_label=True):
     """Resumable upload straight to Meta, so the video never needs public hosting.
 
     trial=True posts it as a Trial Reel: shown to non-followers first, and
@@ -146,17 +146,28 @@ def publish_reel(token, ig_id, video_path, caption, thumb_offset_ms=0, trial=Fal
     size = Path(video_path).stat().st_size
     fields = dict(media_type="REELS", upload_type="resumable", caption=caption,
                   share_to_feed="true", thumb_offset=str(int(thumb_offset_ms)))
+    if ai_label:   # Meta requires an "AI info" label for realistic AI-generated audio (our AI voice)
+        fields["is_ai_generated"] = "true"
     if trial:
         fields["trial_params"] = json.dumps({"graduation_strategy": "SS_PERFORMANCE"})
-    try:
-        c = post(f"{ig_id}/media", token, **fields)
-    except IGError as e:
-        if not trial:
-            raise
-        log(f"trial reel refused, posting normally: {str(e)[:200]}")
-        fields.pop("trial_params")
-        trial = False
-        c = post(f"{ig_id}/media", token, **fields)
+    c = None
+    for _ in range(3):
+        try:
+            c = post(f"{ig_id}/media", token, **fields)
+            break
+        except IGError as e:
+            msg = str(e)
+            if "trial_params" in fields:
+                log(f"trial reel refused, posting normally: {msg[:200]}")
+                fields.pop("trial_params")
+                trial = False
+            elif "is_ai_generated" in fields and "is_ai_generated" in msg:
+                log(f"warning: AI label parameter refused, add the label in the app: {msg[:200]}")
+                fields.pop("is_ai_generated")
+            else:
+                raise
+    if c is None:
+        raise IGError("could not create the media container")
     cid, uri = c["id"], c.get("uri") or f"https://rupload.facebook.com/ig-api-upload/{VER}/{c['id']}"
     log(f"container {cid}, uploading {size / 1e6:.1f} MB")
     with open(video_path, "rb") as fh:

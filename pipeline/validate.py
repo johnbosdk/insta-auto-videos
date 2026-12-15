@@ -13,6 +13,14 @@ from common import POSTED, QUEUE, parse_time, read_json  # noqa: E402
 
 LANGS = {"en", "hi", "hinglish"}
 DEVANAGARI = re.compile(r"[\u0900-\u097F]")
+# explicit engagement requests (engagement bait), in English, Hinglish and Hindi
+BAIT = re.compile(
+    r"\b(send|share|forward|tag)\s+(this|it|ye|isse|isko|a friend|someone|your|apne|kisi)"
+    r"|\b(comment|comments)\s+(below|karo|kare|karein|kijiye|mein|me|down)\b|\btell me in the comments"
+    r"|\b(drop|leave)\s+a\s+comment|\bfollow\s+(me|us|for|karo|kare|karein|kijiye|@)|\blike\s+(this|karo|kare|if)\b"
+    r"|\bsave\s+(this|it|karo|kar lo)\b|\blink in bio\b|\b(share|bhejo|bhej do)\s*karo?\b"
+    r"|\b(ko|sabko|sab ko)\s+bhej(o|\s*do|ein|iye)\b"
+    r"|शेयर कर|कमेंट कर|फ़?फॉलो कर|फ़ॉलो कर|लाइक कर|भेज(ें|ो| दो)|टैग कर|सेव कर", re.I)
 # delivery tags ([short pause], <breath>) are not words; same pattern as tts.TAG
 TAG = re.compile(r"\[[^\]]{1,40}\]|<(?:breath|short pause|long pause|pause|sigh|laugh|chuckle|gasp)>", re.I)
 
@@ -154,9 +162,16 @@ def problems(script, path=None):
     if not isinstance(pron, dict) or not all(isinstance(k, str) and isinstance(x, str) and k.strip() and x.strip()
                                              for k, x in pron.items()):
         p.append('"pronounce" must be a list of words like {"Chandrayaan": "Chun-druh-yaan"}')
-    sp = script.get("send_prompt", "")
-    if sp and len(sp) > 70:
-        p.append("send_prompt must be 70 characters or fewer")
+    if script.get("send_prompt"):
+        p.append("remove send_prompt: asking viewers to send or share is engagement bait")
+    texts = [("caption", script.get("caption", ""))] + [
+        (f"scene {i}", " ".join(str(sc.get(k, "")) for k in ("say", "say_roman", "show")))
+        for i, sc in enumerate(scenes, 1)]
+    for where, txt in texts:
+        hit = BAIT.search(txt)
+        if hit:
+            p.append(f"{where}: no engagement requests ('{hit.group(0)}'); Instagram won't recommend "
+                     "videos that ask for shares, comments, likes, tags, saves or follows")
     cap = script.get("caption", "")
     if not cap or len(cap) > 1900:
         p.append("caption must be 1-1900 characters")

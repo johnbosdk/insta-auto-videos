@@ -88,6 +88,13 @@ by at least two reliable sources.
 - Hindi scripts: natural, conversational Hindi in Devanagari, simple
   everyday words (English loanwords are fine where people actually use them).
 
+### Honest hooks (no clickbait)
+
+The hook may create curiosity, but the video must answer it fully and accurately. Never exaggerate,
+never promise something the video doesn't deliver, and never state a guess as fact. Instagram and
+Facebook demote clickbait and engagement bait, and an account that keeps posting it stops being
+recommended at all.
+
 ### The retention formula (follow it every time)
 
 1. **Hook, scene 1 (16 words or fewer, spoken in under 3 seconds).** Lead with the most surprising
@@ -207,7 +214,7 @@ For `"lang": "hinglish"`, each scene needs:
 - `say_roman`: exactly the same sentence in Roman-script Hinglish, used for the captions,
   e.g. "Ye strobe light hai".
 
-`show`, callouts, `send_prompt`, `label` and the caption are in Roman Hinglish too.
+`show`, callouts, `label` and the caption are in Roman Hinglish too.
 
 ### Pronunciation (every language)
 
@@ -284,8 +291,7 @@ File: `queue/<id>.json`, where `id` = `YYYY-MM-DD-NN-short-slug` (lowercase, das
      "image_query": "airplane window clouds",
      "say": "So next time you fly, look closely, because plane windows are never square."}
   ],
-  "send_prompt": "Send this to someone who loves the window seat",
-  "caption": "Why plane windows are never square ✈️ The 1954 lesson that changed every airliner.\n\nDid you know this? Tell me in the comments 👇\nSend this to someone who always grabs the window seat.",
+  "caption": "Why plane windows are never square ✈️ The 1954 lesson that changed every airliner.\n\nRounded corners spread the stress that cracked the first jet airliners.",
   "hashtags": ["#aviation", "#engineering", "#didyouknow"],
   "sources": ["https://...", "https://..."]
 }
@@ -295,13 +301,16 @@ File: `queue/<id>.json`, where `id` = `YYYY-MM-DD-NN-short-slug` (lowercase, das
 - `emoji`: one common emoji per scene (used when the scene has no photo).
 - `label`: a short tag such as Explained, Trending, Science, Tech, Space or Money.
   In Hindi: जानिए, ट्रेंडिंग or विज्ञान.
-- `send_prompt` (shown on screen at the end, 70 characters or fewer): "Send this to someone who…"
-  with a specific, relatable person. In Hindi: "इसे उस दोस्त को भेजें जो…"
+- No `send_prompt`. Never ask viewers to send, share, comment, like, tag, save or follow, anywhere:
+  not on screen, not in the narration, not in the caption. Instagram and Facebook treat explicit
+  engagement requests as engagement bait and stop recommending the video to non-followers. Earn
+  sends and comments with a surprising, useful fact instead. The validator rejects such requests.
 - `caption`:
   - First line: a keyword-rich title (Instagram search reads it).
-  - Second line: one line of value.
-  - Then a question that invites comments, then a send prompt.
+  - Second line: one line of value (the key fact, stated plainly).
   - Use 3–5 specific hashtags, not generic ones like #viral or #fyp.
+- Every video is published with Meta's **AI info** label automatically (the narration is an AI
+  voice). Don't hide or deny that the voice is AI anywhere.
 - No braces `{}` or backslashes in any text.
 
 ## 5. Check, save and report
