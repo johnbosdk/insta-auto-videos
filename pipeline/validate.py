@@ -15,6 +15,19 @@ LANGS = {"en", "hi", "hinglish"}
 DEVANAGARI = re.compile(r"[\u0900-\u097F]")
 
 
+ANIM_KEYS = {"id", "from", "to", "ease", "loop", "move", "path", "rotate", "spin", "scale", "fade",
+             "bob", "shake", "enter", "exit", "exit_at", "pivot", "draw_time"}
+
+
+def top_level_ids(svg):
+    import xml.etree.ElementTree as ET
+    try:
+        root = ET.fromstring(svg)
+    except ET.ParseError:
+        return set()
+    return {el.get("id") for el in root if el.get("id")}
+
+
 def svg_problems(svg):
     """Drawings must be self-contained originals: no outside images, links or scripts."""
     import xml.etree.ElementTree as ET
@@ -86,6 +99,24 @@ def problems(script, path=None):
         svg = sc.get("svg")
         if svg:
             p += [f"scene {i}: {m}" for m in svg_problems(svg)]
+        anims = sc.get("anims") or []
+        if anims:
+            base = svg
+            ref = sc.get("same_as")
+            while base is None and isinstance(ref, int) and 0 <= ref < len(scenes):
+                base, ref = scenes[ref].get("svg"), scenes[ref].get("same_as")
+            top_ids = top_level_ids(base or "")
+            seen = set()
+            for a in anims:
+                aid = a.get("id")
+                if aid in seen:
+                    p.append(f"scene {i}: anim id '{aid}' used twice; put all its motion in one entry")
+                seen.add(aid)
+                if aid not in top_ids:
+                    p.append(f"scene {i}: anim id '{aid}' must be a top-level <g id=...> in the drawing")
+                bad = set(a) - ANIM_KEYS
+                if bad:
+                    p.append(f"scene {i}: unknown anim keys {sorted(bad)}")
         for co in sc.get("callouts") or []:
             if not isinstance(co.get("x"), (int, float)) or not isinstance(co.get("y"), (int, float)):
                 p.append(f"scene {i}: every callout needs numeric x and y")

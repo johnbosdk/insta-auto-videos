@@ -124,6 +124,28 @@ topic is a specific real place or thing that a drawing can't show.
 - **Camera:** `"focus": {"x": 760, "y": 1010, "zoom": 1.5}` zooms into a point.
   - To zoom into a detail of the previous drawing, reuse it with `"same_as": <earlier scene index, 0-based>`
     plus a new `focus`. The camera glides there smoothly, which saves drawing and looks cinematic.
+- **Animate things, don't just show them.** Every scene needs at least one element that moves,
+  timed to the narration. Make each moving part a **top-level** `<g id="...">` in the SVG, then
+  animate it in the scene's `anims` list. All times are seconds from the start of the scene.
+  - Motion: `move` [dx, dy] or `path` [[x, y], ...], `rotate` (degrees over the window),
+    `spin` (degrees per second, for wheels and fans), `scale` [from, to], `fade` [from, to].
+  - Timing: `from` / `to`, `ease` (linear, in, out, inout, back), `loop` (repeat the window,
+    for rain, flowing water or conveyor belts).
+  - Idle motion: `bob` [pixels, seconds] for a gentle float, `shake` (pixels) for vibration.
+  - Entrances: `enter` = pop, fade, slide_left, slide_right, slide_up, slide_down or draw
+    (wipe in), starting at `from`. Exits: `exit` = fade or pop, at `exit_at`.
+  - `pivot` [x, y]: the point to scale or rotate around (defaults to the group's centre).
+  - Example: a train approaching from the horizon:
+    `{"id": "train", "from": 0, "to": 4.5, "ease": "in", "scale": [0.18, 1.25], "move": [0, 330], "pivot": [540, 600]}`.
+  - Example: wheels rolling in: `{"id": "wheel1", "enter": "slide_right", "from": 0, "to": 0.6, "rotate": 540, "ease": "out"}`.
+  - Example: rain falling, drawn on a 160 px vertical repeat so the loop is seamless:
+    `{"id": "rain", "from": 0, "to": 0.42, "loop": true, "ease": "linear", "move": [-8, 160]}`.
+  - Use one anim entry per id. To hide a group in one scene and reveal it in a later
+    `same_as` scene, give it `"fade": [0, 0]` first and `"enter": "pop"` later.
+- **The host.** Bulbu, the channel's own light-bulb character, appears bottom-left in the
+  first and last scene and lip-syncs to the voice automatically. Keep the area x 30–260,
+  y 1020–1260 free of important details in those scenes. Set `"mascot": true` / `false` on a
+  scene to show or hide Bulbu elsewhere.
 - **Callouts:** `"callouts": [{"x": 330, "y": 1330, "title": "Ballast", "text": "kachra nahi, engineering", "at": 0.9, "side": "up"}]`.
   - `x`/`y`: the point in the drawing (canvas coordinates).
   - `title`: up to 18 characters. `text`: up to 40, in the video's language/script.

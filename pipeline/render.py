@@ -199,7 +199,12 @@ def build_audio(clips, seed):
         fx[i:i + len(w)] += w[: n - i]
     mix = voice + music + fx
     mix /= max(1.0, np.max(np.abs(mix)) / 0.97)
-    return mix, starts, total
+    hop = SR // FPS
+    nf = int(math.ceil(total * FPS)) + 1
+    vpad = np.pad(voice, (0, max(0, nf * hop - n)))
+    loud = np.sqrt(np.mean(vpad[: nf * hop].reshape(nf, hop) ** 2, axis=1))
+    loud = loud / (np.percentile(loud[loud > 0], 95) if np.any(loud > 0) else 1.0)
+    return mix, starts, total, np.clip(loud, 0, 1.5)
 
 
 # ================================================================= captions (ASS)
@@ -537,6 +542,142 @@ def svg_frame(layers, t):
     return canvas
 
 
+SVG_NS = "http://www.w3.org/2000/svg"
+
+
+def split_svg(svg, ids):
+    """Cut the animated groups (top-level elements with these ids) out of a drawing.
+
+    Returns (background svg without them, {id: svg containing only that element + defs}).
+    """
+    import copy
+    import xml.etree.ElementTree as ET
+    ET.register_namespace("", SVG_NS)
+    root = ET.fromstring(svg)
+    defs = [c for c in root if c.tag.endswith("defs")]
+    parts = {}
+    for el in list(root):
+        eid = el.get("id")
+        if eid in ids:
+            sp = ET.Element(root.tag, root.attrib)
+            for d in defs:
+                sp.append(copy.deepcopy(d))
+            sp.append(copy.deepcopy(el))
+            parts[eid] = ET.tostring(sp, encoding="unicode")
+            root.remove(el)
+    return ET.tostring(root, encoding="unicode"), parts
+
+
+def raster_sprite(svg):
+    import cairosvg
+    png = cairosvg.svg2png(bytestring=svg.encode("utf-8"), output_width=W, output_height=H)
+    img = cv2.imdecode(np.frombuffer(png, np.uint8), cv2.IMREAD_UNCHANGED)
+    if img is None or img.shape[2] != 4:
+        return None
+    pts = cv2.findNonZero(img[:, :, 3])
+    if pts is None:
+        return None
+    x, y, w, h = cv2.boundingRect(pts)
+    return img[y:y + h, x:x + w].copy(), x, y
+
+
+EASES = {"linear": lambda p: p, "in": lambda p: p * p, "out": ease_out,
+         "inout": smooth, "back": lambda p: ease_out_back(p)}
+
+
+def anim_state(a, ts):
+    """Position offset, rotation (deg), scale and opacity of one animated element at scene time ts."""
+    t0 = float(a.get("from", 0.0))
+    t1 = max(t0 + 0.05, float(a.get("to", t0 + 1.0)))
+    dur = t1 - t0
+    if a.get("loop") and ts >= t0:
+        p = ((ts - t0) % dur) / dur
+    else:
+        p = min(1.0, max(0.0, (ts - t0) / dur))
+    p = EASES.get(a.get("ease", "inout"), smooth)(p)
+    dx = dy = 0.0
+    if "path" in a and len(a["path"]) >= 2:
+        pts = a["path"]
+        seg = [math.dist(pts[i], pts[i + 1]) for i in range(len(pts) - 1)]
+        L = sum(seg) or 1
+        d, i = p * L, 0
+        while i < len(seg) - 1 and d > seg[i]:
+            d -= seg[i]
+            i += 1
+        f = d / (seg[i] or 1)
+        x = pts[i][0] + (pts[i + 1][0] - pts[i][0]) * f
+        y = pts[i][1] + (pts[i + 1][1] - pts[i][1]) * f
+        dx, dy = x - pts[0][0], y - pts[0][1]
+    elif "move" in a:
+        dx, dy = a["move"][0] * p, a["move"][1] * p
+    ang = float(a.get("rotate", 0)) * p + float(a.get("spin", 0)) * ts
+    s0, s1 = (a.get("scale") or [1, 1])[:2]
+    sc = s0 + (s1 - s0) * p
+    a0, a1 = (a.get("fade") or [1, 1])[:2]
+    alpha = a0 + (a1 - a0) * p
+    if "bob" in a:
+        amp, per = (a["bob"] + [1.6])[:2] if isinstance(a["bob"], list) else (a["bob"], 1.6)
+        dy += amp * math.sin(2 * math.pi * ts / per)
+    if "shake" in a:
+        dx += float(a["shake"]) * math.sin(ts * 47) * math.cos(ts * 13)
+    ent = a.get("enter")
+    if ent:
+        if ts < t0:
+            return dx, dy, ang, sc, 0.0
+        k = min(1.0, (ts - t0) / 0.45)
+        if ent == "pop":
+            sc *= max(0.01, ease_out_back(k))
+            alpha *= min(1.0, k * 3)
+        elif ent == "fade":
+            alpha *= k
+        elif ent.startswith("slide"):
+            off = (1 - ease_out(k)) * 420
+            ddx, ddy = {"slide_left": (off, 0), "slide_right": (-off, 0),
+                        "slide_up": (0, off), "slide_down": (0, -off)}.get(ent, (0, off))
+            dx, dy = dx + ddx, dy + ddy
+            alpha *= min(1.0, k * 2)
+        elif ent == "draw":                       # wipe in from left to right
+            alpha *= 1.0
+    ext = a.get("exit")
+    if ext and "exit_at" in a and ts >= float(a["exit_at"]):
+        k = min(1.0, (ts - float(a["exit_at"])) / 0.35)
+        alpha *= 1 - k
+        if ext == "pop":
+            sc *= 1 - 0.9 * k
+    return dx, dy, ang, sc, max(0.0, min(1.0, alpha))
+
+
+def draw_sprite(canvas, spr, state, pivot=None, wipe=None):
+    img, x0, y0 = spr
+    dx, dy, ang, sc, alpha = state
+    if alpha <= 0.01 or sc <= 0.01:
+        return
+    h, w = img.shape[:2]
+    cx, cy = pivot if pivot else (x0 + w / 2, y0 + h / 2)
+    r = math.radians(ang)
+    L = np.array([[sc * math.cos(r), -sc * math.sin(r)], [sc * math.sin(r), sc * math.cos(r)]])
+    tr = L @ np.array([x0 - cx, y0 - cy]) + np.array([cx + dx, cy + dy])
+    corners = (L @ np.array([[0, w, w, 0], [0, 0, h, h]])).T + tr
+    bx0, by0 = np.floor(corners.min(axis=0)).astype(int)
+    bx1, by1 = np.ceil(corners.max(axis=0)).astype(int)
+    bx0, by0 = max(bx0, 0), max(by0, 0)
+    bx1, by1 = min(bx1, canvas.shape[1]), min(by1, canvas.shape[0])
+    if bx1 <= bx0 or by1 <= by0:
+        return
+    M = np.hstack([L, (tr - np.array([bx0, by0]))[:, None]]).astype(np.float32)
+    src = img
+    if wipe is not None and wipe < 1:
+        src = img.copy()
+        src[:, int(w * max(0.0, wipe)):, 3] = 0
+    out = cv2.warpAffine(src, M, (bx1 - bx0, by1 - by0), flags=cv2.INTER_LINEAR,
+                         borderMode=cv2.BORDER_CONSTANT, borderValue=(0, 0, 0, 0))
+    region = canvas[by0:by1, bx0:bx1]
+    a = out[:, :, 3:4].astype(np.uint16)
+    if alpha < 1:
+        a = (a * int(alpha * 255)) // 255
+    region[:] = ((out[:, :, :3].astype(np.uint16) * a + region.astype(np.uint16) * (255 - a)) // 255).astype(np.uint8)
+
+
 def callout_sprite(co, lc, accent):
     title = co.get("title", "").upper()
     text = co.get("text", "")
@@ -581,8 +722,8 @@ def place_box(ax, ay, bw_, bh_, side):
     return cx, cy
 
 
-def draw_callouts(frame, sprites, callouts, ts, to_screen, accent_bgr):
-    placed = []
+def draw_callouts(frame, sprites, callouts, ts, to_screen, accent_bgr, avoid=()):
+    placed = list(avoid)
     for spr, co in zip(sprites, callouts):
         ax, ay = to_screen(co["x"], co["y"])
         bh_, bw_ = spr.shape[:2]
@@ -655,22 +796,47 @@ def render(script_path, out_dir, crf=18):
         handle = None
 
     clips = synth_voice(scenes, lc)
-    mix, starts, total = build_audio(clips, seed)
+    mix, starts, total, loud = build_audio(clips, seed)
     sf.write(work / "audio.wav", mix, SR)
     build_ass(scenes, clips, starts, total, lc, accent, work / "caps.ass")
 
-    svgs, cont = [], []
+    src_idx, cont = [], []
     for i, sc in enumerate(scenes):
         ref = sc.get("same_as")
         if sc.get("svg"):
-            svgs.append(prep_svg(sc["svg"]))
+            src_idx.append(i)
             cont.append(False)
-        elif ref is not None and 0 <= int(ref) < i and svgs[int(ref)] is not None:
-            svgs.append(svgs[int(ref)])
-            cont.append(int(ref) == i - 1 or svgs[i - 1] is svgs[int(ref)])
+        elif ref is not None and 0 <= int(ref) < i and src_idx[int(ref)] is not None:
+            src_idx.append(src_idx[int(ref)])
+            cont.append(i > 0 and src_idx[i - 1] == src_idx[int(ref)])
         else:
-            svgs.append(None)
+            src_idx.append(None)
             cont.append(False)
+    cache, svgs, sprites = {}, [], []
+    for i, sc in enumerate(scenes):
+        if src_idx[i] is None:
+            svgs.append(None)
+            sprites.append({})
+            continue
+        ids = tuple(sorted({a["id"] for a in sc.get("anims") or [] if a.get("id")}))
+        key = (src_idx[i], ids)
+        if key not in cache:
+            base_svg = scenes[src_idx[i]]["svg"]
+            bg_svg, parts = split_svg(base_svg, set(ids)) if ids else (base_svg, {})
+            spr = {k: raster_sprite(v) for k, v in parts.items()}
+            cache[key] = (prep_svg(bg_svg), {k: v for k, v in spr.items() if v is not None})
+        svgs.append(cache[key][0])
+        sprites.append(cache[key][1])
+    try:
+        mascot_on = json.loads((ROOT / "config.json").read_text()).get("mascot", True)
+    except Exception:  # noqa: BLE001
+        mascot_on = True
+    mascot_on = script.get("mascot", mascot_on) is not False
+    show_m = [bool(sc.get("mascot", i in (0, len(scenes) - 1))) and mascot_on for i, sc in enumerate(scenes)]
+    m_states = None
+    if any(show_m):
+        from mascot import render_states
+        m_states = render_states(210)
     photos, credits = load_photos(scenes, out_dir)
     grad = gradient_bg(theme, seed)
     modes = ["svg" if svgs[i] is not None else
@@ -727,7 +893,19 @@ def render(script_path, out_dir, crf=18):
             mx, my = (W - W / zz) / 2, (H - H / zz) / 2
             px = min(max(fx_ - W / 2, -mx), mx)
             py = min(max(fy_ - H / 2, -my), my)
-            frame = view(svg_frame(svgs[si], t), zz, px, py)
+            canvas = svg_frame(svgs[si], t)
+            if sprites[si]:
+                canvas = canvas.copy()
+                for a in scenes[si].get("anims") or []:
+                    spr = sprites[si].get(a.get("id"))
+                    if spr is None:
+                        continue
+                    wipe = None
+                    if a.get("enter") == "draw":
+                        wipe = (ts - float(a.get("from", 0))) / max(0.2, float(a.get("draw_time", 0.8)))
+                        wipe = min(1.0, max(0.0, wipe))
+                    draw_sprite(canvas, spr, anim_state(a, ts), pivot=a.get("pivot"), wipe=wipe)
+            frame = view(canvas, zz, px, py)
             blend(frame, TOP_SCRIM, 0, 0)            # keeps the headline readable on any drawing
             offx, offy = W / 2 + px - W / (2 * zz), H / 2 + py - H / (2 * zz)
             to_screen = (lambda x, y, ox=offx, oy=offy, z=zz: ((x - ox) * z, (y - oy) * z))
@@ -753,8 +931,19 @@ def render(script_path, out_dir, crf=18):
         if si + 1 < len(scenes):
             alpha *= min(1.0, max(0.0, (ends[si] - t) / 0.1))
         img = cv2.resize(card, None, fx=sc_, fy=sc_, interpolation=cv2.INTER_LINEAR) if abs(sc_ - 1) > 0.004 else card
+        if show_m[si] and m_states is not None:       # the host talks along with the voice
+            lv = loud[min(fi, len(loud) - 1)]
+            mouth = 2 if lv > 0.55 else (1 if lv > 0.18 else 0)
+            mimg = m_states[(mouth, (t % 3.7) < 0.12)]
+            k = 1.0 if (si > 0 and show_m[si - 1]) else min(1.0, ts / 0.4)
+            msc = max(0.05, ease_out_back(k))
+            if abs(msc - 1) > 0.01:
+                mimg = cv2.resize(mimg, None, fx=msc, fy=msc, interpolation=cv2.INTER_LINEAR)
+            bob = 7 * math.sin(2 * math.pi * t / 1.3)
+            blend(frame, mimg, int(145 - mimg.shape[1] / 2), int(1140 + bob - mimg.shape[0] / 2))
         if callouts[si] and to_screen is not None:
-            draw_callouts(frame, co_sprites[si], callouts[si], ts, to_screen, accent_bgr)
+            draw_callouts(frame, co_sprites[si], callouts[si], ts, to_screen, accent_bgr,
+                          avoid=[(145, 1140, 240, 240)] if show_m[si] else [])
         if modes[si] == "svg":                        # headline at the top, drawing below
             cy = 300 + card.shape[0] / 2
         elif modes[si] == "framed":                   # headline sits above the framed photo
