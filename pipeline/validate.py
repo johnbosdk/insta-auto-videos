@@ -97,8 +97,8 @@ def problems(script, path=None):
         for k in ("image", "image_query", "badge", "emoji"):
             if k in sc and not isinstance(sc[k], str):
                 p.append(f"scene {i}: {k} must be text")
-    if scenes and not 60 <= total <= 125:
-        p.append(f"narration should total 60-125 words (has {total}); shorter videos get watched to the end")
+    if scenes and not 55 <= total <= 105:
+        p.append(f"narration should total 55-105 words (has {total}); shorter videos get watched to the end")
     visual = sum(1 for sc in scenes if sc.get("image") or sc.get("image_query") or sc.get("svg")
                  or sc.get("three") or "same_as" in sc)
     if scenes and visual < len(scenes) / 2:

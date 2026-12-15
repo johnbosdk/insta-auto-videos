@@ -93,7 +93,7 @@ by at least two reliable sources.
    No greetings, no "in this video", no slow setup. The `show` text says the hook in 2–6 words.
 2. **Open loop.** Within the first 2 scenes, promise something still to come
    ("…and the last reason is the wildest").
-3. **One fact per scene, 5–9 scenes in total, 70–110 words overall (about 25–40 seconds).**
+3. **One fact per scene, 5–8 scenes in total, 70–95 words overall (about 25–38 seconds).**
    Short sentences, concrete numbers and dates, something new every 3–5 seconds.
    For list videos, add `"badge": "#1"`, `"#2"` and so on to those scenes.
 4. **Payoff.** Deliver what the hook promised in the second-to-last or last scene.

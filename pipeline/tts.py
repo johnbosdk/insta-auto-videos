@@ -137,7 +137,7 @@ def azure_tts(text, lang, vc):
     return _to_sr(audio, sr)
 
 
-PACE = {"slow": "92%", "normal": None, "fast": "112%"}
+PACE = {"slow": "100%", "normal": "110%", "fast": "118%"}
 USAGE = ROOT / "state" / "voice_usage.json"
 
 
@@ -163,14 +163,14 @@ def _add_usage(key, n):
 def to_ssml(text, rate=None):
     """Turn a narration line (with optional [pause] / <breath> tags) into SSML with human pauses."""
     t = escape(text)
-    t = re.sub(r"&lt;breath&gt;|\[breath\]", '<break time="300ms"/>', t, flags=re.I)
-    t = re.sub(r"\[(long pause|pause)\]|&lt;long pause&gt;", '<break time="650ms"/>', t, flags=re.I)
-    t = re.sub(r"\[short pause\]|&lt;short pause&gt;", '<break time="350ms"/>', t, flags=re.I)
+    t = re.sub(r"&lt;breath&gt;|\[breath\]", '<break time="250ms"/>', t, flags=re.I)
+    t = re.sub(r"\[(long pause|pause)\]|&lt;long pause&gt;", '<break time="550ms"/>', t, flags=re.I)
+    t = re.sub(r"\[short pause\]|&lt;short pause&gt;", '<break time="300ms"/>', t, flags=re.I)
     t = TAG.sub(" ", t)
-    t = re.sub(r"(\.\.\.|…)", r'\1<break time="450ms"/>', t)                 # suspense dots
-    t = re.sub(r"([?!।])(\s+)", r'\1<break time="380ms"/>\2', t)            # after questions / sentences
-    t = re.sub(r"(\.)(\s+)", r'\1<break time="300ms"/>\2', t)
-    t = re.sub(r"(,)(\s+)", r'\1<break time="140ms"/>\2', t)
+    t = re.sub(r"(\.\.\.|…)", r'\1<break time="380ms"/>', t)                 # suspense dots
+    t = re.sub(r"([?!।])(\s+)", r'\1<break time="320ms"/>\2', t)            # after questions / sentences
+    t = re.sub(r"(\.)(\s+)", r'\1<break time="260ms"/>\2', t)
+    t = re.sub(r"(,)(\s+)", r'\1<break time="110ms"/>\2', t)
     if rate:
         t = f'<prosody rate="{rate}">{t}</prosody>'
     return f"<speak>{t}</speak>"
@@ -194,7 +194,7 @@ def polly_tts(text, lang, vc, pace=None):
             raise RuntimeError("monthly free Polly characters used up")
     client = boto3.client("polly", region_name=os.environ.get("AWS_REGION", "us-east-1"))
     kw = dict(VoiceId=voice, Engine=engine, LanguageCode=code, OutputFormat="mp3", SampleRate="24000")
-    rate = PACE.get(pace) or vc["polly"].get("rate")
+    rate = PACE.get(pace or "normal") or vc["polly"].get("rate")
     attempts = [dict(Text=to_ssml(text, rate), TextType="ssml"), dict(Text=to_ssml(text), TextType="ssml"),
                 dict(Text=plain)]
     last = None

@@ -108,8 +108,8 @@ def polish_voice(v):
     b, a = ss.butter(2, [2500 / (SR / 2), 6000 / (SR / 2)], "bandpass")
     v = v + 0.18 * ss.lfilter(b, a, v).astype(np.float32)          # a touch of clarity
     env = np.maximum(np.convolve(np.abs(v), np.ones(240) / 240, mode="same"), 1e-4)
-    thr = np.percentile(env, 90) * 0.6
-    gain = np.where(env > thr, (thr / env) ** 0.45, 1.0)            # soft compression
+    thr = np.percentile(env, 97) * 0.8
+    gain = np.where(env > thr, (thr / env) ** 0.25, 1.0)            # tame only the loudest peaks
     gain = np.convolve(gain, np.ones(120) / 120, mode="same")
     return (v * gain).astype(np.float32)
 
@@ -190,6 +190,21 @@ def whoosh(seed):
     return (noise * env * 0.45).astype(np.float32)
 
 
+def normalize_loudness(x, target=-14.0):
+    """One gain for the whole video (keeps the natural loud/soft variation), then a soft peak limiter."""
+    try:
+        import pyloudnorm as pyln
+        lufs = pyln.Meter(SR).integrated_loudness(x.astype(np.float64))
+        if np.isfinite(lufs):
+            x = x * (10 ** ((target - lufs) / 20))
+    except Exception:  # noqa: BLE001
+        x = x / max(1e-6, np.max(np.abs(x))) * 0.8
+    lim = 0.82                                                     # about -1.7 dBFS (AAC adds a little)
+    over = np.abs(x) > lim
+    x[over] = np.sign(x[over]) * (lim + (1 - lim) * np.tanh((np.abs(x[over]) - lim) / (1 - lim)))
+    return x.astype(np.float32)
+
+
 def build_audio(clips, seed):
     starts, t = [], LEAD
     for c in clips:
@@ -207,14 +222,14 @@ def build_audio(clips, seed):
     music *= 0.07 / (np.sqrt(np.mean(music ** 2)) or 1.0)          # ~ -23 dBFS bed
     env = np.convolve(np.abs(voice), np.ones(1800) / 1800, mode="same")
     env = np.clip(env / (np.max(env) or 1) * 3, 0, 1)
-    music *= (1 - 0.5 * env).astype(np.float32)                    # duck under speech
+    music *= (1 - 0.62 * env).astype(np.float32)                   # duck under speech
     fx = np.zeros(n, np.float32)
     w = whoosh(seed)
     for s in starts[1:]:
         i = max(0, int((s - 0.1) * SR))
         fx[i:i + len(w)] += w[: n - i]
     mix = voice + music + fx
-    mix /= max(1.0, np.max(np.abs(mix)) / 0.97)
+    mix = normalize_loudness(mix)
     hop = SR // FPS
     nf = int(math.ceil(total * FPS)) + 1
     vpad = np.pad(voice, (0, max(0, nf * hop - n)))
@@ -816,6 +831,9 @@ def render(script_path, out_dir, crf=18):
         handle = None
 
     clips = [polish_voice(c) for c in synth_voice(scenes, lc, script.get("lang", "en"))]
+    # performance contour: hooks and quick lists a little louder, the key fact a little softer
+    energy = {"fast": 1.19, "slow": 0.84}
+    clips = [c * energy.get(sc.get("pace"), 1.0) for c, sc in zip(clips, scenes)]
     mix, starts, total, loud = build_audio(clips, seed)
     sf.write(work / "audio.wav", mix, SR)
     build_ass(scenes, clips, starts, total, lc, accent, work / "caps.ass")
@@ -900,7 +918,7 @@ def render(script_path, out_dir, crf=18):
            "-vf", f"ass=caps.ass:fontsdir={FONTS}:shaping=complex",
            "-c:v", "libx264", "-preset", "veryfast", "-crf", str(crf), "-pix_fmt", "yuv420p",
            "-profile:v", "high", "-r", str(FPS),
-           "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-c:a", "aac", "-b:a", "160k", "-ar", "48000",
+           "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
            "-movflags", "+faststart", "-shortest", "video.mp4"]
     proc = subprocess.Popen(cmd, stdin=subprocess.PIPE, cwd=work)
     cover_t, cover, si = 0.4, None, 0
