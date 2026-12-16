@@ -68,6 +68,14 @@ Pick topics that are rising today, interesting to a broad audience, and explaina
 in 30 seconds. Good angles: "what is it / why is everyone talking about it / why it matters",
 "the surprising reason behind X", and "3 things you didn't know about X".
 
+**Learn from competitors (stats/competitors.json).** The Competitor Agent saves the reels that are doing
+best for similar Indian explainer channels (views against each channel's usual), with their hooks.
+Use them to see which *kinds* of topics and hook styles work right now: "what if X?", "how is X built?",
+"is X dangerous?", a striking number, an everyday thing people never noticed. Then pick your own topic
+and write your own hook. Never copy their wording, and never remake a competitor's specific video
+(same topic and same angle) from the last 30 days. The "Never pick" list below still applies, even
+when a competitor's reel on such a topic did well.
+
 **Shareability test:** would someone send this to a friend? Pick topics where the answer is
 clearly yes: a surprising fact, something useful, a "wait, really?" moment, or something
 tied to a shared experience (travel, phones, food, money basics, exams, cricket rules, space).

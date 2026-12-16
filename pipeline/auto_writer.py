@@ -217,6 +217,11 @@ If the FACTS are not enough for an accurate, interesting video, answer {"skip": 
 
 
 def choose_topics(gm, candidates, recent, prev_cats, want):
+    import competitors
+    hooks = competitors.top_hooks(10, block=BLOCK)
+    inspiration = ("Hooks doing best right now on similar Indian explainer channels (for the STYLE of hook and "
+                   "kind of topic only: never copy their wording, never remake their exact video):\n"
+                   + json.dumps(hooks, ensure_ascii=False)) if hooks else ""
     system = ("You pick topics for a curiosity explainer channel (science, space, tech, nature, money basics, "
               "transport, food, sport rules and records, history of inventions, places, everyday 'why' questions). "
               "Answer with JSON only.")
@@ -224,6 +229,7 @@ def choose_topics(gm, candidates, recent, prev_cats, want):
 {json.dumps(candidates, ensure_ascii=False)}
 
 Recently posted (do not repeat these topics): {json.dumps(recent, ensure_ascii=False)}
+{inspiration}
 Categories of the last two posts, in order: {json.dumps(prev_cats)}
 
 Pick {want + 4} topics, in posting order. For each give an existing English Wikipedia article that explains it.

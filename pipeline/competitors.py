@@ -33,6 +33,27 @@ def hook_of(caption):
     return re.sub(r"\s{2,}", " ", first).strip()[:160]
 
 
+# topics this channel never covers (health, deaths, drugs...) in English, Hinglish and Hindi, and non-hooks
+NOT_FOR_US = re.compile(
+    r"(marte|maut|mar gaye|mrityu|death|die[sd]?\b|surgery|operation|hospital|cancer|disease|bimari|bimaari|"
+    r"dawa|dawai|medicine|tablet|baal|hair|addiction|drug|nasha|zeher|poison|tetanus|virus|infection|doctor|"
+    r"मौत|मरते|सर्जरी|बीमारी|दवा|नशा|ज़हर|watch till the end|follow|link in bio)", re.I)
+
+
+def top_hooks(n=10, max_age_days=7, block=None):
+    """Hooks of the best recent competitor reels, for the writers (empty if the file is missing or old)."""
+    try:
+        d = json.loads(OUT.read_text(encoding="utf-8"))
+        if now_utc() - parse_time(d["updated_at"]) > timedelta(days=max_age_days):
+            return []
+    except Exception:  # noqa: BLE001
+        return []
+    hooks = [r["hook"] for r in d.get("top_reels", []) if r.get("hook")]
+    hooks = [h for h in hooks if len(h.split()) >= 4 and not NOT_FOR_US.search(h)
+             and (block is None or not block.search(h))]
+    return hooks[:n]
+
+
 def fetch(tok, ig_id, username):
     d = ig.get(ig_id, tok, fields=f"business_discovery.username({username}){{{FIELDS}}}")
     bd = d.get("business_discovery", {})
@@ -81,7 +102,13 @@ def main():
         accounts.append({"username": name, "followers": followers, "reels_checked": len(mine),
                          "typical_" + key: typical})
         print(f"@{name}: {followers:,} followers, {len(mine)} recent reels, typical {key} {typical:,}")
-    top = sorted(reels, key=lambda r: (r["vs_usual"] or 0, r["views"] or r["likes"]), reverse=True)[:20]
+    seen, unique = set(), []
+    for r in sorted(reels, key=lambda r: (r["vs_usual"] or 0, r["views"] or r["likes"]), reverse=True):
+        k = (r["account"], r["hook"].lower())
+        if r["hook"] and k not in seen:              # the same reel posted twice counts once
+            seen.add(k)
+            unique.append(r)
+    top = unique[:20]
     out = {"updated_at": now_utc().isoformat(), "accounts": accounts, "errors": errors,
            "note": "Inspiration only: hook styles and topic ideas. Never copy titles, scripts or visuals.",
            "top_reels": top}
