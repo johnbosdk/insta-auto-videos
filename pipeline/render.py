@@ -971,7 +971,7 @@ def place_box(ax, ay, bw_, bh_, side):
     return cx, cy
 
 
-def draw_callouts(frame, sprites, callouts, ts, where, accent_bgr, avoid=()):
+def draw_callouts(frame, sprites, callouts, ts, where, accent_bgr, avoid=(), floor_y=0):
     placed = list(avoid)
     for spr, co in zip(sprites, callouts):
         pt = where(co)
@@ -980,6 +980,7 @@ def draw_callouts(frame, sprites, callouts, ts, where, accent_bgr, avoid=()):
         ax, ay = pt
         bh_, bw_ = spr.shape[:2]
         cx, cy = place_box(ax, ay, bw_, bh_, co.get("side", "up"))
+        cy = max(cy, floor_y + bh_ / 2)                  # never on top of the headline block
         for _ in range(12):                      # nudge apart boxes that would overlap
             hit = [q for q in placed if abs(q[0] - cx) < (q[2] + bw_) / 2 + 16 and abs(q[1] - cy) < (q[3] + bh_) / 2 + 12]
             if not hit:
@@ -1257,15 +1258,17 @@ def render(script_path, out_dir, crf=18):
                 mimg = cv2.resize(mimg, None, fx=msc, fy=msc, interpolation=cv2.INTER_LINEAR)
             bob = 7 * math.sin(2 * math.pi * t / 1.3)
             blend(frame, mimg, int(145 - mimg.shape[1] / 2), int(1140 + bob - mimg.shape[0] / 2))
-        if callouts[si] and where is not None:
-            draw_callouts(frame, co_sprites[si], callouts[si], ts, where, accent_bgr,
-                          avoid=[(145, 1140, 240, 240)] if show_m[si] else [])
         if modes[si] in ("svg", "3d"):                # headline at the top, picture below
             cy = 300 + card.shape[0] / 2
         elif modes[si] == "framed":                   # headline sits above the framed photo
             cy = max(300 + card.shape[0] / 2, 665 - card.shape[0] / 2)
         else:
             cy = 760 if modes[si] == "full" else 790
+        if callouts[si] and where is not None:
+            # keep label boxes below the headline block (it is taller in the last scene: follow line + handle)
+            floor = cy + card.shape[0] / 2 + 14 if modes[si] in ("svg", "3d", "framed") else 0
+            draw_callouts(frame, co_sprites[si], callouts[si], ts, where, accent_bgr,
+                          avoid=[(145, 1140, 240, 240)] if show_m[si] else [], floor_y=floor)
         cx = box[0] + card.shape[1] / 2
         blend(frame, img, int(cx - img.shape[1] / 2), int(cy - img.shape[0] / 2), alpha)
 
