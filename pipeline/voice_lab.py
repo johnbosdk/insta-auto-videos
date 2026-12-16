@@ -71,13 +71,20 @@ def chatterbox_model(kind):
         print("hindi pack files:", sorted(p.name for p in hi.iterdir()))
         d = Path("/tmp/cb-hi")
         shutil.rmtree(d, ignore_errors=True)
-        shutil.copytree(base, d, symlinks=False)
-        t3_names = [n for n in re.findall(r"(t3[\w.-]*\.safetensors)", src)]
-        for name in t3_names or ["t3_mtl23ls_v2.safetensors"]:
-            shutil.copy(hi / "t3_hi.safetensors", d / name)
-        for p in hi.iterdir():
-            if p.name.startswith("s3gen") or p.name.endswith(".json"):
-                shutil.copy(p, d / p.name)
+        d.mkdir()
+        for p in base.iterdir():                     # real copies (the cache holds read-only links)
+            if p.is_file():
+                shutil.copyfile(p.resolve(), d / p.name)
+
+        def put(src_file, name):
+            (d / name).unlink(missing_ok=True)
+            shutil.copyfile(src_file.resolve(), d / name)
+        t3_names = re.findall(r"(t3[\w.-]*\.safetensors)", src) or ["t3_mtl23ls_v2.safetensors"]
+        for name in t3_names:
+            put(hi / "t3_hi.safetensors", name)
+        if (hi / "s3gen_v3.pt").exists():
+            put(hi / "s3gen_v3.pt", "s3gen.pt")
+        put(hi / "grapheme_mtl_merged_expanded_v1.json", "grapheme_mtl_merged_expanded_v1.json")
         _cb[kind] = ChatterboxMultilingualTTS.from_local(d, device="cpu")
     return _cb[kind]
 
@@ -96,7 +103,6 @@ CANDIDATES = [
     ("Today's paid voice: Amazon Polly Arjun", polly),
     ("Today's free voice: Kokoro", kokoro),
     ("Chatterbox Multilingual (free, MIT)", lambda t: chatterbox(t)),
-    ("Chatterbox Multilingual, livelier", lambda t: chatterbox(t, exaggeration=0.7, cfg_weight=0.35)),
     ("Chatterbox Hindi pack (free, MIT)", lambda t: chatterbox(t, kind="hi")),
 ]
 
