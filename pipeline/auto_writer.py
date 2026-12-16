@@ -148,6 +148,10 @@ class Gemini:
                 return json.loads(re.sub(r"^```(json)?|```$", "", text.strip()).strip())
             except urllib.error.HTTPError as e:
                 msg = e.read().decode("utf-8", "replace")[:300]
+                if e.code in (403, 404) and len(self.models) > 1:   # listed, but retired or not open to this key
+                    gone = self.models.pop(self.i % len(self.models))
+                    print(f"gemini {e.code} on {gone} (retired or closed); switching to {self.model}")
+                    continue
                 if e.code not in (429, 500, 502, 503, 504):
                     raise RuntimeError(f"gemini {e.code}: {msg}") from None
                 why = f"busy ({e.code})"
@@ -469,10 +473,12 @@ def main():
             if issues:
                 print(f"skip {facts[0]}: still invalid: {issues[:3]}")
             continue
-        try:
-            script = hook_pass(gm, script, lang)
-        except Exception as e:  # noqa: BLE001
-            print(f"{sid}: hook writer skipped: {e}")
+        for go in (1, 2):                         # one retry: a busy or retired model shouldn't cost the hook
+            try:
+                script = hook_pass(gm, script, lang)
+                break
+            except Exception as e:  # noqa: BLE001
+                print(f"{sid}: hook writer {'failed, trying again' if go == 1 else 'skipped'}: {str(e)[:160]}")
         (out_dir / f"{sid}.json").write_text(json.dumps(script, ensure_ascii=False, indent=1), encoding="utf-8")
         written.append(sid)
         seq.append(cat)
