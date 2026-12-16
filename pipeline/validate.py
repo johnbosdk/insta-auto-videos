@@ -220,7 +220,10 @@ def main(files):
     variety = {str(Path(k).resolve()): v for k, v in variety_problems().items()}
     for f in files:
         try:
-            issues = problems(read_json(f), f) + variety.get(str(Path(f).resolve()), [])
+            sc = read_json(f)
+            issues = problems(sc, f) + variety.get(str(Path(f).resolve()), [])
+            import hooks
+            issues += hooks.problems(sc)
         except Exception as e:  # noqa: BLE001
             issues = [f"not valid JSON: {e}"]
         if issues:

@@ -253,6 +253,71 @@ def write_script(gm, topic, facts, lang, feedback=None, previous=None):
     return gm.ask(RULES, prompt, temperature=0.6 if not feedback else 0.3)
 
 
+def hook_pass(gm, script, lang):
+    """Hook Writer Agent: 10 hook options for scene 1, scored; the best one replaces the first draft's hook."""
+    import competitors
+    import hooks
+    sc = script["scenes"]
+    lines = "\n".join(f"{i + 1}. {x.get('say_roman') or x['say']}" for i, x in enumerate(sc))
+    examples = competitors.top_hooks(8, block=BLOCK)
+    roman = lang == "hinglish"
+    prompt = f"""{LANG_RULES[lang]}
+
+The video, scene by scene (what the voice says):
+{lines}
+
+Its last line loops back into the first line when the reel replays.
+Hook styles that work right now on similar channels: {hooks.STYLES}
+Real examples (for style only, never copy them): {json.dumps(examples, ensure_ascii=False)}
+
+Write 10 different hooks for scene 1. Each has:
+- "say": the spoken first line, 14 words or fewer (under 3 seconds){', in Devanagari' if lang != 'en' else ''}
+{'- "say_roman": the same line in Roman letters' + chr(10) if roman else ''}- "show": 2-6 words on screen{' in Roman letters' if roman else ''}, with the key word in *asterisks*
+- "style": which style it uses
+Rules: the video must answer it fully and honestly, using only facts in the scenes above. No clickbait, no
+exaggeration, no emoji, and never ask viewers to like, comment, share or follow. A concrete number, place or
+everyday object beats a vague claim.
+Then give "best": the index of the option most likely to keep viewers watching. If the last line no longer
+leads back into that hook, also give "loop_line"{' and "loop_line_roman"' if roman else ''}: the last scene rewritten (same facts) so it does.
+JSON: {{"options": [{{"say": "...", {'"say_roman": "...", ' if roman else ''}"show": "...", "style": "..."}}], "best": 0, "loop_line": ""}}"""
+    res = gm.ask("You are the hook writer for an Indian curiosity explainer Reels channel. Answer with JSON only.",
+                 prompt, temperature=0.8)
+    opts = [o for o in (res.get("options") or []) if isinstance(o, dict) and o.get("say") and o.get("show")]
+    orig = {"say": sc[0]["say"], "say_roman": sc[0].get("say_roman"), "show": sc[0].get("show", ""), "style": "first draft"}
+    best_i = res.get("best") if isinstance(res.get("best"), int) else -1
+    scored = []
+    for i, o in enumerate([orig] + opts):
+        pts, why = hooks.score(o["say"], o["show"])
+        if roman and i > 0 and not o.get("say_roman"):
+            pts = 0
+        scored.append((pts + (1 if i - 1 == best_i and pts else 0), pts, i, o, why))
+    scored.sort(key=lambda t: (t[0], -t[2]), reverse=True)
+    script["hook_options"] = [{"say": o["say"], "show": o["show"], "score": pts, "style": o.get("style", "")}
+                              for _, pts, _, o, _ in scored[:10]]
+    top = scored[0]
+    if top[2] == 0:
+        print(f"hook writer: kept the first draft's hook ({top[1]}/10)")
+        return script
+    new = json.loads(json.dumps(script))
+    first = new["scenes"][0]
+    first.update(say=top[3]["say"], show=top[3]["show"])
+    if roman:
+        first["say_roman"] = top[3]["say_roman"]
+    trial = [new]
+    if res.get("loop_line") and (not roman or res.get("loop_line_roman")):
+        looped = json.loads(json.dumps(new))
+        looped["scenes"][-1]["say"] = res["loop_line"]
+        if roman:
+            looped["scenes"][-1]["say_roman"] = res["loop_line_roman"]
+        trial.insert(0, looped)
+    for cand in trial:
+        if not validate.problems(cand):
+            print(f"hook writer: {top[1]}/10 '{top[3]['show']}' replaces the draft's {scored[[t[2] for t in scored].index(0)][1]}/10")
+            return cand
+    print("hook writer: best option didn't pass the checks, kept the first draft's hook")
+    return script
+
+
 def assemble(draft, topic, facts, lang, sid, post_at, seed):
     scenes_in = [s for s in draft.get("scenes") or [] if isinstance(s, dict)][:8]
     plan, photo_slots = B.visuals(topic["category"], max(len(scenes_in), 1), seed=seed)
@@ -404,6 +469,10 @@ def main():
             if issues:
                 print(f"skip {facts[0]}: still invalid: {issues[:3]}")
             continue
+        try:
+            script = hook_pass(gm, script, lang)
+        except Exception as e:  # noqa: BLE001
+            print(f"{sid}: hook writer skipped: {e}")
         (out_dir / f"{sid}.json").write_text(json.dumps(script, ensure_ascii=False, indent=1), encoding="utf-8")
         written.append(sid)
         seq.append(cat)

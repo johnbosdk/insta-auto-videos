@@ -111,6 +111,23 @@ never promise something the video doesn't deliver, and never state a guess as fa
 Facebook demote clickbait and engagement bait, and an account that keeps posting it stops being
 recommended at all.
 
+### Hook Writer (do this for every script)
+
+The first 2-3 seconds decide whether people keep watching. After drafting a script:
+1. Write **10 different hooks** for scene 1, using these styles: "what if...?", "how is ... built/done?",
+   "is it dangerous if...?", a striking number, something everyone sees but nobody notices, "why does...?",
+   myth vs fact. Look at the top hooks in `stats/competitors.json` for style (never copy wording).
+2. Each option has a spoken `say` (14 words or fewer, under 3 seconds; Devanagari for Hindi and Hinglish), a
+   `show` (2-6 words on screen, one key word in *asterisks*; Roman letters for Hinglish) and, for Hinglish,
+   `say_roman`.
+3. Score each with `python3 -c "import sys; sys.path.insert(0,'pipeline'); import hooks; print(hooks.score('SAY', 'SHOW'))"`
+   and your own judgement: a question or curiosity gap, a concrete number or place, short, and fully and
+   honestly answered by the video. Score 0 means clickbait or engagement bait: never use it.
+4. Put the best one in scene 1. If the last line no longer leads back into it (the loop ending), rewrite
+   the last line too.
+5. Save the options in the script as `"hook_options": [{"say": "...", "show": "...", "score": 8,
+   "style": "what if"}, ...]` (at least 5). `validate.py` checks the hook and that the options are there.
+
 ### The retention formula (follow it every time)
 
 1. **Hook, scene 1 (16 words or fewer, spoken in under 3 seconds).** Lead with the most surprising
