@@ -93,14 +93,26 @@ VOICE_USED = []
 SPOKEN = []
 
 
-def synth_voice(scenes, lc, lang="en", extra=None):
+def synth_voice(scenes, lc, lang="en", extra=None, voice=None):
+    """One voice for the whole video: if the chosen voice fails part-way, every scene is redone
+    with the voice that took over."""
     import tts
-    out = []
-    for sc in scenes:
-        audio, eng = tts.speak(sc["say"], lang, lc, pace=sc.get("pace"), extra=extra)
-        VOICE_USED.append(eng)
-        SPOKEN.append(tts.LAST_SPOKEN[-1])
-        out.append(trim(np.asarray(audio, dtype=np.float32)))
+    tts.VIDEO_VOICE = voice
+    for attempt in range(2):
+        out, used, spoken = [], [], []
+        for sc in scenes:
+            audio, eng = tts.speak(sc["say"], lang, lc, pace=sc.get("pace"), extra=extra)
+            used.append(eng)
+            spoken.append(tts.LAST_SPOKEN[-1])
+            out.append(trim(np.asarray(audio, dtype=np.float32)))
+        if len(set(used)) == 1 or attempt == 1:
+            break
+        tts.VIDEO_VOICE = next(e for e in used if e != tts.VIDEO_VOICE)
+        print(f"voice changed part-way, redoing every scene with {tts.VIDEO_VOICE}")
+    tts.VIDEO_VOICE = None
+    VOICE_USED.extend(used)
+    SPOKEN.extend(spoken)
+    print(f"voice: {used[0]}")
     return out
 
 
@@ -225,7 +237,12 @@ def library_music(total, seed, category=None):
         if not lib:
             return None
         pool = [x for x in lib if x.get("mood") in MOOD_FOR.get(category or "", [])] or lib
-        pick = pool[seed % len(pool)]
+        try:
+            from common import posted_records
+            turn = len(posted_records())
+        except Exception:  # noqa: BLE001
+            turn = seed
+        pick = pool[turn % len(pool)]                              # take turns through the matching tracks
         pcm = subprocess.run(["ffmpeg", "-v", "error", "-i", str(MUSIC_LIB / pick["file"]), "-f", "f32le", "-ac", "1",
                               "-ar", str(SR), "pipe:1"], capture_output=True, check=True).stdout
         m = np.frombuffer(pcm, np.float32).copy()
@@ -866,7 +883,10 @@ def render(script_path, out_dir, crf=18):
     except Exception:  # noqa: BLE001
         handle = None
 
-    clips = [polish_voice(c) for c in synth_voice(scenes, lc, script.get("lang", "en"), script.get("pronounce"))]
+    import tts
+    from common import posted_records
+    voice = tts.pick_video_voice(script.get("lang", "en"), len(posted_records()), script.get("voice"))
+    clips = [polish_voice(c) for c in synth_voice(scenes, lc, script.get("lang", "en"), script.get("pronounce"), voice)]
     # performance contour: hooks and quick lists a little louder, the key fact a little softer
     energy = {"fast": 1.19, "slow": 0.84}
     clips = [c * energy.get(sc.get("pace"), 1.0) for c, sc in zip(clips, scenes)]

@@ -62,7 +62,7 @@ jobs:
       - uses: actions/setup-python@v5
         if: steps.check.outputs.due == 'true'
         with:
-          python-version: "3.12"
+          python-version: "3.11"
           cache: pip
 
       - name: Install tools
@@ -71,6 +71,21 @@ jobs:
           sudo apt-get update -q
           sudo apt-get install -y -q ffmpeg fonts-noto-color-emoji libcairo2
           pip install -q -r requirements.txt
+          # free Chatterbox voices (MIT): CPU build of the torch version it pins, then the package
+          if [ "${{ inputs.pron_lab }}" != "true" ]; then
+            pip download -q chatterbox-tts --no-deps -d /tmp/cb
+            pins=$(python - <<'PY'
+          import glob, re, zipfile
+          z = zipfile.ZipFile(glob.glob("/tmp/cb/*.whl")[0])
+          meta = z.read([n for n in z.namelist() if n.endswith("METADATA")][0]).decode()
+          reqs = [l.split(":", 1)[1].split(";")[0].replace(" ", "") for l in meta.splitlines() if l.startswith("Requires-Dist:")]
+          pick = lambda name: next((r for r in reqs if re.match(name + r"(\b|[=<>~!])", r)), name)
+          print(pick("torch"), pick("torchaudio"))
+          PY
+          )
+            pip install -q $pins --index-url https://download.pytorch.org/whl/cpu && pip install -q chatterbox-tts \
+              || echo "Chatterbox not installed; the rotation will skip it"
+          fi
 
       - name: Voice model cache
         if: steps.check.outputs.due == 'true'
@@ -88,7 +103,8 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/.cache/huggingface
-          key: whisper-turbo-v1
+          key: hf-whisper-chatterbox-v1
+          restore-keys: whisper-turbo-v1
 
       - name: Render and post
         if: steps.check.outputs.due == 'true'

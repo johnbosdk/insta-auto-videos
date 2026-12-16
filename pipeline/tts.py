@@ -29,7 +29,9 @@ TAG = re.compile(r"\[[^\]]{1,40}\]|<(?:breath|short pause|long pause|pause|sigh|
 
 _PRON = None
 DEV = "\u0900-\u0963\u0966-\u097F"                       # Hindi letters, not the । ॥ full stops
-LATIN_VOICES = ("polly", "google", "azure", "gemini")   # bilingual: read English letters inside Hindi as English
+LATIN_VOICES = ("polly", "google", "azure", "gemini")
+CHATTERBOX = ("chatterbox", "chatterbox_hi", "chatterbox_hi3")   # free, MIT (pipeline/chatterbox_voice.py)
+VIDEO_VOICE = None      # set per video by the renderer, so one video keeps one voice   # bilingual: read English letters inside Hindi as English
 LAST_SPOKEN = []                                         # what the voice was actually given, per scene
 
 
@@ -108,7 +110,7 @@ def voice_text(text, lang, engine="polly", extra=None):
     text = _replace_words(text, pr.get("hi_say", {}))            # spellings picked by ear (पायलट → पाइलट)
     if engine in LATIN_VOICES:
         text = re.sub(f"[{DEV}]+", lambda m: english_for(m.group(0)) or m.group(0), text)
-    else:
+    elif engine == "kokoro":
         text = _replace_words(text, pr.get("hi_respell", {}))
     return text
 
@@ -138,6 +140,10 @@ DEFAULTS = {
               "monthly_free_chars": {"generative": 380000, "neural": 100000},
               "over_limit": {"hi": ["Kajal", "neural", "hi-IN"], "hinglish": ["Kajal", "neural", "hi-IN"],
                              "en": ["Kajal", "neural", "en-IN"]}},
+    # one voice per video, taking turns across videos (the user liked all of them in the voice lab)
+    "rotation": {"hinglish": ["polly", "chatterbox", "chatterbox_hi", "chatterbox_hi3", "kokoro"],
+                 "hi": ["polly", "chatterbox", "chatterbox_hi", "chatterbox_hi3", "kokoro"],
+                 "en": ["polly", "chatterbox", "kokoro"]},
     "google": {"hi": "hi-IN-Chirp3-HD-Charon", "hinglish": "hi-IN-Chirp3-HD-Charon", "en": "en-IN-Chirp3-HD-Charon",
                "rate": 1.08},
     "azure": {"hi": "hi-IN-MadhurNeural", "hinglish": "hi-IN-MadhurNeural", "en": "en-IN-PrabhatNeural",
@@ -326,7 +332,32 @@ def kokoro_tts(text, lc):
     return _to_sr(audio, sr)
 
 
+def pick_video_voice(lang, n_posted, forced=None):
+    """The voice for the next video: the rotation in voice_config()["rotation"], skipping voices that
+    aren't set up here. n_posted (videos posted so far) makes consecutive videos take turns."""
+    if forced:
+        return forced
+    rot = (voice_config().get("rotation") or {}).get(lang) or []
+    usable = []
+    for e in rot:
+        if e == "polly" and not os.environ.get("AWS_ACCESS_KEY_ID"):
+            continue
+        if e in CHATTERBOX:
+            import chatterbox_voice
+            if not chatterbox_voice.available():
+                continue
+        usable.append(e)
+    return usable[n_posted % len(usable)] if usable else None
+
+
 def engines_in_order(vc):
+    base = _engines_in_order(vc)
+    if VIDEO_VOICE:
+        return [VIDEO_VOICE] + [e for e in base if e != VIDEO_VOICE]
+    return base
+
+
+def _engines_in_order(vc):
     e = vc.get("engine", "auto")
     if e == "auto":
         order = []
@@ -356,6 +387,9 @@ def speak(text, lang, lc, log=print, pace=None, extra=None):
             text_plain = strip_tags(text)
             if eng == "polly":
                 return polly_tts(text, lang, vc, pace), eng
+            if eng in CHATTERBOX:
+                import chatterbox_voice
+                return chatterbox_voice.speak(text_plain, lang, eng), eng
             if eng == "google":
                 return google_tts(text_plain, lang, vc), eng
             if eng == "azure":

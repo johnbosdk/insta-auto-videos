@@ -1,0 +1,151 @@
+{
+ "lang": "hinglish",
+ "category": "transport",
+ "style": "3d",
+ "pronounce": {},
+ "label": "Jaano Kaise",
+ "title": "Ghane kohre mein plane kaise land karta hai?",
+ "scenes": [
+  {
+   "three": "export default function build({THREE, kit, params}) {\n  const shot = params.shot || 'hook';\n  const {scene, camera} = kit.world({sky: 'night', top: '#121a2e', bottom: '#56627e', fogColor: '#56627e',\n                                     fogDensity: 0.02, stars: false});\n  kit.seed(7);\n  scene.add(kit.ground({color: 0x1c2534}));\n  const rw = kit.runway({length: 420, w: 30});\n  rw.position.set(0, 0, -210);                       // threshold at z = 0, far end at z = -420\n  scene.add(rw);\n  for (let i = 0; i < 46; i++) {\n    const tr = kit.tree({h: kit.rand(4, 7)});\n    tr.position.set((i % 2 ? 1 : -1) * kit.rand(55, 150), 0, kit.rand(-420, 320));\n    scene.add(tr);\n  }\n\n  // approach lights before the threshold, plus the running strobe (\"rabbit\")\n  const bars = [], rabbit = [];\n  for (let k = 1; k <= 10; k++) {\n    for (let j = -2; j <= 2; j++) {\n      const l = kit.glowLight(0xfff1cf, {size: 0.5, cast: false, halo: 1.1});\n      l.position.set(j * 2.2, 0.6, k * 9); scene.add(l); bars.push(l);\n    }\n    const r = kit.glowLight(0xffffff, {size: 0.8, cast: false, halo: 1.7});\n    r.position.set(0, 1.1, k * 9); scene.add(r); rabbit.push(r);\n  }\n  for (let j = -7; j <= 7; j++) {\n    const g = kit.glowLight(0x22ff88, {size: 0.4, cast: false});\n    g.position.set(j * 2.1, 0.3, 0); scene.add(g);\n  }\n\n  // antennas: localizer array beyond the far end, glide slope mast beside the touchdown zone\n  const LOCZ = -440, TD = -40, FZ = 470, tg = Math.tan(3 * Math.PI / 180);\n  for (let j = -4; j <= 4; j++) {\n    scene.add(kit.at(kit.box(0.35, 2.6, 0.35, 0x9ca3af), j * 2.2, 1.3, LOCZ));\n    const top = kit.glowLight(0xff3030, {size: 0.3, cast: false}); top.position.set(j * 2.2, 2.8, LOCZ); scene.add(top);\n  }\n  scene.add(kit.at(kit.box(0.6, 9, 0.6, 0x9ca3af), 24, 4.5, TD));\n  const gsTop = kit.glowLight(0xff3030, {size: 0.4, cast: false}); gsTop.position.set(24, 9.4, TD); scene.add(gsTop);\n\n  // the two radio beams, drawn as see-through fans\n  const beamMat = c => new THREE.MeshBasicMaterial({color: c, transparent: true, opacity: 0.32, side: THREE.DoubleSide,\n                                                    depthWrite: false, blending: THREE.AdditiveBlending});\n  const tri = (a, b, c, color) => {\n    const g = new THREE.BufferGeometry();\n    g.setAttribute('position', new THREE.Float32BufferAttribute([...a, ...b, ...c], 3));\n    return new THREE.Mesh(g, beamMat(color));\n  };\n  const LY = 2.0, HALF = 34;\n  const loc = kit.group(tri([0, LY, LOCZ], [-HALF, LY, FZ], [0, LY, FZ], 0xf59e0b),\n                        tri([0, LY, LOCZ], [0, LY, FZ], [HALF, LY, FZ], 0x38bdf8));\n  const locLine = kit.box(0.4, 0.12, FZ - LOCZ, kit.glowMat(0xe0f2fe, 1.2), {cast: false});\n  locLine.position.set(0, LY + 0.05, (FZ + LOCZ) / 2); loc.add(locLine);\n  scene.add(loc);\n\n  const d = FZ - TD, up = Math.tan(3.9 * Math.PI / 180), dn = Math.tan(2.1 * Math.PI / 180);\n  const gs = kit.group(tri([0, 0.3, TD], [0, 0.3 + d * up, FZ], [0, 0.3 + d * tg, FZ], 0x34d399),\n                       tri([0, 0.3, TD], [0, 0.3 + d * tg, FZ], [0, 0.3 + d * dn, FZ], 0xf472b6));\n  const gsLine = kit.box(0.25, 0.25, d, kit.glowMat(0xecfdf5, 1.1), {cast: false});\n  gsLine.position.set(0, 0.3 + d * tg / 2, (FZ + TD) / 2); gsLine.rotation.x = -Math.atan(tg);\n  gs.add(gsLine);\n  scene.add(gs);\n\n  // the airliner with landing lights that cut through the fog\n  const plane = kit.airplane();\n  const nose = kit.glowLight(0xffffff, {size: 0.6, intensity: 12, distance: 45, halo: 1.1});\n  nose.position.set(0, -0.7, -7.9); plane.add(nose);\n  for (const s of [-1, 1]) {\n    const wl = kit.glowLight(0xfff7e0, {size: 0.4, intensity: 5, distance: 30}); wl.position.set(s * 2.2, -0.6, -2.6); plane.add(wl);\n  }\n  const coneMat = new THREE.MeshBasicMaterial({color: 0xfff6dd, transparent: true, opacity: 0.07, depthWrite: false,\n                                               blending: THREE.AdditiveBlending, side: THREE.DoubleSide});\n  const beam = new THREE.Mesh(new THREE.ConeGeometry(5, 30, 24, 1, true), coneMat);\n  beam.rotation.x = Math.PI / 2 - 0.08; beam.position.set(0, -1.9, -7.9 - 15);\n  plane.add(beam);\n  scene.add(plane);\n\n  const ahead = new THREE.Object3D(); scene.add(ahead);\n  const locMark = new THREE.Object3D(); locMark.position.set(0, LY, 120); scene.add(locMark);\n  const gsMark = new THREE.Object3D(); gsMark.position.set(0, 0.3 + (110 - TD) * tg, 110); scene.add(gsMark);\n  const gy = z => Math.max(0, (z - TD) * tg) + 1.9;\n  const place = (x, z, dy = 0, bank = 0) => {\n    plane.position.set(x, gy(z) + dy, z);\n    plane.rotation.set(z > TD ? 0.05 : 0.02, 0, bank);\n  };\n\n  return {\n    scene, camera,\n    bloom: {strength: 0.95, radius: 0.6, threshold: 0.72},\n    anchors: {ahead, loc: locMark, gs: gsMark, lights: bars[27], plane: nose},\n    update(t) {\n      const T = t + (params.start || 0);\n      const lit = Math.floor(((T * 2) % 1) * 10);\n      rabbit.forEach((r, k) => r.setOn(k === 9 - lit ? 1 : 0));\n      plane.lights.beacon.setOn(kit.blink(T, 1.1, 0.12));\n      plane.lights.tail.setOn(kit.blink(T, 1.1, 0.08, 0.3));\n      const explain = shot === 'loc' || shot === 'gs' || shot === 'both';\n      scene.fog.density = explain ? 0.0028 : shot === 'auto' ? 0.011 : shot === 'cat3' ? 0.014\n                        : shot === 'end' ? kit.lerp(0.011, 0.024, kit.prog(t, 1.5, 7.5)) : 0.018;\n      loc.visible = shot === 'loc' || shot === 'both';\n      gs.visible = shot === 'gs' || shot === 'both';\n      beam.visible = shot === 'hook' || shot === 'cat3';\n\n      if (shot === 'hook') {\n        const z = 300 - t * 16; place(0, z, 0, Math.sin(T * 0.7) * 0.03);\n        ahead.position.set(0, 0, z - 70);\n        kit.look(camera, [9, plane.position.y + 6, z + 44], [0, plane.position.y - 2, z - 30]);\n      } else if (shot === 'both') {\n        const z = 265 - t * 16; place(0, z);\n        kit.look(camera, [-45, 34, z + 90], [0, 2, z - 110]);\n      } else if (shot === 'loc') {\n        const p = kit.smooth ? kit.smooth(kit.prog(t, 0.2, 3.4)) : kit.prog(t, 0.2, 3.4);\n        const z = 215 - t * 16; place(-12 * (1 - p), z, 0, 0.18 * (1 - p));\n        kit.look(camera, [0, 150, 300], [0, 0, 70]);\n      } else if (shot === 'gs') {\n        const p = kit.prog(t, 0.3, 4.5);\n        const z = 235 - t * 16; place(0, z, 6 * (1 - kit.easeInOut(p)));\n        kit.look(camera, [-20, plane.position.y + 2, z + 70], [0, plane.position.y - 4, z - 50]);\n      } else if (shot === 'cat3') {\n        const z = 175 - t * 15; place(0, z);\n        kit.look(camera, [28, 5, 18], [0, 5, 100]);\n      } else if (shot === 'auto') {\n        const v = 16, tTD = 4.4;\n        const z = t < tTD ? (TD + v * tTD) - v * t : TD - v * (t - tTD) + 2.2 * (t - tTD) * (t - tTD);\n        place(0, z);\n        kit.look(camera, [30, plane.position.y + 8, z + 42], [0, plane.position.y, z - 6]);\n      } else {\n        const z = Math.max(-70 - 12 * t + 0.6 * t * t, -180);\n        place(0, z);\n        kit.look(camera, [10 - t * 0.6, 6 + t * 0.3, z + 36 + t * 1.5], [0, 2, z - 30]);\n      }\n    },\n  };\n}",
+   "params": {
+    "shot": "hook"
+   },
+   "show": "Kohre mein *landing* kaise?",
+   "pace": "fast",
+   "say": "इतने घने कोहरे में, जब रनवे दिखता ही नहीं… प्लेन लैंड कैसे करता है?",
+   "say_roman": "Itne ghane kohre mein, jab runway dikhta hi nahi… plane land kaise karta hai?",
+   "callouts": [
+    {
+     "anchor": "ahead",
+     "title": "Runway kahan?",
+     "text": "kohre mein kuch nahi dikhta",
+     "at": 2.0,
+     "side": "up"
+    }
+   ]
+  },
+  {
+   "same_as": 0,
+   "params": {
+    "shot": "both"
+   },
+   "cut": true,
+   "show": "Radio ki *2 lines*",
+   "say": "[short pause] जवाब: रेडियो की दो अनदेखी लाइनें। और सबसे मज़ेदार बात, आख़िर में।",
+   "say_roman": "Jawaab: radio ki do andekhi lines. Aur sabse mazedaar baat, aakhir mein."
+  },
+  {
+   "same_as": 0,
+   "params": {
+    "shot": "loc"
+   },
+   "cut": true,
+   "show": "Line 1: *left ya right*",
+   "say": "<breath> पहली लाइन बताती है, प्लेन बाएँ है या दाएँ।",
+   "say_roman": "Pehli line batati hai, plane baayein hai ya daayein.",
+   "callouts": [
+    {
+     "anchor": "loc",
+     "title": "Localizer",
+     "text": "plane baayein hai ya daayein",
+     "at": 0.8,
+     "side": "down"
+    }
+   ]
+  },
+  {
+   "same_as": 0,
+   "params": {
+    "shot": "gs"
+   },
+   "cut": true,
+   "show": "Line 2: *upar ya neeche*",
+   "say": "दूसरी बताती है ऊपर या नीचे… 3 डिग्री की ढलान, सीधे रनवे तक।",
+   "say_roman": "Doosri batati hai upar ya neeche… 3 degree ki dhalaan, seedhe runway tak.",
+   "callouts": [
+    {
+     "anchor": "gs",
+     "title": "Glide slope",
+     "text": "3 degree ki dhalaan",
+     "at": 1.6,
+     "side": "up"
+    }
+   ]
+  },
+  {
+   "same_as": 0,
+   "params": {
+    "shot": "cat3"
+   },
+   "cut": true,
+   "show": "Naam: *CAT III*",
+   "pace": "slow",
+   "say": "इसे कहते हैं, कैट थ्री लैंडिंग। [short pause] सिर्फ़ 50 मीटर दिखे, तब भी लैंडिंग हो सकती है।",
+   "say_roman": "Ise kehte hain, CAT three landing. Sirf 50 metre dikhe, tab bhi landing ho sakti hai.",
+   "callouts": [
+    {
+     "anchor": "lights",
+     "title": "CAT III",
+     "text": "sirf 50 metre dikhe, tab bhi",
+     "at": 1.6,
+     "side": "up"
+    }
+   ]
+  },
+  {
+   "same_as": 0,
+   "params": {
+    "shot": "auto"
+   },
+   "cut": true,
+   "show": "Landing karta hai *autopilot*",
+   "say": "<breath> और मज़ेदार बात? ऐसे कोहरे में अक्सर ऑटोपायलट ही प्लेन को ज़मीन तक उतारता है।",
+   "say_roman": "Aur mazedaar baat? Aise kohre mein aksar autopilot hi plane ko zameen tak utaarta hai.",
+   "callouts": [
+    {
+     "anchor": "plane",
+     "title": "Autoland",
+     "text": "autopilot zameen tak laata hai",
+     "at": 2.4,
+     "side": "up"
+    }
+   ]
+  },
+  {
+   "same_as": 0,
+   "params": {
+    "shot": "end"
+   },
+   "cut": true,
+   "show": "Plane + pilot *certified*",
+   "say": "बस प्लेन और पायलट, दोनों सर्टिफ़ाइड होने चाहिए… वरना फ़्लाइट लेट। क्योंकि घने कोहरे में, रनवे दिखता ही नहीं।",
+   "say_roman": "Bas plane aur pilot, dono certified hone chahiye… warna flight late. Kyunki ghane kohre mein, runway dikhta hi nahi.",
+   "callouts": [
+    {
+     "anchor": "plane",
+     "title": "Certified",
+     "text": "plane aur pilot, dono",
+     "at": 1.0,
+     "side": "up"
+    }
+   ]
+  }
+ ],
+ "caption": "Ghane kohre mein plane kaise land karta hai? ✈️ CAT III landing explained\n\nRunway ke paas se do radio beams aati hain: ek batati hai left ya right, doosri 3 degree ki dhalaan. CAT III mein sirf 50 metre dikhe tab bhi landing ho sakti hai, aksar autopilot khud plane utaarta hai, bas plane aur pilot dono certified hone chahiye.",
+ "hashtags": [
+  "#aviation",
+  "#fogseason",
+  "#jaanokaise",
+  "#hinglish",
+  "#planefacts"
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Instrument_landing_system",
+  "https://www.business-standard.com/india-news/time-consuming-training-pilot-shortages-causing-fog-related-flight-delays-123123100567_1.html",
+  "https://www.businesstoday.in/india/story/explained-why-even-cat-iii-compliant-flights-get-hit-by-low-visibility-during-fog-507230-2025-12-18"
+ ],
+ "id": "test-voice-chatterbox-hi",
+ "post_at": "2026-12-20T09:00:00+05:30",
+ "voice": "chatterbox_hi"
+}
