@@ -18,6 +18,28 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -q requests
-      - env:
+      - name: What the Page's own key sees
+        env:
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
         run: python pipeline/fb_diag.py
+      - name: What a logged-out visitor sees
+        run: |
+          UA="Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Mobile Safari/537.36"
+          for u in https://www.facebook.com/its.ai.abhishek https://www.facebook.com/its.ai.abhishek/reels/ \
+                   https://www.facebook.com/profile.php?id=61597824471301 https://www.facebook.com/1513616035173534 \
+                   https://www.facebook.com/reel/4841064739498327/ https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F4841064739498327%2F; do
+            code=$(curl -s -L -A "$UA" -H "Accept-Language: en-US,en;q=0.9" -o page.html -w "%{http_code} %{url_effective}" "$u")
+            echo "== $u -> $code"
+            python - <<'PY'
+          import re, html
+          s = open("page.html", encoding="utf-8", errors="replace").read()
+          t = re.search(r"<title[^>]*>(.*?)</title>", s, re.S)
+          print("  title:", html.unescape(t.group(1)).strip()[:120] if t else None)
+          for p in ("og:title", "og:description", "og:video", "og:url"):
+              m = re.search(r'property="%s"\s+content="([^"]*)"' % p, s)
+              if m: print(f"  {p}: {html.unescape(m.group(1))[:120]}")
+          for k in ("content isn't available", "content isn&#039;t available", "Page isn't available", "This Page Isn't Available",
+                    "age-restricted", "restricted", "log in to continue", "You must log in", "Its Ai Abhishek"):
+              if k.lower() in s.lower(): print("  contains:", k)
+          PY
+          done
