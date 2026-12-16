@@ -54,7 +54,10 @@ Claude writes the day's scripts at 06:38 IST. If no scripts for today are in `qu
 (for example because the Claude subscription ended), `.github/workflows/backup-writer.yml` writes
 them with Google's free Gemini API: topics from Google Trends and Wikipedia's most-read list, facts
 only from the Wikipedia article, visuals from the ready-made 3D worlds in `pipeline/backup_templates.py`
-plus free-licence photos. It needs one repository secret, `GEMINI_WRITER_KEY` (a free key from
+plus up to three free-licence photos of the subject itself, picked while writing (the Wikipedia
+article's own main picture first, every photo licence-checked on Wikimedia Commons, a different one
+per scene). It never writes the day's scripts before 07:30 IST, even if a delayed timer starts it
+early, so Claude's writer always goes first. It needs one repository secret, `GEMINI_WRITER_KEY` (a free key from
 aistudio.google.com). Do not name it `GEMINI_API_KEY`: that name switches the video voice to Gemini.
 Switch it off with `"backup_writer": {"enabled": false}` in `config.json`. Test it any time from the
 Actions tab ("Backup script writer", Run workflow, dry run on).
