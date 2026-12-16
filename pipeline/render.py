@@ -589,6 +589,16 @@ def pill(draw, cx, y, text, font, fill, color, pad_x=34, pad_y=16):
     return h
 
 
+def wrap_even(text, font, max_w):
+    """One line if it fits, else two lines of about equal width (no single word left hanging)."""
+    words = text.split()
+    if font.getlength(text) <= max_w or len(words) < 2:
+        return [text]
+    best = min(range(1, len(words)), key=lambda k: max(font.getlength(" ".join(words[:k])),
+                                                         font.getlength(" ".join(words[k:]))))
+    return [" ".join(words[:best]), " ".join(words[best:])]
+
+
 def wrap_simple(text, font, max_w):
     out, cur = [], ""
     for w in text.split():
@@ -608,23 +618,32 @@ def wrap_simple(text, font, max_w):
 # loops back into the hook. The wording takes turns from video to video. Each entry is (on screen, spoken);
 # for Hinglish the voice reads Devanagari while the screen and captions use Roman letters.
 FOLLOW_LINE = {
-    "hinglish": [("Roz aise jawaab ke liye follow karo", "रोज़ ऐसे जवाब के लिए फ़ॉलो करो।"),
-                 ("Aise aur sawaalon ke liye follow karo", "ऐसे और सवालों के लिए फ़ॉलो करो।"),
-                 ("Roz kuch naya seekhna hai? Follow karo", "रोज़ कुछ नया सीखना है? फ़ॉलो करो।"),
-                 ("Kal phir ek naya jawaab, follow karo", "कल फिर एक नया जवाब, फ़ॉलो करो।"),
-                 ("Har din ek naya sawaal, follow karo", "हर दिन एक नया सवाल, फ़ॉलो करो।"),
-                 ("Duniya ke aise raaz roz yahan, follow karo", "दुनिया के ऐसे राज़ रोज़ यहाँ, फ़ॉलो करो।")],
-    "hi": [("रोज़ ऐसे जवाबों के लिए फ़ॉलो करें", "रोज़ ऐसे जवाबों के लिए फ़ॉलो करें।"),
-           ("ऐसे और सवालों के लिए फ़ॉलो करें", "ऐसे और सवालों के लिए फ़ॉलो करें।"),
-           ("रोज़ कुछ नया जानना है? फ़ॉलो करें", "रोज़ कुछ नया जानना है? फ़ॉलो करें।"),
-           ("कल फिर एक नया जवाब, फ़ॉलो करें", "कल फिर एक नया जवाब, फ़ॉलो करें।"),
-           ("हर दिन एक नया सवाल, फ़ॉलो करें", "हर दिन एक नया सवाल, फ़ॉलो करें।"),
-           ("दुनिया के ऐसे राज़ रोज़ यहाँ, फ़ॉलो करें", "दुनिया के ऐसे राज़ रोज़ यहाँ, फ़ॉलो करें।")],
-    "en": [("Follow for a new answer every day", "Follow for a new answer every day."),
-           ("More questions like this? Follow along", "More questions like this? Follow along."),
-           ("A new 'why?' every day, follow for more", "A new why, every day. Follow for more."),
-           ("Tomorrow's answer is coming, follow along", "Tomorrow's answer is coming. Follow along."),
-           ("Follow for everyday science, explained", "Follow for everyday science, explained.")],
+    "hinglish": [
+        ("Aise aur interesting facts jaanne ke liye hume follow karein",
+         "ऐसे और इंटरेस्टिंग फ़ैक्ट्स जानने के लिए हमें फ़ॉलो करें।"),
+        ("Aisi aur mazedaar jaankari ke liye hume follow karein",
+         "ऐसी और मज़ेदार जानकारी के लिए हमें फ़ॉलो करें।"),
+        ("Roz naye interesting facts ke liye hume follow karein",
+         "रोज़ नए इंटरेस्टिंग फ़ैक्ट्स के लिए हमें फ़ॉलो करें।"),
+        ("Aise aur kamaal ke facts jaanne ke liye hume follow karein",
+         "ऐसे और कमाल के फ़ैक्ट्स जानने के लिए हमें फ़ॉलो करें।"),
+        ("Aise aur hairaan karne wale facts ke liye hume follow karein",
+         "ऐसे और हैरान करने वाले फ़ैक्ट्स के लिए हमें फ़ॉलो करें।"),
+        ("Duniya ke aise aur raaz jaanne ke liye hume follow karein",
+         "दुनिया के ऐसे और राज़ जानने के लिए हमें फ़ॉलो करें।")],
+    "hi": [(t, t + "।") for t in [
+        "ऐसे और दिलचस्प तथ्य जानने के लिए हमें फ़ॉलो करें",
+        "ऐसी और मज़ेदार जानकारी के लिए हमें फ़ॉलो करें",
+        "रोज़ नए दिलचस्प तथ्यों के लिए हमें फ़ॉलो करें",
+        "ऐसे और कमाल के तथ्य जानने के लिए हमें फ़ॉलो करें",
+        "ऐसे और हैरान करने वाले तथ्यों के लिए हमें फ़ॉलो करें",
+        "दुनिया के ऐसे और राज़ जानने के लिए हमें फ़ॉलो करें"]],
+    "en": [(t, t + ".") for t in [
+        "Follow us for more interesting facts like this",
+        "For more fun facts like this, follow us",
+        "Follow us for a new interesting fact every day",
+        "Want more facts like this? Follow us",
+        "Follow us for more amazing facts"]],
 }
 
 
@@ -681,9 +700,12 @@ def scene_card(sc, lc, accent, photo_mode, send_prompt=None, handle=None, follow
         y += 34
         ff = font_for(lc["ui_font"], follow)
         f4 = ImageFont.truetype(str(FONTS / ff), 42)
-        dt.text((cw / 2, y + 30), drawable(follow, ff), font=f4, fill=(255, 255, 255, 255), anchor="mm",
-                stroke_width=7, stroke_fill=(0, 0, 0, 210))
-        y += 62
+        a4, d4 = f4.getmetrics()
+        for ln in wrap_even(drawable(follow, ff), f4, 900):      # long wordings wrap onto two even lines
+            dt.text((cw / 2, y + 30), ln, font=f4, fill=(255, 255, 255, 255), anchor="mm",
+                    stroke_width=7, stroke_fill=(0, 0, 0, 210))
+            y += a4 + d4 + 6
+        y += 8
     if handle:   # channel tag
         y += 30 if not follow else 4
         f3 = ImageFont.truetype(str(FONTS / "Poppins-Bold.ttf"), 38)
