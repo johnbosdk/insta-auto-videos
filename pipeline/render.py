@@ -603,7 +603,14 @@ def wrap_simple(text, font, max_w):
     return out[:2]
 
 
-def scene_card(sc, lc, accent, photo_mode, send_prompt=None, handle=None):
+# One low-key follow line on screen in the last scene (a reason to follow, no like/comment/share asks).
+# It is not spoken, so the last sentence still loops back into the hook. config.json "follow_line" overrides.
+FOLLOW_LINE = {"hinglish": "Roz aise jawaab ke liye follow karo",
+               "hi": "रोज़ ऐसे जवाबों के लिए फ़ॉलो करें",
+               "en": "Follow for a new answer every day"}
+
+
+def scene_card(sc, lc, accent, photo_mode, send_prompt=None, handle=None, follow=None):
     """Headline (+ emoji when there's no photo, + badge, + share prompt) as a cropped BGRA array."""
     cw, ch = W, 1150
     card = Image.new("RGBA", (cw, ch), (0, 0, 0, 0))
@@ -632,8 +639,15 @@ def scene_card(sc, lc, accent, photo_mode, send_prompt=None, handle=None):
             dt.text((x, y), word, font=font, fill=(accent + (255,)) if acc else (255, 255, 255, 255))
             x += ww + sp
         y += line_h
-    if handle:   # quiet channel tag only: no "share", "send" or "follow" requests (engagement bait)
-        y += 30
+    if follow:   # one follow line only: never "like", "comment" or "share" (engagement bait)
+        y += 34
+        ff = font_for(lc["ui_font"], follow)
+        f4 = ImageFont.truetype(str(FONTS / ff), 42)
+        dt.text((cw / 2, y + 30), drawable(follow, ff), font=f4, fill=(255, 255, 255, 255), anchor="mm",
+                stroke_width=7, stroke_fill=(0, 0, 0, 210))
+        y += 62
+    if handle:   # channel tag
+        y += 30 if not follow else 4
         f3 = ImageFont.truetype(str(FONTS / "Poppins-Bold.ttf"), 38)
         dt.text((cw / 2, y + 30), f"@{handle}", font=f3, fill=accent + (255,), anchor="mm",
                 stroke_width=6, stroke_fill=(0, 0, 0, 200))
@@ -969,9 +983,12 @@ def render(script_path, out_dir, crf=18):
     work = out_dir / f"{sid}.work"
     work.mkdir(parents=True, exist_ok=True)
     try:
-        handle = json.loads((ROOT / "config.json").read_text()).get("handle") or None
+        cfg = json.loads((ROOT / "config.json").read_text())
     except Exception:  # noqa: BLE001
-        handle = None
+        cfg = {}
+    handle = cfg.get("handle") or None
+    lang = script.get("lang", "en")
+    follow = {**FOLLOW_LINE, **(cfg.get("follow_line") or {})}.get(lang) if handle else None
 
     import tts
     from common import posted_records
@@ -1065,7 +1082,8 @@ def render(script_path, out_dir, crf=18):
         prev_end = (tgt[0], tgt[1], tgt[2] * 1.035)
     cards = [scene_card(sc, lc, accent, modes[i],
                         send_prompt=script.get("send_prompt") if i == len(scenes) - 1 else None,
-                        handle=handle if i == len(scenes) - 1 else None)
+                        handle=handle if i == len(scenes) - 1 else None,
+                        follow=follow if i == len(scenes) - 1 else None)
              for i, sc in enumerate(scenes)]
     label, label_box = top_label(script.get("label", "Explained"), accent, lc)
     vis_starts = [0.0] + starts[1:]

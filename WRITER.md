@@ -117,7 +117,8 @@ recommended at all.
 5. **Loop ending.** The final sentence should lead straight back into the hook, so the replay
    feels seamless. For example, the last line "…because plane windows are never square." loops into
    the first line "Plane windows are never square." Don't end with a spoken "follow me": the
-   video shows the share prompt on screen instead.
+   video adds one follow line on screen in the last scene automatically ("Roz aise jawaab ke liye
+   follow karo" + @handle). Never ask viewers to like, comment or share (engagement bait).
 
 ### Visual style: 3D animation by default
 
