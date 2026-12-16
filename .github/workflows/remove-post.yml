@@ -1,0 +1,50 @@
+name: Remove a posted reel
+
+# Deletes one published reel from Instagram and Facebook, only when the owner asks. Without "confirm" it only
+# shows what would be deleted.
+
+on:
+  workflow_dispatch:
+    inputs:
+      record:
+        description: "Posted record, e.g. posted/2026-12-16-03-diamond-to-graphite.json"
+        required: true
+      confirm:
+        description: "Really delete (permanent)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: repo-write
+  cancel-in-progress: false
+
+jobs:
+  remove:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -q requests cryptography
+      - name: Remove
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+        run: python pipeline/remove_post.py "${{ inputs.record }}" ${{ inputs.confirm && '--confirm' || '' }}
+      - name: Save state
+        if: always()
+        run: |
+          git config user.name "insta-bot"
+          git config user.email "insta-bot@users.noreply.github.com"
+          git add -A posted removed state
+          if ! git diff --cached --quiet; then
+            git commit -q -m "bot: removed a reel"
+            git pull -q --rebase -X theirs origin main && git push -q origin HEAD:main
+          fi
