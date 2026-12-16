@@ -603,11 +603,35 @@ def wrap_simple(text, font, max_w):
     return out[:2]
 
 
-# One low-key follow line on screen in the last scene (a reason to follow, no like/comment/share asks).
-# It is not spoken, so the last sentence still loops back into the hook. config.json "follow_line" overrides.
-FOLLOW_LINE = {"hinglish": "Roz aise jawaab ke liye follow karo",
-               "hi": "रोज़ ऐसे जवाबों के लिए फ़ॉलो करें",
-               "en": "Follow for a new answer every day"}
+# One low-key follow line on screen in the last scene: a reason to follow, never a like/comment/share ask.
+# It is not spoken, so the last sentence still loops back into the hook. The wording takes turns from video
+# to video so the channel doesn't repeat itself. config.json "follow_line" ({"hinglish": [...], ...}) overrides.
+FOLLOW_LINE = {
+    "hinglish": ["Roz aise jawaab ke liye follow karo",
+                 "Aise aur sawaalon ke liye follow karo",
+                 "Roz kuch naya seekhna hai? Follow karo",
+                 "Kal phir ek naya jawaab, follow karo",
+                 "Har din ek naya 'kyun?', follow karo",
+                 "Duniya ke aise raaz roz yahan, follow karo"],
+    "hi": ["रोज़ ऐसे जवाबों के लिए फ़ॉलो करें",
+           "ऐसे और सवालों के लिए फ़ॉलो करें",
+           "रोज़ कुछ नया जानना है? फ़ॉलो करें",
+           "कल फिर एक नया जवाब, फ़ॉलो करें",
+           "हर दिन एक नया 'क्यों?', फ़ॉलो करें",
+           "दुनिया के ऐसे राज़ रोज़ यहाँ, फ़ॉलो करें"],
+    "en": ["Follow for a new answer every day",
+           "More questions like this? Follow along",
+           "A new 'why?' every day, follow for more",
+           "Tomorrow's answer is coming, follow along",
+           "Follow for everyday science, explained"],
+}
+
+
+def follow_line(lang, n_posted, cfg=None):
+    """This video's follow line: the next wording in turn for its language."""
+    pool = {**FOLLOW_LINE, **((cfg or {}).get("follow_line") or {})}.get(lang) or FOLLOW_LINE["en"]
+    pool = [pool] if isinstance(pool, str) else pool
+    return pool[n_posted % len(pool)]
 
 
 def scene_card(sc, lc, accent, photo_mode, send_prompt=None, handle=None, follow=None):
@@ -988,7 +1012,8 @@ def render(script_path, out_dir, crf=18):
         cfg = {}
     handle = cfg.get("handle") or None
     lang = script.get("lang", "en")
-    follow = {**FOLLOW_LINE, **(cfg.get("follow_line") or {})}.get(lang) if handle else None
+    from common import posted_records
+    follow = follow_line(lang, len(posted_records()), cfg) if handle else None
 
     import tts
     from common import posted_records
