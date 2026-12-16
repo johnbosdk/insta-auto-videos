@@ -235,6 +235,13 @@ def main():
         if a.dry_run:
             print(f"WOULD POST REPORT: {title}\n{body}")
         else:
+            olds = [i for i in gh("GET", f"/repos/{REPO}/issues", params={"labels": LABEL, "state": "open", "per_page": 100})
+                    if "<!-- key: weekly -->" in (i.get("body") or "")]
+            if any(now - parse_time(i["created_at"]) < timedelta(hours=20) for i in olds) and not a.weekly:
+                print("weekly report already written today")
+                return
+            for i in olds:                                   # last week's report: done
+                gh("PATCH", f"/repos/{REPO}/issues/{i['number']}", json={"state": "closed"})
             i = gh("POST", f"/repos/{REPO}/issues", json={"title": f"📊 {title}", "labels": [LABEL],
                                                           "body": body + "\n\n<!-- key: weekly -->"})
             print(f"weekly report #{i['number']}")
