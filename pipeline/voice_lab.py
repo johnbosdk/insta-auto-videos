@@ -62,7 +62,7 @@ def chatterbox_model(kind):
         sig = inspect.signature(ChatterboxMultilingualTTS.from_pretrained)
         kw = {"t3_model": "v3"} if "t3_model" in sig.parameters else {}
         _cb[kind] = ChatterboxMultilingualTTS.from_pretrained(device="cpu", **kw)
-    else:  # the Hindi-only pack: same model files, Hindi-tuned text model
+    else:  # the Hindi-only pack: same model files, Hindi-tuned text model ("hi" keeps the old vocoder, "hi3" uses v3)
         from huggingface_hub import snapshot_download
         src = inspect.getsource(ChatterboxMultilingualTTS.from_local)
         print("from_local expects:", sorted(set(re.findall(r"[\w.-]+\.(?:safetensors|pt|json)", src))))
@@ -82,10 +82,19 @@ def chatterbox_model(kind):
         t3_names = re.findall(r"(t3[\w.-]*\.safetensors)", src) or ["t3_mtl23ls_v2.safetensors"]
         for name in t3_names:
             put(hi / "t3_hi.safetensors", name)
-        if (hi / "s3gen_v3.pt").exists():
+        if kind == "hi3" and (hi / "s3gen_v3.pt").exists():
             put(hi / "s3gen_v3.pt", "s3gen.pt")
         put(hi / "grapheme_mtl_merged_expanded_v1.json", "grapheme_mtl_merged_expanded_v1.json")
-        _cb[kind] = ChatterboxMultilingualTTS.from_local(d, device="cpu")
+        import torch
+        orig = torch.nn.Module.load_state_dict
+
+        def lenient(self, state_dict, strict=True, *a, **k):   # v3 files leave out two computed buffers
+            return orig(self, state_dict, False, *a, **k)
+        torch.nn.Module.load_state_dict = lenient
+        try:
+            _cb[kind] = ChatterboxMultilingualTTS.from_local(d, device="cpu")
+        finally:
+            torch.nn.Module.load_state_dict = orig
     return _cb[kind]
 
 
@@ -104,6 +113,7 @@ CANDIDATES = [
     ("Today's free voice: Kokoro", kokoro),
     ("Chatterbox Multilingual (free, MIT)", lambda t: chatterbox(t)),
     ("Chatterbox Hindi pack (free, MIT)", lambda t: chatterbox(t, kind="hi")),
+    ("Chatterbox Hindi pack, v3 sound (free, MIT)", lambda t: chatterbox(t, kind="hi3")),
 ]
 
 
