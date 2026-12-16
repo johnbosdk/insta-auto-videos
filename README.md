@@ -44,9 +44,9 @@ set up is skipped, and if a voice fails part-way the whole video is redone with 
 `"voice": "polly"` (or another name) in a script to force one. Compare voices with the "Free voice lab"
 workflow (results on the `voice-lab` branch).
 
-Background music comes from `assets/music/` (original tracks made with ACE-Step 1.5, MIT, by the
-"Free music lab" workflow); each video picks a track whose mood suits its subject, taking turns.
-Without the library, videos fall back to the generated beat.
+Background music is the mild generated beat, quiet under the voice. The full-song library in
+`assets/music/` (made with ACE-Step 1.5, MIT, by the "Free music lab" workflow) is switched off because
+it sounded too loud over the voice; `"music_library": true` in `config.json` turns it back on.
 
 ## Backup writer (no Claude needed)
 

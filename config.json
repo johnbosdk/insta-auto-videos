@@ -60,5 +60,6 @@
   "backup_writer": {
     "enabled": true,
     "model": null
-  }
+  },
+  "music_library": false
 }

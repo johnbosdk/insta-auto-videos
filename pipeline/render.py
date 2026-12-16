@@ -280,7 +280,14 @@ def build_audio(clips, seed, category=None):
         i = int(s * SR)
         voice[i:i + len(c)] += c[: n - i]
     voice *= 0.85 / (np.max(np.abs(voice)) or 1.0)
-    music = library_music(total, seed, category)
+    # The music library (full songs) sat in the same range as the voice and sounded too loud (16 Dec 2026),
+    # so it is off: every video uses the mild generated beat, as in the first videos. "music_library": true
+    # in config.json turns it back on.
+    try:
+        use_library = json.loads((ROOT / "config.json").read_text()).get("music_library", False)
+    except Exception:  # noqa: BLE001
+        use_library = False
+    music = library_music(total, seed, category) if use_library else None
     if music is None:
         music = make_beat(total, seed)
     music = np.pad(music, (0, max(0, n - len(music))))[:n]
