@@ -31,6 +31,7 @@ _PRON = None
 DEV = "\u0900-\u0963\u0966-\u097F"                       # Hindi letters, not the । ॥ full stops
 LATIN_VOICES = ("polly", "google", "azure", "gemini")
 CHATTERBOX = ("chatterbox", "chatterbox_hi", "chatterbox_hi3")   # free, MIT (pipeline/chatterbox_voice.py)
+VENV_VOICES = ("svara_f", "svara_m")       # free, Apache-2.0, own environment (pipeline/venv_voice.py)
 VIDEO_VOICE = None      # set per video by the renderer, so one video keeps one voice   # bilingual: read English letters inside Hindi as English
 LAST_SPOKEN = []                                         # what the voice was actually given, per scene
 
@@ -346,6 +347,10 @@ def pick_video_voice(lang, n_posted, forced=None):
             import chatterbox_voice
             if not chatterbox_voice.available():
                 continue
+        if e in VENV_VOICES:
+            import venv_voice
+            if not venv_voice.available(e):
+                continue
         usable.append(e)
     return usable[n_posted % len(usable)] if usable else None
 
@@ -390,6 +395,9 @@ def speak(text, lang, lc, log=print, pace=None, extra=None):
             if eng in CHATTERBOX:
                 import chatterbox_voice
                 return chatterbox_voice.speak(text_plain, lang, eng), eng
+            if eng in VENV_VOICES:
+                import venv_voice
+                return venv_voice.speak(text_plain, lang, eng), eng
             if eng == "google":
                 return google_tts(text_plain, lang, vc), eng
             if eng == "azure":

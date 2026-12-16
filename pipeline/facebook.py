@@ -41,6 +41,16 @@ def page_access(token, cfg):
     raise FBError(f"Page not reachable with FB_PAGE_TOKEN (found: {[p['name'] for p in pages]})")
 
 
+def _page_reel(pid, ptok, vid):
+    """The reel with this id from the Page's own reels list, or None."""
+    try:
+        data = _check(requests.get(f"{GRAPH}/{VER}/{pid}/video_reels", timeout=60, params={
+            "fields": "id,status,permalink_url", "limit": 25, "access_token": ptok})).get("data", [])
+    except FBError:
+        return None
+    return next((r for r in data if str(r.get("id")) == str(vid)), None)
+
+
 def publish_reel(page, video_path, description, log=print):
     pid, ptok = page["id"], page["access_token"]
     s = _check(requests.post(f"{GRAPH}/{VER}/{pid}/video_reels", timeout=60,
@@ -62,9 +72,26 @@ def publish_reel(page, video_path, description, log=print):
         log(f"facebook: AI label parameter refused, publishing without it: {str(e)[:200]}")
         fin.pop("is_ai_generated")
         _check(requests.post(f"{GRAPH}/{VER}/{pid}/video_reels", timeout=60, data=fin))
+    missing = 0
     for _ in range(40):  # up to ~10 minutes
-        st = _check(requests.get(f"{GRAPH}/{VER}/{vid}", timeout=60,
-                                 params={"fields": "status,permalink_url", "access_token": ptok}))
+        try:
+            st = _check(requests.get(f"{GRAPH}/{VER}/{vid}", timeout=60,
+                                     params={"fields": "status,permalink_url", "access_token": ptok}))
+        except FBError as e:
+            # right after "finish" the video can briefly read as "does not exist": wait, then look it up
+            # in the Page's reels list instead
+            if "does not exist" not in str(e) and "Unsupported get request" not in str(e):
+                raise
+            missing += 1
+            listed = _page_reel(pid, ptok, vid)
+            if listed:
+                st = listed
+            elif missing >= 8:
+                raise
+            else:
+                log(f"facebook: video {vid} not readable yet, waiting ({missing})")
+                time.sleep(15)
+                continue
         status = st.get("status", {})
         if status.get("video_status") == "error" or (status.get("processing_phase") or {}).get("status") == "error":
             raise FBError(f"facebook processing failed: {status}")
