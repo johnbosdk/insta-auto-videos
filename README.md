@@ -33,6 +33,18 @@ licences to worry about.
    Name it `IG_ACCESS_TOKEN` and paste the token as the value. You never need to change it again.
 4. Set `"instagram_connected": true` in `config.json`. Until then nothing is written or posted.
 
+## Voices and music (free tools)
+
+Each video uses one voice; videos take turns through `voice.rotation` in `pipeline/tts.py`
+(Amazon Polly Arjun, three free Chatterbox voices by Resemble AI, MIT, and Kokoro). A voice that isn't
+set up is skipped, and if a voice fails part-way the whole video is redone with the next one. Set
+`"voice": "polly"` (or another name) in a script to force one. Compare voices with the "Free voice lab"
+workflow.
+
+Background music comes from `assets/music/` (original tracks made with ACE-Step 1.5, MIT, by the
+"Free music lab" workflow); each video picks a track whose mood suits its subject, taking turns.
+Without the library, videos fall back to the generated beat.
+
 ## Backup writer (no Claude needed)
 
 Claude writes the day's scripts at 06:38 IST. If no scripts for today are in `queue/` by 07:50 IST
