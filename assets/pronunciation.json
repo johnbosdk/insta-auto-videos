@@ -269,7 +269,22 @@
   "फ्लाइट": "flight",
   "कैट": "cat",
   "थ्री": "three",
-  "रेडियो": "radio"
+  "रेडियो": "radio",
+  "कैपेसिटी": "capacity",
+  "चार्ज्ड": "charged",
+  "ज़ीरो": "zero",
+  "नाइट": "night",
+  "टॉस": "toss",
+  "बॉलिंग": "bowling",
+  "ड्यू": "dew",
+  "लेदर": "leather",
+  "स्पिनर": "spinner",
+  "बैट": "bat",
+  "बैटिंग": "batting",
+  "ग्रेफ़ाइट": "graphite",
+  "पेंसिल": "pencil",
+  "प्लेट": "plate",
+  "माइक्रोसेकंड": "microsecond"
  },
  "hi_rules": [
   [
