@@ -10,13 +10,13 @@ on:
       groups:
         description: "Voice groups to make (JSON list)"
         default: '["base", "chatterbox", "svara", "parler", "pocket"]'
+      merge_run:
+        description: "Also score the voices made by this earlier run (run id), waiting for it to finish"
+        default: ""
 
 permissions:
   contents: write
-
-concurrency:
-  group: voice-lab
-  cancel-in-progress: true
+  actions: read
 
 jobs:
   make:
@@ -58,13 +58,13 @@ jobs:
               pip install -q $(cat /tmp/torch_pin) --index-url $CPU
               pip install -q chatterbox-tts ;;
             svara)
-              pip install -q torch --index-url $CPU
+              pip install -q torch torchvision torchaudio --index-url $CPU   # CPU builds of all three, or they clash
               pip install -q "optimum-intel[openvino]" snac ;;
             parler)
-              pip install -q torch --index-url $CPU
+              pip install -q torch torchvision torchaudio --index-url $CPU   # CPU builds of all three, or they clash
               pip install -q git+https://github.com/huggingface/parler-tts.git ;;
             pocket)
-              pip install -q torch --index-url $CPU
+              pip install -q torch torchvision torchaudio --index-url $CPU   # CPU builds of all three, or they clash
               pip install -q pocket-tts kokoro-onnx==0.6.1 ;;
           esac
           pip list 2>/dev/null | grep -iE "^(torch|transformers|optimum|openvino|parler|pocket|chatterbox)" || true
@@ -110,6 +110,19 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+      - name: Wait for the earlier run
+        if: inputs.merge_run != ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh run watch ${{ inputs.merge_run }} -R ${{ github.repository }} -i 30 > /dev/null || true
+      - uses: actions/download-artifact@v4
+        if: inputs.merge_run != ''
+        with:
+          pattern: lab-*
+          path: out/lab
+          merge-multiple: true
+          run-id: ${{ inputs.merge_run }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
       - uses: actions/download-artifact@v4
         with:
           pattern: lab-*
