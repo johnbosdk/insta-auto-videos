@@ -11,7 +11,7 @@ on:
         description: "Voice groups to make (JSON list)"
         default: '["base", "chatterbox", "svara", "parler", "pocket"]'
       merge_run:
-        description: "Also score the voices made by this earlier run (run id), waiting for it to finish"
+        description: "Also score the voices made by these earlier runs (run ids, space separated), waiting for them"
         default: ""
 
 permissions:
@@ -110,19 +110,18 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Wait for the earlier run
+      - name: Results from earlier runs
         if: inputs.merge_run != ''
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: gh run watch ${{ inputs.merge_run }} -R ${{ github.repository }} -i 30 > /dev/null || true
-      - uses: actions/download-artifact@v4
-        if: inputs.merge_run != ''
-        with:
-          pattern: lab-*
-          path: out/lab
-          merge-multiple: true
-          run-id: ${{ inputs.merge_run }}
-          github-token: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p out/lab
+          for id in ${{ inputs.merge_run }}; do
+            gh run watch "$id" -R ${{ github.repository }} -i 30 > /dev/null || true
+            gh run download "$id" -R ${{ github.repository }} -p 'lab-*' -D "/tmp/prev-$id" || true
+            for d in /tmp/prev-$id/*/; do cp -r "$d". out/lab/; done
+          done
+          ls out/lab
       - uses: actions/download-artifact@v4
         with:
           pattern: lab-*
