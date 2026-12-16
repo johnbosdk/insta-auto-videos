@@ -43,6 +43,7 @@ jobs:
         run: |
           git config user.name "insta-bot"
           git config user.email "insta-bot@users.noreply.github.com"
+          mkdir -p removed && touch removed/.keep
           git add -A posted removed state
           if ! git diff --cached --quiet; then
             git commit -q -m "bot: removed a reel"
