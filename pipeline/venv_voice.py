@@ -21,7 +21,23 @@ SR = 24000
 PYTHONS = {"svara": os.environ.get("SVARA_PYTHON", "/tmp/svara-venv/bin/python")}
 ENGINES = {"svara_f": ("svara", {"hi": "Hindi (Female)", "en": "English (Female)"}),
            "svara_m": ("svara", {"hi": "Hindi (Male)", "en": "English (Male)"})}
+# Svara speaks slower than the other voices: speed it up a little, keeping the pitch (ffmpeg atempo)
+PACE = {"svara": 1.12}
 _workers = {}
+
+
+def _tempo(audio, factor):
+    if abs(factor - 1) < 0.01:
+        return audio
+    try:
+        r = subprocess.run(["ffmpeg", "-v", "error", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-",
+                            "-af", f"atempo={factor}", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-"],
+                           input=np.ascontiguousarray(audio, dtype=np.float32).tobytes(),
+                           capture_output=True, check=True, timeout=120)
+        return np.frombuffer(r.stdout, dtype=np.float32).copy()
+    except Exception as e:  # noqa: BLE001
+        print(f"{factor}x speed-up skipped: {e}")
+        return audio
 
 
 def available(engine):
@@ -74,4 +90,4 @@ def speak(text, lang, engine, timeout=900):
     if sr != SR:
         n = int(len(audio) * SR / sr)
         audio = np.interp(np.linspace(0, len(audio) - 1, n), np.arange(len(audio)), audio).astype(np.float32)
-    return audio
+    return _tempo(audio.astype(np.float32), PACE.get(fam, 1.0))

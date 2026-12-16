@@ -36,10 +36,13 @@ licences to worry about.
 ## Voices and music (free tools)
 
 Each video uses one voice; videos take turns through `voice.rotation` in `pipeline/tts.py`
-(Amazon Polly Arjun, three free Chatterbox voices by Resemble AI, MIT, and Kokoro). A voice that isn't
+(Svara-TTS female and male by Kenpath, Apache-2.0, Built with Llama; Amazon Polly Arjun; three free
+Chatterbox voices by Resemble AI, MIT; and Kokoro). Svara female, the most natural-sounding in the
+voice lab, gets 3 turns in 9. Svara runs in its own Python environment (`pipeline/venv_voice.py`,
+`pipeline/voice_worker.py`) because it needs newer libraries than Chatterbox. A voice that isn't
 set up is skipped, and if a voice fails part-way the whole video is redone with the next one. Set
 `"voice": "polly"` (or another name) in a script to force one. Compare voices with the "Free voice lab"
-workflow.
+workflow (results on the `voice-lab` branch).
 
 Background music comes from `assets/music/` (original tracks made with ACE-Step 1.5, MIT, by the
 "Free music lab" workflow); each video picks a track whose mood suits its subject, taking turns.
