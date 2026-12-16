@@ -1,0 +1,77 @@
+name: Free voice lab
+
+# Makes the same Hinglish lines in several voices (today's paid and free voices, plus free open-source
+# candidates) and pushes out/voice-lab.mp4 + voice-lab.json to the 'previews' branch for listening.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: voice-lab
+  cancel-in-progress: true
+
+jobs:
+  lab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install tools
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+          python -m pip install -q --upgrade pip
+          pip install -q kokoro-onnx==0.6.1 soundfile numpy boto3 faster-whisper requests
+          # Chatterbox pins a torch version: install that version's CPU build first (much smaller)
+          pip download -q chatterbox-tts --no-deps -d /tmp/cb
+          python - > /tmp/torch_pin <<'PY'
+          import glob, re, zipfile
+          z = zipfile.ZipFile(glob.glob("/tmp/cb/*.whl")[0])
+          meta = z.read([n for n in z.namelist() if n.endswith("METADATA")][0]).decode()
+          reqs = [l.split(":", 1)[1].split(";")[0].replace(" ", "") for l in meta.splitlines() if l.startswith("Requires-Dist:")]
+          pick = lambda name: next((r for r in reqs if re.match(name + r"(\b|[=<>~!])", r) and not r.startswith(name + "-")), name)
+          print(pick("torch"), pick("torchaudio"))
+          PY
+          echo "torch pins: $(cat /tmp/torch_pin)"
+          pip install -q $(cat /tmp/torch_pin) --index-url https://download.pytorch.org/whl/cpu
+          pip install -q chatterbox-tts
+          pip list 2>/dev/null | grep -iE "^(torch|torchaudio|chatterbox|transformers) " || true
+      - name: Voice model cache
+        uses: actions/cache@v4
+        with:
+          path: models
+          key: kokoro-v1.0
+      - name: Download voice model
+        run: python pipeline/get_models.py
+      - name: Model caches
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: voice-lab-hf-v1
+      - name: Make the voices
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          AWS_REGION: ${{ vars.AWS_REGION || 'us-east-1' }}
+        run: python pipeline/voice_lab.py
+      - name: Publish to the 'previews' branch
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p /tmp/prev
+          cp out/voice-lab.mp4 out/voice-lab.json /tmp/prev/ 2>/dev/null || true
+          cd /tmp/prev
+          [ -n "$(ls)" ] || exit 0
+          git init -q -b previews
+          git config user.name "insta-bot"
+          git config user.email "insta-bot@users.noreply.github.com"
+          git add . && git commit -q -m "voice lab ${{ github.run_id }}"
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" previews
