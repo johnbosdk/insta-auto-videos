@@ -77,8 +77,10 @@ def build_caption(script, meta):
     cap = script["caption"].strip() + "\n\n" + " ".join(script["hashtags"])
     credits = meta.get("photo_credits") or []
     if credits:
-        lines = [f"📷 {c['artist'][:60]} ({c['license']})" for c in credits[:8]]
-        cap += ("\n\nPhotos: Wikimedia Commons, cropped and edited:\n" + "\n".join(lines)
+        lines = [f"{'🎬' if c.get('kind') == 'video' else '📷'} {c['artist'][:60]} ({c['license']})" for c in credits[:8]]
+        sources = sorted({c.get("source", "Wikimedia Commons") for c in credits})
+        what = "Photos and clips" if any(c.get("kind") == "video" for c in credits) else "Photos"
+        cap += (f"\n\n{what}: {', '.join(sources)}, cropped and edited:\n" + "\n".join(lines)
                 + f"\nFull credits: {REPO_URL}/blob/main/credits/{script['id']}.md")
     return cap[:2150]
 
@@ -99,11 +101,12 @@ def write_credits(script, meta):
              "no third-party recordings.",
              "Fonts: SIL Open Font License (see assets/fonts).", ""]
     if credits:
-        lines += ["## Photos (Wikimedia Commons)", "",
+        lines += ["## Photos and clips", "",
                   "Changes made to every photo: cropped, resized, colour-adjusted, darkened, "
-                  "zoom/pan motion and text added.", ""]
+                  "zoom/pan motion and text added. Changes made to every clip: trimmed, muted, cropped, "
+                  "resized, darkened, zoom motion and text added.", ""]
         for c in credits:
-            title = c["file"].replace("File:", "")
+            title = c["file"].replace("File:", "") + (" (video)" if c.get("kind") == "video" else "")
             lic = f"[{c['license']}]({c['license_url']})" if c.get("license_url") else c["license"]
             lines.append(f"- **{title}** by {c['artist']}, {lic}. Source: {c['page']}")
     CREDITS.mkdir(exist_ok=True)

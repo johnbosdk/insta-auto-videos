@@ -1053,6 +1053,73 @@ def load_photos(scenes, out_dir):
     return photos, credits
 
 
+def clip_card_wh(w, h):
+    """Size of the framed card for a landscape clip (same rule as photos)."""
+    chh = int(min(540, 980 * h / w))
+    return int(min(980, chh * w / h)), chh
+
+
+def load_clips(scenes, starts, total, out_dir, category=None):
+    """Real footage for scenes with "video" / "video_query" (see footage.py). A scene without a
+    usable clip falls back to its photo (if it has one) or the plain background."""
+    clips, credits, used = [], [], set()
+    vis, ends = [0.0] + starts[1:], starts[1:] + [total]
+    for i, sc in enumerate(scenes):
+        want = sc.get("video") or sc.get("video_query")
+        if not want or sc.get("three") or sc.get("svg") or "same_as" in sc:
+            clips.append(None)
+            continue
+        import footage
+        got = footage.find(query=sc.get("video_query"), exact=sc.get("video"), dur=ends[i] - vis[i] + 0.4,
+                           out_dir=Path(out_dir) / "clips", bw=BW, bh=BH, card_wh=clip_card_wh,
+                           category=category, used=used)
+        if not got:
+            print(f"scene {i}: no usable clip for '{want}', using its photo or the background instead")
+            clips.append(None)
+            continue
+        used.add(got["id"])
+        entry = {"clip": footage.Clip(got["path"], rows=BH if got["mode"] == "full" else None), "mode": got["mode"]}
+        if got["mode"] == "framed":
+            first = footage.Clip(got["path"]).frame(0)
+            ch, cw = first.shape[:2]
+            pad = 40
+            mask = rounded_mask(cw, ch, 34)
+            card = np.zeros((ch + 2 * pad, cw + 2 * pad, 4), np.uint8)
+            shadow = np.zeros(card.shape[:2], np.uint8)
+            shadow[pad + 14:pad + 14 + ch, pad:pad + cw] = mask
+            card[..., 3] = (cv2.GaussianBlur(shadow, (0, 0), 16).astype(np.float32) * 0.75).astype(np.uint8)
+            card[pad:pad + ch, pad:pad + cw, 3] = np.maximum(card[pad:pad + ch, pad:pad + cw, 3], mask)
+            entry.update(card=card, pad=pad, m=(mask[..., None].astype(np.float32) / 255))
+        print(f"scene {i}: clip {got['id']} ({got['mode']}{', looped' if got['looped'] else ''})")
+        clips.append(entry)
+        credits.append(got["credit"])
+    return clips, credits
+
+
+_CLIP_SHADE = {}
+
+
+def clip_frame(c, ts):
+    """(background BW x BH, optional BGRA card) for one moment of a clip scene."""
+    global SHADE
+    if SHADE is None:
+        SHADE = shade_map()
+    f = c["clip"].frame(ts)
+    if c["mode"] == "full":
+        if "full" not in _CLIP_SHADE:
+            _CLIP_SHADE["full"] = np.repeat((SHADE * 255).astype(np.uint8), 3, axis=2)
+        return cv2.multiply(f, _CLIP_SHADE["full"], scale=1 / 255), None
+    if "small" not in _CLIP_SHADE:
+        _CLIP_SHADE["small"] = cv2.resize(SHADE, (BW // 4, BH // 4))[..., None] * 0.62
+    small = cv2.GaussianBlur(cover_fit(f, BW // 4, BH // 4), (0, 0), 9)
+    small = (small.astype(np.float32) * _CLIP_SHADE["small"]).astype(np.uint8)
+    bg = cv2.resize(small, (BW, BH), interpolation=cv2.INTER_LINEAR)
+    card, pad = c["card"].copy(), c["pad"]
+    ch, cw = f.shape[:2]
+    card[pad:pad + ch, pad:pad + cw, :3] = (f * c["m"]).astype(np.uint8)
+    return bg, card
+
+
 def render(script_path, out_dir, crf=18):
     script = json.loads(Path(script_path).read_text(encoding="utf-8"))
     sid = script["id"]
@@ -1145,6 +1212,8 @@ def render(script_path, out_dir, crf=18):
         from mascot import render_states
         m_states = render_states(210)
     photos, credits = load_photos(scenes, out_dir)
+    clips, clip_credits = load_clips(scenes, starts, total, out_dir, script.get("category"))
+    credits += [c for c in clip_credits if c not in credits]
     grad = gradient_bg(theme, seed)
     codes = []
     for i, sc in enumerate(scenes):
@@ -1157,6 +1226,7 @@ def render(script_path, out_dir, crf=18):
         else:
             codes.append(None)
     modes = ["3d" if codes[i] is not None else "svg" if svgs[i] is not None else
+             clips[i]["mode"] if clips[i] is not None else
              ("none" if p is None else ("framed" if p[1] is not None else "full"))
              for i, p in enumerate(photos)]
     callouts = [sc.get("callouts") or [] for sc in scenes]
@@ -1250,6 +1320,14 @@ def render(script_path, out_dir, crf=18):
             offx, offy = W / 2 + px - W / (2 * zz), H / 2 + py - H / (2 * zz)
             to_screen = (lambda x, y, ox=offx, oy=offy, z=zz: ((x - ox) * z, (y - oy) * z))
             where = (lambda co, f=to_screen: f(co["x"], co["y"]) if "x" in co else None)
+        elif clips[si] is not None:                    # real footage: it moves, so only a gentle zoom
+            bg, clip_card = clip_frame(clips[si], ts)
+            z = 1.0 + 0.04 * smooth(prog)
+            frame = view(bg, z * punch, 0, 0)
+            if clip_card is not None:
+                s = (1.0 + 0.03 * prog) * (1 + 0.04 * punch_k)
+                img = cv2.resize(clip_card, None, fx=s, fy=s, interpolation=cv2.INTER_LINEAR)
+                blend(frame, img, int(W / 2 - img.shape[1] / 2), int(PHOTO_CY - img.shape[0] / 2))
         elif photos[si] is not None:
             bg, photo_card = photos[si]
             z = (1.0 + 0.10 * smooth(prog)) if direction > 0 else (1.10 - 0.10 * smooth(prog))

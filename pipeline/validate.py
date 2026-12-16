@@ -134,15 +134,21 @@ def problems(script, path=None):
             p.append(f"scene {i}: no braces or backslashes")
         if i == 1 and n > 16:
             p.append("scene 1 (the hook) must be 16 words or fewer")
-        for k in ("image", "image_query", "badge", "emoji"):
+        for k in ("image", "image_query", "video", "video_query", "badge", "emoji"):
             if k in sc and not isinstance(sc[k], str):
                 p.append(f"scene {i}: {k} must be text")
     if scenes and not 55 <= total <= 105:
         p.append(f"narration should total 55-105 words (has {total}); shorter videos get watched to the end")
     visual = sum(1 for sc in scenes if sc.get("image") or sc.get("image_query") or sc.get("svg")
-                 or sc.get("three") or "same_as" in sc)
+                 or sc.get("three") or "same_as" in sc or sc.get("video") or sc.get("video_query"))
     if scenes and visual < len(scenes) / 2:
-        p.append("give at least half the scenes a drawing (svg / same_as) or a photo (image / image_query)")
+        p.append("give at least half the scenes a drawing (svg / same_as), a photo (image / image_query) "
+                 "or a clip (video / video_query)")
+    for i, sc in enumerate(scenes, 1):
+        if (sc.get("video") or sc.get("video_query")) and (sc.get("three") or sc.get("svg") or "same_as" in sc):
+            p.append(f"scene {i}: a clip scene can't also be 3D or a drawing (the clip would be ignored)")
+        if sc.get("video") and not re.match(r"^(pixabay:\d+|nasa:\S+|File:.+\.(webm|ogv|ogg|mp4))$", sc["video"]):
+            p.append(f"scene {i}: 'video' must be pixabay:<id>, nasa:<id> or File:<name>.webm/.ogv/.mp4")
     for i, sc in enumerate(scenes, 1):
         if script.get("lang") == "hinglish":
             if not sc.get("say_roman"):
