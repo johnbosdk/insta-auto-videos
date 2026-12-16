@@ -65,7 +65,7 @@ def _cached_search(key, fetch):
     now = time.time()
     cache = {k: v for k, v in cache.items() if now - v.get("t", 0) < 86400}
     if key in cache:
-        return cache[key]["hits"]
+        return [h for h in cache[key]["hits"] if _still_ok(h)]   # today's rules apply to cached answers too
     hits = fetch()
     cache[key] = {"t": now, "hits": hits}
     try:
@@ -74,6 +74,14 @@ def _cached_search(key, fetch):
     except OSError:
         pass
     return hits
+
+
+def _still_ok(h):
+    """Re-check a cached hit against the current filters (they may be stricter than when it was cached)."""
+    name = (h.get("credit") or {}).get("file", "") + " " + h.get("tags", "")
+    if images.RISKY_NAME.search(name):
+        return False
+    return h.get("source") == "Pixabay" or not NASA_SKIP.search(name)
 
 
 def fit_mode(w, h, bw, bh):
@@ -105,7 +113,7 @@ def pixabay(query, per_page=20):
                                    "license_url": "https://pixabay.com/service/license-summary/",
                                    "page": h.get("pageURL"), "source": "Pixabay", "kind": "video"}})
         return out
-    return _cached_search(f"pixabay|{query.lower()}", fetch)
+    return _cached_search(f"v2|pixabay|{query.lower()}", fetch)
 
 
 def _commons_ok(page):
@@ -152,7 +160,7 @@ def commons(query=None, title=None):
         pages = list(_get(images.API, params).json().get("query", {}).get("pages", {}).values())
         pages.sort(key=lambda p: p.get("index", 0))
         return [c for c in (_commons_ok(p) for p in pages) if c]
-    return _cached_search(f"commons|{title or query.lower()}", fetch)
+    return _cached_search(f"v2|commons|{title or query.lower()}", fetch)
 
 
 def nasa(query=None, nasa_id=None):
@@ -176,7 +184,7 @@ def nasa(query=None, nasa_id=None):
                                    "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
                                    "page": f"https://images.nasa.gov/details/{nid}", "source": "NASA", "kind": "video"}})
         return out
-    return _cached_search(f"nasa|{nasa_id or query.lower()}", fetch)
+    return _cached_search(f"v2|nasa|{nasa_id or query.lower()}", fetch)
 
 
 def _nasa_renditions(c):
