@@ -126,27 +126,32 @@ def check_scripts(now):
 
 
 def check_reach(now):
+    """A reach problem is the last 3 reels (a day old or more) together far below the channel's usual,
+    not one weak reel."""
     try:
         vids = json.loads((ROOT / "stats" / "summary.json").read_text()).get("videos", [])
     except Exception:  # noqa: BLE001
         return {}
-    views = [(v, v.get("views") or v.get("plays")) for v in vids]
-    views = [(v, n) for v, n in views if isinstance(n, (int, float))]
-    if len(views) < 6:
-        return {}
-    typical = statistics.median(n for _, n in views)
-    found = {}
-    for v, n in views[-3:]:
+    rows = []
+    for v in vids:
+        n = v.get("views") or v.get("plays")
         try:
-            age = now - datetime.strptime(v["posted_at_ist"], "%Y-%m-%d %H:%M").replace(tzinfo=IST)
+            t = datetime.strptime(v["posted_at_ist"], "%Y-%m-%d %H:%M").replace(tzinfo=IST)
         except Exception:  # noqa: BLE001
             continue
-        if age > timedelta(days=1) and typical and n < typical / 4:
-            found["reach"] = ("Reach dropped on recent reels",
-                              f"Reel {v['id']} has {n:,} views after a day; the channel usually gets about {typical:,.0f}. "
-                              "Check **Account Status** in the Instagram app (Settings → Account Status) to see "
-                              "whether anything is marked as not recommendable.")
-    return found
+        if isinstance(n, (int, float)) and now - t > timedelta(days=1):
+            rows.append((t, n, v))
+    rows.sort(key=lambda r: r[0])
+    if len(rows) < 8:
+        return {}
+    recent = statistics.median(n for _, n, _ in rows[-3:])
+    usual = statistics.median(n for _, n, _ in rows[:-3])
+    if usual and recent < usual / 4:
+        return {"reach": ("Reach dropped on recent reels",
+                          f"The last 3 reels have about {recent:,.0f} views each; the channel usually gets about "
+                          f"{usual:,.0f}. Check **Account Status** in the Instagram app (Settings → Account Status) "
+                          "to see whether anything is marked as not recommendable.")}
+    return {}
 
 
 def weekly_report(now):
