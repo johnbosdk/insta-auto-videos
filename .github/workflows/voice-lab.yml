@@ -62,7 +62,8 @@ jobs:
               pip install -q "optimum-intel[openvino]" snac ;;
             parler)
               pip install -q torch torchvision torchaudio --index-url $CPU   # CPU builds of all three, or they clash
-              pip install -q git+https://github.com/huggingface/parler-tts.git ;;
+              pip install -q git+https://github.com/huggingface/parler-tts.git
+              pip install -q -U "protobuf>=5.26" ;;   # parler pulls an old one; its tokenizer needs a newer one
             pocket)
               pip install -q torch torchvision torchaudio --index-url $CPU   # CPU builds of all three, or they clash
               pip install -q pocket-tts kokoro-onnx==0.6.1 ;;
