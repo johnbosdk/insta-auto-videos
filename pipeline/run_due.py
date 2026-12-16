@@ -63,6 +63,7 @@ def pick_due(cfg):
 def fail(path, script, reason):
     FAILED.mkdir(exist_ok=True)
     script["failed_reason"] = reason
+    script["failed_at"] = now_utc().isoformat()
     write_json(FAILED / path.name, script)
     path.unlink()
     print(f"moved to failed/: {reason}")

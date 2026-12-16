@@ -1,0 +1,43 @@
+name: Watchdog Agent
+
+# Every hour (started by the AWS timer, with GitHub's own timer as a backup): checks the Meta connection,
+# late or rejected posts, the posting timer, today's scripts and reach, and opens a GitHub issue (which GitHub
+# emails to the owner) for anything wrong. Mondays at 9: weekly report.
+
+on:
+  schedule:
+    - cron: "45 * * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Only print what it would report"
+        type: boolean
+        default: false
+      weekly:
+        description: "Also write the weekly report now"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  issues: write
+  actions: read
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q requests cryptography
+      - name: Check everything
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python pipeline/watchdog.py ${{ inputs.dry_run && '--dry-run' || '' }} ${{ inputs.weekly && '--weekly' || '' }}
