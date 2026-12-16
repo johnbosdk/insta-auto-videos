@@ -40,7 +40,8 @@ MAX_BYTES = 180 * 1024 * 1024
 VIDEO_MIME = {"video/webm", "video/ogg", "application/ogg", "video/mp4"}
 NASA_SKIP = re.compile(r"\b(courtesy|copyright|©|briefing|press conference|news conference|interview|webinar|"
                        r"lecture|panel|q&a|hangout|town hall|podcast|live coverage|launch coverage|"
-                       r"livestream|ceremony|speech|remarks|award)\b", re.I)
+                       r"livestream|ceremony|speech|remarks|award|what'?s up|tips|episode|news|update|"
+                       r"show|vlog|tutorial|explained|presentation|talk)\b", re.I)   # narrated shows: faces, own text
 
 
 # ------------------------------------------------------------------ small helpers
@@ -120,7 +121,7 @@ def _commons_ok(page):
         return None
     if not images.licence_ok(lic) or images._clean(meta.get("Restrictions", {}).get("value", "")):
         return None
-    if images.RISKY_NAME.search(title):
+    if images.RISKY_NAME.search(title) or NASA_SKIP.search(title):
         return None
     try:
         up = datetime.fromisoformat(ii["timestamp"].replace("Z", "+00:00"))

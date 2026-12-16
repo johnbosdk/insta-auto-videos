@@ -303,7 +303,25 @@ Credits are added automatically: a line in the caption plus a full page in `cred
   Search results are less reliable than an exact file you checked.
 - Prefer objects, places, machines, nature, maps and diagrams. Avoid photos of private
   people and anything gruesome. Scenes with no image get a coloured background and the emoji.
-- At least half the scenes must have a drawing (`svg` / `same_as`) or a photo (`image` / `image_query`).
+- At least half the scenes must have a drawing (`svg` / `same_as`), a photo (`image` / `image_query`)
+  or a clip (`video` / `video_query`).
+
+### Real footage clips (1–3 scenes, when real motion beats 3D)
+
+Real moving footage keeps people watching. Use it for things that look best real: weather, sky,
+the sea, volcanoes, animals, plants, machines working, traffic, cities, factories, space footage.
+Keep the 3D world for the hook and for anything you need to explain step by step.
+- Give 2–5 plain English words for what should be *moving on screen*:
+  `"video_query": "lightning storm night timelapse"`. Or name an exact clip:
+  `"video": "pixabay:123456"`, `"video": "nasa:<nasa_id>"` or `"video": "File:Exact name.webm"`.
+- A clip scene has no `three`, `svg` or `same_as`. You can add an `image` / `image_query` as a fallback
+  in case no clip is found.
+- Sources: Pixabay (once its key is set), Wikimedia Commons (same licence rules as photos), and NASA
+  for `"category": "space"`. Clips are muted, trimmed to the scene and credited automatically.
+- Never ask for footage of identifiable people as the subject, news footage, brand logos, sports
+  broadcasts or film or TV scenes.
+- `python3 pipeline/preview.py` shows three frames of each clip. Make sure the clip really shows what
+  the scene says; if not, change the words or name a better clip.
 
 ### File format
 
