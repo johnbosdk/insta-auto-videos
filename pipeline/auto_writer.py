@@ -169,6 +169,49 @@ class Gemini:
         raise RuntimeError("gemini did not answer")
 
 
+def lead_image(article):
+    """File name of the Wikipedia article's main picture (it must also be a free file on Commons to be used)."""
+    q = urllib.parse.urlencode({"action": "query", "prop": "pageimages", "piprop": "name", "redirects": 1,
+                                "titles": article, "format": "json", "formatversion": 2})
+    try:
+        pages = get_json(f"https://en.wikipedia.org/w/api.php?{q}")["query"]["pages"]
+        return (pages[0] if pages else {}).get("pageimage")
+    except Exception as e:  # noqa: BLE001
+        print(f"lead image for {article}: {e}")
+        return None
+
+
+def subject_photos(article, queries, used=None):
+    """For each photo scene, one exact free Commons photo of the subject (different for every scene).
+
+    queries: one list of search words per photo scene (best first). The article's own main picture
+    goes first, then each scene's words, then the article title. Returns File: titles or None."""
+    import images
+    used = set(used or [])
+    out = []
+    lead = lead_image(article)
+    for k, qs in enumerate(queries):
+        pick = None
+        tries = ([{"title": lead}] if lead and k == 0 else []) + [{"query": q} for q in qs if q] + [{"query": article}]
+        for t in tries:
+            try:
+                pages = images._candidates(**t)
+            except Exception as e:  # noqa: BLE001
+                print(f"photo search failed for {t}: {e}")
+                continue
+            for pg in pages:
+                title = pg.get("title")
+                if title and title not in used and images.check(pg)[0]:
+                    pick = title
+                    break
+            if pick:
+                break
+        if pick:
+            used.add(pick)
+        out.append(pick)
+    return out
+
+
 def photo_available(query):
     """True if Wikimedia Commons has a photo for this query that the renderer may use."""
     try:
@@ -325,6 +368,10 @@ JSON: {{"options": [{{"say": "...", {'"say_roman": "...", ' if roman else ''}"sh
 def assemble(draft, topic, facts, lang, sid, post_at, seed):
     scenes_in = [s for s in draft.get("scenes") or [] if isinstance(s, dict)][:8]
     plan, photo_slots = B.visuals(topic["category"], max(len(scenes_in), 1), seed=seed)
+    slots_in = [i for i in photo_slots if i < len(scenes_in)]
+    picks = subject_photos(facts[0], [[str(scenes_in[i].get("image_query") or "")[:60]] for i in slots_in])
+    photos = {i: t for i, t in zip(slots_in, picks) if t}
+    print(f"{sid}: {len(photos)} photo scenes of '{facts[0]}': {list(photos.values())}")
     scenes = []
     for i, (s, vis) in enumerate(zip(scenes_in, plan)):
         sc = {k: str(s[k]) for k in ("show", "say", "say_roman", "emoji") if s.get(k)}
@@ -332,8 +379,10 @@ def assemble(draft, topic, facts, lang, sid, post_at, seed):
             sc["pace"] = s["pace"]
         if lang != "hinglish":
             sc.pop("say_roman", None)
-        if i in photo_slots and s.get("image_query") and photo_available(str(s["image_query"])[:60]):
-            sc["image_query"] = str(s["image_query"])[:60]
+        if i in photo_slots and photos.get(i):
+            sc["image"] = photos[i]                       # an exact, licence-checked photo of the subject
+            if s.get("image_query"):
+                sc["image_query"] = str(s["image_query"])[:60]
         else:
             sc.update(vis)
         scenes.append(sc)
@@ -395,6 +444,9 @@ def main():
         print(f"{len(c)} candidates, {len(ok)} after the safety filter; sample: {[x['title'] for x in ok[:8]]}")
         art = wiki_article("Rayleigh scattering")
         print("wikipedia article:", (art[0], art[1], len(art[2])) if art else None)
+        for subject, words in (("Snowflake", "snow crystal macro"), ("Runaway truck ramp", "gravel escape ramp"),
+                               ("Weather radar", "doppler radar dome")):
+            print(f"photos of {subject}: {subject_photos(subject, [[words], [''], ['']])}")
         return 0 if ok and art else 1
     cfg = load_config()
     bw = cfg.get("backup_writer") or {}
@@ -402,6 +454,11 @@ def main():
         print("backup writer: nothing to do (paused, not connected or switched off)")
         return 0
     tz, now = local_tz(cfg), now_utc()
+    local = now.astimezone(tz)
+    if not a.date and not a.force and (local.hour, local.minute) < (7, 30):
+        print(f"backup writer: {local:%H:%M} is too early: Claude's writer runs at 06:38, "
+              "so today's backup scripts are only written from 07:30")
+        return 0
     day = datetime.strptime(a.date, "%Y-%m-%d").date() if a.date else None
     today, slots = todays_slots(cfg, now, day)
     have = queued_for(today, tz)

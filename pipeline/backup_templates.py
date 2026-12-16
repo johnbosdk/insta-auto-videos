@@ -184,7 +184,7 @@ COLOURS = {"science": 0x38bdf8, "tech": 0x818cf8, "money": 0x34d399, "food": 0xf
 
 
 def visuals(category, n_scenes, seed=1):
-    """Visual plan for n scenes: 3D shots everywhere, photos allowed in scenes 2 and 4 (1-based)."""
+    """Visual plan for n scenes: 3D shots everywhere, photos of the subject in scenes 2, 4 and 6 (1-based)."""
     name = FOR_CATEGORY.get(category, "studio")
     t = TEMPLATES[name]
     shots = t["shots"][:n_scenes - 1] + ["end"]
@@ -195,5 +195,5 @@ def visuals(category, n_scenes, seed=1):
     for i in range(n_scenes):
         p = dict(params0, shot=shots[i])
         plan.append({"three": t["code"].strip(), "params": p} if i == 0 else {"same_as": 0, "params": p, "cut": True})
-    photo_slots = [i for i in (1, 3) if i < n_scenes - 1]
+    photo_slots = [i for i in (1, 3, 5) if i < n_scenes - 1]   # never the opening world or the last scene
     return plan, photo_slots
