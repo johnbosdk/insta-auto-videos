@@ -32,6 +32,46 @@ FONTS = ROOT / "assets" / "fonts"
 MODELS = Path(os.environ.get("KOKORO_DIR", ROOT / "models"))
 EMOJI_FONTS = ["/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf", str(FONTS / "NotoColorEmoji.ttf")]
 
+
+# ---- fonts that can actually draw the text (a font without a letter draws empty boxes instead)
+FALLBACK_FONTS = ["NotoSansDevanagari-ExtraBold.ttf", "NotoSansDevanagari-Bold.ttf", "Poppins-Bold.ttf"]
+_CMAPS = {}
+_IGNORE = {0x200C, 0x200D, 0xFE0F}          # joiners and the emoji style mark draw nothing anyway
+
+
+def missing_chars(name, text):
+    """Letters of `text` that the bundled font `name` has no shape for."""
+    if name not in _CMAPS:
+        from fontTools.ttLib import TTFont
+        _CMAPS[name] = set(TTFont(str(FONTS / name)).getBestCmap())
+    cm = _CMAPS[name]
+    return sorted({c for c in str(text) if not c.isspace() and ord(c) not in cm and ord(c) not in _IGNORE})
+
+
+def font_for(name, text):
+    """`name` if it can draw every letter of `text`, else the first bundled font that can
+    (letters that no bundled font can draw, such as emoji, are left out by drawable())."""
+    text = drawable(text, name, quiet=True)
+    if not missing_chars(name, text):
+        return name
+    for alt in FALLBACK_FONTS:
+        if not missing_chars(alt, text):
+            print(f"font: {name} can't draw {''.join(missing_chars(name, text))!r}, using {alt}")
+            return alt
+    return name
+
+
+def drawable(text, name, quiet=False):
+    """`text` without letters that no bundled font can draw (rather than showing empty boxes)."""
+    bad = set(missing_chars(name, text))
+    if not bad:
+        return text
+    for alt in FALLBACK_FONTS:
+        bad &= set(missing_chars(alt, text))
+    if bad and not quiet:
+        print(f"font: no font can draw {''.join(sorted(bad))!r}; left out of {text!r}")
+    return re.sub(r"\s{2,}", " ", "".join(c for c in str(text) if c not in bad)).strip()
+
 LANGS = {
     "en": {"voice": "am_michael", "kokoro_lang": "en-us", "speed": 1.1,
            "head_font": "ArchivoBlack-Regular.ttf", "ui_font": "Poppins-Bold.ttf",
@@ -569,15 +609,17 @@ def scene_card(sc, lc, accent, photo_mode, send_prompt=None, handle=None):
     card = Image.new("RGBA", (cw, ch), (0, 0, 0, 0))
     y = 30
     if sc.get("badge"):
-        y += pill(ImageDraw.Draw(card), cw / 2, y, sc["badge"],
-                  ImageFont.truetype(str(FONTS / lc["ui_font"]), 46), accent + (255,), (15, 15, 20, 255)) + 30
+        bf = font_for(lc["ui_font"], sc["badge"])
+        y += pill(ImageDraw.Draw(card), cw / 2, y, drawable(sc["badge"], bf),
+                  ImageFont.truetype(str(FONTS / bf), 46), accent + (255,), (15, 15, 20, 255)) + 30
     if photo_mode == "none" and sc.get("emoji"):
         ei = emoji_image(sc["emoji"], 210)
         if ei is not None:
             card.alpha_composite(ei, ((cw - ei.width) // 2, y))
             y += ei.height + 46
     big = {"framed": 90, "svg": 84, "3d": 84}.get(photo_mode, 104)
-    font, lines, sp, size = layout_words(sc["show"], FONTS / lc["head_font"], 940, 3, big)
+    hf = font_for(lc["head_font"], sc["show"].replace("*", ""))
+    font, lines, sp, size = layout_words(drawable(sc["show"], hf), FONTS / hf, 940, 3, big)
     line_h = int(size * 1.2)
     text_layer = Image.new("RGBA", (cw, ch), (0, 0, 0, 0))
     shadow = Image.new("RGBA", (cw, ch), (0, 0, 0, 0))
@@ -604,8 +646,10 @@ def scene_card(sc, lc, accent, photo_mode, send_prompt=None, handle=None):
 
 def top_label(label, accent, lc):
     im = Image.new("RGBA", (W, 320), (0, 0, 0, 0))
-    font = ImageFont.truetype(str(FONTS / lc["ui_font"]), 40)
-    pill(ImageDraw.Draw(im), W / 2, 196, label.upper(), font, accent + (235,), (15, 15, 20, 255), pad_x=32, pad_y=12)
+    lf = font_for(lc["ui_font"], label)
+    font = ImageFont.truetype(str(FONTS / lf), 40)
+    pill(ImageDraw.Draw(im), W / 2, 196, drawable(label, lf).upper(), font, accent + (235,), (15, 15, 20, 255),
+         pad_x=32, pad_y=12)
     bbox = im.getbbox()
     return cv2.cvtColor(np.array(im.crop(bbox)), cv2.COLOR_RGBA2BGRA), bbox
 
@@ -808,10 +852,12 @@ def draw_sprite(canvas, spr, state, pivot=None, wipe=None):
 
 
 def callout_sprite(co, lc, accent):
-    title = co.get("title", "").upper()
-    text = co.get("text", "")
-    ft = ImageFont.truetype(str(FONTS / "ArchivoBlack-Regular.ttf"), 50)
-    fs = ImageFont.truetype(str(FONTS / lc["ui_font"]), 36)
+    tf = font_for("ArchivoBlack-Regular.ttf", co.get("title", ""))
+    sf_ = font_for(lc["ui_font"], co.get("text", ""))
+    title = drawable(co.get("title", ""), tf).upper()
+    text = drawable(co.get("text", ""), sf_)
+    ft = ImageFont.truetype(str(FONTS / tf), 50)
+    fs = ImageFont.truetype(str(FONTS / sf_), 36)
     lines = wrap_simple(text, fs, 520) if text else []
     tw = max([ft.getlength(title)] + [fs.getlength(l) for l in lines]) if (title or lines) else 100
     bw_ = int(tw + 64)
@@ -941,6 +987,15 @@ def render(script_path, out_dir, crf=18):
             asr = check(clips, scenes, script.get("lang", "en"), SPOKEN[-len(scenes):])
             asr = retake_unclear(asr, clips, scenes, lc, script.get("lang", "en"), script.get("pronounce"),
                                  lambda c, sc: polish_voice(c) * energy.get(sc.get("pace"), 1.0))
+            worst = min((r.get("match", 1) for r in asr or []), default=1)
+            if worst < 0.85 and VOICE_USED and VOICE_USED[-1] in RANDOM_VOICES:
+                # still unclear after retakes: redo the whole video with Polly, the clearest voice
+                print(f"listen-back still {worst:.0%} after retakes: redoing the video with polly")
+                del VOICE_USED[-len(scenes):], SPOKEN[-len(scenes):]
+                clips = [polish_voice(c) * energy.get(sc.get("pace"), 1.0) for c, sc in
+                         zip(synth_voice(scenes, lc, script.get("lang", "en"), script.get("pronounce"), "polly"),
+                             scenes)]
+                asr = check(clips, scenes, script.get("lang", "en"), SPOKEN[-len(scenes):])
         except Exception as e:  # noqa: BLE001
             print(f"listen-back check skipped: {e}")
     mix, starts, total, loud = build_audio(clips, seed, script.get("category"))

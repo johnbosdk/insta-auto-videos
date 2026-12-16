@@ -11,3 +11,4 @@ scipy>=1.11
 boto3>=1.34
 pyloudnorm>=0.1.1
 faster-whisper>=1.1
+fonttools
