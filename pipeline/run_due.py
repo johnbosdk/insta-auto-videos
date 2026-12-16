@@ -6,6 +6,7 @@
   --file X    render/post this script now, ignoring its time
 """
 import argparse
+import json
 import os
 import shutil
 import sys
@@ -131,8 +132,26 @@ def process(path, cfg, dry_run=False):
 
     meta = render(path, OUT)
     print(f"rendered {meta['video']} ({meta['duration']} s)")
+    qa = meta.get("qa") or {"ok": False, "errors": ["no Editor Agent report"]}
+    if not qa["ok"] and any("unclear" in e for e in qa["errors"]) and script.get("voice") != "polly":
+        # Editor Agent fix: remake once with the clearest voice
+        print("editor: remaking with the polly voice")
+        retry = dict(script, voice="polly")
+        tmp = OUT / f"{script['id']}.polly.json"
+        write_json(tmp, retry)
+        meta = render(tmp, OUT)
+        tmp.unlink(missing_ok=True)
+        qa = meta.get("qa") or qa
     if dry_run:
+        print(f"editor report: {json.dumps(qa, ensure_ascii=False)}")
         return
+    if not qa["ok"]:
+        script["attempts"] = script.get("attempts", 0) + 1
+        script["last_error"] = "editor: " + "; ".join(qa["errors"])[:480]
+        if script["attempts"] >= cfg.get("max_attempts", 3):
+            return fail(path, script, f"the Editor Agent rejected it {script['attempts']} times: {qa['errors']}")
+        write_json(path, script)
+        raise RuntimeError(f"not posted, the Editor Agent found problems: {qa['errors']}")
     import instagram as ig
     tok = ig.refresh_token()["token"]
     acct = ig.account(tok)
@@ -158,6 +177,7 @@ def process(path, cfg, dry_run=False):
     rec["posted_at"] = now_utc().isoformat()
     rec["duration"] = meta["duration"]
     rec["photo_credits"] = meta.get("photo_credits", [])
+    rec["qa"] = {"warnings": qa.get("warnings", []), "info": qa.get("info", {})}
     rec["unclear_words"] = [{"scene": x["scene"], "words": x["unclear_words"], "heard": x["heard"]}
                             for x in (meta.get("listen_back") or []) if x.get("unclear_words")]
     rec.pop("last_error", None)

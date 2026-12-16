@@ -70,6 +70,8 @@ def drawable(text, name, quiet=False):
         bad &= set(missing_chars(alt, text))
     if bad and not quiet:
         print(f"font: no font can draw {''.join(sorted(bad))!r}; left out of {text!r}")
+        import qa
+        qa.note_dropped(text, sorted(bad))
     return re.sub(r"\s{2,}", " ", "".join(c for c in str(text) if c not in bad)).strip()
 
 LANGS = {
@@ -372,6 +374,11 @@ def build_audio(clips, seed, category=None):
     env = np.convolve(np.abs(voice), np.ones(1800) / 1800, mode="same")
     env = np.clip(env / (np.max(env) or 1) * 3, 0, 1)
     music *= (1 - 0.62 * env).astype(np.float32)                   # duck under speech
+    try:
+        import qa
+        qa.NOTES["audio"]["music_snr_db"] = qa.speech_band_snr(voice, music, SR)
+    except Exception as e:  # noqa: BLE001
+        print(f"music level check skipped: {e}")
     fx = np.zeros(n, np.float32)
     w = whoosh(seed)
     for s in starts[1:]:
@@ -971,6 +978,9 @@ def place_box(ax, ay, bw_, bh_, side):
     return cx, cy
 
 
+_CALLOUT_FITS = {}
+
+
 def draw_callouts(frame, sprites, callouts, ts, where, accent_bgr, avoid=(), floor_y=0):
     placed = list(avoid)
     for spr, co in zip(sprites, callouts):
@@ -990,6 +1000,17 @@ def draw_callouts(frame, sprites, callouts, ts, where, accent_bgr, avoid=(), flo
             cx = min(max(cx, 40 + bw_ / 2), W - 40 - bw_ / 2)
             if abs(q[0] - cx) < (q[2] + bw_) / 2 + 16 and (cx <= 40 + bw_ / 2 or cx >= W - 40 - bw_ / 2):
                 cy = q[1] + (q[3] + bh_) / 2 + 16 if cy >= q[1] else q[1] - (q[3] + bh_) / 2 - 16
+        key = id(spr)
+        if key not in _CALLOUT_FITS:                     # decided once, so a card never flickers
+            overlap = any(abs(q[0] - cx) < (q[2] + bw_) / 2 and abs(q[1] - cy) < (q[3] + bh_) / 2 for q in placed)
+            off = cy + bh_ / 2 > 1250 or cx - bw_ / 2 < 0 or cx + bw_ / 2 > W
+            _CALLOUT_FITS[key] = not (overlap or off)
+            if not _CALLOUT_FITS[key]:
+                import qa
+                qa.note_layout(f"label card '{co.get('title', '')}' left out: "
+                               + ("it would cover other text" if overlap else "no room on screen"))
+        if not _CALLOUT_FITS[key]:
+            continue
         placed.append((cx, cy, bw_, bh_))
         t0 = float(co.get("at", 0.3))
         if ts < t0:
@@ -1037,6 +1058,9 @@ def render(script_path, out_dir, crf=18):
     sid = script["id"]
     lc = LANGS[script.get("lang", "en")]
     scenes = script["scenes"]
+    import qa
+    qa.reset()
+    _CALLOUT_FITS.clear()
     seed = int(hashlib.sha1(sid.encode()).hexdigest()[:8], 16)
     theme = THEMES[script["theme"] % len(THEMES)] if "theme" in script else THEMES[seed % len(THEMES)]
     accent = hex2rgb(theme[2])
@@ -1295,6 +1319,14 @@ def render(script_path, out_dir, crf=18):
             "lang": script.get("lang", "en"), "video": mp4.name, "photo_credits": credits,
             "voice_engine": sorted(set(VOICE_USED)), "listen_back": asr,
             "layouts": modes}
+    try:   # Editor Agent: check the finished video before anything can post it
+        meta["qa"] = qa.check(mp4, meta, scenes, starts, total, script.get("lang", "en"),
+                              sheet=out_dir / f"{sid}.qa.jpg")
+    except Exception as e:  # noqa: BLE001
+        meta["qa"] = {"ok": False, "errors": [f"the Editor Agent couldn't check the video: {e}"],
+                      "warnings": [], "info": {}}
+    q = meta["qa"]
+    print(f"editor: {'OK' if q['ok'] else 'NOT OK'} | errors: {q['errors']} | warnings: {q['warnings']} | {q['info']}")
     (out_dir / f"{sid}.meta.json").write_text(json.dumps(meta, indent=2, ensure_ascii=False))
     return meta
 
