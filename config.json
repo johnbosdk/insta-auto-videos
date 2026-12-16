@@ -1,6 +1,6 @@
 {
   "instagram_connected": true,
-  "paused": false,
+  "paused": true,
   "timezone_offset_minutes": 330,
   "posts_per_day": 3,
   "max_posts_per_day": 10,
