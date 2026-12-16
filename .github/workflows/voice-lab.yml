@@ -1,10 +1,15 @@
 name: Free voice lab
 
-# Makes the same Hinglish lines in several voices (today's paid and free voices, plus free open-source
-# candidates) and pushes out/voice-lab.mp4 + voice-lab.json to the 'previews' branch for listening.
+# Makes the same Hindi/Hinglish lines in every voice (today's voices plus free open-source candidates whose
+# licence allows commercial use). Each group of voices installs and runs in its own job; then one judge job
+# scores them all the same way and pushes out/voice-lab.mp4 + voice-lab.json to the 'previews' branch.
 
 on:
   workflow_dispatch:
+    inputs:
+      groups:
+        description: "Voice groups to make (JSON list)"
+        default: '["base", "chatterbox", "svara", "parler", "pocket"]'
 
 permissions:
   contents: write
@@ -14,9 +19,13 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  lab:
+  make:
     runs-on: ubuntu-latest
     timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        group: ${{ fromJSON(inputs.groups) }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -25,13 +34,20 @@ jobs:
         with:
           python-version: "3.11"
       - name: Install tools
+        env:
+          GROUP: ${{ matrix.group }}
         run: |
           sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
           python -m pip install -q --upgrade pip
-          pip install -q kokoro-onnx==0.6.1 soundfile numpy boto3 faster-whisper requests
-          # Chatterbox pins a torch version: install that version's CPU build first (much smaller)
-          pip download -q chatterbox-tts --no-deps -d /tmp/cb
-          python - > /tmp/torch_pin <<'PY'
+          pip install -q soundfile numpy requests boto3
+          CPU=https://download.pytorch.org/whl/cpu
+          case "$GROUP" in
+            base)
+              pip install -q kokoro-onnx==0.6.1 ;;
+            chatterbox)
+              # Chatterbox pins a torch version: install that version's CPU build first (much smaller)
+              pip download -q chatterbox-tts --no-deps -d /tmp/cb
+              python - > /tmp/torch_pin <<'PY'
           import glob, re, zipfile
           z = zipfile.ZipFile(glob.glob("/tmp/cb/*.whl")[0])
           meta = z.read([n for n in z.namelist() if n.endswith("METADATA")][0]).decode()
@@ -39,28 +55,79 @@ jobs:
           pick = lambda name: next((r for r in reqs if re.match(name + r"(\b|[=<>~!])", r) and not r.startswith(name + "-")), name)
           print(pick("torch"), pick("torchaudio"))
           PY
-          echo "torch pins: $(cat /tmp/torch_pin)"
-          pip install -q $(cat /tmp/torch_pin) --index-url https://download.pytorch.org/whl/cpu
-          pip install -q chatterbox-tts
-          pip list 2>/dev/null | grep -iE "^(torch|torchaudio|chatterbox|transformers) " || true
-      - name: Voice model cache
+              pip install -q $(cat /tmp/torch_pin) --index-url $CPU
+              pip install -q chatterbox-tts ;;
+            svara)
+              pip install -q torch --index-url $CPU
+              pip install -q "optimum-intel[openvino]" snac ;;
+            parler)
+              pip install -q torch --index-url $CPU
+              pip install -q git+https://github.com/huggingface/parler-tts.git ;;
+            pocket)
+              pip install -q torch --index-url $CPU
+              pip install -q pocket-tts kokoro-onnx==0.6.1 ;;
+          esac
+          pip list 2>/dev/null | grep -iE "^(torch|transformers|optimum|openvino|parler|pocket|chatterbox)" || true
+      - name: Kokoro model cache
+        if: matrix.group == 'base' || matrix.group == 'pocket'
         uses: actions/cache@v4
         with:
           path: models
           key: kokoro-v1.0
-      - name: Download voice model
+      - name: Download Kokoro model
+        if: matrix.group == 'base' || matrix.group == 'pocket'
         run: python pipeline/get_models.py
-      - name: Model caches
-        uses: actions/cache@v4
+      - name: Chatterbox model cache (read only)
+        if: matrix.group == 'chatterbox'
+        uses: actions/cache/restore@v4
         with:
           path: ~/.cache/huggingface
-          key: voice-lab-hf-v1
+          key: hf-whisper-chatterbox-v1
       - name: Make the voices
         env:
           AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
           AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
           AWS_REGION: ${{ vars.AWS_REGION || 'us-east-1' }}
-        run: python pipeline/voice_lab.py
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: python pipeline/voice_lab.py make ${{ matrix.group }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lab-${{ matrix.group }}
+          path: out/lab
+          if-no-files-found: ignore
+          retention-days: 7
+
+  judge:
+    needs: make
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: lab-*
+          path: out/lab
+          merge-multiple: true
+      - name: Install tools
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+          python -m pip install -q --upgrade pip
+          pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install -q soundfile numpy requests faster-whisper
+      - name: Listen-back model cache (read only)
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/.cache/huggingface
+          key: hf-whisper-chatterbox-v1
+      - name: Score the voices
+        run: python pipeline/voice_lab.py judge
       - name: Publish to the 'previews' branch
         if: always()
         env:
