@@ -67,10 +67,11 @@ def main():
     }
     write_json(STATS / "summary.json", summary)
     hist = STATS / "followers.csv"
-    if not hist.exists():
-        hist.write_text("date,followers,media\n")
-    with hist.open("a") as fh:
-        fh.write(f"{now_utc().astimezone(tz).date()},{acct.get('followers_count')},{acct.get('media_count')}\n")
+    day = str(now_utc().astimezone(tz).date())
+    rows = hist.read_text().splitlines()[1:] if hist.exists() else []
+    rows = [r for r in rows if r and not r.startswith(day + ",")]       # this job runs a few times a day
+    rows.append(f"{day},{acct.get('followers_count')},{acct.get('media_count')}")
+    hist.write_text("date,followers,media\n" + "\n".join(rows) + "\n")
     print(f"{len(videos)} videos, {acct.get('followers_count')} followers")
 
 

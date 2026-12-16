@@ -2,7 +2,7 @@ name: Daily stats and token refresh
 
 on:
   schedule:
-    - cron: "40 0 * * *"   # 06:10 IST, before the daily scripts are written
+    - cron: "40 0,8,16 * * *"   # 06:10, 14:10, 22:10 IST (extra tries in case GitHub skips one)
   workflow_dispatch:
 
 permissions:

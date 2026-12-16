@@ -2,7 +2,7 @@ name: Post due videos
 
 on:
   schedule:
-    - cron: "12 * * * *"   # every hour; posts only what is due
+    - cron: "12,27,42,57 * * * *"   # 4 tries an hour: GitHub drops many timer runs; posts only what is due
   workflow_dispatch:
     inputs:
       dry_run:
