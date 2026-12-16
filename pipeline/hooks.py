@@ -17,6 +17,7 @@ CURIOUS = re.compile(r"(\?|\b(kyun|kyu|kaise|kya hoga|agar|kitna|kitne|kaun|kab|
                      r"who|when|where)\b|क्यों|कैसे|क्या होगा|अगर|कितन|कौन|कब|कहाँ)", re.I)
 NUMBER = re.compile(r"(\d|\b(hazaar|hazar|lakh|crore|sau|dugna|aadha|million|billion|thousand|hundred|double|"
                     r"half)\b|हज़ार|हजार|लाख|करोड़|सौ|दुगना|आधा)", re.I)
+MATHY = re.compile(r"\^|\d\s*[x×]\s*10|\be[+-]?\d|to the power|ki power|की पावर|घात", re.I)   # hard to take in at 3 s
 VAGUE = re.compile(r"\b(something|kuch|ek cheez|thing|stuff)\b|कुछ|एक चीज़", re.I)
 # clickbait and engagement bait: never allowed in a hook
 BAIT = re.compile(r"\b(comment|share|like (karo|kare|this)|follow|subscribe|stop scrolling|you won.?t believe|"
@@ -53,6 +54,9 @@ def score(say, show=""):
     if VAGUE.search(say_t):
         pts -= 1
         why.append("vague word")
+    if MATHY.search(say_t) or MATHY.search(show_t):
+        pts -= 4
+        why.append("maths notation (10^19, 'to the power'): use an everyday comparison instead")
     sw = len(show_t.split())
     if 2 <= sw <= 6:
         pts += 2
