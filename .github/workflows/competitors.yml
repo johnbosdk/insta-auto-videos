@@ -1,0 +1,43 @@
+name: Competitor Agent
+
+# Reads similar channels' public reels (views, likes, captions) and saves the best-performing hooks to
+# stats/competitors.json for the script writers. Inspiration only: never copy.
+
+on:
+  schedule:
+    - cron: "25 0 * * *"   # 05:55 IST, before the daily scripts are written
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: repo-write
+  cancel-in-progress: false
+
+jobs:
+  competitors:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q requests cryptography
+      - name: Check competitors
+        run: python pipeline/competitors.py --print
+      - name: Save
+        if: always()
+        run: |
+          git config user.name "insta-bot"
+          git config user.email "insta-bot@users.noreply.github.com"
+          git add -A stats state
+          if ! git diff --cached --quiet; then
+            git commit -q -m "bot: competitor check"
+            git pull -q --rebase -X theirs origin main && git push -q origin HEAD:main
+          fi

@@ -61,5 +61,15 @@
     "enabled": true,
     "model": null
   },
-  "music_library": false
+  "music_library": false,
+  "competitors": [
+    "atharv.decode",
+    "3dwalaguru",
+    "fact_radar_1888",
+    "meanwhilemayank",
+    "snapstudy0571",
+    "zedcreates.ai",
+    "ayushpediaa"
+  ],
+  "competitor_days": 45
 }
