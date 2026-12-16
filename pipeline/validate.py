@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from common import POSTED, QUEUE, parse_time, read_json  # noqa: E402
+from common import POSTED, QUEUE, parse_time, posted_records, read_json  # noqa: E402
 
 LANGS = {"en", "hi", "hinglish"}
 DEVANAGARI = re.compile(r"[\u0900-\u097F]")
@@ -211,6 +211,12 @@ def problems(script, path=None):
     src = script.get("sources", [])
     if not src or not all(str(s).startswith("http") for s in src):
         p.append("at least one source URL is required")
+    # Platform Guidelines + Legal & Claims Agents (pipeline/compliance.py): block, don't just warn
+    import compliance
+    recent = []
+    if path is not None and Path(path).resolve().parent == QUEUE.resolve():   # real posts only, not test files
+        recent = [r.get("caption") for r in posted_records()[-60:] if r.get("id") != script.get("id")]
+    p += compliance.problems(script, recent)
     return p
 
 
