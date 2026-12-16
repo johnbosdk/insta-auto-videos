@@ -85,11 +85,6 @@ jobs:
           )
             pip install -q $pins --index-url https://download.pytorch.org/whl/cpu && pip install -q chatterbox-tts \
               || echo "Chatterbox not installed; the rotation will skip it"
-            # free Svara-TTS voices (Apache-2.0) need newer libraries than Chatterbox: their own environment
-            ( python -m venv /tmp/svara-venv \
-              && /tmp/svara-venv/bin/pip install -q torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cpu \
-              && /tmp/svara-venv/bin/pip install -q "optimum-intel[openvino]" snac soundfile numpy ) \
-              || { rm -rf /tmp/svara-venv; echo "Svara not installed; the rotation will skip it"; }
           fi
 
       - name: Voice model cache

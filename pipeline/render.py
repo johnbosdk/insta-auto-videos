@@ -93,6 +93,43 @@ VOICE_USED = []
 SPOKEN = []
 
 
+RANDOM_VOICES = ("chatterbox", "chatterbox_hi", "chatterbox_hi3", "svara_f", "svara_m")
+
+
+def retake_unclear(asr, clips, scenes, lc, lang, extra, finish, tries=3):
+    """Re-record each scene in which the listen-back check heard unclear words and keep the clearest take.
+    Only for voices that come out different on every take (Polly and Kokoro would repeat the same audio)."""
+    import tts
+    from asr_check import check
+    eng = VOICE_USED[-1] if VOICE_USED else None
+    if not asr or eng not in RANDOM_VOICES:
+        return asr
+    for i, rep in enumerate(asr):
+        best = rep
+        for t in range(tries):
+            if not best.get("unclear_words"):
+                break
+            print(f"retake {t + 1} of scene {i} (unclear: {' '.join(best['unclear_words'])})")
+            tts.VIDEO_VOICE = eng
+            try:
+                audio, used = tts.speak(scenes[i]["say"], lang, lc, pace=scenes[i].get("pace"), extra=extra)
+            except Exception as e:  # noqa: BLE001
+                print(f"retake failed: {e}")
+                break
+            finally:
+                tts.VIDEO_VOICE = None
+            if used != eng:
+                break
+            clip = finish(trim(np.asarray(audio, dtype=np.float32)), scenes[i])
+            r = check([clip], [scenes[i]], lang, [tts.LAST_SPOKEN[-1]])[0]
+            r["scene"] = i
+            if len(r["unclear_words"]) < len(best["unclear_words"]):
+                best, clips[i] = r, clip
+                SPOKEN[len(SPOKEN) - len(scenes) + i] = tts.LAST_SPOKEN[-1]
+        asr[i] = best
+    return asr
+
+
 def synth_voice(scenes, lc, lang="en", extra=None, voice=None):
     """One voice for the whole video: if the chosen voice fails part-way, every scene is redone
     with the voice that took over."""
@@ -902,6 +939,8 @@ def render(script_path, out_dir, crf=18):
         try:
             from asr_check import check
             asr = check(clips, scenes, script.get("lang", "en"), SPOKEN[-len(scenes):])
+            asr = retake_unclear(asr, clips, scenes, lc, script.get("lang", "en"), script.get("pronounce"),
+                                 lambda c, sc: polish_voice(c) * energy.get(sc.get("pace"), 1.0))
         except Exception as e:  # noqa: BLE001
             print(f"listen-back check skipped: {e}")
     mix, starts, total, loud = build_audio(clips, seed, script.get("category"))

@@ -142,12 +142,9 @@ DEFAULTS = {
               "over_limit": {"hi": ["Kajal", "neural", "hi-IN"], "hinglish": ["Kajal", "neural", "hi-IN"],
                              "en": ["Kajal", "neural", "en-IN"]}},
     # one voice per video, taking turns across videos (the user liked all of them in the voice lab)
-    # voice lab 16 Dec 2026: Svara female sounded most natural of all (4.17 of 5, Polly 3.91, Kokoro 3.81),
-    # so it gets 3 turns in 9; every other voice keeps one turn so videos still vary
-    "rotation": {"hinglish": ["svara_f", "polly", "svara_m", "kokoro", "chatterbox_hi", "svara_f", "chatterbox",
-                              "svara_f", "chatterbox_hi3"],
-                 "hi": ["svara_f", "polly", "svara_m", "kokoro", "chatterbox_hi", "svara_f", "chatterbox",
-                        "svara_f", "chatterbox_hi3"],
+    # Svara-TTS scored well in the voice lab but misspoke words in a real video (16 Dec 2026), so it is out
+    "rotation": {"hinglish": ["polly", "chatterbox", "chatterbox_hi", "chatterbox_hi3", "kokoro"],
+                 "hi": ["polly", "chatterbox", "chatterbox_hi", "chatterbox_hi3", "kokoro"],
                  "en": ["polly", "chatterbox", "kokoro"]},
     "google": {"hi": "hi-IN-Chirp3-HD-Charon", "hinglish": "hi-IN-Chirp3-HD-Charon", "en": "en-IN-Chirp3-HD-Charon",
                "rate": 1.08},
