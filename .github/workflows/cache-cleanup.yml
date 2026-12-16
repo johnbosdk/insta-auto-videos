@@ -1,0 +1,24 @@
+name: Free cache space
+
+# GitHub keeps 10 GB of caches per project. The one-off music lab cached about 10 GB of models,
+# which pushes out the daily voice and listen-back caches. This deletes the lab caches.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  actions: write
+
+jobs:
+  clean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh cache list -R "${{ github.repository }}" --limit 50 || true
+          for k in ace-step-15-turbo-v1 voice-lab-hf-v1 whisper-turbo-v1; do
+            gh cache delete "$k" -R "${{ github.repository }}" && echo "deleted $k" || echo "no cache $k"
+          done
+          gh cache list -R "${{ github.repository }}" --limit 50 || true

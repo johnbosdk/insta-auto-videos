@@ -60,13 +60,7 @@ jobs:
           cd -
           pip list 2>/dev/null | grep -iE "^(torch|torchaudio|acestep|ace-step|transformers|diffusers) " || true
           df -h / | tail -1
-      - name: Model cache
-        uses: actions/cache@v4
-        with:
-          path: |
-            ~/.cache/huggingface
-            /tmp/ace/checkpoints
-          key: ace-step-15-turbo-v1
+      # no model cache: this runs rarely, and its ~10 GB of models would push the daily caches out
       - name: Make music
         env:
           ACE_DIR: /tmp/ace
