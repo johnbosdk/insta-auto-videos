@@ -105,3 +105,7 @@ Everything in each video is either made by this project or used under a licence 
 
 Each posted video gets a credits page in `credits/` (title, author, source, licence link,
 changes made), and the caption links to it.
+
+## Timer (AWS)
+
+GitHub often skips scheduled runs, so an AWS Lambda function (`pipeline/aws_timer.py`, CloudFormation stack `insta-post-timer`) starts the workflows on time through EventBridge Scheduler. It needs a fine-grained GitHub key (Actions: read and write, this repository only) saved in AWS Systems Manager Parameter Store as `/insta-auto-videos/github-token`. Free within AWS free usage.
