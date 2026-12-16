@@ -42,8 +42,22 @@ jobs:
           df -h / | tail -1
           git clone -q --depth 1 https://github.com/ACE-Step/ACE-Step-1.5.git /tmp/ace
           python -m pip install -q --upgrade pip
-          pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
-          cd /tmp/ace && pip install -q -e . 2>&1 | tail -5
+          # CPU build of the torch version ACE-Step pins (its own pin is the graphics-card build)
+          pip install -q torch==2.10.0 torchaudio==2.10.0 torchvision --index-url https://download.pytorch.org/whl/cpu
+          cd /tmp/ace
+          pip install -q -e acestep/third_parts/nano-vllm --no-deps || echo "nano-vllm skipped"
+          python - > /tmp/ace-reqs.txt <<'PY'
+          import re, tomllib
+          deps = tomllib.load(open("pyproject.toml", "rb"))["project"]["dependencies"]
+          skip = re.compile(r"^(torch|torchvision|torchaudio|nano-vllm|mlx|mlx-lm|triton|flash)", re.I)
+          for d in deps:
+              if not skip.match(d.strip()):
+                  print(d)
+          PY
+          cat /tmp/ace-reqs.txt | tr '\n' ' ' | cut -c1-600; echo
+          pip install -q -r /tmp/ace-reqs.txt 2>&1 | tail -5
+          pip install -q -e . --no-deps
+          cd -
           pip list 2>/dev/null | grep -iE "^(torch|torchaudio|acestep|ace-step|transformers|diffusers) " || true
           df -h / | tail -1
       - name: Model cache
