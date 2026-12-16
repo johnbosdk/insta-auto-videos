@@ -1,0 +1,147 @@
+{
+ "id": "test-backup-photos",
+ "post_at": "2030-01-01T09:00:00+05:30",
+ "lang": "hi",
+ "category": "nature",
+ "style": "3d",
+ "writer": "backup",
+ "pronounce": {},
+ "label": "Science",
+ "title": "स्नोफ्लेक्स का अनोखा विज्ञान",
+ "scenes": [
+  {
+   "show": "स्नोफ्लेक में *छह कोने* क्यों?",
+   "say": "हर स्नोफ्लेक में हमेशा छह कोने ही क्यों होते हैं?",
+   "emoji": "❄️",
+   "three": "export default function build({THREE, kit, params}) {\n  const shot = params.shot || 'hook';\n  const {scene, camera} = kit.world({sky: 'day', fogDensity: 0.0014});\n  kit.seed(params.seed || 21);\n  scene.add(kit.ground({color: 0x5f8f4e, bumpy: 2}));\n  const sea = kit.ocean({size: 600, color: 0x1e6fa8}); sea.position.set(0, 0.3, 320); scene.add(sea);\n  for (let i = 0; i < 9; i++) { const m = kit.mountain({r: kit.rand(50, 90), h: kit.rand(50, 110), color: 0x6b7f5e}); m.position.set(kit.rand(-300, 300), 0, kit.rand(-420, -220)); scene.add(m); }\n  const peak = kit.mountain({r: 60, h: 120, color: 0x7c8b6e}); peak.position.set(0, 0, -200); scene.add(peak);\n  const snow = kit.cone(16, 30, 0xf8fafc, 6); snow.position.set(0, 45.5, -200); scene.add(snow);\n  for (let i = 0; i < 160; i++) { const tr = kit.tree({h: kit.rand(4, 9)}); tr.position.set(kit.rand(-160, 160), 0, kit.rand(-170, 120)); if (Math.abs(tr.position.x) < 8 && tr.position.z > 40) continue; scene.add(tr); }\n  const clouds = [];\n  for (let i = 0; i < 16; i++) { const c = kit.cloud({size: kit.rand(2, 4)}); c.position.set(kit.rand(-200, 200), kit.rand(70, 110), kit.rand(-260, 100)); scene.add(c); clouds.push(c); }\n  const sunG = kit.sun({r: 10}); sunG.position.set(160, 170, -400); scene.add(sunG);\n  const birds = [];\n  for (let i = 0; i < 6; i++) { const b = kit.group(kit.at(kit.box(1.6, 0.1, 0.4, 0x111827), -0.7, 0, 0, 0, 0, 0.4), kit.at(kit.box(1.6, 0.1, 0.4, 0x111827), 0.7, 0, 0, 0, 0, -0.4)); scene.add(b); birds.push(b); }\n  return {\n    scene, camera, bloom: {strength: 0.4, radius: 0.5, threshold: 0.9}, anchors: {peak: snow, sea},\n    update(t) {\n      const T = t + (params.start || 0);\n      clouds.forEach((c, k) => { c.position.x += 0.02 * (k % 3 + 1); });\n      birds.forEach((b, k) => { b.position.set(-60 + ((T * 8 + k * 9) % 140), 60 + k * 2 + Math.sin(T * 2 + k) * 2, -40 - k * 6); b.children[0].rotation.z = 0.4 + Math.sin(T * 9 + k) * 0.4; b.children[1].rotation.z = -0.4 - Math.sin(T * 9 + k) * 0.4; });\n      if (shot === 'hook') kit.shots(camera, [{t: 0, pos: [0, 30, 160], target: [0, 40, -100]}, {t: 6, pos: [0, 40, 100], target: [0, 60, -200]}], t);\n      else if (shot === 'sea') kit.look(camera, [10 + t * 2, 6, 200], [0, 2, 400]);\n      else if (shot === 'forest') kit.shots(camera, [{t: 0, pos: [0, 3, 90], target: [0, 4, 20]}, {t: 6, pos: [0, 3.5, 60], target: [0, 6, -20]}], t);\n      else if (shot === 'peak') kit.orbit(camera, [0, 40, -200], 150, 25, -20 + t * 6);\n      else if (shot === 'sky') kit.look(camera, [0, 8, 60], [30, 90, -120]);\n      else kit.shots(camera, [{t: 0, pos: [0, 40, 100], target: [0, 60, -200]}, {t: 6, pos: [0, 30, 160], target: [0, 40, -100]}], t);\n    },\n  };\n}",
+   "params": {
+    "shot": "hook",
+    "seed": 352
+   }
+  },
+  {
+   "show": "बर्फ का *हेक्सागोनल* ढांचा",
+   "say": "बर्फ के क्रिस्टल मुख्य रूप से छह कोने वाले हेक्सागोनल ढांचे में जमते हैं।",
+   "emoji": "🧊",
+   "image": "File:Snowflake (lumehelves).jpg"
+  },
+  {
+   "show": "स्वतंत्र *शाखाएं* बढ़ना",
+   "say": "गिरते समय इसके छह कोने अलग-अलग दिशाओं में बढ़ते हैं।",
+   "emoji": "🔬",
+   "same_as": 0,
+   "params": {
+    "shot": "peak",
+    "seed": 352
+   },
+   "cut": true
+  },
+  {
+   "show": "लाखों *मॉलिक्यूल* का समूह",
+   "say": "एक आम स्नोफ्लेक में लगभग 10 की पावर 19 पानी के मॉलिक्यूल होते हैं।",
+   "emoji": "💧",
+   "image": "File:Fernlike stellar dendrite snowflake, brightfield, focus stack.jpg"
+  },
+  {
+   "show": "बदलता *मौसम* और नमी",
+   "say": "नीचे गिरते समय हवा में तापमान और नमी लगातार बदलती रहती है।",
+   "emoji": "🌡️",
+   "same_as": 0,
+   "params": {
+    "shot": "sky",
+    "seed": 352
+   },
+   "cut": true
+  },
+  {
+   "show": "हमेशा *अलग* पैटर्न",
+   "say": "इसीलिए कुदरत में दो स्नोफ्लेक्स का पैटर्न कभी एक जैसा नहीं बनता।",
+   "emoji": "🎨",
+   "image": "File:SnowflakesWilsonBentley.jpg"
+  },
+  {
+   "show": "सबसे *बड़ा* स्नोफ्लेक",
+   "say": "साल 1887 में 38 सेंटीमीटर चौड़ा सबसे बड़ा स्नोफ्लेक रिकॉर्ड हुआ था, लेकिन सोचने वाली बात यह है कि...",
+   "emoji": "📏",
+   "same_as": 0,
+   "params": {
+    "shot": "end",
+    "seed": 352
+   },
+   "cut": true
+  }
+ ],
+ "caption": "स्नोफ्लेक्स के अनोखे पैटर्न का विज्ञान\nबर्फ के हेक्सागोनल क्रिस्टल स्ट्रक्चर और गिरते समय बदलते तापमान के कारण हर स्नोफ्लेक का शेप अनोखा बनता है।",
+ "hashtags": [
+  "#snowflake",
+  "#sciencefacts",
+  "#icecrystals",
+  "#naturephysics"
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Snowflake"
+ ],
+ "hook_options": [
+  {
+   "say": "10 की पावर 19 पानी के मॉलिक्यूल मिलकर स्नोफ्लेक कैसे बनाते हैं?",
+   "show": "*10^19* पानी के मॉलिक्यूल",
+   "score": 10,
+   "style": "a striking number"
+  },
+  {
+   "say": "हर स्नोफ्लेक में हमेशा छह कोने ही क्यों होते हैं?",
+   "show": "स्नोफ्लेक में *छह कोने* क्यों?",
+   "score": 8,
+   "style": "why does ... ?"
+  },
+  {
+   "say": "हर स्नोफ्लेक में छह कोने क्यों होते हैं? [pause] और आखिरी बात सबसे अनोखी है।",
+   "show": "छह *कोने* क्यों?",
+   "score": 8,
+   "style": "first draft"
+  },
+  {
+   "say": "बर्फ गिरती सबने देखी है, पर इसके पैटर्न कभी सेम क्यों नहीं होते?",
+   "show": "कभी *सेम पैटर्न* नहीं?",
+   "score": 8,
+   "style": "something everyone sees but nobody notices"
+  },
+  {
+   "say": "आसमान से गिरते स्नोफ्लेक का शेप कैसे तय होता है?",
+   "show": "स्नोफ्लेक *कैसे बनता* है?",
+   "score": 8,
+   "style": "how is ... built / done?"
+  },
+  {
+   "say": "क्या कुदरत में दो स्नोफ्लेक्स का पैटर्न कभी एक जैसा हो सकता है?",
+   "show": "दो स्नोफ्लेक्स का *सेम डिज़ाइन*?",
+   "score": 8,
+   "style": "myth vs fact"
+  },
+  {
+   "say": "गिरती हुई बर्फ का हर स्नोफ्लेक छह दिशाओं में ही क्यों बढ़ता है?",
+   "show": "*छह दिशाओं* में विस्तार",
+   "score": 8,
+   "style": "why does ... ?"
+  },
+  {
+   "say": "बर्फ का क्रिस्टल जमते ही हमेशा छह कोनों वाला हेक्सागोनल क्यों बनता है?",
+   "show": "*हेक्सागोनल* ढांचा क्यों?",
+   "score": 8,
+   "style": "something everyone sees but nobody notices"
+  },
+  {
+   "say": "हवा में तापमान बदलते ही स्नोफ्लेक का पैटर्न क्यों बदल जाता है?",
+   "show": "स्नोफ्लेक का *बदलता पैटर्न*",
+   "score": 8,
+   "style": "why does ... ?"
+  },
+  {
+   "say": "एक छोटे से स्नोफ्लेक में 10 की पावर 19 मॉलिक्यूल होते हैं।",
+   "show": "*10^19* मॉलिक्यूल्स का स्नोफ्लेक",
+   "score": 7,
+   "style": "a striking number"
+  }
+ ],
+ "hook_note": "17 Dec: swapped the '10 की पावर 19' hook (hard to follow by ear) for the six-corners question"
+}
