@@ -1,0 +1,169 @@
+{
+ "id": "2026-12-17-01-doppler-radar",
+ "post_at": "2026-12-17T09:00:00+05:30",
+ "lang": "hinglish",
+ "category": "tech",
+ "style": "3d",
+ "writer": "backup",
+ "pronounce": {},
+ "label": "Tech",
+ "title": "How Doppler Radar Tracks Storms",
+ "scenes": [
+  {
+   "show": "Storm turns *90 degrees*",
+   "say": "क्या हो अगर तूफ़ान की बारिश राडार के ठीक 90 डिग्री पर मुड़ जाए?",
+   "say_roman": "Kya ho agar toofan ki baarish radar ke theek 90 degree par mud jaaye?",
+   "emoji": "🌧️",
+   "three": "export default function build({THREE, kit, params}) {\n  const shot = params.shot || 'hook';\n  const accent = params.color || 0x38bdf8;\n  const {scene, camera} = kit.world({sky: 'studio'});\n  kit.seed(params.seed || 5);\n  scene.add(kit.at(kit.cyl(14, 15, 1.2, 0x1e293b, 48), 0, -0.6, 0));\n  const ring = kit.torus(15.2, 0.16, kit.glowMat(accent, 0.9)); ring.rotation.x = Math.PI / 2; ring.position.y = 0.06;\n  scene.add(ring);\n  const hero = new THREE.Group();\n  const core = kit.ball(3.0, kit.mat(accent, {emissive: accent, ei: 0.35, rough: 0.35, metal: 0.25}), 1);\n  const shell = new THREE.Mesh(new THREE.IcosahedronGeometry(4.5, 0),\n    new THREE.MeshBasicMaterial({color: accent, wireframe: true, transparent: true, opacity: 0.55}));\n  const orb1 = kit.torus(6.3, 0.09, kit.glowMat(0xfef3c7, 0.7));\n  const orb2 = kit.torus(7.3, 0.07, kit.glowMat(accent, 0.7));\n  hero.add(core, shell, orb1, orb2); hero.position.y = 7; scene.add(hero);\n  const sats = [];\n  for (let i = 0; i < 12; i++) {\n    const g = [kit.box(1, 1, 1, accent), kit.cone(0.7, 1.4, 0xfef3c7), kit.ball(0.6, 0xf472b6, 1)][i % 3];\n    scene.add(g);\n    sats.push({g, r: kit.rand(9, 14), h: kit.rand(2.5, 12), sp: kit.rand(0.2, 0.45) * (i % 2 ? 1 : -1), ph: kit.rand(0, 6.28)});\n  }\n  const lamps = [];\n  for (let i = 0; i < 8; i++) {\n    const a = i / 8 * Math.PI * 2, l = kit.glowLight(accent, {size: 0.5, intensity: 6, distance: 30});\n    l.position.set(Math.cos(a) * 15.2, 0.4, Math.sin(a) * 15.2); scene.add(l); lamps.push(l);\n  }\n  const pts = [];\n  for (let i = 0; i < 400; i++) pts.push(kit.rand(-40, 40), kit.rand(0, 30), kit.rand(-40, 40));\n  const pg = new THREE.BufferGeometry(); pg.setAttribute('position', new THREE.Float32BufferAttribute(pts, 3));\n  const dust = new THREE.Points(pg, new THREE.PointsMaterial({color: accent, size: 0.18, transparent: true, opacity: 0.7}));\n  scene.add(dust);\n  return {\n    scene, camera, bloom: {strength: 0.45, radius: 0.5, threshold: 0.85}, anchors: {hero},\n    update(t) {\n      const T = t + (params.start || 0);\n      hero.rotation.y = T * 0.4; shell.rotation.x = T * 0.3;\n      orb1.rotation.x = Math.PI / 2 + Math.sin(T * 0.7) * 0.4; orb2.rotation.set(1.0, T * 0.6, 0);\n      hero.position.y = 7 + Math.sin(T * 1.3) * 0.4;\n      dust.rotation.y = T * 0.03;\n      lamps.forEach((l, k) => l.setOn(0.5 + 0.5 * kit.pulse(T + k * 0.3, 2.4)));\n      sats.forEach(s => {\n        const a = s.ph + T * s.sp;\n        s.g.position.set(Math.cos(a) * s.r, s.h + Math.sin(T + s.ph) * 0.6, Math.sin(a) * s.r);\n        s.g.rotation.set(T, T * 0.7, 0);\n      });\n      if (shot === 'hook') kit.shots(camera, [{t: 0, pos: [0, 9, 34], target: [0, 7, 0]}, {t: 6, pos: [6, 8, 24], target: [0, 7, 0]}], t);\n      else if (shot === 'orbit') kit.orbit(camera, [0, 7, 0], 27, 4, T * 12);\n      else if (shot === 'close') kit.shots(camera, [{t: 0, pos: [4, 8, 14], target: [0, 7, 0]}, {t: 6, pos: [-4, 9, 13], target: [0, 7, 0]}], t);\n      else if (shot === 'top') kit.shots(camera, [{t: 0, pos: [0, 34, 10], target: [0, 4, 0]}, {t: 6, pos: [6, 30, 14], target: [0, 4, 0]}], t);\n      else if (shot === 'low') kit.shots(camera, [{t: 0, pos: [18, 1.5, 18], target: [0, 8, 0]}, {t: 6, pos: [12, 1.5, 22], target: [0, 9, 0]}], t);\n      else kit.shots(camera, [{t: 0, pos: [6, 8, 24], target: [0, 7, 0]}, {t: 6, pos: [0, 9, 34], target: [0, 7, 0]}], t);\n    },\n  };\n}",
+   "params": {
+    "shot": "hook",
+    "seed": 351,
+    "color": 8490232
+   }
+  },
+  {
+   "show": "The *Doppler* Effect",
+   "say": "यह काम करता है डॉपलर इफेक्ट पर… और लास्ट ट्विस्ट बिल्कुल हैरान कर देगा!",
+   "say_roman": "Yeh kaam karta hai Doppler effect par… aur last twist bilkul hairaan kar dega!",
+   "emoji": "📡",
+   "same_as": 0,
+   "params": {
+    "shot": "orbit",
+    "seed": 351,
+    "color": 8490232
+   },
+   "cut": true
+  },
+  {
+   "show": "Bouncing *Microwaves*",
+   "say": "रडार बादलों की तरफ एक माइक्रोवेव सिग्नल भेजता है, [short pause] जो बारिश की बूंदों से टकराता है।",
+   "say_roman": "Radar baadlon ki taraf ek microwave signal bhejta hai, [short pause] jo baarish ki boondon se takraata hai.",
+   "emoji": "☁️",
+   "same_as": 0,
+   "params": {
+    "shot": "close",
+    "seed": 351,
+    "color": 8490232
+   },
+   "cut": true
+  },
+  {
+   "show": "*Approaching* Raindrops",
+   "say": "बूंदें रडार की तरफ बढ़ रही हों, तो लौटने वाले सिग्नल की फ्रीक्वेंसी बढ़ जाती है।",
+   "say_roman": "Boondein radar ki taraf badh rahi hon, toh lautne waale signal ki frequency badh jaati hai.",
+   "emoji": "📈",
+   "image_query": "heavy rainfall drops"
+  },
+  {
+   "show": "*Moving* Away",
+   "say": "अगर बूंदें दूर जा रही हों, तो यही फ्रीक्वेंसी कम हो जाती है।",
+   "say_roman": "Agar boondein door jaa rahi hon, toh yahi frequency kam ho jaati hai.",
+   "emoji": "📉",
+   "same_as": 0,
+   "params": {
+    "shot": "low",
+    "seed": 351,
+    "color": 8490232
+   },
+   "cut": true
+  },
+  {
+   "show": "The 90 *Degree* Blindspot",
+   "say": "सबसे क्रेज़ी बात, अगर बारिश ठीक 90 डिग्री पर चल रही हो, तो रडार कोई स्पीड नहीं पकड़ पाता।",
+   "say_roman": "Sabse crazy baat, agar baarish theek 90 degree par chal rahi ho, toh radar koi speed nahi pakad paata.",
+   "emoji": "🎯",
+   "same_as": 0,
+   "params": {
+    "shot": "orbit",
+    "seed": 351,
+    "color": 8490232
+   },
+   "cut": true
+  },
+  {
+   "show": "Speed *Detected*",
+   "say": "इस फ्रीक्वेंसी के बदलाव से कंप्यूटर तुरंत पता लगा लेता है कि… [pause]",
+   "say_roman": "Iss frequency ke badlaav se computer turant pata laga leta hai ki… [pause]",
+   "emoji": "⚡",
+   "same_as": 0,
+   "params": {
+    "shot": "end",
+    "seed": 351,
+    "color": 8490232
+   },
+   "cut": true
+  }
+ ],
+ "caption": "Doppler radar storm tracking explained\nWeather radars bounce microwave signals off raindrops to calculate their exact speed and direction.",
+ "hashtags": [
+  "#weathertech",
+  "#dopplereffect",
+  "#sciencefacts",
+  "#radartechnology"
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Doppler_radar"
+ ],
+ "hook_options": [
+  {
+   "say": "क्या हो अगर तूफ़ान की बारिश राडार के ठीक 90 डिग्री पर मुड़ जाए?",
+   "show": "Storm turns *90 degrees*",
+   "score": 10,
+   "style": "what if ...?"
+  },
+  {
+   "say": "1 इनविजिबल माइक्रोवेव सिग्नल से तूफ़ान की पूरी स्पीड कैसे कैलकुलेट होती है?",
+   "show": "Tracking storm with *1 signal*",
+   "score": 10,
+   "style": "a striking number"
+  },
+  {
+   "say": "तूफ़ान आने से पहले राडार बादलों में बारिश की स्पीड कैसे नाप लेता है?",
+   "show": "Radar tracks *rain speed*",
+   "score": 8,
+   "style": "how is ... built / done?"
+  },
+  {
+   "say": "मौसम ऐप पर तूफ़ान की स्पीड दिखती है, पर राडार इसे नापता कैसे है?",
+   "show": "Storm speed on *weather app*",
+   "score": 8,
+   "style": "something everyone sees but nobody notices"
+  },
+  {
+   "say": "90 डिग्री के एंगल पर चलती बारिश को मौसम का राडार क्यों नहीं पकड़ पाता?",
+   "show": "Radar *misses* 90 degree rain",
+   "score": 8,
+   "style": "why does ... ?"
+  },
+  {
+   "say": "ठीक 90 डिग्री पर गिरती बारिश में राडार की स्पीड रीडिंग 0 क्यों आती है?",
+   "show": "Why radar shows *0 speed*",
+   "score": 8,
+   "style": "a striking number"
+  },
+  {
+   "say": "राडार बादलों की फ़ोटो नहीं खींचता, तो तूफ़ान की रफ़्तार कैसे जान लेता है?",
+   "show": "Radar takes *no photos*",
+   "score": 8,
+   "style": "myth vs fact"
+  },
+  {
+   "say": "ज़मीन पर लगा राडार मीलों दूर बादलों की भागती बूँदें कैसे पकड़ता है?",
+   "show": "Radar tracks *distant raindrops*",
+   "score": 8,
+   "style": "something everyone sees but nobody notices"
+  },
+  {
+   "say": "बादलों से टकराकर लौटते ही माइक्रोवेव सिग्नल की फ़्रीक्वेंसी क्यों बदल जाती है?",
+   "show": "Why *frequency* changes",
+   "score": 8,
+   "style": "why does ... ?"
+  },
+  {
+   "say": "सिर्फ़ एक माइक्रोवेव सिग्नल से बादलों के अंदर की हलचल कैसे पता चलती है?",
+   "show": "Signals inside *cloud storms*",
+   "score": 8,
+   "style": "how is ... built / done?"
+  }
+ ]
+}
