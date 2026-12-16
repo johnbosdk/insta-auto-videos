@@ -1,0 +1,166 @@
+{
+  "id": "2026-12-16-04-diamond-to-graphite",
+  "post_at": "2026-12-16T21:38:49+05:30",
+  "lang": "hi",
+  "category": "science",
+  "style": "3d",
+  "pronounce": {},
+  "label": "विज्ञान",
+  "title": "हीरा ग्रेफ़ाइट कैसे बन गया?",
+  "scenes": [
+    {
+      "three": "export default function build({THREE, kit, params}) {\n  const shot = params.shot || 'hook';\n  const {scene, camera} = kit.world({sky: 'studio', keyPos: [12, 30, 22], shadows: false});\n  kit.seed(5);\n  scene.add(kit.stars(500, 700));\n  scene.add(kit.ground({color: 0x0c1428}));\n  const grid = new THREE.GridHelper(400, 100, 0x1e3a8a, 0x15244a); grid.position.y = 0.02; scene.add(grid);\n\n  // ---- the diamond on a glowing plinth\n  const plinth = kit.cyl(2.2, 2.6, 2.4, 0x1f2a48, 24); plinth.position.y = 1.2; scene.add(plinth);\n  const ringGlow = kit.at(kit.torus(2.25, 0.06, kit.glowMat(0x38bdf8, 1.6)), 0, 2.42, 0, 0, Math.PI / 2); scene.add(ringGlow);\n  const cDia = new THREE.Color(0xcdeeff), cGra = new THREE.Color(0x2c2d33);\n  const dMat = new THREE.MeshStandardMaterial({color: 0xcdeeff, emissive: 0x4f9dff, emissiveIntensity: 0.4, roughness: 0.08, metalness: 0.3, flatShading: true, transparent: true, opacity: 0.93});\n  const crownG = new THREE.CylinderGeometry(0.62, 1.0, 0.42, 8); crownG.translate(0, 0.21, 0);\n  const pavG = new THREE.ConeGeometry(1.0, 1.15, 8); pavG.rotateX(Math.PI); pavG.translate(0, -0.575, 0);\n  const diamond = new THREE.Group();\n  diamond.add(new THREE.Mesh(crownG, dMat), new THREE.Mesh(pavG, dMat));\n  const glints = [];\n  for (let i = 0; i < 6; i++) {\n    const g = kit.halo(0xffffff, 0.35, 0.9); const a = i * Math.PI / 3;\n    g.position.set(Math.cos(a) * 0.8, 0.3 - (i % 2) * 0.5, Math.sin(a) * 0.8); diamond.add(g); glints.push(g);\n  }\n  diamond.scale.setScalar(2.2); diamond.position.set(0, 5, 0); scene.add(diamond);\n  const pinkL = new THREE.PointLight(0xff7ad9, 30, 30, 2); pinkL.position.set(-5, 8, 6); scene.add(pinkL);\n  const cyanL = new THREE.PointLight(0x5eead4, 30, 30, 2); cyanL.position.set(5, 3, 6); scene.add(cyanL);\n  const setGraphite = g => {\n    dMat.color.lerpColors(cDia, cGra, g); dMat.emissiveIntensity = 0.4 * (1 - g); dMat.opacity = kit.lerp(0.93, 1, g);\n    dMat.roughness = kit.lerp(0.08, 0.7, g); dMat.metalness = kit.lerp(0.3, 0.05, g);\n  };\n\n  // ---- a pencil (graphite core)\n  const pencil = new THREE.Group();\n  const body = kit.cyl(0.42, 0.42, 5.2, 0xfacc15, 6); body.rotation.z = Math.PI / 2; pencil.add(body);\n  const wood = kit.cone(0.42, 1.1, 0xe8c39e, 6); wood.rotation.z = -Math.PI / 2; wood.position.x = 3.15; pencil.add(wood);\n  const lead = kit.cone(0.15, 0.4, 0x26272d, 6); lead.rotation.z = -Math.PI / 2; lead.position.x = 3.62; pencil.add(lead);\n  pencil.add(kit.at(kit.cyl(0.44, 0.44, 0.6, 0xf472b6, 12), -2.9, 0, 0, 0, 0, Math.PI / 2));\n  pencil.visible = false; scene.add(pencil);\n  const pencilTip = new THREE.Object3D(); pencilTip.position.x = 1.2; pencil.add(pencilTip);\n\n  // ---- bonding helper\n  const up = new THREE.Vector3(0, 1, 0);\n  const bond = (A, B, r, m) => {\n    const a = new THREE.Vector3(...A), b = new THREE.Vector3(...B), d = b.clone().sub(a), L = d.length();\n    const c = kit.cyl(r, r, L, m, 6); c.position.copy(a).add(b).multiplyScalar(0.5); c.quaternion.setFromUnitVectors(up, d.normalize()); return c;\n  };\n\n  // ---- diamond crystal: a tight 3D net of carbon atoms\n  const lattice = new THREE.Group(), atomMat = kit.mat(0x93c5fd, {emissive: 0x1d4ed8, ei: 0.6}), bondMat = kit.mat(0xe0f2fe, {emissive: 0x3b82f6, ei: 0.3});\n  const pts = [], F = [[0, 0, 0], [0, .5, .5], [.5, 0, .5], [.5, .5, 0]], A = 2.0;\n  for (let i = 0; i <= 2; i++) for (let j = 0; j <= 2; j++) for (let k = 0; k <= 2; k++) for (const f of F) for (const s of [0, 0.25]) {\n    const p = [i + f[0] + s, j + f[1] + s, k + f[2] + s];\n    if (p.every(v => v <= 2.001)) pts.push(p);\n  }\n  const P = pts.map(p => p.map(v => (v - 1) * A));\n  P.forEach(p => lattice.add(kit.at(kit.ball(0.22, atomMat, 1), p[0], p[1], p[2])));\n  for (let i = 0; i < P.length; i++) for (let j = i + 1; j < P.length; j++) {\n    const d = Math.hypot(P[i][0] - P[j][0], P[i][1] - P[j][1], P[i][2] - P[j][2]);\n    if (Math.abs(d - 0.433 * A) < 0.05) lattice.add(bond(P[i], P[j], 0.06, bondMat));\n  }\n  lattice.position.set(30, 6.2, 0); scene.add(lattice);\n\n  // ---- graphite: flat sheets of hexagons that slide over each other\n  const sheets = [], gAtom = kit.mat(0x6b7280, {emissive: 0x111827, ei: 0.4}), gBond = kit.mat(0xd1d5db);\n  const b = 0.75, a1 = [Math.sqrt(3) * b, 0], a2 = [Math.sqrt(3) / 2 * b, 1.5 * b];\n  for (let L = 0; L < 3; L++) {\n    const sheet = new THREE.Group(), hp = [];\n    for (let i = -4; i <= 4; i++) for (let j = -3; j <= 3; j++) for (const off of [[0, 0], [0, b]]) {\n      const x = i * a1[0] + j * a2[0] + off[0], z = i * a1[1] + j * a2[1] + off[1];\n      if (Math.abs(x) < 3.2 && Math.abs(z) < 2.4) hp.push([x, 0, z]);\n    }\n    hp.forEach(p => sheet.add(kit.at(kit.ball(0.16, gAtom, 1), p[0], 0, p[2])));\n    for (let i = 0; i < hp.length; i++) for (let j = i + 1; j < hp.length; j++) {\n      const d = Math.hypot(hp[i][0] - hp[j][0], hp[i][2] - hp[j][2]);\n      if (Math.abs(d - b) < 0.05) sheet.add(bond(hp[i], hp[j], 0.045, gBond));\n    }\n    sheet.position.set(42, 4.6 + L * 1.5, 0); scene.add(sheet); sheets.push(sheet);\n  }\n  const layerMark = new THREE.Object3D(); layerMark.position.set(42, 7.6, 2.0); scene.add(layerMark);\n  const latticeMark = new THREE.Object3D(); latticeMark.position.set(30, 8.2, 2); scene.add(latticeMark);\n\n  // ---- the test: a plate with diamond grains, a gas gun, the impact\n  const PL = [-40, 5, 0];\n  const fill = new THREE.PointLight(0xdbe7ff, 70, 45, 1.6); fill.position.set(-31, 10, 9); scene.add(fill);\n  const plate = kit.box(1.2, 8, 8, 0x57534e); plate.position.set(...PL); scene.add(plate);\n  const grains = [];\n  for (let i = 0; i < 90; i++) {\n    const m = new THREE.MeshStandardMaterial({color: 0xcdeeff, emissive: 0x4f9dff, emissiveIntensity: 0.5, roughness: 0.1, metalness: 0.3, flatShading: true});\n    const g = new THREE.Mesh(new THREE.OctahedronGeometry(kit.rand(0.16, 0.3), 0), m);\n    g.position.set(PL[0] + 0.62, PL[1] + kit.rand(-3.7, 3.7), PL[2] + kit.rand(-3.7, 3.7)); g.rotation.set(kit.rand(0, 3), kit.rand(0, 3), 0);\n    scene.add(g); grains.push(g);\n  }\n  const HIT = [PL[0] + 0.65, PL[1] + 0.4, PL[2] + 0.3];\n  const setGrains = r => grains.forEach(g => {\n    const d = Math.hypot(g.position.y - HIT[1], g.position.z - HIT[2]);\n    const k = kit.smooth((r - d) / 0.8);\n    g.material.color.lerpColors(cDia, cGra, k); g.material.emissiveIntensity = 0.5 * (1 - k);\n  });\n  const barrel = kit.cyl(0.8, 0.9, 12, 0x9ca3af, 16); barrel.rotation.z = Math.PI / 2; barrel.position.set(-18, 5.4, 0.3); scene.add(barrel);\n  const muzzle = kit.at(kit.torus(0.82, 0.12, 0x6b7280), -24, 5.4, 0.3, Math.PI / 2); scene.add(muzzle);\n  const shell = new THREE.Group();\n  shell.add(kit.ball(0.32, kit.mat(0xe5e7eb, {metal: 0.8, rough: 0.25}), 2));\n  const streak = kit.cyl(0.18, 0.02, 5, kit.glowMat(0xffb347, 2.2), 10); streak.rotation.z = -Math.PI / 2; streak.position.x = 2.7; shell.add(streak);\n  shell.add(kit.halo(0xffb347, 2.2, 0.8));\n  shell.visible = false; scene.add(shell);\n  const flash = kit.glowLight(0xffffff, {size: 2.4, intensity: 60, distance: 40, halo: 2.2}); flash.position.set(...HIT); scene.add(flash);\n  const setFlash = v => { flash.setOn(v); flash.visible = v > 0.01; };\n  const ringMat = new THREE.MeshStandardMaterial({color: 0xffd166, emissive: 0xffb020, emissiveIntensity: 2, transparent: true, opacity: 1});\n  const shock = new THREE.Mesh(new THREE.TorusGeometry(1, 0.07, 8, 40), ringMat); shock.rotation.y = Math.PI / 2; shock.position.set(HIT[0] + 0.1, HIT[1], HIT[2]); scene.add(shock);\n  const cracks = [];\n  for (let i = 0; i < 9; i++) {\n    const c = kit.box(0.05, 1, 0.07, 0x111111); c.userData = {a: i * 0.7 + kit.rand(0, 0.5), L: kit.rand(2, 3.6)}; scene.add(c); cracks.push(c);\n  }\n  const darkSpot = kit.cyl(1, 1, 0.04, 0x26272d, 24); darkSpot.rotation.z = Math.PI / 2; darkSpot.position.set(HIT[0] - 0.02, HIT[1], HIT[2]); scene.add(darkSpot);\n  const debris = [];\n  for (let i = 0; i < 46; i++) {\n    const d = kit.box(kit.rand(0.12, 0.35), kit.rand(0.12, 0.35), kit.rand(0.12, 0.35), i % 3 ? 0x3f3f46 : kit.mat(0xcdeeff, {emissive: 0x4f9dff, ei: 0.6}));\n    d.userData = {v: [kit.rand(2, 7), kit.rand(-4, 5), kit.rand(-5, 5)], s: [kit.rand(-6, 6), kit.rand(-6, 6)]}; scene.add(d); debris.push(d);\n  }\n  const energy = [];\n  for (let i = 0; i < 26; i++) {\n    const h = kit.halo(0xff8a3d, 1.1, 0.85); h.userData = {a: kit.rand(0, 6.28), r: kit.rand(2.5, 6), ph: kit.rand(0, 1)}; h.visible = false; scene.add(h); energy.push(h);\n  }\n  const hitMark = new THREE.Object3D(); hitMark.position.set(...HIT); scene.add(hitMark);\n\n  // state of the impact at time u after the hit (u < 0: before the hit)\n  const impact = (u, slow) => {\n    const k = slow ? 0.25 : 1;\n    setFlash(u >= 0 ? Math.max(0, 1 - u / 0.7) : 0);\n    const rp = u >= 0 ? kit.prog(u, 0, 1.2) : 0;\n    shock.visible = u >= 0 && rp < 1; shock.scale.setScalar(0.3 + 5.5 * kit.easeOut(rp)); ringMat.opacity = 1 - rp;\n    cracks.forEach(c => {\n      const g = u >= 0 ? kit.easeOut(kit.prog(u, 0, 0.4)) : 0, L = c.userData.L * g;\n      c.visible = g > 0.01; c.scale.y = Math.max(0.01, L); c.rotation.set(c.userData.a, 0, 0);\n      c.position.set(HIT[0] + 0.02, HIT[1] + Math.cos(c.userData.a) * L / 2, HIT[2] - Math.sin(c.userData.a) * L / 2);\n    });\n    debris.forEach(d => {\n      const tt = Math.max(0, u) * k, v = d.userData.v;\n      d.visible = u >= 0; d.position.set(HIT[0] + v[0] * tt, HIT[1] + v[1] * tt - 1.2 * tt * tt, HIT[2] + v[2] * tt);\n      d.rotation.set(d.userData.s[0] * tt, d.userData.s[1] * tt, 0);\n    });\n  };\n\n  return {\n    scene, camera,\n    bloom: {strength: 0.85, radius: 0.55, threshold: 0.8},\n    anchors: {diamond, pencil: pencilTip, lattice: latticeMark, layers: layerMark, plate, bullet: shell, impact: hitMark},\n    update(t) {\n      const T = t + (params.start || 0);\n      diamond.rotation.y = T * 0.6; diamond.position.y = 5 + 0.15 * Math.sin(T * 1.4);\n      glints.forEach((g, i) => { g.material.opacity = 0.9 * kit.pulse(T * 1.3, 1.1, i * 0.37); });\n      setGraphite(0); pencil.visible = false; shell.visible = false; impact(-1); setGrains(0);\n      darkSpot.scale.set(0.01, 1, 0.01); energy.forEach(h => { h.visible = false; });\n      sheets.forEach((s, i) => { s.position.x = 42 + 0.7 * Math.sin(T * 1.5 + i * 1.3); });\n      lattice.rotation.y = T * 0.35; lattice.rotation.x = 0.35;\n\n      if (shot === 'hook') {\n        const f = kit.prog(t, 0.6, 2.1);\n        shell.visible = f < 1; shell.position.set(kit.lerp(26, 1.2, f), 5.2, 0.2); shell.scale.setScalar(0.8);\n        const u = t - 2.1;\n        flash.position.set(0.9, 5.2, 0.6); setFlash(u >= 0 ? Math.max(0, 1 - u / 0.6) : 0);\n        setGraphite(kit.smooth(kit.prog(t, 2.1, 3.8)));\n        glints.forEach(g => { g.material.opacity *= 1 - kit.prog(t, 2.1, 2.8); });\n        kit.shots(camera, [{t: 0, pos: [3, 7.2, 21], target: [0, 6.9, 0]}, {t: 5, pos: [1.5, 6.9, 17.5], target: [0, 6.7, 0]}], t);\n      } else if (shot === 'carbon') {\n        diamond.position.set(0, 8.0 + 0.15 * Math.sin(T * 1.4), 0); diamond.scale.setScalar(1.7);\n        pencil.visible = true; pencil.position.set(-0.3, 4.6, 0.5); pencil.rotation.set(T * 0.5, 0.35, 0.12);\n        kit.shots(camera, [{t: 0, pos: [2, 7, 19], target: [0, 6.8, 0]}, {t: 5, pos: [0.5, 6.8, 17], target: [0, 6.6, 0]}], t);\n      } else if (shot === 'lattice') {\n        kit.shots(camera, [{t: 0, pos: [31, 9, 22], target: [30, 7.2, 0]}, {t: 2.2, pos: [30.5, 8.8, 20.5], target: [30, 7.2, 0]},\n                           {t: 2.9, pos: [42.5, 12.5, 18], target: [42, 7.0, 0]}, {t: 6, pos: [42, 12, 16.5], target: [42, 7.0, 0]}], t);\n      } else if (shot === 'fire') {\n        const f = kit.prog(t, 1.0, 3.0);\n        shell.visible = f > 0 && f < 1; shell.position.set(kit.lerp(-24.5, HIT[0] + 0.3, kit.easeIn(f) * 0.4 + f * 0.6), HIT[1], HIT[2]);\n        impact(t - 3.0, false);\n        setGrains(t > 3.0 ? 0.8 : 0);\n        kit.shots(camera, [{t: 0, pos: [-16, 8, 13], target: [-22, 5.4, 0]}, {t: 1.2, pos: [-18, 8, 13], target: [-25, 5.4, 0]},\n                           {t: 2.8, pos: [-30, 8, 15], target: [-38.5, 5.4, 0]}, {t: 6, pos: [-30, 8, 13.5], target: [-39, 5.4, 0]}], t);\n      } else if (shot === 'graphite') {\n        impact(1.0 + t, true);\n        const r = 0.6 + 3.2 * kit.smooth(kit.prog(t, 0.2, 3.2));\n        setGrains(r); darkSpot.scale.set(r * 0.55, 1, r * 0.55);\n        kit.shots(camera, [{t: 0, pos: [-31, 7, 9], target: [-39.5, 5.6, 0.3]}, {t: 6, pos: [-32.5, 6.6, 7], target: [-39.6, 5.5, 0.3]}], t);\n      } else if (shot === 'energy') {\n        impact(5.0 + t, true); setGrains(3.8); darkSpot.scale.set(2.1, 1, 2.1);\n        energy.forEach(h => {\n          const u = h.userData, ph = (T * 0.55 + u.ph) % 1, r = u.r * (1 - ph);\n          h.visible = true; h.position.set(HIT[0] + 0.4, HIT[1] + Math.cos(u.a) * r, HIT[2] + Math.sin(u.a) * r); h.material.opacity = 0.85 * (1 - ph * 0.7);\n        });\n        kit.orbit(camera, [-39.4, 6.2, 0.3], 15, 2.2, 62 + t * 4);\n      } else {\n        const f = kit.prog(t, 2.6, 4.2);\n        shell.visible = f > 0 && f < 1; shell.position.set(kit.lerp(26, 12, f), 5.2, 0.2); shell.scale.setScalar(0.8);\n        kit.shots(camera, [{t: 0, pos: [-7, 9.5, 22], target: [0, 6.9, 0]}, {t: 3.6, pos: [3, 7.2, 21], target: [0, 6.9, 0]}], t);\n      }\n    },\n  };\n}",
+      "params": {
+        "shot": "hook"
+      },
+      "pace": "fast",
+      "show": "हीरा बना *ग्रेफ़ाइट*?",
+      "say": "हीरे की प्लेट पर इतनी तेज़ टक्कर हुई… कि हीरा पेंसिल वाला ग्रेफ़ाइट बनने लगा।",
+      "callouts": [
+        {
+          "anchor": "diamond",
+          "title": "हीरा",
+          "text": "सबसे सख़्त चीज़ों में से एक",
+          "at": 0.6,
+          "side": "down"
+        }
+      ]
+    },
+    {
+      "same_as": 0,
+      "params": {
+        "shot": "carbon"
+      },
+      "cut": true,
+      "show": "दोनों हैं *कार्बन*",
+      "say": "[short pause] हैरानी की बात? हीरा और ग्रेफ़ाइट, दोनों कार्बन। असली कमाल, आख़िर में।",
+      "callouts": [
+        {
+          "anchor": "pencil",
+          "title": "ग्रेफ़ाइट",
+          "text": "ये भी शुद्ध कार्बन",
+          "at": 1.6,
+          "side": "down"
+        }
+      ]
+    },
+    {
+      "same_as": 0,
+      "params": {
+        "shot": "lattice"
+      },
+      "cut": true,
+      "show": "फ़र्क़: *एटम* की जमावट",
+      "say": "<breath> फ़र्क़ बस जमावट का। हीरे में कसा जाल, ग्रेफ़ाइट में फिसलती परतें।",
+      "callouts": [
+        {
+          "anchor": "lattice",
+          "title": "हीरा",
+          "text": "एटम मज़बूत जाल में कसे",
+          "at": 0.9,
+          "side": "up"
+        },
+        {
+          "anchor": "layers",
+          "title": "ग्रेफ़ाइट",
+          "text": "एटम की परतें फिसलती हैं",
+          "at": 3.1,
+          "side": "up"
+        }
+      ]
+    },
+    {
+      "same_as": 0,
+      "params": {
+        "shot": "fire"
+      },
+      "cut": true,
+      "show": "आवाज़ से *8 गुना* तेज़",
+      "say": "वैज्ञानिकों ने हीरे की प्लेट पर, आवाज़ से 8 गुना तेज़ टुकड़ा दागा।",
+      "callouts": [
+        {
+          "anchor": "bullet",
+          "title": "4 mm का टुकड़ा",
+          "text": "करीब 10,000 km/h",
+          "at": 1.3,
+          "side": "up"
+        }
+      ]
+    },
+    {
+      "same_as": 0,
+      "params": {
+        "shot": "graphite"
+      },
+      "cut": true,
+      "show": "*माइक्रोसेकंड* में बदलाव",
+      "say": "[short pause] माइक्रोसेकंड में, हीरे के हिस्से ग्रेफ़ाइट बन गए। पलक झपकने से हज़ारों गुना तेज़!",
+      "callouts": [
+        {
+          "anchor": "impact",
+          "title": "ग्रेफ़ाइट बना",
+          "text": "पलक झपकने से हज़ारों गुना तेज़",
+          "at": 1.4,
+          "side": "up"
+        }
+      ]
+    },
+    {
+      "same_as": 0,
+      "params": {
+        "shot": "energy"
+      },
+      "cut": true,
+      "pace": "slow",
+      "show": "बदलाव ने सोखी *ऊर्जा*",
+      "say": "असली कमाल? [short pause] इसी बदलाव ने टक्कर की कुछ ऊर्जा सोखी। ये अंतरिक्ष यानों की ढाल बन सकती है।",
+      "callouts": [
+        {
+          "anchor": "impact",
+          "title": "ऊर्जा सोखी",
+          "text": "अंतरिक्ष यानों की ढाल बन सकती है",
+          "at": 2.6,
+          "side": "up"
+        }
+      ]
+    },
+    {
+      "same_as": 0,
+      "params": {
+        "shot": "end"
+      },
+      "cut": true,
+      "show": "हीरा भी *बदल* सकता है",
+      "say": "यानी हीरा भी बदल सकता है… बस टक्कर इतनी तेज़ हो।"
+    }
+  ],
+  "caption": "हीरा ग्रेफ़ाइट कैसे बन गया? 💎✏️ आवाज़ से 8 गुना तेज़ टक्कर वाला प्रयोग\n\nअमेरिका की Rice University और Texas A and M University के वैज्ञानिकों ने हीरे के बारीक दानों वाली प्लेट पर करीब 10,000 km/h की रफ़्तार से 4 mm का एल्यूमिनियम टुकड़ा दागा। माइक्रोसेकंड में हीरे के हिस्से ग्रेफ़ाइट बन गए, और इसी बदलाव ने टक्कर की कुछ ऊर्जा सोख ली। हीरा और ग्रेफ़ाइट, दोनों शुद्ध कार्बन हैं।",
+  "hashtags": [
+    "#sciencefacts",
+    "#diamond",
+    "#graphite",
+    "#hindifacts",
+    "#vigyan"
+  ],
+  "sources": [
+    "https://www.eurekalert.org/news-releases/1150361",
+    "https://news.rice.edu/news/2026/rice-researchers-unlock-new-way-manufacture-diamond-composites-reveal-dramatic-response",
+    "https://bionumbers.hms.harvard.edu/bionumber.aspx?id=100706"
+  ],
+  "timestamp": "2026-12-16T16:25:46+0000",
+  "replaces": {
+    "instagram": "https://www.instagram.com/reel/DhA2yH6CTgt/",
+    "facebook": "https://www.facebook.com/reel/1158303240461626/"
+  },
+  "media_id": "18391302745236306",
+  "permalink": "https://www.instagram.com/reel/DhBBwO8CzxA/",
+  "trial": false,
+  "facebook": {
+    "video_id": "1539019378137946",
+    "permalink": "https://www.facebook.com/reel/1539019378137946/"
+  },
+  "posted_at": "2026-12-16T16:26:36.154574+00:00",
+  "duration": 33.53,
+  "photo_credits": [],
+  "unclear_words": []
+}
