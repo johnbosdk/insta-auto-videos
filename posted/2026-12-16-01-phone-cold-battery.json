@@ -1,0 +1,212 @@
+{
+  "id": "2026-12-16-01-phone-cold-battery",
+  "post_at": "2026-12-16T09:00:00+05:30",
+  "lang": "hinglish",
+  "category": "tech",
+  "style": "3d",
+  "pronounce": {},
+  "label": "Jaano Kyun",
+  "title": "Thand mein phone battery bachi hone par bhi band kyun hota hai?",
+  "scenes": [
+    {
+      "three": "export default function build({THREE, kit, params}) {\n  const shot = params.shot || 'hook';\n  const {scene, camera} = kit.world({sky: 'night', fogDensity: 0.0045, keyPos: [25, 45, 35]});\n  kit.seed(11);\n  scene.add(kit.ground({color: 0xcbd8ec, bumpy: 1.2}));\n  scene.add(kit.moon({pos: [150, 250, -520], r: 15}));\n  const peaks = [[-150, -300, 110, 150], [40, -360, 140, 190], [210, -280, 100, 120], [-320, -240, 110, 110], [330, -380, 120, 160]];\n  for (const [x, z, r, h] of peaks) {\n    scene.add(kit.at(kit.mountain({r, h, color: 0x34456a}), x, h / 2, z));\n    scene.add(kit.at(kit.cone(r * 0.4, h * 0.4, 0xeef4fc, 6), x, h * 0.8, z));\n  }\n  for (let i = 0; i < 60; i++) {\n    const x = kit.rand(-90, 90), z = kit.rand(-140, -18);\n    if (Math.abs(x) < 12 && z > -40) continue;\n    scene.add(kit.at(kit.tree({h: kit.rand(5, 10), color: 0x1f4d3a, color2: 0xe3ecf7}), x, 0, z));\n  }\n\n  // ---- the giant phone, standing in the snow\n  const phone = new THREE.Group();\n  phone.add(kit.box(6.4, 12.4, 0.8, 0x111827));\n  phone.add(kit.at(kit.box(6.0, 0.35, 0.9, 0xf4f8fc), 0, 6.3, 0));             // snow on top\n  const scrMat = new THREE.MeshStandardMaterial({color: 0x0b1530, emissive: 0x1d4ed8, emissiveIntensity: 0.9, roughness: 0.3});\n  const scr = new THREE.Mesh(new THREE.BoxGeometry(5.8, 11.6, 0.05), scrMat);\n  scr.position.z = 0.42; phone.add(scr);\n  const icon = new THREE.Group();\n  const lineMat = kit.glowMat(0xffffff, 1.4);\n  const bw = 3.4, bh = 1.6, th = 0.16;\n  const seg = (w, h, x, y) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, 0.06), lineMat); m.position.set(x, y, 0); icon.add(m); };\n  seg(bw, th, 0, bh / 2); seg(bw, th, 0, -bh / 2); seg(th, bh, -bw / 2, 0); seg(th, bh, bw / 2, 0); seg(0.22, 0.6, bw / 2 + 0.2, 0);\n  const fillMat = kit.glowMat(0x22c55e, 2.2);\n  const full = bw - 2 * th - 0.18;\n  const fill = new THREE.Mesh(new THREE.BoxGeometry(1, bh - 2 * th - 0.18, 0.06), fillMat);\n  icon.add(fill);\n  icon.position.set(0, 0.8, 0.48); phone.add(icon);\n  const setLevel = (p, colr) => {\n    fill.scale.x = Math.max(0.02, full * p); fill.position.x = -full / 2 + full * p / 2;\n    fillMat.color.setHex(colr); fillMat.emissive.setHex(colr);\n  };\n  const setScreen = (v, tint) => {\n    scrMat.emissiveIntensity = 0.05 + 0.5 * v; scrMat.emissive.setHex(tint || 0x1d4ed8);\n    lineMat.emissiveIntensity = 0.15 + 0.7 * v; fillMat.emissiveIntensity = 0.3 + 1.4 * v;\n    icon.visible = v > 0.04;\n  };\n  // frost crystals on the phone\n  const frost = [];\n  for (let i = 0; i < 26; i++) {\n    const f = kit.at(kit.ball(kit.rand(0.07, 0.18), kit.mat(0xffffff, {emissive: 0xbfdcff, ei: 0.6}), 0),\n      kit.rand(-3, 3), kit.rand(-6, 6), 0.48);\n    f.visible = false; phone.add(f); frost.push(f);\n  }\n  phone.position.set(0, 6.4, 0); phone.rotation.x = -0.06;\n  scene.add(phone);\n  scene.add(kit.at(kit.ball(4.5, 0xe6eef8, 1), 0, -2.2, 0.5));                   // snow mound at the base\n\n  // ---- thermometer next to the phone\n  const thermo = new THREE.Group();\n  thermo.add(kit.at(kit.cyl(0.42, 0.42, 8.4, kit.mat(0xffffff, {opacity: 0.35, rough: 0.2}), 14), 0, 5.4, 0));\n  thermo.add(kit.at(kit.ball(0.85, kit.glowMat(0xef4444, 1.6), 2), 0, 1.0, 0));\n  const colMat = kit.glowMat(0xef4444, 1.6);\n  const col = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, 1, 10), colMat);\n  thermo.add(col);\n  const zero = kit.at(kit.box(1.2, 0.12, 0.12, kit.glowMat(0x60a5fa, 2)), 0, 3.0, 0);\n  thermo.add(zero);\n  const thermoTop = new THREE.Object3D(); thermo.add(thermoTop);\n  const setTemp = lvl => {                                       // lvl 0..1 of the tube; 0.25 = 0°C mark\n    const h = 0.4 + 6.4 * lvl; col.scale.y = h; col.position.y = 1.5 + h / 2; thermoTop.position.set(0, 1.5 + h, 0);\n    const c = lvl < 0.3 ? 0x60a5fa : 0xef4444; colMat.color.setHex(c); colMat.emissive.setHex(c);\n  };\n  thermo.position.set(-4.9, 0, 2.4);\n  scene.add(thermo);\n\n  // ---- a see-through battery (cutaway) further along the snow\n  const bat = new THREE.Group();\n  bat.add(kit.box(8.4, 14, 4.6, kit.mat(0xdbeafe, {opacity: 0.14, rough: 0.1})));\n  for (const sx of [-1, 1]) for (const sz of [-1, 1]) bat.add(kit.at(kit.box(0.3, 14.2, 0.3, 0x94a3b8), sx * 4.2, 0, sz * 2.3));\n  for (const sy of [-1, 1]) for (const sz of [-1, 1]) bat.add(kit.at(kit.box(8.7, 0.3, 0.3, 0x94a3b8), 0, sy * 7.1, sz * 2.3));\n  bat.add(kit.at(kit.box(2.2, 0.8, 1.6, 0x94a3b8), -2.2, 7.5, 0), kit.at(kit.box(2.2, 0.8, 1.6, 0xc2410c), 2.2, 7.5, 0));\n  bat.add(kit.at(kit.box(0.6, 13, 4.0, 0x374151), -3.6, 0, 0));\n  bat.add(kit.at(kit.box(0.6, 13, 4.0, 0xc2410c), 3.6, 0, 0));\n  const liqMat = kit.mat(0x38bdf8, {opacity: 0.32, rough: 0.2, emissive: 0x0c4a6e, ei: 0.5});\n  bat.add(new THREE.Mesh(new THREE.BoxGeometry(6.6, 13, 3.8), liqMat));\n  const ions = [];\n  for (let i = 0; i < 22; i++) {\n    const o = kit.glowLight(0xffd34d, {size: 0.32, cast: false, halo: 0.7});\n    o.userData = {y: kit.rand(-5.8, 5.8), z: kit.rand(-1.5, 1.5), ph: kit.rand(0, 6.28), w: kit.rand(2.2, 3.4)};\n    bat.add(o); ions.push(o);\n  }\n  const ice = [];\n  for (let i = 0; i < 40; i++) {\n    const f = kit.at(kit.box(kit.rand(0.3, 0.9), kit.rand(0.3, 0.9), 0.06, kit.mat(0xffffff, {opacity: 0.7, emissive: 0xcfe6ff, ei: 0.3})),\n      kit.rand(-3.9, 3.9), kit.rand(-6.6, 6.6), 2.36, 0, 0, kit.rand(0, 3));\n    f.scale.setScalar(0.01); bat.add(f); ice.push(f);\n  }\n  bat.position.set(40, 7.6, -6);\n  scene.add(bat);\n  const keyIon = ions[5];\n\n  // ---- the charger plug\n  const plug = new THREE.Group();\n  plug.add(kit.box(1.6, 1.2, 1.0, 0xe5e7eb));\n  plug.add(kit.at(kit.box(0.7, 0.3, 0.4, 0x9ca3af), -1.1, 0, 0));\n  const cable = kit.cyl(0.18, 0.18, 14, 0xe5e7eb, 8); cable.rotation.z = Math.PI / 2; cable.position.x = 7.8; plug.add(cable);\n  const warn = kit.glowLight(0xff2a2a, {size: 0.8, intensity: 14, distance: 18, halo: 1.3});\n  warn.position.set(0, 1.2, 0); plug.add(warn);\n  plug.scale.setScalar(1.8); plug.position.set(14, 1.6, 1.4); plug.visible = false;\n  scene.add(plug);\n\n  // ---- warm light (a house nearby) and a person keeping the phone close\n  const house = kit.house({w: 6, d: 6, h: 4.5, color: 0x8b5e3c, roof: 0xe8eef7});\n  house.position.set(-20, 0, -22); house.scale.setScalar(2.2); scene.add(house);\n  const warmL = new THREE.PointLight(0xff9a3c, 0, 90, 1.4); warmL.position.set(2, 16, 6); scene.add(warmL);\n  const warmHalo = kit.halo(0xff8a2a, 26, 0); warmHalo.position.set(-1, 8, -3); scene.add(warmHalo);\n\n  const guy = kit.person({shirt: 0xdc2626, pants: 0x1e293b, hair: 0x1f2937, scale: 5});\n  guy.position.set(-24, 0, 6); guy.rotation.y = Math.PI; scene.add(guy);\n  const mini = new THREE.Group();\n  mini.add(kit.box(1.5, 2.8, 0.25, 0x111827));\n  mini.add(kit.at(kit.box(1.3, 2.5, 0.05, kit.glowMat(0x3b82f6, 1.4)), 0, 0, 0.14));\n  mini.position.set(-23.2, 6.0, 8.2); scene.add(mini);\n  const bodyHalo = kit.halo(0xffa24a, 9, 0.75); bodyHalo.position.set(-23.6, 6.2, 7.6); scene.add(bodyHalo);\n\n  // ---- falling snow\n  const N = 1400, pos = new Float32Array(N * 3), base = [];\n  for (let i = 0; i < N; i++) base.push([kit.rand(-70, 70), kit.rand(0, 45), kit.rand(-50, 40), kit.rand(1.5, 3.2), kit.rand(0, 6)]);\n  const sg = new THREE.BufferGeometry(); sg.setAttribute('position', new THREE.BufferAttribute(pos, 3));\n  const snow = new THREE.Points(sg, new THREE.PointsMaterial({color: 0xffffff, size: 5, sizeAttenuation: false, transparent: true, opacity: 0.9}));\n  scene.add(snow);\n\n  return {\n    scene, camera,\n    bloom: {strength: 0.75, radius: 0.55, threshold: 0.84},\n    anchors: {screen: icon, thermo: thermoTop, ions: keyIon, plug: warn, pocket: mini, battery: bat},\n    update(t) {\n      const T = t + (params.start || 0);\n      for (let i = 0; i < N; i++) {\n        const b = base[i];\n        pos[i * 3] = b[0] + Math.sin(T * 0.7 + b[4]) * 1.2;\n        pos[i * 3 + 1] = ((b[1] - T * b[3]) % 45 + 45) % 45;\n        pos[i * 3 + 2] = b[2];\n      }\n      sg.attributes.position.needsUpdate = true;\n      warn.setOn(0); setTemp(0.25); setScreen(1); setLevel(0.7, 0x22c55e);\n      frost.forEach(f => { f.visible = false; });\n\n      // ions run left and right; how fast depends on the temperature\n      let tau = T, cold = 0;\n      if (shot === 'thick') {\n        const D = 3.2, p = Math.min(t / D, 1);\n        tau = (params.start || 0) + (t < D ? t - 0.85 * t * t / (2 * D) : D - 0.85 * D / 2 + 0.15 * (t - D));\n        cold = kit.smooth(p);\n      }\n      ions.forEach(o => {\n        const u = o.userData;\n        o.position.set(2.7 * Math.sin(u.ph + u.w * tau * 0.9), u.y + 0.35 * Math.sin(u.ph * 2 + tau * 1.7), u.z);\n        o.setOn(1 - 0.45 * cold);\n      });\n      liqMat.color.setHex(cold > 0.5 ? 0x1e3a8a : 0x38bdf8);\n      liqMat.opacity = 0.32 + 0.4 * cold;\n      ice.forEach((f, i) => f.scale.setScalar(Math.max(0.01, kit.smooth((cold * 1.4) - i / 60))));\n\n      if (shot === 'hook') {\n        const off = t > 3.0 ? (t < 3.35 ? (Math.floor(t * 30) % 2) * 0.6 : 0) : 1;\n        setScreen(off); setLevel(0.7, 0x22c55e);\n        kit.shots(camera, [{t: 0, pos: [10, 6, 42], target: [0, 10.6, 0]}, {t: 5.5, pos: [4, 7.5, 31], target: [0, 10.2, 0]}], t);\n      } else if (shot === 'sleep') {\n        setScreen(0.22, 0x1e3a8a); setLevel(0.7, 0x93c5fd);\n        frost.forEach((f, i) => { f.visible = i < t * 9; });\n        kit.orbit(camera, [0, 9.8, 0], 28 - t * 0.6, 0.5, -18 + t * 7);\n      } else if (shot === 'ions') {\n        kit.shots(camera, [{t: 0, pos: [48, 12, 28], target: [40, 9.2, -6]}, {t: 5, pos: [44, 11, 24], target: [40, 9.0, -6]}], t);\n      } else if (shot === 'thick') {\n        kit.orbit(camera, [40, 9.2, -6], 29 - t * 0.5, 1.5, 10 - t * 5);\n      } else if (shot === 'cap') {\n        const p = kit.smooth(kit.prog(t, 0.4, 3.6));\n        setTemp(kit.lerp(0.9, 0.25, p));\n        const lvl = kit.lerp(1.0, 0.65, p);\n        setLevel(lvl, lvl > 0.8 ? 0x22c55e : 0xf59e0b);\n        kit.shots(camera, [{t: 0, pos: [4, 6.5, 34], target: [-1, 9.0, 0]}, {t: 5, pos: [2, 7, 29], target: [-1, 8.8, 0]}], t);\n      } else if (shot === 'warm') {\n        const p = kit.smooth(kit.prog(t, 0.2, 2.8));\n        warmL.intensity = 110 * p; warmHalo.material.opacity = 0.45 * p;\n        setTemp(kit.lerp(0.25, 0.7, p));\n        setLevel(kit.lerp(0.65, 1.0, p), p > 0.5 ? 0x22c55e : 0xf59e0b);\n        kit.shots(camera, [{t: 0, pos: [-7, 6.5, 36], target: [-2, 9.0, -3]}, {t: 5, pos: [-3, 7, 30], target: [-1.5, 8.8, -2]}], t);\n      } else if (shot === 'charge') {\n        plug.visible = true;\n        const p = kit.easeOut(kit.prog(t, 0.2, 1.8));\n        plug.position.set(kit.lerp(18, 5.6, p), 2.2, 2.2);\n        warn.setOn(kit.blink(T, 0.5, 0.5));\n        setLevel(0.65, kit.blink(T, 0.5, 0.5) ? 0xef4444 : 0x7f1d1d);\n        frost.forEach((f, i) => { f.visible = i < 18; });\n        kit.shots(camera, [{t: 0, pos: [12, 5, 30], target: [3.5, 7.0, 0]}, {t: 5, pos: [9, 5.5, 26], target: [3.2, 7.0, 0]}], t);\n      } else {\n        setScreen(1); setLevel(1.0, 0x22c55e);\n        bodyHalo.material.opacity = 0.55 + 0.25 * kit.pulse(T, 1.6);\n        guy.armR.rotation.x = -0.6;\n        kit.orbit(camera, [-23.6, 7.4, 6], 24, 1.5, 12 - t * 5);\n      }\n    },\n  };\n}",
+      "params": {
+        "shot": "hook"
+      },
+      "pace": "fast",
+      "show": "Thand mein phone *band*?",
+      "say": "पहाड़ों की ठंड में बैटरी बची हो, फिर भी फ़ोन बंद क्यों होता है?",
+      "say_roman": "Pahaadon ki thand mein battery bachi ho, phir bhi phone band kyun hota hai?",
+      "callouts": [
+        {
+          "anchor": "screen",
+          "title": "Battery bachi hai",
+          "text": "phir bhi screen off",
+          "at": 2.6,
+          "side": "down"
+        }
+      ]
+    },
+    {
+      "same_as": 0,
+      "params": {
+        "shot": "sleep"
+      },
+      "cut": true,
+      "show": "Khatam nahi, bas *sust*",
+      "say": "[short pause] बैटरी ख़त्म नहीं, बस सुस्त है। और आख़िर में, एक बड़ी ग़लती।",
+      "say_roman": "Battery khatam nahi, bas sust hai. Aur aakhir mein, ek badi galti."
+    },
+    {
+      "same_as": 0,
+      "params": {
+        "shot": "ions"
+      },
+      "cut": true,
+      "show": "Andar daudte *kan*",
+      "say": "<breath> बैटरी के अंदर, छोटे चार्ज्ड कण एक लिक्विड में दौड़ते हैं।",
+      "say_roman": "Battery ke andar, chhote charged kan ek liquid mein daudte hain.",
+      "callouts": [
+        {
+          "anchor": "ions",
+          "title": "Charged kan",
+          "text": "inhi se phone ko power milti hai",
+          "at": 1.6,
+          "side": "down"
+        }
+      ]
+    },
+    {
+      "same_as": 0,
+      "params": {
+        "shot": "thick"
+      },
+      "cut": true,
+      "show": "Thand = *gaadha* liquid",
+      "say": "ठंड में ये लिक्विड गाढ़ा हो जाता है। [short pause] कण धीमे, पावर कम, फ़ोन बंद।",
+      "say_roman": "Thand mein ye liquid gaadha ho jaata hai. Kan dheeme, power kam, phone band.",
+      "callouts": [
+        {
+          "anchor": "ions",
+          "title": "Gaadha liquid",
+          "text": "kan dheeme pad jaate hain",
+          "at": 1.4,
+          "side": "down"
+        }
+      ]
+    },
+    {
+      "same_as": 0,
+      "params": {
+        "shot": "cap"
+      },
+      "cut": true,
+      "pace": "slow",
+      "show": "0°C par *60-80%*",
+      "say": "ज़ीरो डिग्री पर, कैपेसिटी 60 से 80 परसेंट तक गिर सकती है।",
+      "say_roman": "Zero degree par, capacity 60 se 80 percent tak gir sakti hai.",
+      "callouts": [
+        {
+          "anchor": "thermo",
+          "title": "0°C",
+          "text": "capacity 60-80% tak gir sakti hai",
+          "at": 2.4,
+          "side": "right"
+        }
+      ]
+    },
+    {
+      "same_as": 0,
+      "params": {
+        "shot": "warm"
+      },
+      "cut": true,
+      "show": "Garmi mein *wapas normal*",
+      "say": "<breath> अच्छी ख़बर? गरम होते ही बैटरी फिर नॉर्मल।",
+      "say_roman": "Achhi khabar? Garam hote hi battery phir normal.",
+      "callouts": [
+        {
+          "anchor": "screen",
+          "title": "Temporary",
+          "text": "garam hote hi wapas normal",
+          "at": 1.6,
+          "side": "down"
+        }
+      ]
+    },
+    {
+      "same_as": 0,
+      "params": {
+        "shot": "charge"
+      },
+      "cut": true,
+      "show": "Galti: thandi battery *charge*",
+      "say": "वो ग़लती? [short pause] बर्फ़ जैसी ठंडी बैटरी चार्ज करना। हमेशा का नुकसान हो सकता है।",
+      "say_roman": "Wo galti? Barf jaisi thandi battery charge karna. Hamesha ka nuksaan ho sakta hai.",
+      "callouts": [
+        {
+          "anchor": "plug",
+          "title": "0°C se neeche",
+          "text": "charging se pakka nuksaan ho sakta hai",
+          "at": 1.8,
+          "side": "up"
+        }
+      ]
+    },
+    {
+      "same_as": 0,
+      "params": {
+        "shot": "end"
+      },
+      "cut": true,
+      "show": "Phone *body ke paas*",
+      "say": "फ़ोन बॉडी के पास रखो… वरना पहाड़ों की ठंड में, फ़ोन बंद।",
+      "say_roman": "Phone body ke paas rakho… warna pahaadon ki thand mein, phone band.",
+      "callouts": [
+        {
+          "anchor": "pocket",
+          "title": "Body ki garmi",
+          "text": "phone ko garam rakhti hai",
+          "at": 0.8,
+          "side": "right"
+        }
+      ]
+    }
+  ],
+  "caption": "Pahaadon ki thand mein phone achanak band kyun ho jaata hai? 📱❄️ Battery khatam nahi, bas sust hoti hai\n\nLithium-ion battery ke andar ka liquid thand mein gaadha ho jaata hai, isliye 0°C ke aas-paas capacity 60-80% tak gir sakti hai. Garam hote hi battery normal ho jaati hai. Par barf jaisi thandi battery ko charge karne se pehle use apne aap garam hone do, heater se nahi.",
+  "hashtags": [
+    "#phonebattery",
+    "#wintertravel",
+    "#techfacts",
+    "#jaanokyun",
+    "#hinglish"
+  ],
+  "sources": [
+    "https://support.apple.com/en-in/HT201678",
+    "https://www.engadget.com/2338753",
+    "https://batteryuniversity.com/article/bu-410-charging-at-high-and-low-temperatures",
+    "https://www.theweathernetwork.com/en/news/nature/outdoors/lithium-and-your-cell-phone-battery-cold-weather-brave-the-elements"
+  ],
+  "media_id": "18230279212340588",
+  "permalink": "https://www.instagram.com/reel/Dg_qImuSwl8/",
+  "timestamp": "2026-12-16T03:40:06+0000",
+  "trial": false,
+  "facebook": {
+    "video_id": "1799348081158583",
+    "permalink": "https://www.facebook.com/reel/1799348081158583/"
+  },
+  "posted_at": "2026-12-16T03:40:54.490885+00:00",
+  "duration": 36.76,
+  "photo_credits": [],
+  "unclear_words": [
+    {
+      "scene": 2,
+      "words": [
+        "कण"
+      ],
+      "heard": "बैटरी के अंदर छोटे चार्ज्ड कंड एक लिक्विड में दौरते हैं."
+    },
+    {
+      "scene": 3,
+      "words": [
+        "कण"
+      ],
+      "heard": "ठंड में ये लिक्विड गाढ़ा हो जाता है. कंड धी में, पावर कम, फोन बंद."
+    },
+    {
+      "scene": 4,
+      "words": [
+        "से",
+        "परसेंट"
+      ],
+      "heard": "0 degree पर capacity 60-80% तक गिर सकती है."
+    },
+    {
+      "scene": 7,
+      "words": [
+        "ठंड"
+      ],
+      "heard": "फोन बॉड़ी के पास रखो, वरना पहारों की फंड में फोन बंद."
+    }
+  ]
+}
