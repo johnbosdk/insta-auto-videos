@@ -44,3 +44,8 @@ def write_json(p, data):
 
 def posted_records():
     return sorted((read_json(p) for p in POSTED.glob("*.json")), key=lambda r: r.get("posted_at", ""))
+
+
+def turn_count():
+    """How many videos have gone out, counting ones later removed, so voices and wordings keep taking turns."""
+    return len(list(POSTED.glob("*.json"))) + len(list((POSTED.parent / "removed").glob("*.json")))

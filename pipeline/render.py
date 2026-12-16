@@ -1013,11 +1013,12 @@ def render(script_path, out_dir, crf=18):
     handle = cfg.get("handle") or None
     lang = script.get("lang", "en")
     from common import posted_records
-    follow = follow_line(lang, len(posted_records()), cfg) if handle else None
+    from common import turn_count
+    follow = follow_line(lang, turn_count(), cfg) if handle else None
 
     import tts
     from common import posted_records
-    voice = tts.pick_video_voice(script.get("lang", "en"), len(posted_records()), script.get("voice"))
+    voice = tts.pick_video_voice(script.get("lang", "en"), turn_count(), script.get("voice"))
     clips = [polish_voice(c) for c in synth_voice(scenes, lc, script.get("lang", "en"), script.get("pronounce"), voice)]
     # performance contour: hooks and quick lists a little louder, the key fact a little softer
     energy = {"fast": 1.19, "slow": 0.84}
