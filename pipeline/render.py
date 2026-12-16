@@ -209,7 +209,49 @@ def normalize_loudness(x, target=-14.0):
     return x.astype(np.float32)
 
 
-def build_audio(clips, seed):
+MUSIC_LIB = ROOT / "assets" / "music"
+# which library moods suit each subject area (tracks made with ACE-Step 1.5, MIT; see pipeline/music_lab.py)
+MOOD_FOR = {"space": ["wonder", "mystery"], "science": ["curious", "wonder"], "tech": ["tech", "curious"],
+            "transport": ["epic", "upbeat"], "nature": ["wonder", "calm"], "money": ["upbeat", "calm"],
+            "sport": ["upbeat", "desi"], "food": ["desi", "calm"], "history": ["mystery", "epic"],
+            "places": ["desi", "wonder"], "everyday": ["curious", "upbeat"]}
+
+
+def library_music(total, seed, category=None):
+    """A track from assets/music (looped and faded to length), or None to use the generated beat."""
+    meta = MUSIC_LIB / "library.json"
+    try:
+        lib = [x for x in json.loads(meta.read_text()) if (MUSIC_LIB / x["file"]).exists()] if meta.exists() else []
+        if not lib:
+            return None
+        pool = [x for x in lib if x.get("mood") in MOOD_FOR.get(category or "", [])] or lib
+        pick = pool[seed % len(pool)]
+        pcm = subprocess.run(["ffmpeg", "-v", "error", "-i", str(MUSIC_LIB / pick["file"]), "-f", "f32le", "-ac", "1",
+                              "-ar", str(SR), "pipe:1"], capture_output=True, check=True).stdout
+        m = np.frombuffer(pcm, np.float32).copy()
+        n = int(total * SR)
+        if len(m) < SR * 5:
+            return None
+        if len(m) < n:                                             # loop with a short crossfade
+            xf = int(0.5 * SR)
+            out = m.copy()
+            while len(out) < n:
+                ramp = np.linspace(0, 1, xf, dtype=np.float32)
+                out[-xf:] = out[-xf:] * (1 - ramp) + m[:xf] * ramp
+                out = np.concatenate([out, m[xf:]])
+            m = out
+        m = m[:n]
+        fi, fo = int(0.4 * SR), int(1.2 * SR)
+        m[:fi] *= np.linspace(0, 1, fi, dtype=np.float32)
+        m[-fo:] *= np.linspace(1, 0, fo, dtype=np.float32)
+        print(f"music: {pick['file']}")
+        return m
+    except Exception as e:  # noqa: BLE001
+        print(f"music library not used ({e})")
+        return None
+
+
+def build_audio(clips, seed, category=None):
     starts, t = [], LEAD
     for c in clips:
         starts.append(t)
@@ -221,7 +263,9 @@ def build_audio(clips, seed):
         i = int(s * SR)
         voice[i:i + len(c)] += c[: n - i]
     voice *= 0.85 / (np.max(np.abs(voice)) or 1.0)
-    music = make_beat(total, seed)
+    music = library_music(total, seed, category)
+    if music is None:
+        music = make_beat(total, seed)
     music = np.pad(music, (0, max(0, n - len(music))))[:n]
     music *= 0.07 / (np.sqrt(np.mean(music ** 2)) or 1.0)          # ~ -23 dBFS bed
     env = np.convolve(np.abs(voice), np.ones(1800) / 1800, mode="same")
@@ -833,7 +877,7 @@ def render(script_path, out_dir, crf=18):
             asr = check(clips, scenes, script.get("lang", "en"), SPOKEN[-len(scenes):])
         except Exception as e:  # noqa: BLE001
             print(f"listen-back check skipped: {e}")
-    mix, starts, total, loud = build_audio(clips, seed)
+    mix, starts, total, loud = build_audio(clips, seed, script.get("category"))
     sf.write(work / "audio.wav", mix, SR)
     build_ass(scenes, clips, starts, total, lc, accent, work / "caps.ass")
 
