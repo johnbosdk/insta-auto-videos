@@ -603,35 +603,49 @@ def wrap_simple(text, font, max_w):
     return out[:2]
 
 
-# One low-key follow line on screen in the last scene: a reason to follow, never a like/comment/share ask.
-# It is not spoken, so the last sentence still loops back into the hook. The wording takes turns from video
-# to video so the channel doesn't repeat itself. config.json "follow_line" ({"hinglish": [...], ...}) overrides.
+# One low-key follow line in the last scene: a reason to follow, never a like/comment/share ask.
+# It shows on screen and is spoken at the START of the last scene, so the video still ends on the line that
+# loops back into the hook. The wording takes turns from video to video. Each entry is (on screen, spoken);
+# for Hinglish the voice reads Devanagari while the screen and captions use Roman letters.
 FOLLOW_LINE = {
-    "hinglish": ["Roz aise jawaab ke liye follow karo",
-                 "Aise aur sawaalon ke liye follow karo",
-                 "Roz kuch naya seekhna hai? Follow karo",
-                 "Kal phir ek naya jawaab, follow karo",
-                 "Har din ek naya 'kyun?', follow karo",
-                 "Duniya ke aise raaz roz yahan, follow karo"],
-    "hi": ["रोज़ ऐसे जवाबों के लिए फ़ॉलो करें",
-           "ऐसे और सवालों के लिए फ़ॉलो करें",
-           "रोज़ कुछ नया जानना है? फ़ॉलो करें",
-           "कल फिर एक नया जवाब, फ़ॉलो करें",
-           "हर दिन एक नया 'क्यों?', फ़ॉलो करें",
-           "दुनिया के ऐसे राज़ रोज़ यहाँ, फ़ॉलो करें"],
-    "en": ["Follow for a new answer every day",
-           "More questions like this? Follow along",
-           "A new 'why?' every day, follow for more",
-           "Tomorrow's answer is coming, follow along",
-           "Follow for everyday science, explained"],
+    "hinglish": [("Roz aise jawaab ke liye follow karo", "रोज़ ऐसे जवाब के लिए फ़ॉलो करो।"),
+                 ("Aise aur sawaalon ke liye follow karo", "ऐसे और सवालों के लिए फ़ॉलो करो।"),
+                 ("Roz kuch naya seekhna hai? Follow karo", "रोज़ कुछ नया सीखना है? फ़ॉलो करो।"),
+                 ("Kal phir ek naya jawaab, follow karo", "कल फिर एक नया जवाब, फ़ॉलो करो।"),
+                 ("Har din ek naya sawaal, follow karo", "हर दिन एक नया सवाल, फ़ॉलो करो।"),
+                 ("Duniya ke aise raaz roz yahan, follow karo", "दुनिया के ऐसे राज़ रोज़ यहाँ, फ़ॉलो करो।")],
+    "hi": [("रोज़ ऐसे जवाबों के लिए फ़ॉलो करें", "रोज़ ऐसे जवाबों के लिए फ़ॉलो करें।"),
+           ("ऐसे और सवालों के लिए फ़ॉलो करें", "ऐसे और सवालों के लिए फ़ॉलो करें।"),
+           ("रोज़ कुछ नया जानना है? फ़ॉलो करें", "रोज़ कुछ नया जानना है? फ़ॉलो करें।"),
+           ("कल फिर एक नया जवाब, फ़ॉलो करें", "कल फिर एक नया जवाब, फ़ॉलो करें।"),
+           ("हर दिन एक नया सवाल, फ़ॉलो करें", "हर दिन एक नया सवाल, फ़ॉलो करें।"),
+           ("दुनिया के ऐसे राज़ रोज़ यहाँ, फ़ॉलो करें", "दुनिया के ऐसे राज़ रोज़ यहाँ, फ़ॉलो करें।")],
+    "en": [("Follow for a new answer every day", "Follow for a new answer every day."),
+           ("More questions like this? Follow along", "More questions like this? Follow along."),
+           ("A new 'why?' every day, follow for more", "A new why, every day. Follow for more."),
+           ("Tomorrow's answer is coming, follow along", "Tomorrow's answer is coming. Follow along."),
+           ("Follow for everyday science, explained", "Follow for everyday science, explained.")],
 }
 
 
 def follow_line(lang, n_posted, cfg=None):
-    """This video's follow line: the next wording in turn for its language."""
+    """This video's follow line as (on screen, spoken): the next wording in turn for its language."""
     pool = {**FOLLOW_LINE, **((cfg or {}).get("follow_line") or {})}.get(lang) or FOLLOW_LINE["en"]
-    pool = [pool] if isinstance(pool, str) else pool
-    return pool[n_posted % len(pool)]
+    pool = [pool] if isinstance(pool, (str, tuple)) else pool
+    item = pool[n_posted % len(pool)]
+    return (item, item) if isinstance(item, str) else tuple(item)
+
+
+def with_spoken_follow(scenes, follow):
+    """The scenes with the spoken follow line added at the start of the last scene (a copy)."""
+    if not follow or not scenes:
+        return scenes
+    show, say = follow
+    last = dict(scenes[-1])
+    last["say"] = f"{say} [short pause] {last['say']}"
+    if last.get("say_roman"):
+        last["say_roman"] = f"{show}. {last['say_roman']}"
+    return list(scenes[:-1]) + [last]
 
 
 def scene_card(sc, lc, accent, photo_mode, send_prompt=None, handle=None, follow=None):
@@ -1015,6 +1029,7 @@ def render(script_path, out_dir, crf=18):
     from common import posted_records
     from common import turn_count
     follow = follow_line(lang, turn_count(), cfg) if handle else None
+    scenes = with_spoken_follow(scenes, follow)
 
     import tts
     from common import posted_records
@@ -1109,7 +1124,7 @@ def render(script_path, out_dir, crf=18):
     cards = [scene_card(sc, lc, accent, modes[i],
                         send_prompt=script.get("send_prompt") if i == len(scenes) - 1 else None,
                         handle=handle if i == len(scenes) - 1 else None,
-                        follow=follow if i == len(scenes) - 1 else None)
+                        follow=follow[0] if follow and i == len(scenes) - 1 else None)
              for i, sc in enumerate(scenes)]
     label, label_box = top_label(script.get("label", "Explained"), accent, lc)
     vis_starts = [0.0] + starts[1:]
