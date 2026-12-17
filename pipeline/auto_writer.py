@@ -232,10 +232,17 @@ Hard rules:
 - Use ONLY facts from the FACTS text you are given. Never invent numbers, dates, names or claims.
 - The hook (scene 1) is 16 words or fewer and spoken in under 3 seconds: a surprising fact, a bold
   number or a question. No greetings, no "in this video".
-- Within the first 2 scenes promise something still to come ("and the last one is the wildest").
-- 6 or 7 scenes, one fact per scene, 70 to 95 spoken words in total. Short, conversational sentences.
-- The second-to-last or last scene pays off what the hook promised. The final sentence leads back into
-  the hook so a replay feels seamless.
+- Write a STORY a friend would tell, not slide headlines: hook (scene 1) -> why the viewer should care
+  (scene 2) -> the explanation step by step, cause then effect, each scene following from the last with
+  linking words (because, so, now imagine, that means / क्योंकि, इसलिए, अब सोचिए, यानी) -> one everyday
+  comparison for the hardest part -> the payoff that answers the hook -> one line to remember that leads
+  back into the hook.
+- 7 to 9 scenes, 110 to 150 spoken words in total (45-60 seconds). Each scene: 1 to 3 COMPLETE spoken
+  sentences with a verb, 12 to 25 words. Never headline fragments or lists of noun phrases.
+- Everyday spoken language, as people really talk; address the viewer as "aap". Explain every technical
+  word in plain words the first time, or replace it.
+- Never use these stock lines: "asli kamaal aakhir mein", "aur aakhir mein ek badi galti", "aaiye jaante
+  hain", "janiye", "doston", "kya aap jaante hain".
 - Honest hook: the video must fully answer it. No exaggeration, no clickbait.
 - Never ask viewers to like, share, send, comment, tag, save or follow, anywhere.
 - You may use [short pause], [pause] and <breath> (1-2 per scene) and the character … for suspense.

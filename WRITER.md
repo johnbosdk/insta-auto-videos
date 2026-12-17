@@ -128,22 +128,41 @@ The first 2-3 seconds decide whether people keep watching. After drafting a scri
 5. Save the options in the script as `"hook_options": [{"say": "...", "show": "...", "score": 8,
    "style": "what if"}, ...]` (at least 5). `validate.py` checks the hook and that the options are there.
 
-### The retention formula (follow it every time)
+### How to write the script (the most important part)
 
-1. **Hook, scene 1 (16 words or fewer, spoken in under 3 seconds).** Lead with the most surprising
-   claim, a bold number or a question with a gap: "Plane windows are never square. Here's why."
-   No greetings, no "in this video", no slow setup. The `show` text says the hook in 2–6 words.
-2. **Open loop.** Within the first 2 scenes, promise something still to come
-   ("…and the last reason is the wildest").
-3. **One fact per scene, 5–8 scenes in total, 70–95 words overall (about 25–38 seconds).**
-   Short sentences, concrete numbers and dates, something new every 3–5 seconds.
-   For list videos, add `"badge": "#1"`, `"#2"` and so on to those scenes.
-4. **Payoff.** Deliver what the hook promised in the second-to-last or last scene.
-5. **Loop ending.** The final sentence should lead straight back into the hook, so the replay
-   feels seamless. For example, the last line "…because plane windows are never square." loops into
-   the first line "Plane windows are never square." Don't end with a spoken "follow me": the
-   video adds one follow line on screen in the last scene automatically ("Roz aise jawaab ke liye
-   follow karo" + @handle). Never ask viewers to like, comment or share (engagement bait).
+Write it the way a friend explains something amazing over chai, not like slide headlines. People keep
+watching a *story* that makes sense line by line. They scroll away from a list of facts.
+
+1. **Hook, scene 1 (16 words or fewer).** A question or a surprise about something in the viewer's own
+   life. No greetings, no "in this video".
+2. **Why should I care, scene 2.** Connect it to their day: what they've seen, felt or wondered.
+3. **The explanation, 3–4 scenes.** Go step by step, cause then effect. Each scene follows from the one
+   before, joined with linking words: क्योंकि, इसलिए, अब सोचिए, यानी, पर यहीं पर… Someone who misses one
+   line should still follow.
+4. **One everyday comparison** for the hardest part, e.g. a day is like a train whose length stays the
+   same while the whole train moves later.
+5. **Payoff.** Answer the hook clearly, with the most surprising detail.
+6. **Ending.** One line the viewer could repeat to a friend, which leads back into the hook. The follow
+   line is added automatically; never ask for likes, comments or shares.
+
+**Length:** 7–9 scenes, 110–150 spoken words (about 45–60 seconds). Each scene has 1–3 *complete* spoken
+sentences with a verb, 12–25 words.
+
+**Language:** everyday spoken Hindi or Hinglish, as people really talk (बोलचाल, not textbook Hindi).
+Speak to the viewer as "आप". Explain every technical word in plain words the first time, or replace it
+("ऑर्बिट" → "धरती का सूरज के चारों ओर घूमने का रास्ता").
+
+**Never:** headline fragments ("दिन छोटा, फिर भी शाम देर से!"), lists of noun phrases, or these overused
+lines: "असली कमाल आख़िर में", "और आख़िर में एक बड़ी ग़लती", "आइए जानते हैं", "जानिए", "दोस्तों",
+"क्या आप जानते हैं". A tease about what's coming is fine once, only if it's specific to the topic.
+
+**Read-aloud test:** read every line aloud in your head. If it sounds like a news headline or a list,
+rewrite it as something a person would actually say.
+
+Example of the difference (same facts):
+- Bad: "आज सूरज 5 बजकर 27 पर ढलेगा। दिन छोटा, फिर भी शाम देर से! धरती की ऑर्बिट गोल नहीं, और धुरी झुकी हुई है।"
+- Good: "इसका राज़ है दोपहर। जिस वक़्त सूरज आसमान में सबसे ऊपर होता है, वो वक़्त दिसंबर में हर दिन लगभग आधा
+  मिनट आगे खिसक जाता है। सोचिए एक ट्रेन, जिसकी लंबाई वही रहे पर पूरी ट्रेन रोज़ थोड़ा आगे चली जाए…"
 
 ### Visual style: 3D animation by default
 
