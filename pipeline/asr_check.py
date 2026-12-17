@@ -59,12 +59,46 @@ def to16k(clip, sr=24000):
     return np.interp(np.linspace(0, len(audio) - 1, n), np.arange(len(audio)), audio).astype(np.float32)
 
 
-def transcribe(clip, lang, sr=24000):
+def transcribe(clip, lang, sr=24000, words=False):
     m = load_model()
     code = {"hi": "hi", "hinglish": "hi", "en": "en"}.get(lang, lang)
     segs, _ = m.transcribe(to16k(clip, sr), language=code, beam_size=5, vad_filter=False,
-                           condition_on_previous_text=False)
-    return " ".join(s.text.strip() for s in segs)
+                           condition_on_previous_text=False, word_timestamps=words)
+    segs = list(segs)
+    text = " ".join(s.text.strip() for s in segs)
+    if not words:
+        return text
+    return text, [(w.start, w.end, w.word) for s in segs for w in (s.words or [])]
+
+
+def wordless_sound(clip, timings, sr=24000, min_len=0.6):
+    """Stretches where the voice makes sound but the recogniser heard no word: babble or another language.
+    Returns (spans in the middle, start of babble after the last word or None)."""
+    x = to16k(clip, sr)
+    hop = 320                                                    # 20 ms at 16 kHz
+    n = len(x) // hop
+    if n < 5:
+        return [], None
+    rms = np.sqrt(np.mean(x[:n * hop].reshape(n, hop) ** 2, axis=1))
+    voiced = rms > max(0.01, 0.15 * float(np.percentile(rms, 95)))
+    covered = np.zeros(n, bool)
+    for a, b, _ in timings:
+        covered[max(0, int((a - 0.2) * 50)):min(n, int((b + 0.25) * 50) + 1)] = True
+    odd = voiced & ~covered
+    spans, k = [], 0
+    while k < n:                                                 # runs of wordless sound, small gaps bridged
+        if odd[k]:
+            j = k
+            while j < n and (odd[j] or (j + 7 < n and odd[j:j + 8].any())):
+                j += 1
+            if (j - k) / 50 >= min_len:
+                spans.append((round(k / 50, 2), round(j / 50, 2)))
+            k = j
+        k += 1
+    last = max((b for _, b, _ in timings), default=0)
+    tail = [sp for sp in spans if sp[0] >= last]
+    middle = [sp for sp in spans if sp[0] < last]
+    return middle, (round(last + 0.25, 2) if tail else None)
 
 
 _UNITS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve",
@@ -92,6 +126,29 @@ EN_NUMBER = re.compile(r"\b(zero|one|two|three|four|five|six|seven|eight|nine|te
                        r"इलेवन|ट्वेल्व|थर्टीन|फिफ्टीन|फाइव|फ़ाइव|नाइन|थ्री|सिक्स", re.I)
 
 
+LETTERS = {"ए": "a", "बी": "b", "सी": "c", "डी": "d", "ई": "e", "एफ": "f", "एफ़": "f", "जी": "g", "एच": "h", "आई": "i",
+           "जे": "j", "के": "k", "एल": "l", "एम": "m", "एन": "n", "ओ": "o", "पी": "p", "क्यू": "q", "आर": "r",
+           "एस": "s", "टी": "t", "यू": "u", "वी": "v", "डब्ल्यू": "w", "एक्स": "x", "वाई": "y", "ज़ेड": "z", "जेड": "z"}
+_LET = "|".join(sorted(map(re.escape, LETTERS), key=len, reverse=True))
+SPELLED = re.compile(rf"(?<![\u0900-\u097F])(?:{_LET})(?:[-‑](?:{_LET}))+(?![\u0900-\u097F])")      # एच-यू-आई-डी
+SPACED = re.compile(rf"(?<![\u0900-\u097F])(?:{_LET})(?:[\s-]+(?:{_LET}))+(?![\u0900-\u097F])")   # एच यू आई डी
+
+
+def acronyms(expected, heard):
+    """Letters spelled out in the script (एच-यू-आई-डी) and the same letters heard any way (HUID, H.U.I.D.,
+    एच यू आई डी) become one word, 'huid', on both sides."""
+    def code(m):
+        return "".join(LETTERS[p] for p in re.split(r"[\s\-‑]+", m.group(0)) if p)
+    found = {code(m) for m in SPELLED.finditer(expected)}
+    if not found:
+        return expected, heard
+    expected = SPELLED.sub(code, expected)
+    heard = SPACED.sub(lambda m: code(m) if code(m) in found else m.group(0), heard)
+    heard = re.sub(r"\b(?:[A-Za-z]\.?\s?){2,}\b", lambda m: re.sub(r"[.\s]", "", m.group(0)).lower()
+                   if re.sub(r"[.\s]", "", m.group(0)).lower() in found else m.group(0), heard)
+    return expected, heard
+
+
 def english_numbers(heard):
     """Numbers the voice said in English inside a Hindi line ('twenty seven', 'ट्वेंटी सेवन')."""
     return sorted({m.group(0) for m in EN_NUMBER.finditer(heard)})
@@ -103,6 +160,7 @@ def unclear(expected, heard, spoken=None, lang=None):
     if lang in ("hi", "hinglish"):
         import hindi_numbers                 # 27 / सत्ताईस / "twenty seven": only the Hindi words match
         expected, heard = hindi_numbers.spell(expected, lang), hindi_numbers.spell(heard, lang)
+        expected, heard = acronyms(expected, heard)
     exp = _words(expected)
     got = [fold(_num(g)) for g in _words(heard)]
     alts = []
@@ -114,6 +172,8 @@ def unclear(expected, heard, spoken=None, lang=None):
     for tag, i1, i2, j1, j2 in sm.get_opcodes():
         if tag == "equal":
             continue
+        if (j2 - j1) - (i2 - i1) >= 3:                 # 3+ heard words the script doesn't have: babble
+            flagged.append("extra words: " + " ".join(got[j1:j2][:4]))
         lo, hi = max(0, j1 - 1), min(len(got), j2 + 1)
         span = got[lo:hi]
         cands = span + ["".join(span[k:k + 2]) for k in range(len(span) - 1)]   # words split or merged by ASR
@@ -126,6 +186,12 @@ def unclear(expected, heard, spoken=None, lang=None):
                 not any(c in alts[i] for c in span)                         # उड़ → "उड़ा": the voice added a vowel
             if extra_vowel or best < (0.75 if len(base) <= 2 else 0.6):
                 flagged.append(exp[i])
+    for k in range(len(got) - 2):                      # "बचा बचा बचा": the same word 3 times in a row
+        if got[k] == got[k + 1] == got[k + 2] and len(got[k]) > 1:
+            exp_runs = any(fold(exp[t]) == fold(exp[t + 1]) == fold(exp[t + 2]) for t in range(len(exp) - 2))
+            if not exp_runs:
+                flagged.append(f"repeated: {' '.join(_words(heard)[k:k + 3])}")
+                break
     return flagged
 
 
@@ -134,9 +200,11 @@ def check(clips, scenes, lang, spoken=None, sr=24000):
         return None
     report = []
     for i, (clip, sc) in enumerate(zip(clips, scenes)):
-        heard = transcribe(clip, lang, sr)
+        heard, timings = transcribe(clip, lang, sr, words=True)
         sp = spoken[i] if spoken and i < len(spoken) else None
         flagged = unclear(sc["say"], heard, sp, lang)
+        middle, tail_cut = wordless_sound(clip, timings, sr)
+        flagged += [f"sounds that aren't words at {a:.1f}-{b:.1f}s" for a, b in middle]
         if lang in ("hi", "hinglish"):
             flagged += [f"{w} (English number)" for w in english_numbers(heard)]
             import hindi_numbers
@@ -144,8 +212,10 @@ def check(clips, scenes, lang, spoken=None, sr=24000):
         else:
             n = max(1, len(_words(sc["say"])))
         score = 1 - len(flagged) / n
+        if any(f.startswith(("sounds that", "extra words", "repeated")) for f in flagged):
+            score = min(score, 0.5)          # babble is never acceptable: forces retakes, then the Polly voice
         report.append({"scene": i, "expected": sc["say"], "voice_text": sp, "heard": heard,
-                       "unclear_words": flagged, "match": round(score, 2)})
+                       "unclear_words": flagged, "match": round(score, 2), "tail_cut": tail_cut})
         print(f"[listen-back] scene {i}: match {score:.0%}" + (f", unclear: {' '.join(flagged)}" if flagged else ""))
         print(f"   voice got: {sp}")
         print(f"   heard:     {heard}")

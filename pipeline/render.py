@@ -1275,6 +1275,19 @@ def render(script_path, out_dir, crf=18):
                          zip(synth_voice(scenes, lc, script.get("lang", "en"), script.get("pronounce"), "polly"),
                              scenes)]
                 asr = check(clips, scenes, script.get("lang", "en"), SPOKEN[-len(scenes):])
+            for r in asr or []:              # the voice kept going after its last word (babble): cut it off there
+                i = r.get("scene", 0)
+                if r.get("tail_cut") and i < len(clips) and r["tail_cut"] * SR < len(clips[i]):
+                    k, f = int(r["tail_cut"] * SR), int(0.06 * SR)
+                    c = clips[i][:k].copy()
+                    c[-f:] *= np.linspace(1, 0, f, dtype=np.float32)
+                    print(f"scene {i}: cut {len(clips[i]) / SR - r['tail_cut']:.1f} s of sound after the last word")
+                    clips[i] = c
+                    try:
+                        import qa
+                        qa.note_layout(f"scene {i + 1}: cut babble after the last word")
+                    except Exception:  # noqa: BLE001
+                        pass
         except Exception as e:  # noqa: BLE001
             print(f"listen-back check skipped: {e}")
     mix, starts, total, loud = build_audio(clips, seed, script.get("category"), scenes, out_dir)
