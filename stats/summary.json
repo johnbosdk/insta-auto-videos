@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-17T00:44:25.055417+00:00",
+  "updated_at": "2026-12-17T06:38:27.186466+00:00",
   "account": {
     "username": "its.ai.abhishek",
     "followers_count": 1,
-    "media_count": 6,
+    "media_count": 7,
     "account_type": "PROFESSIONAL"
   },
   "follower_countries": {},
@@ -16,12 +16,12 @@
   },
   "by_language": {
     "hinglish": {
-      "videos": 4,
-      "avg_views": 1076.8,
-      "avg_reach": 881.0,
+      "videos": 5,
+      "avg_views": 886.8,
+      "avg_reach": 728.2,
       "avg_shares": 0.0,
-      "avg_saved": 1.0,
-      "avg_ig_reels_avg_watch_time": 18033.5
+      "avg_saved": 0.8,
+      "avg_ig_reels_avg_watch_time": 16748.8
     },
     "en": {
       "videos": 1,
@@ -33,21 +33,21 @@
     },
     "hi": {
       "videos": 1,
-      "avg_views": 431.0,
-      "avg_reach": 368.0,
+      "avg_views": 481.0,
+      "avg_reach": 408.0,
       "avg_shares": 0.0,
       "avg_saved": 1.0,
-      "avg_ig_reels_avg_watch_time": 12419.0
+      "avg_ig_reels_avg_watch_time": 12273.0
     }
   },
   "by_hour_ist": {
     "21": {
       "videos": 2,
-      "avg_views": 862.0,
-      "avg_reach": 755.5,
+      "avg_views": 887.5,
+      "avg_reach": 775.5,
       "avg_shares": 0.0,
       "avg_saved": 0.5,
-      "avg_ig_reels_avg_watch_time": 13995.5
+      "avg_ig_reels_avg_watch_time": 13918.0
     },
     "22": {
       "videos": 1,
@@ -66,30 +66,30 @@
       "avg_ig_reels_avg_watch_time": 10938.0
     },
     "9": {
-      "videos": 1,
-      "avg_views": 190.0,
-      "avg_reach": 149.0,
+      "videos": 2,
+      "avg_views": 156.5,
+      "avg_reach": 130.5,
       "avg_shares": 0.0,
       "avg_saved": 0.0,
-      "avg_ig_reels_avg_watch_time": 12923.0
+      "avg_ig_reels_avg_watch_time": 12291.0
     },
     "14": {
       "videos": 1,
-      "avg_views": 1530.0,
-      "avg_reach": 1163.0,
+      "avg_views": 1533.0,
+      "avg_reach": 1168.0,
       "avg_shares": 0.0,
       "avg_saved": 1.0,
-      "avg_ig_reels_avg_watch_time": 15909.0
+      "avg_ig_reels_avg_watch_time": 15869.0
     }
   },
   "by_label": {
     "Jaano Kyun": {
-      "videos": 3,
-      "avg_views": 1004.3,
-      "avg_reach": 818.3,
+      "videos": 4,
+      "avg_views": 785.0,
+      "avg_reach": 643.0,
       "avg_shares": 0.0,
-      "avg_saved": 0.3,
-      "avg_ig_reels_avg_watch_time": 14801.3
+      "avg_saved": 0.2,
+      "avg_ig_reels_avg_watch_time": 14003.5
     },
     "Jaano Kaise": {
       "videos": 1,
@@ -109,14 +109,33 @@
     },
     "विज्ञान": {
       "videos": 1,
-      "avg_views": 431.0,
-      "avg_reach": 368.0,
+      "avg_views": 481.0,
+      "avg_reach": 408.0,
       "avg_shares": 0.0,
       "avg_saved": 1.0,
-      "avg_ig_reels_avg_watch_time": 12419.0
+      "avg_ig_reels_avg_watch_time": 12273.0
     }
   },
   "videos": [
+    {
+      "id": "2026-12-17-01-earliest-sunset",
+      "lang": "hinglish",
+      "label": "Jaano Kyun",
+      "title": "Sabse chhota din 22 December, par sabse jaldi andhera kab?",
+      "posted_at_ist": "2026-12-17 09:24",
+      "hour_ist": 9,
+      "duration": 41.85,
+      "permalink": "https://www.instagram.com/reel/DhCQdkmQP6c/",
+      "views": 117,
+      "reach": 108,
+      "likes": 2,
+      "comments": 0,
+      "shares": 0,
+      "saved": 0,
+      "total_interactions": 2,
+      "ig_reels_avg_watch_time": 11402,
+      "ig_reels_video_view_total_time": 1254260
+    },
     {
       "id": "2026-12-16-04-diamond-to-graphite",
       "lang": "hi",
@@ -126,15 +145,15 @@
       "hour_ist": 21,
       "duration": 33.53,
       "permalink": "https://www.instagram.com/reel/DhBBwO8CzxA/",
-      "views": 431,
-      "reach": 368,
+      "views": 481,
+      "reach": 408,
       "likes": 4,
       "comments": 0,
       "shares": 0,
       "saved": 1,
       "total_interactions": 5,
-      "ig_reels_avg_watch_time": 12419,
-      "ig_reels_video_view_total_time": 4657163
+      "ig_reels_avg_watch_time": 12273,
+      "ig_reels_video_view_total_time": 5142676
     },
     {
       "id": "2026-12-16-02-dew-factor-cricket",
@@ -145,15 +164,15 @@
       "hour_ist": 14,
       "duration": 34.7,
       "permalink": "https://www.instagram.com/reel/DhANWAsNN94/",
-      "views": 1530,
-      "reach": 1163,
+      "views": 1533,
+      "reach": 1168,
       "likes": 16,
       "comments": 0,
       "shares": 0,
       "saved": 1,
       "total_interactions": 17,
-      "ig_reels_avg_watch_time": 15909,
-      "ig_reels_video_view_total_time": 18518527
+      "ig_reels_avg_watch_time": 15869,
+      "ig_reels_video_view_total_time": 18535260
     },
     {
       "id": "2026-12-16-01-phone-cold-battery",
@@ -164,15 +183,15 @@
       "hour_ist": 9,
       "duration": 36.76,
       "permalink": "https://www.instagram.com/reel/Dg_qImuSwl8/",
-      "views": 190,
-      "reach": 149,
+      "views": 196,
+      "reach": 153,
       "likes": 0,
       "comments": 0,
       "shares": 0,
       "saved": 0,
       "total_interactions": 0,
-      "ig_reels_avg_watch_time": 12923,
-      "ig_reels_video_view_total_time": 1925672
+      "ig_reels_avg_watch_time": 13180,
+      "ig_reels_video_view_total_time": 2016554
     },
     {
       "id": "2026-12-15-03-geminids-asteroid",
@@ -221,15 +240,15 @@
       "hour_ist": 21,
       "duration": 38.23,
       "permalink": "https://www.instagram.com/reel/Dg-dVUVBjm5/",
-      "views": 1293,
+      "views": 1294,
       "reach": 1143,
       "likes": 6,
       "comments": 0,
       "shares": 0,
       "saved": 0,
       "total_interactions": 6,
-      "ig_reels_avg_watch_time": 15572,
-      "ig_reels_video_view_total_time": 17799439
+      "ig_reels_avg_watch_time": 15563,
+      "ig_reels_video_view_total_time": 17804271
     }
   ]
 }
