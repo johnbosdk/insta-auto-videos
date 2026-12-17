@@ -190,6 +190,10 @@ def subject_photos(article, queries, used=None):
     used = set(used or [])
     out = []
     lead = lead_image(article)
+    words = {w for w in re.findall(r"[a-z]{4,}", article.lower())}
+    if lead and not words & set(re.findall(r"[a-z]{4,}", lead.lower())):   # main picture about something else
+        print(f"skipping the article's main picture (not about '{article}'): {lead[:60]}")
+        lead = None
     for k, qs in enumerate(queries):
         pick = None
         tries = ([{"title": lead}] if lead and k == 0 else []) + [{"query": q} for q in qs if q] + [{"query": article}]
