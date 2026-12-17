@@ -465,11 +465,24 @@ def build_audio(clips, seed, category=None, scenes=None, work=None):
         music *= (1 - 0.4 * on).astype(np.float32)                 # the beat steps back while a background plays
         amb *= (1 - 0.8 * env).astype(np.float32)                  # and the background ducks under speech too
     hits *= (1 - 0.5 * env).astype(np.float32)                    # a riser dips under words; its peak sits in the pause
-    bed = music + amb
     try:
         import qa
+        if np.any(amb) or np.any(hits):
+            # Measured on this video's real voice: turn the sound effects down until the voice is 25+ dB clear
+            # (a real voice has pauses a background fills, so a fixed level isn't enough). Too quiet to matter -> out.
+            g = 1.0
+            while qa.speech_band_snr(voice, music + g * (amb + hits), SR) < 25 and g > 0.35:
+                g *= 0.8
+            if qa.speech_band_snr(voice, music + g * (amb + hits), SR) < 25:
+                g = 0.0
+                qa.note_layout("sound effects left out: they couldn't be quiet enough under this voice")
+            amb, hits = amb * g, hits * g
+            qa.NOTES["audio"]["sfx_gain"] = round(g, 2)
+            print(f"sound effects level: x{g:.2f}")
+        bed = music + amb
         qa.NOTES["audio"]["music_snr_db"] = qa.speech_band_snr(voice, bed + hits, SR)   # everything under the voice
     except Exception as e:  # noqa: BLE001
+        bed = music + amb
         print(f"music level check skipped: {e}")
     fx = np.zeros(n, np.float32)
     w = whoosh(seed)
