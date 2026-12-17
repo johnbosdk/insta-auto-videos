@@ -44,6 +44,12 @@ NASA_SKIP = re.compile(r"\b(courtesy|copyright|©|briefing|press conference|news
                        r"show|vlog|tutorial|explained|presentation|talk)\b", re.I)   # narrated shows: faces, own text
 
 
+STOP = {"the", "and", "with", "for", "from", "into", "over", "under", "close", "view", "shot", "slow", "motion",
+        "timelapse", "time", "lapse", "night", "day", "background", "footage", "video", "clip", "aerial"}
+PEOPLE = re.compile(r"\b(man|men|woman|women|girl|boy|people|person|portrait|model|face|child|kid|baby|"
+                    r"couple|lady|guy|businessman|selfie)\b")
+
+
 # ------------------------------------------------------------------ small helpers
 def _get(url, params=None, timeout=40):
     for attempt in range(3):
@@ -101,8 +107,12 @@ def pixabay(query, per_page=20):
         d = _get("https://pixabay.com/api/videos/", {"key": key, "q": query[:100], "safesearch": "true",
                                                        "per_page": per_page, "order": "popular"}).json()
         out = []
+        keys = {w for w in re.findall(r"[a-z]{3,}", query.lower()) if w not in STOP}
         for h in d.get("hits", []):
-            if images.RISKY_NAME.search(h.get("tags", "")):
+            tags = h.get("tags", "").lower()
+            if images.RISKY_NAME.search(tags) or PEOPLE.search(tags):
+                continue
+            if keys and not any(k in tags for k in keys):        # its tags must share a key word with the scene
                 continue
             rend = {k: v for k, v in (h.get("videos") or {}).items() if v.get("url")}
             out.append({"source": "Pixabay", "id": f"pixabay:{h['id']}", "duration": h.get("duration", 0),
@@ -113,7 +123,7 @@ def pixabay(query, per_page=20):
                                    "license_url": "https://pixabay.com/service/license-summary/",
                                    "page": h.get("pageURL"), "source": "Pixabay", "kind": "video"}})
         return out
-    return _cached_search(f"v2|pixabay|{query.lower()}", fetch)
+    return _cached_search(f"v3|pixabay|{query.lower()}", fetch)
 
 
 def _commons_ok(page):

@@ -161,8 +161,8 @@ def problems(script, path=None):
         if len(moments) > 1:
             p.append(f"{len(moments)} moment sounds ({', '.join(moments)}): keep one, for the big reveal")
     for i, sc in enumerate(scenes, 1):
-        if (sc.get("video") or sc.get("video_query")) and (sc.get("three") or sc.get("svg") or "same_as" in sc):
-            p.append(f"scene {i}: a clip scene can't also be 3D or a drawing (the clip would be ignored)")
+        if (sc.get("video") or sc.get("video_query")) and (sc.get("three") or sc.get("svg")):
+            p.append(f"scene {i}: a clip scene can't also have its own 3D world or a drawing (use same_as as the fallback)")
         if sc.get("video") and not re.match(r"^(pixabay:\d+|nasa:\S+|File:.+\.(webm|ogv|ogg|mp4))$", sc["video"]):
             p.append(f"scene {i}: 'video' must be pixabay:<id>, nasa:<id> or File:<name>.webm/.ogv/.mp4")
     for i, sc in enumerate(scenes, 1):

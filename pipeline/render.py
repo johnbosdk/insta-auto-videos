@@ -99,6 +99,7 @@ THEMES = [
 
 LEAD, GAP, TAIL = 0.08, 0.12, 0.35
 CAP_MARGIN_V = 540            # caption baseline ~y=1380, inside Instagram's safe area
+CLEAN = False                 # set from config "clean_layout" at render time
 PHOTO_CY = 965                # centre of the framed photo card (between headline and captions)
 
 
@@ -534,7 +535,7 @@ def build_ass(scenes, clips, starts, total, lc, accent, path):
         "Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, "
         "Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",
         f"Style: Cap,{lc['cap_font']},{lc['cap_size']},&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,"
-        f"-1,0,0,0,100,100,0,0,1,8,3,2,60,60,{CAP_MARGIN_V},1",
+        f"-1,0,0,0,100,100,0,0,1,{10 if CLEAN else 8},{4 if CLEAN else 3},2,60,60,{CAP_MARGIN_V},1",
         "", "[Events]",
         "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text",
     ]
@@ -575,6 +576,11 @@ def shade_map():
     s = s * (1 - 0.18 * x ** 2)
     return np.clip(s, 0.18, 1)[:, :, None].astype(np.float32)
 
+
+CAP_SCRIM_Y = 1120
+_c = np.exp(-((np.linspace(0, 1, 520) - 0.5) / 0.28) ** 2)
+CAP_SCRIM = np.zeros((520, W, 4), np.uint8)
+CAP_SCRIM[..., 3] = (_c * 120).astype(np.uint8)[:, None]
 
 SHADE = None
 _a = (np.clip(1 - np.linspace(0, 1, 600), 0, 1) ** 1.6 * 170).astype(np.uint8)
@@ -796,12 +802,14 @@ def scene_card(sc, lc, accent, photo_mode, send_prompt=None, handle=None, follow
             card.alpha_composite(ei, ((cw - ei.width) // 2, y))
             y += ei.height + 46
     big = {"framed": 90, "svg": 84, "3d": 84}.get(photo_mode, 104)
-    hf = font_for(lc["head_font"], sc["show"].replace("*", ""))
-    font, lines, sp, size = layout_words(drawable(sc["show"], hf), FONTS / hf, 940, 3, big)
-    line_h = int(size * 1.2)
     text_layer = Image.new("RGBA", (cw, ch), (0, 0, 0, 0))
     shadow = Image.new("RGBA", (cw, ch), (0, 0, 0, 0))
     dt, ds = ImageDraw.Draw(text_layer), ImageDraw.Draw(shadow)
+    lines, line_h = [], 0
+    if (sc.get("show") or "").strip():
+        hf = font_for(lc["head_font"], sc["show"].replace("*", ""))
+        font, lines, sp, size = layout_words(drawable(sc["show"], hf), FONTS / hf, 940, 3, big)
+        line_h = int(size * 1.2)
     for words, lw in lines:
         x = (cw - lw) / 2
         for word, acc, ww in words:
@@ -1173,7 +1181,7 @@ def load_clips(scenes, starts, total, out_dir, category=None):
     vis, ends = [0.0] + starts[1:], starts[1:] + [total]
     for i, sc in enumerate(scenes):
         want = sc.get("video") or sc.get("video_query")
-        if not want or sc.get("three") or sc.get("svg") or "same_as" in sc:
+        if not want or sc.get("three") or sc.get("svg") or i == 0:   # the opening keeps its own world
             clips.append(None)
             continue
         import footage
@@ -1235,6 +1243,12 @@ def render(script_path, out_dir, crf=18):
     import qa
     qa.reset()
     _CALLOUT_FITS.clear()
+    global CLEAN
+    try:
+        config = json.loads((ROOT / "config.json").read_text())
+    except (OSError, ValueError):
+        config = {}
+    CLEAN = bool(config.get("clean_layout", False))
     seed = int(hashlib.sha1(sid.encode()).hexdigest()[:8], 16)
     theme = THEMES[script["theme"] % len(THEMES)] if "theme" in script else THEMES[seed % len(THEMES)]
     accent = hex2rgb(theme[2])
@@ -1340,8 +1354,10 @@ def render(script_path, out_dir, crf=18):
         ref = sc.get("same_as")
         if sc.get("three"):
             codes.append(sc["three"])
-        elif ref is not None and 0 <= int(ref) < i and codes[int(ref)] is not None:
-            codes.append(codes[int(ref)])
+        elif clips[i] is not None:                                # real footage found: it replaces the 3D shot
+            codes.append(None)
+        elif ref is not None and 0 <= int(ref) < i and (codes[int(ref)] is not None or scenes[int(ref)].get("three")):
+            codes.append(codes[int(ref)] if codes[int(ref)] is not None else scenes[int(ref)]["three"])
             cont[i] = cont[i] or (i > 0 and codes[i - 1] is codes[int(ref)] and not sc.get("cut"))
         else:
             codes.append(None)
@@ -1349,6 +1365,10 @@ def render(script_path, out_dir, crf=18):
              clips[i]["mode"] if clips[i] is not None else
              ("none" if p is None else ("framed" if p[1] is not None else "full"))
              for i, p in enumerate(photos)]
+    clean = config.get("clean_layout", False)
+    if clean:   # 18 Dec 2026: the user found four layers of text cluttered; captions now carry the words
+        scenes = [dict(sc, badge=None, emoji=None, callouts=None, show=sc.get("show") if i == 0 else "")
+                  for i, sc in enumerate(scenes)]
     callouts = [sc.get("callouts") or [] for sc in scenes]
     co_sprites = [[callout_sprite(co, lc, accent) for co in cs] for cs in callouts]
     cams, prev_end = [], (540.0, 960.0, 1.0)
@@ -1459,7 +1479,10 @@ def render(script_path, out_dir, crf=18):
         else:
             z = 1.0 + 0.025 * math.sin(2 * math.pi * t / 19)
             frame = view(grad, z * punch, 40 * math.sin(2 * math.pi * t / 15), 55 * math.cos(2 * math.pi * t / 18))
-        blend(frame, label, label_box[0], label_box[1])
+        if not clean:
+            blend(frame, label, label_box[0], label_box[1])
+        else:
+            blend(frame, CAP_SCRIM, 0, CAP_SCRIM_Y)      # soft dark band so captions read on any picture
 
         card, box = cards[si]
         if si == 0:                                   # hook fully visible from frame 1 (it's the cover)

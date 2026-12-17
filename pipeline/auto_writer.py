@@ -243,6 +243,8 @@ Hard rules:
 - No braces, no backslashes, no quotes from songs, films, books or articles.
 - "show" is the on-screen headline: 2 to 6 words, with exactly one key word wrapped in *stars*.
 - "emoji": one common emoji for the scene.
+- "clip": 2 to 5 plain English words for real stock footage of what should be moving on screen in this
+  scene (e.g. "storm clouds lightning", "ocean waves rocks", "car engine pistons"). No people.
 - "image_query": 2 to 5 plain English words for a real photo of what the scene talks about (an object,
   place, machine, animal or landscape; never a person, logo, poster or screenshot).
 - caption: first line a keyword-rich title, second line one plain sentence with the key fact.
@@ -262,7 +264,7 @@ LANG_RULES = {
 
 SCHEMA = """Answer with JSON only:
 {"title": "...", "label": "...", "scenes": [{"show": "...", "say": "...", "say_roman": "(Hinglish only)",
-"pace": "fast|slow (optional)", "emoji": "...", "image_query": "..."}], "caption": "...", "hashtags": ["#..."],
+"pace": "fast|slow (optional)", "emoji": "...", "image_query": "...", "clip": "..."}], "caption": "...", "hashtags": ["#..."],
 "pronounce": {"UnusualName": "how to say it"}}
 If the FACTS are not enough for an accurate, interesting video, answer {"skip": true, "reason": "..."}."""
 
@@ -389,6 +391,8 @@ def assemble(draft, topic, facts, lang, sid, post_at, seed):
                 sc["image_query"] = str(s["image_query"])[:60]
         else:
             sc.update(vis)
+            if 0 < i < len(scenes_in) - 1 and s.get("clip"):   # real footage first; the 3D shot is the fallback
+                sc["video_query"] = str(s["clip"])[:60]
         scenes.append(sc)
     # the 3D world must be defined by scene 1 (index 0); photo scenes never sit at index 0
     tags = [t if str(t).startswith("#") else "#" + str(t) for t in (draft.get("hashtags") or [])][:5]
