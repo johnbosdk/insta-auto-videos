@@ -385,13 +385,20 @@ def scene_sfx(scenes, starts, total, n, seed, work):
         long_ = cat[sid][0] >= AMBIENCE_S
         dur = ends[i] - starts[i] + 0.4
         out = Path(work) / f"sfx-{i}.wav"
-        cmd = [exe, "make", "--sound", sid, "--seed", str(seed + i), "--mono", "-o", str(out)] + \
+        cmd = [exe, "make", "--sound", sid, "--seed", str((seed + i) % 2_000_000_000), "--mono", "-o", str(out)] + \
               (["--dur", f"{max(dur, 2):.2f}"] if long_ else [])
         try:
-            subprocess.run(cmd, check=True, capture_output=True, timeout=240)
+            r = subprocess.run(cmd, capture_output=True, text=True, timeout=240)
+            if r.returncode != 0:
+                raise RuntimeError((r.stderr or r.stdout).strip()[-300:])
             x, sr = sf.read(out, dtype="float32")
         except Exception as e:  # noqa: BLE001
             print(f"scene {i}: sound effect '{sid}' failed: {e}")
+            try:
+                import qa
+                qa.note_layout(f"sound effect {sid} left out: {str(e)[:120]}")
+            except Exception:  # noqa: BLE001
+                pass
             continue
         if x.ndim > 1:
             x = x.mean(axis=1)
