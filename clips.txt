@@ -1,0 +1,5 @@
+== samples/test-footage.json
+scene 1: clip pixabay:142575 (framed)
+scene 3: clip pixabay:349275 (full)
+scene 4: clip pixabay:22555 (framed)
+preview: /home/runner/work/insta-auto-videos/insta-auto-videos/out/test-footage-preview.jpg
