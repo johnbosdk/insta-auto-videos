@@ -218,5 +218,46 @@
     "https://www.astronomy.com/science/relic-from-the-wright-brothers-first-plane-flies-again-on-mars/"
   ],
   "attempts": 1,
-  "last_error": "POST https://rupload.facebook.com/ig-api-upload/v27.0/17934009732225640 -> 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"{\\\"success\\\":false,\\\"error\\\":{\\\"message\\\":\\\"The ig container is not in the status to upload a video\\\"}}\"}}"
+  "media_id": "18083582819752688",
+  "permalink": "https://www.instagram.com/reel/DhDck2DljsP/",
+  "timestamp": "2026-12-17T14:58:55+0000",
+  "trial": false,
+  "facebook": {
+    "video_id": "2357044041817850",
+    "permalink": "https://www.facebook.com/reel/2357044041817850/"
+  },
+  "posted_at": "2026-12-17T14:59:57.320042+00:00",
+  "duration": 43.32,
+  "photo_credits": [],
+  "qa": {
+    "warnings": [
+      "unclear words: उनसठ",
+      "scene 3: the text reader couldn't read the headline well (35%)",
+      "scene 5: the text reader couldn't read the headline well (32%)"
+    ],
+    "info": {
+      "duration": 43.32,
+      "loudness_lufs": -14.2,
+      "music_below_voice_db": 27.0,
+      "listen_back_worst": 0.94,
+      "headline_read": [
+        0.81,
+        0.7,
+        0.81,
+        0.35,
+        0.69,
+        0.32,
+        0.96
+      ]
+    }
+  },
+  "unclear_words": [
+    {
+      "scene": 3,
+      "words": [
+        "उनसठ"
+      ],
+      "heard": "उस दिन चार फ्लाइट हुईन, सबसे लंबी 69 सेकंड फिर हवा के एक जोके ने प्लेन पलट दिया।"
+    }
+  ]
 }
