@@ -338,7 +338,7 @@ Add `"sfx": "<id>"` only where a sound makes the moment real or lands the reveal
 - At most 3 per video. 0–2 is normal. Never one on every scene, never a funny or cartoon sound
   on a serious topic, and never crowds, voices or sounds of people being hurt.
 
-### Real footage clips (most middle scenes)
+### Real footage clips (OFF: config "real_images": false — the user wants realistic 3D, not real photos or footage)
 
 Give every middle scene (not the first, not the last) a `"video_query"` with 2–5 English words for what
 should be moving on screen, and keep its `same_as` 3D shot: the video uses the clip when a good one is

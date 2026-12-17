@@ -1346,6 +1346,17 @@ def render(script_path, out_dir, crf=18):
     if any(show_m):
         from mascot import render_states
         m_states = render_states(210)
+    if config.get("real_images", True) is False:
+        # 18 Dec 2026: the user wants realistic 3D, not real photos or stock footage. Photo and clip scenes
+        # fall back to the 3D world (same_as the opening scene), so no scene is left empty.
+        has_world = bool(scenes and scenes[0].get("three"))
+        fixed = []
+        for i, sc in enumerate(scenes):
+            sc = {k: v for k, v in sc.items() if k not in ("image", "image_query", "video", "video_query")}
+            if i > 0 and has_world and not (sc.get("three") or sc.get("svg") or "same_as" in sc):
+                sc["same_as"] = 0
+            fixed.append(sc)
+        scenes = fixed
     photos, credits = load_photos(scenes, out_dir)
     clips, clip_credits = load_clips(scenes, starts, total, out_dir, script.get("category"))
     credits += [c for c in clip_credits if c not in credits]
