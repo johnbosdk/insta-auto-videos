@@ -31,9 +31,24 @@ def check_one(rec, token):
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(mp4), "-ac", "1", "-ar", "16000", str(wav)], check=True)
     audio, sr = sf.read(wav, dtype="float32")
     lang = rec.get("lang", "hi")
-    heard, timings = asr_check.transcribe(audio, lang, sr, words=True)
+    heard, timings = [], []
+    step, win = 19.0, 20.0                    # 20 s pieces: long audio makes the recogniser skip parts
+    t = 0.0
+    while t < len(audio) / sr:
+        part = audio[int(t * sr):int((t + win) * sr)]
+        h, tm = asr_check.transcribe(part, lang, sr, words=True)
+        tm = [(a + t, b + t, w) for a, b, w in tm if t == 0 or a >= 1.0]   # drop the 1 s overlap
+        heard.append(" ".join(w.strip() for _, _, w in tm) if t else h)
+        timings += tm
+        t += step
+    heard = " ".join(heard)
     expected = " ".join(sc["say"] for sc in rec["scenes"])
-    flagged = asr_check.unclear(expected, heard, None, lang)
+    try:                                      # the spoken follow line is added to the last scene at render time
+        from render import FOLLOW_LINE
+        cands = [expected] + [expected + " " + say for _, say in FOLLOW_LINE.get(lang, [])]
+    except Exception:  # noqa: BLE001
+        cands = [expected]
+    flagged = min((asr_check.unclear(c, heard, None, lang) for c in cands), key=len)
     flagged += [f"{w} (English number)" for w in asr_check.english_numbers(heard)]
     middle, tail = asr_check.wordless_sound(audio, timings, sr, min_len=0.6)
     near = []
