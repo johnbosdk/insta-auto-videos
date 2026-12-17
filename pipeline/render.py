@@ -192,7 +192,8 @@ def synth_voice(scenes, lc, lang="en", extra=None, voice=None):
     tts.VIDEO_VOICE = None
     VOICE_USED.extend(used)
     SPOKEN.extend(spoken)
-    print(f"voice: {used[0]}" + (f" ({tts.POLLY_VOICE})" if used[0] == "polly" and tts.POLLY_VOICE else ""))
+    print(f"voice: {used[0]}" + (f" ({tts.POLLY_VOICE})" if used[0] == "polly" and tts.POLLY_VOICE else "")
+          + (f" ({tts.AZURE_VOICE})" if used[0] == "azure" and tts.AZURE_VOICE else ""))
     return out
 
 

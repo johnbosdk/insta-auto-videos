@@ -149,11 +149,15 @@ DEFAULTS = {
     # Svara-TTS scored well in the voice lab but misspoke words in a real video (16 Dec 2026), so it is out
     # 17 Dec 2026: the free Chatterbox/Kokoro voices babbled ("bacha bacha") and read numbers in English in
     # real posts, so Hindi and Hinglish use only AWS's generative voices, taking turns across videos.
-    "rotation": {"hinglish": ["polly"], "hi": ["polly"], "en": ["polly", "chatterbox", "kokoro"]},
+    # 18 Dec 2026: Azure's Hindi voices (more natural); AWS's voices are the fallback when Azure isn't set up.
+    "rotation": {"hinglish": ["azure"], "hi": ["azure"], "en": ["polly", "chatterbox", "kokoro"]},
     "google": {"hi": "hi-IN-Chirp3-HD-Charon", "hinglish": "hi-IN-Chirp3-HD-Charon", "en": "en-IN-Chirp3-HD-Charon",
                "rate": 1.08},
     "azure": {"hi": "hi-IN-MadhurNeural", "hinglish": "hi-IN-MadhurNeural", "en": "en-IN-PrabhatNeural",
-              "rate": "+8%", "style": None},
+              "rate": "+8%", "style": None,
+              # one per video, in turn: male Madhur, female Swara (the user chose Azure, 18 Dec 2026)
+              "voices": {"hi": ["hi-IN-MadhurNeural", "hi-IN-SwaraNeural"],
+                         "hinglish": ["hi-IN-MadhurNeural", "hi-IN-SwaraNeural"]}},
 }
 
 
@@ -223,18 +227,27 @@ def azure_tts(text, lang, vc):
     key, region = os.environ.get("AZURE_SPEECH_KEY"), os.environ.get("AZURE_SPEECH_REGION", "centralindia")
     if not key:
         raise RuntimeError("AZURE_SPEECH_KEY not set")
-    name = vc["azure"][lang]
+    name = AZURE_VOICE if (AZURE_VOICE and lang in ("hi", "hinglish")) else vc["azure"][lang]
     loc = "-".join(name.split("-")[:2])
-    inner = f'<prosody rate="{vc["azure"].get("rate", "+0%")}">{escape(text)}</prosody>'
+    body = escape(text)                                     # the script's pause marks become real pauses
+    for tag, ms in (("[short pause]", 300), ("[pause]", 650), ("&lt;breath&gt;", 200), ("&lt;break&gt;", 400)):
+        body = body.replace(tag, f'<break time="{ms}ms"/>')
+    body = re.sub(r"\[[^\]]*\]|&lt;/?[a-z_]+&gt;", "", body)   # any other tag is dropped, never read aloud
+    inner = f'<prosody rate="{vc["azure"].get("rate", "+0%")}">{body}</prosody>'
     if vc["azure"].get("style"):
         inner = f'<mstts:express-as style="{vc["azure"]["style"]}">{inner}</mstts:express-as>'
     ssml = (f'<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" '
             f'xmlns:mstts="https://www.w3.org/2001/mstts" xml:lang="{loc}">'
             f'<voice name="{name}">{inner}</voice></speak>')
-    r = requests.post(f"https://{region}.tts.speech.microsoft.com/cognitiveservices/v1", data=ssml.encode("utf-8"),
-                      headers={"Ocp-Apim-Subscription-Key": key, "Content-Type": "application/ssml+xml",
-                               "X-Microsoft-OutputFormat": "riff-24khz-16bit-mono-pcm",
-                               "User-Agent": "insta-auto-videos"}, timeout=60)
+    import time as _time
+    for attempt in range(4):                                # the free tier allows ~20 requests a minute
+        r = requests.post(f"https://{region}.tts.speech.microsoft.com/cognitiveservices/v1", data=ssml.encode("utf-8"),
+                          headers={"Ocp-Apim-Subscription-Key": key, "Content-Type": "application/ssml+xml",
+                                   "X-Microsoft-OutputFormat": "riff-24khz-16bit-mono-pcm",
+                                   "User-Agent": "insta-auto-videos"}, timeout=60)
+        if r.status_code != 429:
+            break
+        _time.sleep(15 * (attempt + 1))
     if r.status_code != 200:
         raise RuntimeError(f"azure tts {r.status_code}: {r.text[:200]}")
     audio, sr = sf.read(io.BytesIO(r.content), dtype="float32")
@@ -341,6 +354,7 @@ def kokoro_tts(text, lc):
 
 
 POLLY_VOICE = None   # which of the Polly voices this video uses (set by pick_video_voice)
+AZURE_VOICE = None   # which of the Azure voices this video uses (set by pick_video_voice)
 
 
 def pick_video_voice(lang, n_posted, forced=None):
@@ -353,6 +367,8 @@ def pick_video_voice(lang, n_posted, forced=None):
     for e in rot:
         if e == "polly" and not os.environ.get("AWS_ACCESS_KEY_ID"):
             continue
+        if e == "azure" and not os.environ.get("AZURE_SPEECH_KEY"):
+            continue
         if e in CHATTERBOX:
             import chatterbox_voice
             if not chatterbox_voice.available():
@@ -362,10 +378,14 @@ def pick_video_voice(lang, n_posted, forced=None):
             if not venv_voice.available(e):
                 continue
         usable.append(e)
+    if not usable and lang in ("hi", "hinglish") and os.environ.get("AWS_ACCESS_KEY_ID"):
+        usable = ["polly"]                                              # Azure not set up: AWS's voices
     pick = usable[n_posted % len(usable)] if usable else (forced or None)
-    global POLLY_VOICE
+    global POLLY_VOICE, AZURE_VOICE
     vs = (voice_config().get("polly", {}).get("voices") or {}).get(lang)
-    POLLY_VOICE = vs[n_posted % len(vs)] if (pick == "polly" and vs) else None
+    POLLY_VOICE = vs[n_posted % len(vs)] if vs else None                 # also used if Azure fails
+    av = (voice_config().get("azure", {}).get("voices") or {}).get(lang)
+    AZURE_VOICE = av[n_posted % len(av)] if (pick == "azure" and av) else None
     return pick
 
 
@@ -389,6 +409,8 @@ def _engines_in_order(vc):
         if os.environ.get("AZURE_SPEECH_KEY"):
             order.append("azure")
         return order + ["kokoro"]
+    if e == "azure" and os.environ.get("AWS_ACCESS_KEY_ID"):
+        return ["azure", "polly", "kokoro"]                          # Azure down: AWS's voice, not a free one
     return [e] + (["kokoro"] if e != "kokoro" else [])
 
 
@@ -421,7 +443,7 @@ def speak(text, lang, lc, log=print, pace=None, extra=None):
             if eng == "google":
                 return google_tts(text_plain, lang, vc), eng
             if eng == "azure":
-                return azure_tts(text_plain, lang, vc), eng
+                return azure_tts(text, lang, vc), eng          # keeps the pause marks: they become real pauses
             return kokoro_tts(text_plain, lc), "kokoro"
         except Exception as e:  # noqa: BLE001
             errors.append(f"{eng}: {e}")
