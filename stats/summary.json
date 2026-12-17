@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T15:23:04.753238+00:00",
+  "updated_at": "2026-12-17T16:40:33.334357+00:00",
   "account": {
     "username": "its.ai.abhishek",
     "followers_count": 1,
@@ -8,7 +8,7 @@
   },
   "follower_countries": {},
   "publishing_quota": {
-    "quota_usage": 4,
+    "quota_usage": 3,
     "config": {
       "quota_total": 100,
       "quota_duration": 86400
@@ -17,11 +17,11 @@
   "by_language": {
     "hinglish": {
       "videos": 6,
-      "avg_views": 741.7,
-      "avg_reach": 608.5,
+      "avg_views": 776.3,
+      "avg_reach": 642.8,
       "avg_shares": 0.0,
       "avg_saved": 0.7,
-      "avg_ig_reels_avg_watch_time": 18330.5
+      "avg_ig_reels_avg_watch_time": 15892.2
     },
     "en": {
       "videos": 1,
@@ -33,21 +33,21 @@
     },
     "hi": {
       "videos": 2,
-      "avg_views": 317.0,
-      "avg_reach": 270.5,
+      "avg_views": 318.5,
+      "avg_reach": 272.5,
       "avg_shares": 0.0,
       "avg_saved": 0.5,
-      "avg_ig_reels_avg_watch_time": 10722.0
+      "avg_ig_reels_avg_watch_time": 10723.0
     }
   },
   "by_hour_ist": {
     "21": {
       "videos": 2,
-      "avg_views": 901.5,
-      "avg_reach": 785.5,
+      "avg_views": 903.0,
+      "avg_reach": 787.5,
       "avg_shares": 0.0,
       "avg_saved": 0.5,
-      "avg_ig_reels_avg_watch_time": 13902.5
+      "avg_ig_reels_avg_watch_time": 13903.5
     },
     "22": {
       "videos": 1,
@@ -83,11 +83,11 @@
     },
     "20": {
       "videos": 1,
-      "avg_views": 7.0,
-      "avg_reach": 1.0,
+      "avg_views": 215.0,
+      "avg_reach": 207.0,
       "avg_shares": 0.0,
       "avg_saved": 0.0,
-      "avg_ig_reels_avg_watch_time": 25901.0
+      "avg_ig_reels_avg_watch_time": 11271.0
     }
   },
   "by_label": {
@@ -117,11 +117,11 @@
     },
     "विज्ञान": {
       "videos": 1,
-      "avg_views": 509.0,
-      "avg_reach": 426.0,
+      "avg_views": 512.0,
+      "avg_reach": 430.0,
       "avg_shares": 0.0,
       "avg_saved": 1.0,
-      "avg_ig_reels_avg_watch_time": 12242.0
+      "avg_ig_reels_avg_watch_time": 12244.0
     },
     "जानिए": {
       "videos": 1,
@@ -133,11 +133,11 @@
     },
     "Aaj Ka Din": {
       "videos": 1,
-      "avg_views": 7.0,
-      "avg_reach": 1.0,
+      "avg_views": 215.0,
+      "avg_reach": 207.0,
       "avg_shares": 0.0,
       "avg_saved": 0.0,
-      "avg_ig_reels_avg_watch_time": 25901.0
+      "avg_ig_reels_avg_watch_time": 11271.0
     }
   },
   "videos": [
@@ -150,15 +150,15 @@
       "hour_ist": 20,
       "duration": 43.32,
       "permalink": "https://www.instagram.com/reel/DhDck2DljsP/",
-      "views": 7,
-      "reach": 1,
-      "likes": 0,
+      "views": 215,
+      "reach": 207,
+      "likes": 2,
       "comments": 0,
       "shares": 0,
       "saved": 0,
-      "total_interactions": 0,
-      "ig_reels_avg_watch_time": 25901,
-      "ig_reels_video_view_total_time": 25901
+      "total_interactions": 2,
+      "ig_reels_avg_watch_time": 11271,
+      "ig_reels_video_view_total_time": 2310622
     },
     {
       "id": "2026-12-17-02-gold-916",
@@ -207,15 +207,15 @@
       "hour_ist": 21,
       "duration": 33.53,
       "permalink": "https://www.instagram.com/reel/DhBBwO8CzxA/",
-      "views": 509,
-      "reach": 426,
+      "views": 512,
+      "reach": 430,
       "likes": 6,
       "comments": 0,
       "shares": 0,
       "saved": 1,
       "total_interactions": 7,
-      "ig_reels_avg_watch_time": 12242,
-      "ig_reels_video_view_total_time": 5447739
+      "ig_reels_avg_watch_time": 12244,
+      "ig_reels_video_view_total_time": 5485443
     },
     {
       "id": "2026-12-16-02-dew-factor-cricket",
