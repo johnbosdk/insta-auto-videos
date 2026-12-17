@@ -1,0 +1,237 @@
+{
+ "id": "2026-12-17-01-earliest-sunset",
+ "post_at": "2026-12-17T09:00:00+05:30",
+ "lang": "hinglish",
+ "category": "space",
+ "style": "3d",
+ "pronounce": {},
+ "label": "Jaano Kyun",
+ "title": "Sabse chhota din 22 December, par sabse jaldi andhera kab?",
+ "scenes": [
+  {
+   "three": "export default function build({THREE, kit, params}) {\n  const shot = params.shot || 'hook';\n  const SS = [1055.93, 1055.18, 1054.45, 1053.73, 1053.03, 1052.37, 1051.72, 1051.08, 1050.48, 1049.9, 1049.33, 1048.8, 1048.3, 1047.82, 1047.35, 1046.92, 1046.52, 1046.13, 1045.78, 1045.45, 1045.15, 1044.87, 1044.63, 1044.4, 1044.22, 1044.05, 1043.9, 1043.78, 1043.7, 1043.65, 1043.62, 1043.62, 1043.63, 1043.7, 1043.77, 1043.88, 1044.02, 1044.17, 1044.35, 1044.57, 1044.8, 1045.07, 1045.37, 1045.67, 1046.02, 1046.38, 1046.77, 1047.17, 1047.6, 1048.07, 1048.53, 1049.03, 1049.55, 1050.1, 1050.65, 1051.23, 1051.83, 1052.45, 1053.08, 1053.73, 1054.38, 1055.07, 1055.77, 1056.47, 1057.2, 1057.92, 1058.67, 1059.43, 1060.18, 1060.97, 1061.75, 1062.55, 1063.35, 1064.15, 1064.97, 1065.78, 1066.6, 1067.43, 1068.27, 1069.1, 1069.93, 1070.77, 1071.6, 1072.43, 1073.28, 1074.12, 1074.95, 1075.78, 1076.62, 1077.45, 1078.28, 1079.1], SR = [393.1, 393.82, 394.55, 395.28, 396.02, 396.77, 397.52, 398.27, 399.03, 399.8, 400.57, 401.35, 402.13, 402.92, 403.7, 404.5, 405.3, 406.08, 406.88, 407.68, 408.48, 409.28, 410.08, 410.88, 411.68, 412.48, 413.28, 414.07, 414.85, 415.63, 416.4, 417.18, 417.93, 418.7, 419.45, 420.18, 420.92, 421.63, 422.33, 423.03, 423.72, 424.38, 425.03, 425.68, 426.3, 426.92, 427.52, 428.08, 428.65, 429.18, 429.72, 430.22, 430.7, 431.15, 431.6, 432.02, 432.4, 432.78, 433.13, 433.45, 433.75, 434.03, 434.28, 434.52, 434.72, 434.9, 435.05, 435.17, 435.27, 435.35, 435.38, 435.42, 435.4, 435.37, 435.32, 435.22, 435.1, 434.97, 434.8, 434.6, 434.38, 434.13, 433.87, 433.57, 433.23, 432.88, 432.52, 432.12, 431.68, 431.23, 430.75, 430.25];   // Delhi sunset / sunrise, minutes after midnight, 1 Nov 2026 .. 31 Jan 2027\n  const space = shot === 'orbit', day = shot === 'noon', dawn = shot === 'jan';\n  const sky = space ? 'space' : day ? 'day' : 'dusk';\n  const opts = {sky, fogDensity: 0.0016, shadows: day, keyPos: [40, 80, 30], fov: day ? 58 : 38};\n  if (dawn) Object.assign(opts, {top: '#1c2a5c', bottom: '#f3a66b'});\n  const {scene, camera, key} = kit.world(opts);\n  kit.seed(17);\n  const anchors = {};\n  const noFog = o => { o.traverse(m => { if (m.material) m.material.fog = false; }); return o; };\n\n  // ---- the city at dusk, with the sun going down behind it\n  let sunObj = null;\n  if (!space && !day) {\n    scene.add(kit.ground({color: 0x1a1f3a}));\n    scene.add(kit.city({size: 320, blocks: 10, lit: 0.55, maxH: 40, z0: -380, clear: [[0, -60, 34]]}));\n    sunObj = noFog(kit.sun({r: 16}));\n    sunObj.position.set(dawn ? 30 : 0, 20, -520);\n    scene.add(sunObj);\n    anchors.sun = sunObj;\n    for (let i = 0; i < 10; i++) {\n      const c = kit.cloud({size: kit.rand(2, 3.5), opacity: 0.55});\n      c.position.set(kit.rand(-160, 160), kit.rand(70, 120), kit.rand(-420, -200)); scene.add(c);\n    }\n  }\n\n  // ---- a chart in the sky: one bead per day (1 Nov .. 31 Jan); higher = later\n  const chart = (data, color, yBase, scale, mark, markColor) => {\n    const g = new THREE.Group(), beads = [];\n    const n = data.length, lo = Math.min(...data);\n    for (let i = 0; i < n; i++) {\n      const b = kit.ball(0.24, kit.glowMat(color, 0.9), 1, {cast: false});\n      b.position.set(-10 + 20 * i / (n - 1), yBase + (data[i] - lo) * scale, 0);\n      g.add(b); beads.push(b);\n    }\n    g.add(kit.at(kit.box(21, 0.08, 0.08, kit.glowMat(0x94a3b8, 0.6), {cast: false}), 0, yBase - 1.2, 0));\n    for (const i of [30, 61]) g.add(kit.at(kit.box(0.08, 1.4, 0.08, kit.glowMat(0x94a3b8, 0.6), {cast: false}), -10 + 20 * i / (n - 1), yBase - 1.2, 0));\n    const m = kit.glowLight(markColor, {size: 1.2, halo: 1.6, cast: false});\n    m.position.copy(beads[mark].position); g.add(m);\n    g.beads = beads; g.mark = m;\n    return noFog(g);\n  };\n  let ssChart = null, srChart = null, solst = null;\n  if (['early', 'end'].includes(shot)) {\n    ssChart = chart(SS, 0xffb35c, 0, shot === 'end' ? 0.32 : 0.42, 30, 0xff6a3d);\n    ssChart.position.set(0, shot === 'end' ? 56 : 52, -60); scene.add(ssChart);\n    anchors.earliest = ssChart.mark;\n    solst = kit.glowLight(0x67e8f9, {size: 0.9, halo: 1.3, cast: false});\n    solst.position.copy(ssChart.beads[51].position); ssChart.add(noFog(solst));\n    anchors.shortest = solst;\n  }\n  if (['jan', 'end'].includes(shot)) {\n    srChart = chart(SR, 0x7dd3fc, 0, shot === 'end' ? 0.32 : 0.42, 71, 0x38bdf8);\n    srChart.position.set(0, shot === 'end' ? 36 : 52, -60); scene.add(srChart);\n    anchors.latest = srChart.mark;\n  }\n\n  // ---- a clock showing today's sunset time in Delhi (5:27)\n  let hourH = null, minH = null, clock = null;\n  if (shot === 'today') {\n    clock = new THREE.Group();\n    const face = kit.cyl(6, 6, 0.6, kit.mat(0xf8fafc, {emissive: 0x334155, ei: 0.5}), 40); face.rotation.x = Math.PI / 2; clock.add(face);\n    const rim = kit.torus(6.1, 0.35, kit.mat(0xf59e0b, {metal: 0.6, rough: 0.3})); clock.add(rim);\n    for (let k = 0; k < 12; k++) {\n      const a = k * Math.PI / 6, tk = kit.box(k % 3 ? 0.25 : 0.45, k % 3 ? 0.9 : 1.4, 0.2, 0x1e293b);\n      tk.position.set(Math.sin(a) * 4.9, Math.cos(a) * 4.9, 0.4); tk.rotation.z = -a; clock.add(tk);\n    }\n    const hand = (len, w, c) => { const p = new THREE.Group(); p.add(kit.at(kit.box(w, len, 0.15, c), 0, len / 2 - 0.5, 0)); p.position.z = 0.55; clock.add(p); return p; };\n    hourH = hand(3.1, 0.5, 0x0f172a); minH = hand(4.5, 0.3, 0xef4444);\n    clock.add(kit.at(kit.ball(0.45, 0xef4444, 1), 0, 0, 0.7));\n    clock.position.set(0, 26, -40); scene.add(clock);\n    const pole = kit.cyl(0.5, 0.6, 20, 0x475569, 8); pole.position.set(0, 10, -40.8); scene.add(pole);\n    anchors.clock = clock;\n  }\n\n  // ---- Earth's orbit (drawn much more oval than it really is) and its tilted axis\n  let earth = null, axisG = null;\n  if (space) {\n    const s = noFog(kit.group(kit.ball(2.6, kit.glowMat(0xffd54a, 1.6), 2), kit.halo(0xffb02e, 8, 0.6)));\n    scene.add(s); anchors.sun = s;\n    const sunLight = new THREE.PointLight(0xfff1d0, 700, 0, 2); scene.add(sunLight);\n    const a = 16, b = 13, c = Math.sqrt(a * a - b * b);\n    const pts = [];\n    for (let i = 0; i < 120; i++) { const th = i / 120 * Math.PI * 2; pts.push(new THREE.Vector3(b * Math.cos(th), 0, c + a * Math.sin(th))); }\n    const ring = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({color: 0x93c5fd, transparent: true, opacity: 0.8}));\n    scene.add(ring);\n    for (let i = 0; i < 60; i++) { const p = pts[i * 2]; scene.add(kit.at(kit.ball(0.18, kit.glowMat(0x93c5fd, 1.2), 0, {cast: false}), p.x, p.y, p.z)); }\n    axisG = new THREE.Group();\n    earth = kit.planet({r: 2.6}); axisG.add(earth);\n    axisG.add(kit.at(kit.cyl(0.12, 0.12, 9, kit.glowMat(0xf472b6, 1.5), 6, {cast: false}), 0, 0, 0));\n    const tip = new THREE.Object3D(); tip.position.set(0, 4.5, 0); axisG.add(tip);\n    axisG.rotation.z = 23.4 * Math.PI / 180;\n    scene.add(axisG);\n    anchors.earth = earth; anchors.axis = tip;\n    axisG.userData = {a, b, c};\n  }\n\n  // ---- noon: a pole, its shadow and the noon line on the ground; the sun crossing the sky\n  let noonSun = null;\n  if (day) {\n    scene.add(kit.ground({color: 0x86a95f}));\n    const pad = kit.cyl(9, 9, 0.3, 0xe7d8b5, 40); pad.position.y = 0.15; scene.add(pad);\n    const line = kit.box(0.35, 0.05, 9, kit.glowMat(0xf97316, 1.4), {cast: false}); line.position.set(0, 0.33, -4.5); scene.add(line);\n    const pole = kit.cyl(0.25, 0.35, 7, 0x334155, 10); pole.position.y = 3.8; scene.add(pole);\n    for (let i = 0; i < 12; i++) { const t = kit.tree({h: kit.rand(4, 7)}); const a = kit.rand(0, Math.PI * 2), r = kit.rand(22, 40); t.position.set(Math.cos(a) * r, 0, Math.sin(a) * r - 10); scene.add(t); }\n    noonSun = noFog(kit.sun({r: 9}));\n    scene.add(noonSun); anchors.sun = noonSun;\n    const marker = new THREE.Object3D(); marker.position.set(0, 0.4, -7.5); scene.add(marker); anchors.noonline = marker;\n    key.shadow.camera.far = 400;\n  }\n\n  return {\n    scene, camera, anchors,\n    bloom: {strength: day ? 0.35 : space ? 0.55 : 0.6, radius: 0.55, threshold: day ? 0.92 : 0.75},\n    update(t) {\n      const T = t + (params.start || 0), D = params.duration || 6;\n      if (sunObj) {\n        const p = kit.prog(t, 0, D);\n        if (dawn) sunObj.position.set(40, kit.lerp(-6, 26, kit.easeOut(p)), -520);\n        else if (shot === 'today') sunObj.position.set(0, kit.lerp(26, 6, p), -520);\n        else if (shot === 'early') sunObj.position.set(-60, kit.lerp(16, 6, p), -520);\n        else if (shot === 'end') sunObj.position.set(0, kit.lerp(6, 2, p), -520);\n        else sunObj.position.set(0, kit.lerp(46, 22, p), -520);\n      }\n      const reveal = (ch, p) => ch.beads.forEach((b, i) => { b.visible = i <= p * (ch.beads.length - 1); });\n      if (shot === 'hook') {\n        kit.shots(camera, [{t: 0, pos: [0, 52, 60], target: [0, 40, -300]},\n                           {t: D, pos: [0, 46, 36], target: [0, 34, -300]}], t);\n      } else if (shot === 'early') {\n        const p = kit.prog(t, 0.2, D * 0.55);\n        reveal(ssChart, p);\n        ssChart.mark.setOn(p > 30 / 91 ? kit.pulse(T, 1.2) * 0.6 + 0.4 : 0);\n        solst.setOn(p > 51 / 91 ? 1 : 0);\n        kit.shots(camera, [{t: 0, pos: [0, 50, 22], target: [-3, 57, -60]},\n                           {t: D, pos: [-4, 52, 10], target: [-4, 57, -60]}], t);\n      } else if (shot === 'today') {\n        const p = kit.easeInOut(kit.prog(t, 0.3, D * 0.7));\n        minH.rotation.z = -p * 27 / 60 * Math.PI * 2;\n        hourH.rotation.z = -(5 + p * 27 / 60) / 12 * Math.PI * 2;\n        kit.shots(camera, [{t: 0, pos: [3, 25, 8], target: [0, 29, -60]},\n                           {t: D, pos: [1, 26, 2], target: [0, 29, -60]}], t);\n      } else if (shot === 'orbit') {\n        const {a, b, c} = axisG.userData;\n        const th = -2.2 + t * 0.5;\n        axisG.position.set(b * Math.cos(th), 0, c + a * Math.sin(th));\n        earth.rotation.y = T * 2.0;\n        kit.shots(camera, [{t: 0, pos: [-5, 58, 62], target: [0, 0, 6]}, {t: D, pos: [5, 54, 58], target: [0, 0, 6]}], t);\n      } else if (shot === 'noon') {\n        const p = kit.prog(t, 0, D);\n        const az = kit.lerp(-55, 5, kit.easeOut(p)) * Math.PI / 180;\n        const alt = (22 - Math.pow(az * 180 / Math.PI / 60, 2) * 12) * Math.PI / 180;\n        const R = 220;\n        noonSun.position.set(R * Math.cos(alt) * Math.sin(az), R * Math.sin(alt), R * Math.cos(alt) * Math.cos(az));\n        key.position.copy(noonSun.position).multiplyScalar(0.4); key.target.position.set(0, 0, 0);\n        kit.shots(camera, [{t: 0, pos: [-5, 17, -31], target: [0, 8, 20]},\n                           {t: D, pos: [-1, 15, -28], target: [0, 8, 20]}], t);\n      } else if (shot === 'jan') {\n        const p = kit.prog(t, 0.2, D * 0.6);\n        reveal(srChart, p);\n        srChart.mark.setOn(p > 71 / 91 ? kit.pulse(T, 1.2) * 0.6 + 0.4 : 0);\n        kit.shots(camera, [{t: 0, pos: [4, 50, 22], target: [3, 57, -60]},\n                           {t: D, pos: [7, 52, 10], target: [4, 57, -60]}], t);\n      } else {\n        reveal(ssChart, 1); reveal(srChart, 1);\n        ssChart.mark.setOn(1); srChart.mark.setOn(1); solst.setOn(kit.pulse(T, 1.0));\n        kit.shots(camera, [{t: 0, pos: [0, 50, 34], target: [0, 54, -60]},\n                           {t: D, pos: [0, 50, 44], target: [0, 54, -60]}], t);\n      }\n    },\n  };\n}",
+   "params": {
+    "shot": "hook"
+   },
+   "pace": "fast",
+   "show": "Sabse jaldi *andhera* kab?",
+   "say": "सबसे छोटा दिन 22 दिसंबर… पर सबसे जल्दी अँधेरा कब हुआ?",
+   "say_roman": "Sabse chhota din 22 December… par sabse jaldi andhera kab hua?",
+   "callouts": [
+    {
+     "anchor": "sun",
+     "title": "22 December",
+     "text": "saal ka sabse chhota din",
+     "at": 1.0,
+     "side": "up"
+    }
+   ]
+  },
+  {
+   "same_as": 0,
+   "params": {
+    "shot": "early"
+   },
+   "cut": true,
+   "show": "Sabse jaldi sunset: *1-2 Dec*",
+   "say": "[short pause] उस दिन नहीं! दिल्ली में ये दिसंबर की शुरुआत में हुआ। और सुबह का राज़, आख़िर में।",
+   "say_roman": "Us din nahi! Delhi mein ye December ki shuruaat mein hua. Aur subah ka raaz, aakhir mein.",
+   "callouts": [
+    {
+     "anchor": "earliest",
+     "title": "5:23 PM",
+     "text": "1-2 Dec: sabse jaldi sunset",
+     "at": 1.6,
+     "side": "down"
+    },
+    {
+     "anchor": "shortest",
+     "title": "22 Dec",
+     "text": "sabse chhota din",
+     "at": 3.4,
+     "side": "up"
+    }
+   ]
+  },
+  {
+   "same_as": 0,
+   "params": {
+    "shot": "today"
+   },
+   "cut": true,
+   "show": "Aaj sunset *5:27* par",
+   "say": "आज सूरज 5 बजकर 27 पर ढलेगा। दिन छोटा, फिर भी शाम देर से!",
+   "say_roman": "Aaj suraj 5 bajkar 27 par dhalega. Din chhota, phir bhi shaam der se!",
+   "callouts": [
+    {
+     "anchor": "clock",
+     "title": "Aaj, 17 Dec",
+     "text": "Delhi sunset 5:27 PM",
+     "at": 1.2,
+     "side": "down"
+    }
+   ]
+  },
+  {
+   "same_as": 0,
+   "params": {
+    "shot": "orbit"
+   },
+   "cut": true,
+   "show": "Orbit gol nahi, *dhuri jhuki*",
+   "say": "<breath> वजह? धरती की ऑर्बिट गोल नहीं, और धुरी झुकी हुई है।",
+   "say_roman": "Wajah? Dharti ki orbit gol nahi, aur dhuri jhuki hui hai.",
+   "callouts": [
+    {
+     "anchor": "earth",
+     "title": "Orbit",
+     "text": "thodi andaakar (yahan badha kar)",
+     "at": 0.9,
+     "side": "up"
+    },
+    {
+     "anchor": "axis",
+     "title": "Dhuri",
+     "text": "23.4° jhuki hui",
+     "at": 2.4,
+     "side": "up"
+    }
+   ]
+  },
+  {
+   "same_as": 0,
+   "params": {
+    "shot": "noon"
+   },
+   "cut": true,
+   "pace": "slow",
+   "show": "Har dopahar *30 sec* aage",
+   "say": "इसलिए दिसंबर में, एक दोपहर से अगली दोपहर तक, 24 घंटे और करीब 30 सेकंड लगते हैं।",
+   "say_roman": "Isliye December mein, ek dopahar se agli dopahar tak, 24 ghante aur kareeb 30 second lagte hain.",
+   "callouts": [
+    {
+     "anchor": "sun",
+     "title": "Dopahar",
+     "text": "roz kareeb 30 second aage",
+     "at": 2.0,
+     "side": "down"
+    }
+   ]
+  },
+  {
+   "same_as": 0,
+   "params": {
+    "shot": "jan"
+   },
+   "cut": true,
+   "show": "Sabse late subah: *January*",
+   "say": "पूरा दिन रोज़ आगे खिसकता है। और सबसे देर वाली सुबह? जनवरी के दूसरे हफ़्ते में!",
+   "say_roman": "Poora din roz aage khisakta hai. Aur sabse der wali subah? January ke doosre hafte mein!",
+   "callouts": [
+    {
+     "anchor": "latest",
+     "title": "~7:15 AM",
+     "text": "Jan ka 2nd hafta: sabse late sunrise",
+     "at": 3.0,
+     "side": "down"
+    }
+   ]
+  },
+  {
+   "same_as": 0,
+   "params": {
+    "shot": "end"
+   },
+   "cut": true,
+   "show": "Jaldi andhera pehle, *late subah* baad",
+   "say": "यानी जल्दी अँधेरा पहले, देर की सुबह बाद में। और बीच में?",
+   "say_roman": "Yaani jaldi andhera pehle, der ki subah baad mein. Aur beech mein?"
+  }
+ ],
+ "hook_options": [
+  {
+   "say": "सबसे छोटा दिन 22 दिसंबर… पर सबसे जल्दी अँधेरा कब हुआ?",
+   "say_roman": "Sabse chhota din 22 December… par sabse jaldi andhera kab hua?",
+   "show": "Sabse jaldi *andhera* kab?",
+   "style": "myth vs fact",
+   "score": 10
+  },
+  {
+   "say": "22 दिसंबर सबसे छोटा दिन है, तो सबसे जल्दी सूरज क्यों नहीं ढलता?",
+   "say_roman": "22 December sabse chhota din hai, to sabse jaldi suraj kyun nahi dhalta?",
+   "show": "Sabse chhota din, *phir bhi?*",
+   "style": "why does",
+   "score": 10
+  },
+  {
+   "say": "रोज़ शाम थोड़ी देर से हो रही है, कभी नोटिस किया?",
+   "say_roman": "Roz shaam thodi der se ho rahi hai, kabhi notice kiya?",
+   "show": "Shaam *der se* kyun?",
+   "style": "everyone sees, nobody notices",
+   "score": 8
+  },
+  {
+   "say": "दिन छोटे हो रहे हैं, पर शाम देर से क्यों?",
+   "say_roman": "Din chhote ho rahe hain, par shaam der se kyun?",
+   "show": "Din chhota, *shaam late*?",
+   "style": "why does",
+   "score": 8
+  },
+  {
+   "say": "दिसंबर में एक दिन 24 घंटे से 30 सेकंड लंबा कैसे?",
+   "say_roman": "December mein ek din 24 ghante se 30 second lamba kaise?",
+   "show": "24 ghante + *30 sec*?",
+   "style": "a striking number",
+   "score": 10
+  },
+  {
+   "say": "अगर सबसे छोटा दिन 22 दिसंबर है, तो सबसे जल्दी अँधेरा कब?",
+   "say_roman": "Agar sabse chhota din 22 December hai, to sabse jaldi andhera kab?",
+   "show": "22 Dec ka *ulta* sach",
+   "style": "what if",
+   "score": 10
+  },
+  {
+   "say": "सबसे जल्दी सूर्यास्त 22 दिसंबर को होता है? बिल्कुल नहीं।",
+   "say_roman": "Sabse jaldi suryast 22 December ko hota hai? Bilkul nahi.",
+   "show": "Myth: *22 Dec* sunset",
+   "style": "myth vs fact",
+   "score": 10
+  },
+  {
+   "say": "सबसे देर वाली सुबह दिसंबर में नहीं, जनवरी में आती है। क्यों?",
+   "say_roman": "Sabse der wali subah December mein nahi, January mein aati hai. Kyun?",
+   "show": "Sabse late subah *January*",
+   "style": "why does",
+   "score": 8
+  },
+  {
+   "say": "धरती की ऑर्बिट गोल होती तो शाम कब होती?",
+   "say_roman": "Dharti ki orbit gol hoti to shaam kab hoti?",
+   "show": "Orbit gol hoti *to?*",
+   "style": "what if",
+   "score": 8
+  },
+  {
+   "say": "सूरज की घड़ी और आपकी घड़ी, दिसंबर में अलग क्यों चलती हैं?",
+   "say_roman": "Suraj ki ghadi aur aapki ghadi, December mein alag kyun chalti hain?",
+   "show": "Do *ghadiyaan*, alag time",
+   "style": "how is it done",
+   "score": 8
+  }
+ ],
+ "caption": "Sabse chhota din 22 December, par sabse jaldi sunset us din nahi 🌇 Delhi mein sabse jaldi sunset 1-2 December ko hua (5:23 PM) aur sabse late sunrise January ke doosre hafte mein hoga.\n\nWajah: December mein ek solar noon se agle tak 24 ghante aur kareeb 30 second lagte hain, kyunki dharti ki orbit thodi andaakar hai aur dhuri 23.4° jhuki hai. Isliye din chhota hote hue bhi sunrise aur sunset dono roz thoda aage khisakte hain. Times Delhi ke hain; aapke shehar mein thode alag honge.",
+ "hashtags": [
+  "#wintersolstice",
+  "#shortestday",
+  "#sunset",
+  "#jaanokyun",
+  "#spacefacts"
+ ],
+ "sources": [
+  "https://sunrise-sunset.org/in/new-delhi",
+  "https://www.timeanddate.com/astronomy/earliest-sunset.html",
+  "https://aa.usno.navy.mil/faq/rs_solstices",
+  "https://timeanddate.com/astronomy/equation-of-time.html"
+ ]
+}
