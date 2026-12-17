@@ -137,6 +137,8 @@ DEFAULTS = {
     # Polly: Arjun / Kiara are Hindi generative voices; Kajal (neural) speaks Hindi + Indian English
     "polly": {"hi": ["Arjun", "generative", "hi-IN"], "hinglish": ["Arjun", "generative", "hi-IN"],
               "en": ["Matthew", "generative", "en-US"], "rate": None,
+              # one per video, in turn (all three speak Hindi: tested 18 Dec 2026)
+              "voices": {"hi": ["Arjun", "Kiara", "Kajal"], "hinglish": ["Arjun", "Kiara", "Kajal"]},
               # budget: at most $95 of AWS credits over the 183-day Free Plan (to 15 June 2027), so at most
               # ~$13 a month: generative ($30 per 1M chars) up to 380k chars, then neural Kajal ($16 per 1M)
               # up to 100k chars, then the free voice. 7 calendar months x $13 = $91 maximum.
@@ -145,9 +147,9 @@ DEFAULTS = {
                              "en": ["Kajal", "neural", "en-IN"]}},
     # one voice per video, taking turns across videos (the user liked all of them in the voice lab)
     # Svara-TTS scored well in the voice lab but misspoke words in a real video (16 Dec 2026), so it is out
-    "rotation": {"hinglish": ["polly", "chatterbox", "chatterbox_hi", "chatterbox_hi3", "kokoro"],
-                 "hi": ["polly", "chatterbox", "chatterbox_hi", "chatterbox_hi3", "kokoro"],
-                 "en": ["polly", "chatterbox", "kokoro"]},
+    # 17 Dec 2026: the free Chatterbox/Kokoro voices babbled ("bacha bacha") and read numbers in English in
+    # real posts, so Hindi and Hinglish use only AWS's generative voices, taking turns across videos.
+    "rotation": {"hinglish": ["polly"], "hi": ["polly"], "en": ["polly", "chatterbox", "kokoro"]},
     "google": {"hi": "hi-IN-Chirp3-HD-Charon", "hinglish": "hi-IN-Chirp3-HD-Charon", "en": "en-IN-Chirp3-HD-Charon",
                "rate": 1.08},
     "azure": {"hi": "hi-IN-MadhurNeural", "hinglish": "hi-IN-MadhurNeural", "en": "en-IN-PrabhatNeural",
@@ -292,6 +294,8 @@ def polly_tts(text, lang, vc, pace=None):
     import subprocess
     import boto3
     voice, engine, code = vc["polly"][lang]
+    if POLLY_VOICE and lang in ("hi", "hinglish") and engine == "generative":
+        voice = POLLY_VOICE                                              # this video's turn of the three
     plain = strip_tags(text)
     limit = vc["polly"].get("monthly_free_chars", {}).get(engine)
     if limit and _usage().get(f"polly_{engine}", 0) + len(plain) > limit:
@@ -336,6 +340,9 @@ def kokoro_tts(text, lc):
     return _to_sr(audio, sr)
 
 
+POLLY_VOICE = None   # which of the Polly voices this video uses (set by pick_video_voice)
+
+
 def pick_video_voice(lang, n_posted, forced=None):
     """The voice for the next video: the rotation in voice_config()["rotation"], skipping voices that
     aren't set up here. n_posted (videos posted so far) makes consecutive videos take turns."""
@@ -355,7 +362,11 @@ def pick_video_voice(lang, n_posted, forced=None):
             if not venv_voice.available(e):
                 continue
         usable.append(e)
-    return usable[n_posted % len(usable)] if usable else None
+    pick = usable[n_posted % len(usable)] if usable else (forced or None)
+    global POLLY_VOICE
+    vs = (voice_config().get("polly", {}).get("voices") or {}).get(lang)
+    POLLY_VOICE = vs[n_posted % len(vs)] if (pick == "polly" and vs) else None
+    return pick
 
 
 def engines_in_order(vc):
