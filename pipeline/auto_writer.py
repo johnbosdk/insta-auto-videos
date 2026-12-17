@@ -381,7 +381,8 @@ JSON: {{"options": [{{"say": "...", {'"say_roman": "...", ' if roman else ''}"sh
 def assemble(draft, topic, facts, lang, sid, post_at, seed):
     scenes_in = [s for s in draft.get("scenes") or [] if isinstance(s, dict)][:8]
     plan, photo_slots = B.visuals(topic["category"], max(len(scenes_in), 1), seed=seed)
-    slots_in = [i for i in photo_slots if i < len(scenes_in)]
+    real = load_config().get("real_images", True) is not False     # off: realistic 3D only, no photos or clips
+    slots_in = [i for i in photo_slots if i < len(scenes_in)] if real else []
     picks = subject_photos(facts[0], [[str(scenes_in[i].get("image_query") or "")[:60]] for i in slots_in])
     photos = {i: t for i, t in zip(slots_in, picks) if t}
     print(f"{sid}: {len(photos)} photo scenes of '{facts[0]}': {list(photos.values())}")
@@ -398,7 +399,7 @@ def assemble(draft, topic, facts, lang, sid, post_at, seed):
                 sc["image_query"] = str(s["image_query"])[:60]
         else:
             sc.update(vis)
-            if 0 < i < len(scenes_in) - 1 and s.get("clip"):   # real footage first; the 3D shot is the fallback
+            if real and 0 < i < len(scenes_in) - 1 and s.get("clip"):   # real footage first; 3D shot as fallback
                 sc["video_query"] = str(s["clip"])[:60]
         scenes.append(sc)
     # the 3D world must be defined by scene 1 (index 0); photo scenes never sit at index 0
