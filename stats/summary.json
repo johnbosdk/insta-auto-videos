@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16T19:09:11.012579+00:00",
+  "updated_at": "2026-12-17T00:44:25.055417+00:00",
   "account": {
     "username": "its.ai.abhishek",
     "followers_count": 1,
@@ -17,11 +17,11 @@
   "by_language": {
     "hinglish": {
       "videos": 4,
-      "avg_views": 1075.5,
-      "avg_reach": 880.2,
+      "avg_views": 1076.8,
+      "avg_reach": 881.0,
       "avg_shares": 0.0,
       "avg_saved": 1.0,
-      "avg_ig_reels_avg_watch_time": 18054.2
+      "avg_ig_reels_avg_watch_time": 18033.5
     },
     "en": {
       "videos": 1,
@@ -33,21 +33,21 @@
     },
     "hi": {
       "videos": 1,
-      "avg_views": 350.0,
-      "avg_reach": 277.0,
+      "avg_views": 431.0,
+      "avg_reach": 368.0,
       "avg_shares": 0.0,
-      "avg_saved": 0.0,
-      "avg_ig_reels_avg_watch_time": 12225.0
+      "avg_saved": 1.0,
+      "avg_ig_reels_avg_watch_time": 12419.0
     }
   },
   "by_hour_ist": {
     "21": {
       "videos": 2,
-      "avg_views": 821.5,
-      "avg_reach": 710.0,
+      "avg_views": 862.0,
+      "avg_reach": 755.5,
       "avg_shares": 0.0,
-      "avg_saved": 0.0,
-      "avg_ig_reels_avg_watch_time": 13898.5
+      "avg_saved": 0.5,
+      "avg_ig_reels_avg_watch_time": 13995.5
     },
     "22": {
       "videos": 1,
@@ -67,29 +67,29 @@
     },
     "9": {
       "videos": 1,
-      "avg_views": 189.0,
-      "avg_reach": 148.0,
+      "avg_views": 190.0,
+      "avg_reach": 149.0,
       "avg_shares": 0.0,
       "avg_saved": 0.0,
-      "avg_ig_reels_avg_watch_time": 13005.0
+      "avg_ig_reels_avg_watch_time": 12923.0
     },
     "14": {
       "videos": 1,
-      "avg_views": 1526.0,
-      "avg_reach": 1161.0,
+      "avg_views": 1530.0,
+      "avg_reach": 1163.0,
       "avg_shares": 0.0,
       "avg_saved": 1.0,
-      "avg_ig_reels_avg_watch_time": 15910.0
+      "avg_ig_reels_avg_watch_time": 15909.0
     }
   },
   "by_label": {
     "Jaano Kyun": {
       "videos": 3,
-      "avg_views": 1002.7,
-      "avg_reach": 817.3,
+      "avg_views": 1004.3,
+      "avg_reach": 818.3,
       "avg_shares": 0.0,
       "avg_saved": 0.3,
-      "avg_ig_reels_avg_watch_time": 14829.0
+      "avg_ig_reels_avg_watch_time": 14801.3
     },
     "Jaano Kaise": {
       "videos": 1,
@@ -109,11 +109,11 @@
     },
     "विज्ञान": {
       "videos": 1,
-      "avg_views": 350.0,
-      "avg_reach": 277.0,
+      "avg_views": 431.0,
+      "avg_reach": 368.0,
       "avg_shares": 0.0,
-      "avg_saved": 0.0,
-      "avg_ig_reels_avg_watch_time": 12225.0
+      "avg_saved": 1.0,
+      "avg_ig_reels_avg_watch_time": 12419.0
     }
   },
   "videos": [
@@ -126,15 +126,15 @@
       "hour_ist": 21,
       "duration": 33.53,
       "permalink": "https://www.instagram.com/reel/DhBBwO8CzxA/",
-      "views": 350,
-      "reach": 277,
-      "likes": 3,
+      "views": 431,
+      "reach": 368,
+      "likes": 4,
       "comments": 0,
       "shares": 0,
-      "saved": 0,
-      "total_interactions": 3,
-      "ig_reels_avg_watch_time": 12225,
-      "ig_reels_video_view_total_time": 3361903
+      "saved": 1,
+      "total_interactions": 5,
+      "ig_reels_avg_watch_time": 12419,
+      "ig_reels_video_view_total_time": 4657163
     },
     {
       "id": "2026-12-16-02-dew-factor-cricket",
@@ -145,15 +145,15 @@
       "hour_ist": 14,
       "duration": 34.7,
       "permalink": "https://www.instagram.com/reel/DhANWAsNN94/",
-      "views": 1526,
-      "reach": 1161,
+      "views": 1530,
+      "reach": 1163,
       "likes": 16,
       "comments": 0,
       "shares": 0,
       "saved": 1,
       "total_interactions": 17,
-      "ig_reels_avg_watch_time": 15910,
-      "ig_reels_video_view_total_time": 18487647
+      "ig_reels_avg_watch_time": 15909,
+      "ig_reels_video_view_total_time": 18518527
     },
     {
       "id": "2026-12-16-01-phone-cold-battery",
@@ -164,15 +164,15 @@
       "hour_ist": 9,
       "duration": 36.76,
       "permalink": "https://www.instagram.com/reel/Dg_qImuSwl8/",
-      "views": 189,
-      "reach": 148,
+      "views": 190,
+      "reach": 149,
       "likes": 0,
       "comments": 0,
       "shares": 0,
       "saved": 0,
       "total_interactions": 0,
-      "ig_reels_avg_watch_time": 13005,
-      "ig_reels_video_view_total_time": 1924851
+      "ig_reels_avg_watch_time": 12923,
+      "ig_reels_video_view_total_time": 1925672
     },
     {
       "id": "2026-12-15-03-geminids-asteroid",
