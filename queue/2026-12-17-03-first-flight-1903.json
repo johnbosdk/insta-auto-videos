@@ -1,0 +1,220 @@
+{
+ "id": "2026-12-17-03-first-flight-1903",
+ "post_at": "2026-12-17T20:00:00+05:30",
+ "lang": "hinglish",
+ "category": "history",
+ "style": "3d",
+ "pronounce": {},
+ "label": "Aaj Ka Din",
+ "title": "Duniya ki pehli flight sirf 12 second ki thi",
+ "scenes": [
+  {
+   "three": "export default function build({THREE, kit, params}) {\n  const shot = params.shot || 'hook';\n  const moon = shot === 'moon', mars = shot === 'mars';\n  const opts = moon ? {sky: 'space', shadows: true, keyPos: [30, 40, 20]}\n    : mars ? {sky: 'day', top: '#b7794a', bottom: '#e9b98a', fogColor: '#d9a477', fogDensity: 0.012, shadows: true, keyPos: [20, 30, 10]}\n    : {sky: 'day', top: '#5b8fd6', bottom: '#dde9f5', fogDensity: 0.006, shadows: true, keyPos: [-20, 30, 15], shadowSize: 40};\n  const {scene, camera, key} = kit.world(opts);\n  kit.seed(1903);\n  const anchors = {};\n  const WOOD = 0x8b5a2b, CLOTH = 0xefe6cf;\n\n  // ---- the 1903 Flyer (original low-poly model; forward is -Z)\n  const flyer = () => {\n    const g = new THREE.Group();\n    const cloth = kit.mat(CLOTH, {rough: 0.9, side: THREE.DoubleSide});\n    for (const y of [0.0, 1.8]) {\n      g.add(kit.at(kit.box(12.3, 0.06, 1.95, cloth), 0, y, 0));\n      g.add(kit.at(kit.box(12.3, 0.08, 0.08, WOOD), 0, y, -0.95));\n      g.add(kit.at(kit.box(12.3, 0.08, 0.08, WOOD), 0, y, 0.95));\n    }\n    for (const x of [-6, -4.5, -3, -1.5, 1.5, 3, 4.5, 6]) for (const z of [-0.9, 0.9]) g.add(kit.at(kit.cyl(0.03, 0.03, 1.8, WOOD, 5), x, 0.9, z));\n    // front elevator (two small planes on booms)\n    for (const y of [0.45, 1.25]) g.add(kit.at(kit.box(4.4, 0.05, 0.75, cloth), 0, y, -3.4));\n    for (const x of [-0.9, 0.9]) { const b = kit.box(0.06, 0.06, 2.6, WOOD); b.position.set(x, 0.6, -2.2); g.add(b); }\n    // twin rudders behind\n    for (const x of [-0.4, 0.4]) g.add(kit.at(kit.box(0.05, 1.7, 0.6, cloth), x, 0.95, 3.2));\n    for (const x of [-0.9, 0.9]) { const b = kit.box(0.06, 0.06, 2.4, WOOD); b.position.set(x, 0.9, 2.1); g.add(b); }\n    // engine, chains and two pusher propellers\n    g.add(kit.at(kit.box(0.6, 0.45, 0.7, 0x374151), 0.7, 0.3, 0.2));\n    const props = [];\n    for (const x of [-1.7, 1.7]) {\n      const p = new THREE.Group(); p.add(kit.box(2.5, 0.16, 0.05, WOOD)); p.add(kit.ball(0.09, 0x3f2a14, 1));\n      p.position.set(x, 0.9, 1.1); g.add(p); props.push(p);\n    }\n    // the pilot, lying flat on the lower wing\n    const pilot = kit.person({shirt: 0x334155, pants: 0x1f2937, hair: 0x2b2118});\n    pilot.rotation.x = -Math.PI / 2; pilot.position.set(-0.3, 0.12, 0.9); pilot.scale.setScalar(0.95); g.add(pilot);\n    g.props = props;\n    return g;\n  };\n\n  const sandy = !moon && !mars;\n  let fl = null, wilbur = null, rail = null, streaks = [];\n  if (sandy) {\n    scene.add(kit.ground({color: 0xd8c08c}));\n    for (let i = 0; i < 14; i++) {\n      const d = kit.ball(kit.rand(10, 22), kit.mat(kit.rand() < 0.5 ? 0xcfb27a : 0xe0c995), 2);\n      d.scale.y = kit.rand(0.12, 0.25); d.position.set(kit.rand(-90, 90), -0.5, kit.rand(-160, -40) * (i % 2 ? 1 : -0.4)); scene.add(d);\n    }\n    for (let i = 0; i < 40; i++) { const tuft = kit.cone(0.25, 0.7, 0x8a9a5b, 5); tuft.position.set(kit.rand(-30, 30), 0.3, kit.rand(-70, 20)); scene.add(tuft); }\n    // the wooden launch rail\n    rail = kit.box(0.25, 0.25, 18, 0x6b4423); rail.position.set(0, 0.12, 8); scene.add(rail);\n    fl = flyer(); scene.add(fl);\n    wilbur = kit.person({shirt: 0x1e3a5f, pants: 0x111827}); wilbur.position.set(7.2, 0, 6); scene.add(wilbur);\n    anchors.flyer = fl.props[0];\n    for (let i = 0; i < 26; i++) {\n      const s = kit.box(kit.rand(3, 6), 0.04, 0.04, kit.mat(0xffffff, {opacity: 0.55, emissive: 0xffffff, ei: 0.4}), {cast: false});\n      s.position.set(kit.rand(-20, 20), kit.rand(0.5, 7), kit.rand(-40, 20)); s.visible = shot === 'gust'; scene.add(s); streaks.push(s);\n    }\n  }\n\n  // ---- two cricket pitches (20.12 m each) next to the 36.6 m first flight\n  let flightLine = null;\n  if (shot === 'pitch') {\n    const grass = kit.box(16, 0.03, 46, 0x3f8f45, {cast: false}); grass.position.set(-2.5, 0.015, -20); scene.add(grass);\n    for (let k = 0; k < 2; k++) {\n      const z0 = -k * 20.12;\n      for (const zc of [z0 - 1.22, z0 - 18.9]) scene.add(kit.at(kit.box(3.6, 0.05, 0.08, 0xffffff, {cast: false}), -5, 0.06, zc));\n      const strip = kit.box(3.05, 0.04, 20.12, 0xc9a96b, {cast: false}); strip.position.set(-5, 0.03, z0 - 10.06); scene.add(strip);\n      for (const z of [z0 - 0.6, z0 - 19.52]) for (const dx of [-0.11, 0, 0.11]) scene.add(kit.at(kit.cyl(0.03, 0.03, 0.72, 0xf5f0e1, 5), -5 + dx, 0.36, z));\n    }\n    flightLine = kit.box(0.22, 0.05, 36.6, kit.glowMat(0x38bdf8, 1.6), {cast: false}); flightLine.position.set(0, 0.06, -18.3); scene.add(flightLine);\n    const start = new THREE.Object3D(); start.position.set(0, 0.2, 0); scene.add(start);\n    const land = kit.glowLight(0x38bdf8, {size: 0.9, halo: 1.2, cast: false}); land.position.set(0, 0.4, -36.6); scene.add(land);\n    const pend = kit.glowLight(0xf59e0b, {size: 0.9, halo: 1.2, cast: false}); pend.position.set(-5, 0.4, -40.24); scene.add(pend);\n    anchors.start = start; anchors.land = land; anchors.pitchend = pend;\n  }\n\n  // ---- the Moon: a piece of the Flyer's propeller wood\n  let piece = null, lander = null;\n  if (moon) {\n    scene.add(kit.ground({color: 0x8d8f96}));\n    for (let i = 0; i < 18; i++) {\n      const c = kit.torus(kit.rand(1.5, 4), kit.rand(0.25, 0.5), 0x7a7c83); c.rotation.x = Math.PI / 2; c.scale.z = 0.5;\n      c.position.set(kit.rand(-40, 40), 0.05, kit.rand(-80, 5)); scene.add(c);\n    }\n    const earth = kit.planet({r: 7}); earth.position.set(-10, 34, -140); scene.add(earth);\n    lander = new THREE.Group();\n    lander.add(kit.at(kit.box(4.2, 2.4, 4.2, kit.mat(0xd4a017, {metal: 0.5, rough: 0.35, emissive: 0x3a2a00, ei: 0.4})), 0, 2.4, 0));\n    lander.add(kit.at(kit.box(3.2, 2.2, 3.2, 0xcbd5e1), 0, 4.7, 0));\n    for (const [x, z] of [[-2.6, -2.6], [2.6, -2.6], [-2.6, 2.6], [2.6, 2.6]]) {\n      const leg = kit.cyl(0.08, 0.08, 3.2, 0xd1d5db, 5); leg.position.set(x * 0.85, 1.3, z * 0.85); leg.rotation.set(z > 0 ? 0.35 : -0.35, 0, x > 0 ? -0.35 : 0.35); lander.add(leg);\n      lander.add(kit.at(kit.cyl(0.45, 0.5, 0.1, 0xd1d5db, 10), x * 1.15, 0.05, z * 1.15));\n    }\n    lander.position.set(1.8, 0, -22); scene.add(lander);\n    piece = new THREE.Group(); piece.add(kit.box(1.2, 0.18, 0.35, kit.mat(WOOD, {emissive: 0x3a2008, ei: 0.6}))); piece.add(kit.halo(0xffd27a, 1.5, 0.55));\n    piece.position.set(-0.4, 2.6, -1.5); piece.scale.setScalar(1.3); scene.add(piece); anchors.piece = piece;\n  }\n\n  // ---- Mars: a small helicopter with a stamp-sized piece of the Flyer's wing cloth\n  let heli = null, rotA = null, rotB = null;\n  if (mars) {\n    scene.add(kit.ground({color: 0xb5683e}));\n    for (let i = 0; i < 60; i++) { const r = kit.ball(kit.rand(0.2, 1.4), kit.rand() < 0.5 ? 0x8a4a2a : 0x6e3b22, 0); r.position.set(kit.rand(-40, 40), 0.1, kit.rand(-90, 10)); scene.add(r); }\n    for (let i = 0; i < 4; i++) { const m = kit.mountain({r: kit.rand(30, 50), h: kit.rand(10, 18), color: 0xa45d38}); m.position.set(kit.rand(-120, 120), 0, kit.rand(-260, -200)); scene.add(m); }\n    heli = new THREE.Group();\n    heli.add(kit.box(1.0, 0.8, 1.0, 0xd9dde3));\n    for (const [x, z] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) { const leg = kit.cyl(0.04, 0.04, 1.5, 0xcbd5e1, 5); leg.position.set(x * 0.7, -0.95, z * 0.7); leg.rotation.set(z * 0.3, 0, -x * 0.3); heli.add(leg); }\n    heli.add(kit.at(kit.cyl(0.05, 0.05, 2.0, 0x9ca3af, 6), 0, 1.4, 0));\n    rotA = kit.box(4.4, 0.06, 0.45, 0x1f2937); rotA.position.y = 0.9; heli.add(rotA);\n    rotB = kit.box(4.4, 0.06, 0.45, 0x1f2937); rotB.position.y = 1.35; heli.add(rotB);\n    const panel = kit.box(1.6, 0.06, 0.9, kit.mat(0x1e3a8a, {metal: 0.4, rough: 0.3, emissive: 0x0b1a4a, ei: 0.6})); panel.position.y = 2.45; heli.add(panel);\n    const swatch = new THREE.Group(); swatch.add(kit.box(0.3, 0.02, 0.3, kit.mat(CLOTH, {emissive: 0x8a7a50, ei: 0.8}))); swatch.add(kit.halo(0xffe7a3, 1.4, 0.9));\n    swatch.position.set(0, 2.36, 0.15); heli.add(swatch);\n    heli.position.set(0, 3, -6); scene.add(heli);\n    anchors.heli = heli; anchors.swatch = swatch;\n  }\n\n  return {\n    scene, camera, anchors,\n    bloom: {strength: moon ? 0.7 : 0.4, radius: 0.5, threshold: 0.85},\n    update(t) {\n      const T = t + (params.start || 0), D = params.duration || 6;\n      if (fl) fl.props.forEach((p, i) => { p.rotation.z = (i ? -1 : 1) * T * 30; });\n      if (shot === 'hook') {\n        const p = kit.prog(t, 0, D);\n        fl.position.set(0, 0.45 + 2.6 * kit.smooth(kit.prog(t, 0.6, D)), 6 - p * 10);\n        fl.rotation.x = 0.05 * Math.sin(T * 2);\n        wilbur.position.set(7.2, 0, 6 - p * 8); wilbur.armL.rotation.x = Math.sin(T * 9) * 0.8; wilbur.armR.rotation.x = -Math.sin(T * 9) * 0.8;\n        const fz = fl.position.z, fy = fl.position.y;\n        kit.look(camera, [-20 + t * 0.8, 4.2 + fy * 0.4, fz - 25], [0, fy + 2.2, fz]);\n      } else if (shot === 'date') {\n        fl.position.set(0, 3.0 + 0.3 * Math.sin(T), 2 - t * 2.4); fl.rotation.z = 0.04 * Math.sin(T * 1.7);\n        wilbur.position.set(9, 0, 4 - t * 1.5);\n        kit.orbit(camera, [0, 3.0, fl.position.z], 30, 6, 150 + t * 8);\n      } else if (shot === 'pitch') {\n        const p = kit.prog(t, 0.3, D * 0.8);\n        fl.scale.setScalar(0.7);\n        fl.position.set(0, 0.3 + 2.4 * Math.sin(Math.PI * p), -36.6 * p);\n        flightLine.scale.z = Math.max(0.001, p); flightLine.position.z = -18.3 * p;\n        wilbur.visible = false; rail.visible = false;\n        kit.shots(camera, [{t: 0, pos: [10, 40, 16], target: [-2, 0, -19]}, {t: D, pos: [8, 42, 12], target: [-2, 0, -20]}], t);\n      } else if (shot === 'gust') {\n        const p = kit.easeIn(kit.prog(t, 1.4, D * 0.8));\n        fl.position.set(0, 0.45 + 1.2 * p, -2);\n        fl.rotation.set(-0.6 * p, 0, 1.25 * p);\n        streaks.forEach((s, i) => { s.position.x = ((s.position.x + 0.9 + (i % 3) * 0.2 + 20) % 40) - 20; });\n        wilbur.position.set(-9, 0, -8);\n        kit.shots(camera, [{t: 0, pos: [16, 6, 22], target: [0, 1.8, -2]}, {t: D, pos: [13, 7, 19], target: [0, 2.4, -2]}], t);\n      } else if (shot === 'moon') {\n        piece.rotation.y = T * 0.8; piece.position.y = 2.6 + 0.2 * Math.sin(T * 1.5);\n        kit.shots(camera, [{t: 0, pos: [-1.5, 3.6, 9], target: [0.5, 4.2, -12]}, {t: D, pos: [-0.5, 3.3, 6.5], target: [0.5, 4.0, -12]}], t);\n      } else if (shot === 'mars') {\n        rotA.rotation.y = T * 25; rotB.rotation.y = -T * 25;\n        heli.position.y = 3 + 1.2 * kit.smooth(kit.prog(t, 0, D * 0.6)) + 0.08 * Math.sin(T * 6);\n        kit.shots(camera, [{t: 0, pos: [4, 3.5, 6], target: [0, 4.2, -6]}, {t: D, pos: [2, 4.8, 3], target: [0, 5.0, -6]}], t);\n      } else {\n        fl.position.set(0, 3.0 - 1.0 * kit.smooth(kit.prog(t, 0, D)), 2 - t * 2.4);\n        wilbur.position.set(7.5, 0, 2 - t * 1.6);\n        const fz = fl.position.z, fy = fl.position.y;\n        kit.look(camera, [-18 - t * 0.8, 4.4 + fy * 0.4, fz - 25], [0, fy + 2.2, fz]);\n      }\n    },\n  };\n}",
+   "params": {
+    "shot": "hook"
+   },
+   "pace": "fast",
+   "show": "Pehli flight: sirf *12 second*",
+   "say": "दुनिया की पहली फ़्लाइट कितनी देर चली? सिर्फ़ 12 सेकंड!",
+   "say_roman": "Duniya ki pehli flight kitni der chali? Sirf 12 second!",
+   "callouts": [
+    {
+     "anchor": "flyer",
+     "title": "17 Dec 1903",
+     "text": "Kitty Hawk, America",
+     "at": 1.0,
+     "side": "up"
+    }
+   ]
+  },
+  {
+   "same_as": 0,
+   "params": {
+    "shot": "date"
+   },
+   "cut": true,
+   "show": "Aaj hi ke din, *1903*",
+   "say": "आज ही के दिन, 1903 में। और आख़िर में, इसका एक टुकड़ा… दूसरे ग्रह पर!",
+   "say_roman": "Aaj hi ke din, 1903 mein. Aur aakhir mein, iska ek tukda… doosre grah par!"
+  },
+  {
+   "same_as": 0,
+   "params": {
+    "shot": "pitch"
+   },
+   "cut": true,
+   "show": "120 feet, *2 pitch* se kam",
+   "say": "ऑरविल राइट ने प्लेन उड़ाया, सिर्फ़ 120 फ़ीट। यानी दो क्रिकेट पिच से भी कम!",
+   "say_roman": "Orville Wright ne plane udaya, sirf 120 feet. Yaani do cricket pitch se bhi kam!",
+   "callouts": [
+    {
+     "anchor": "land",
+     "title": "120 feet",
+     "text": "lagbhag 37 metre, 12 second",
+     "at": 2.6,
+     "side": "left"
+    },
+    {
+     "anchor": "pitchend",
+     "title": "2 pitch",
+     "text": "40 metre se zyada",
+     "at": 3.6,
+     "side": "up"
+    }
+   ]
+  },
+  {
+   "same_as": 0,
+   "params": {
+    "shot": "gust"
+   },
+   "cut": true,
+   "show": "Hawa ne *palat* diya",
+   "say": "उस दिन 4 फ़्लाइट हुईं, सबसे लंबी 59 सेकंड। [short pause] फिर हवा के एक झोंके ने प्लेन पलट दिया।",
+   "say_roman": "Us din 4 flight hui, sabse lambi 59 second. Phir hawa ke ek jhonke ne plane palat diya.",
+   "callouts": [
+    {
+     "anchor": "flyer",
+     "title": "4 flight",
+     "text": "sabse lambi 59 second, 852 feet",
+     "at": 0.6,
+     "side": "up"
+    }
+   ]
+  },
+  {
+   "same_as": 0,
+   "params": {
+    "shot": "moon"
+   },
+   "cut": true,
+   "show": "1969: *Chaand* tak",
+   "say": "ये प्लेन फिर कभी नहीं उड़ा। पर 1969 में, इसकी लकड़ी का टुकड़ा चाँद तक गया।",
+   "say_roman": "Ye plane phir kabhi nahi uda. Par 1969 mein, iski lakdi ka tukda chaand tak gaya.",
+   "callouts": [
+    {
+     "anchor": "piece",
+     "title": "Apollo 11",
+     "text": "propeller ki lakdi ka tukda",
+     "at": 2.4,
+     "side": "up"
+    }
+   ]
+  },
+  {
+   "same_as": 0,
+   "params": {
+    "shot": "mars"
+   },
+   "cut": true,
+   "pace": "slow",
+   "show": "2021: *Mars* par uda",
+   "say": "<breath> और 2021 में? इसके पंख का स्टैंप जितना कपड़ा, मार्स पर हेलीकॉप्टर के साथ उड़ा!",
+   "say_roman": "Aur 2021 mein? Iske pankh ka stamp jitna kapda, Mars par helicopter ke saath uda!",
+   "callouts": [
+    {
+     "anchor": "swatch",
+     "title": "Ingenuity",
+     "text": "solar panel ke neeche ye kapda",
+     "at": 2.2,
+     "side": "down"
+    }
+   ]
+  },
+  {
+   "same_as": 0,
+   "params": {
+    "shot": "end"
+   },
+   "cut": true,
+   "show": "Shuruaat: sirf *12 second*",
+   "say": "मार्स तक का सफ़र… शुरू हुआ था सिर्फ़ 12 सेकंड से।",
+   "say_roman": "Mars tak ka safar… shuru hua tha sirf 12 second se."
+  }
+ ],
+ "hook_options": [
+  {
+   "say": "दुनिया की पहली फ़्लाइट कितनी देर चली? सिर्फ़ 12 सेकंड!",
+   "say_roman": "Duniya ki pehli flight kitni der chali? Sirf 12 second!",
+   "show": "Pehli flight: sirf *12 second*",
+   "style": "a striking number",
+   "score": 10
+  },
+  {
+   "say": "पहली फ़्लाइट, दो क्रिकेट पिच से भी छोटी थी। कैसे?",
+   "say_roman": "Pehli flight, do cricket pitch se bhi chhoti thi. Kaise?",
+   "show": "2 pitch se *chhoti* flight",
+   "style": "a striking number",
+   "score": 10
+  },
+  {
+   "say": "इस प्लेन का एक टुकड़ा मार्स पर कैसे पहुँचा?",
+   "say_roman": "Is plane ka ek tukda Mars par kaise pahuncha?",
+   "show": "Ye plane *Mars* tak?",
+   "style": "how is it done",
+   "score": 8
+  },
+  {
+   "say": "अगर पहली फ़्लाइट 12 सेकंड की थी, तो उस दिन की सबसे लंबी कितनी?",
+   "say_roman": "Agar pehli flight 12 second ki thi, to us din ki sabse lambi kitni?",
+   "show": "12 second, phir *59 second*",
+   "style": "what if",
+   "score": 10
+  },
+  {
+   "say": "आज से 123 साल पहले, आज ही के दिन क्या हुआ था?",
+   "say_roman": "Aaj se 123 saal pehle, aaj hi ke din kya hua tha?",
+   "show": "17 December, *1903*",
+   "style": "a striking number",
+   "score": 10
+  },
+  {
+   "say": "पहला प्लेन पायलट को लेटाकर क्यों उड़ाता था?",
+   "say_roman": "Pehla plane pilot ko letaakar kyun udaata tha?",
+   "show": "Pilot *let kar* udta tha?",
+   "style": "why does",
+   "score": 8
+  },
+  {
+   "say": "पहली फ़्लाइट के बाद वो प्लेन फिर कभी क्यों नहीं उड़ा?",
+   "say_roman": "Pehli flight ke baad wo plane phir kabhi kyun nahi uda?",
+   "show": "Phir *kabhi* nahi uda",
+   "style": "why does",
+   "score": 8
+  },
+  {
+   "say": "चाँद और मार्स, दोनों पर गया एक 1903 का प्लेन?",
+   "say_roman": "Chaand aur Mars, dono par gaya ek 1903 ka plane?",
+   "show": "1903 ka plane *Mars* par",
+   "style": "myth vs fact",
+   "score": 10
+  },
+  {
+   "say": "दो भाइयों ने 12 सेकंड में क्या बदल दिया?",
+   "say_roman": "Do bhaiyon ne 12 second mein kya badal diya?",
+   "show": "12 second, *duniya badli*",
+   "style": "what if",
+   "score": 10
+  },
+  {
+   "say": "दुनिया का पहला प्लेन कितना ऊँचा उड़ा? बस 10 फ़ीट!",
+   "say_roman": "Duniya ka pehla plane kitna ooncha uda? Bas 10 feet!",
+   "show": "Sirf *10 feet* ooncha",
+   "style": "a striking number",
+   "score": 10
+  }
+ ],
+ "caption": "Duniya ki pehli flight sirf 12 second ki thi ✈️ Aaj hi ke din, 17 December 1903 ko, Orville Wright ne Kitty Hawk (America) mein 120 feet udaan bhari.\n\nUs din 4 flights hui; sabse lambi 59 second aur 852 feet ki. Phir hawa ke jhonke ne Flyer ko palat diya aur wo dobara nahi uda. 1969 mein Apollo 11 iski propeller ki lakdi aur kapda Chaand tak le gaya, aur 2021 mein iske pankh ka stamp jitna kapda Mars par Ingenuity helicopter ke saath uda.",
+ "hashtags": [
+  "#wrightbrothers",
+  "#firstflight",
+  "#aviationhistory",
+  "#aajkadin",
+  "#ingenuity"
+ ],
+ "sources": [
+  "https://www.nasa.gov/history/120-years-ago-the-first-powered-flight-at-kitty-hawk/",
+  "https://www.jpl.nasa.gov/images/pia24434-the-wright-brothers/",
+  "https://www.astronomy.com/science/relic-from-the-wright-brothers-first-plane-flies-again-on-mars/"
+ ]
+}
