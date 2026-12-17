@@ -1336,7 +1336,7 @@ def render(script_path, out_dir, crf=18):
         svgs.append(cache[key][0])
         sprites.append(cache[key][1])
     try:
-        mascot_on = json.loads((ROOT / "config.json").read_text()).get("mascot", True)
+        mascot_on = json.loads((ROOT / "config.json").read_text()).get("mascot", True) and not CLEAN
     except Exception:  # noqa: BLE001
         mascot_on = True
     mascot_on = script.get("mascot", mascot_on) is not False

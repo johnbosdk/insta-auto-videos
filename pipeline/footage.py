@@ -94,7 +94,7 @@ def fit_mode(w, h, bw, bh):
     """'full' when the clip can fill the vertical screen without visible upscaling, else 'framed'."""
     if not w or not h:
         return "framed"
-    return "full" if max(bw / w, bh / h) <= 1.3 else "framed"
+    return "full" if max(bw / w, bh / h) <= 2.2 else "framed"   # HD fills the screen: framed cards looked cheap
 
 
 # ------------------------------------------------------------------ sources
