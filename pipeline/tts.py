@@ -106,6 +106,8 @@ def voice_text(text, lang, engine="polly", extra=None):
         for pat, rep in pr.get("en_fix", []):
             text = re.sub(pat, rep, text)
         return text
+    import hindi_numbers                                         # 27 -> सत्ताईस (voices read digits in English)
+    text = hindi_numbers.spell(text, lang)
     for pat, rep in pr.get("hi_rules", []):                      # उड़ रहा → उड़् रहा ("ud raha")
         text = re.sub(pat, rep, text)
     text = _replace_words(text, pr.get("hi_say", {}))            # spellings picked by ear (पायलट → पाइलट)
@@ -387,6 +389,12 @@ def speak(text, lang, lc, log=print, pace=None, extra=None):
     for eng in engines_in_order(vc):
         text = voice_text(original, lang, eng, extra)
         LAST_SPOKEN.append(text)
+        if lang != "en" and re.search(r"\d", strip_tags(text)):     # a digit here would be read in English
+            try:
+                import qa
+                qa.NOTES["spoken_digits"].append(strip_tags(text)[:70])
+            except Exception:  # noqa: BLE001
+                pass
         try:
             if eng == "gemini":
                 return gemini_tts(text, lang, vc), eng

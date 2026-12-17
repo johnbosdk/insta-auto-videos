@@ -24,13 +24,14 @@ from pathlib import Path
 import numpy as np
 
 W, H = 1080, 1920
-NOTES = {"dropped": [], "layout": [], "audio": {}}
+NOTES = {"dropped": [], "layout": [], "audio": {}, "spoken_digits": []}
 
 
 def reset():
     NOTES["dropped"].clear()
     NOTES["layout"].clear()
     NOTES["audio"].clear()
+    NOTES["spoken_digits"].clear()
 
 
 def is_emoji(ch):
@@ -171,6 +172,9 @@ def check(mp4, meta, scenes, starts, total, lang, sheet=None):
         words = [w for r in lb for w in (r.get("unclear_words") or [])]
         if words:
             warnings.append("unclear words: " + " ".join(words))
+
+    if NOTES["spoken_digits"]:
+        errors.append("digits reached the voice (they'd be read in English): " + " | ".join(NOTES["spoken_digits"][:3]))
 
     # 5. text: letters no font could draw, and label cards moved or left out
     lost = [d for d in NOTES["dropped"] if d["letters"]]

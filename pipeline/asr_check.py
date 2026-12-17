@@ -85,9 +85,24 @@ def _num(w):
     return NUMS.get(w, w)
 
 
-def unclear(expected, heard, spoken=None):
+EN_NUMBER = re.compile(r"\b(zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|"
+                       r"fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|"
+                       r"seventy|eighty|ninety|hundred|thousand|minutes?)\b|"
+                       r"ट्वेंटी|थर्टी|फोर्टी|फ़ोर्टी|फिफ्टी|फ़िफ़्टी|सिक्सटी|सेवेंटी|नाइंटी|हंड्रेड|थाउजेंड|थाउज़ेंड|"
+                       r"इलेवन|ट्वेल्व|थर्टीन|फिफ्टीन|फाइव|फ़ाइव|नाइन|थ्री|सिक्स", re.I)
+
+
+def english_numbers(heard):
+    """Numbers the voice said in English inside a Hindi line ('twenty seven', 'ट्वेंटी सेवन')."""
+    return sorted({m.group(0) for m in EN_NUMBER.finditer(heard)})
+
+
+def unclear(expected, heard, spoken=None, lang=None):
     """Expected words (caption spelling) that don't clearly come back, compared in order."""
     from tts import english_for, hindi_for
+    if lang in ("hi", "hinglish"):
+        import hindi_numbers                 # 27 / सत्ताईस / "twenty seven": only the Hindi words match
+        expected, heard = hindi_numbers.spell(expected, lang), hindi_numbers.spell(heard, lang)
     exp = _words(expected)
     got = [fold(_num(g)) for g in _words(heard)]
     alts = []
@@ -121,8 +136,13 @@ def check(clips, scenes, lang, spoken=None, sr=24000):
     for i, (clip, sc) in enumerate(zip(clips, scenes)):
         heard = transcribe(clip, lang, sr)
         sp = spoken[i] if spoken and i < len(spoken) else None
-        flagged = unclear(sc["say"], heard, sp)
-        n = max(1, len(_words(sc["say"])))
+        flagged = unclear(sc["say"], heard, sp, lang)
+        if lang in ("hi", "hinglish"):
+            flagged += [f"{w} (English number)" for w in english_numbers(heard)]
+            import hindi_numbers
+            n = max(1, len(_words(hindi_numbers.spell(sc["say"], lang))))
+        else:
+            n = max(1, len(_words(sc["say"])))
         score = 1 - len(flagged) / n
         report.append({"scene": i, "expected": sc["say"], "voice_text": sp, "heard": heard,
                        "unclear_words": flagged, "match": round(score, 2)})
