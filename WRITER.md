@@ -306,6 +306,19 @@ Credits are added automatically: a line in the caption plus a full page in `cred
 - At least half the scenes must have a drawing (`svg` / `same_as`), a photo (`image` / `image_query`)
   or a clip (`video` / `video_query`).
 
+### Sound effects (only where they're needed)
+
+Most scenes need no sound effect: the voice, the soft beat and the whoosh on each cut are enough.
+Add `"sfx": "<id>"` only where a sound makes the moment real or lands the reveal. Pick the id from
+`assets/sfx-catalogue.txt` (`grep -i rain assets/sfx-catalogue.txt`).
+- **Background** (8 s or longer in the catalogue, e.g. `rain/window`, `waves/sand`, `wind/mountain`,
+  `fire/camp`, `night/crickets`): only on a scene whose picture shows that thing (a real clip of rain
+  gets `rain/window`). It plays quietly under the voice for that scene only.
+- **One moment sound at most** (shorter than 8 s, e.g. `rise/air`, `boom/deep`, `pass/flyby`): on the
+  scene with the big reveal. Its loudest point lands on that scene's first word, in place of the whoosh.
+- At most 3 per video. 0–2 is normal. Never one on every scene, never a funny or cartoon sound
+  on a serious topic, and never crowds, voices or sounds of people being hurt.
+
 ### Real footage clips (1–3 scenes, when real motion beats 3D)
 
 Real moving footage keeps people watching. Use it for things that look best real: weather, sky,

@@ -347,7 +347,85 @@ def library_music(total, seed, category=None):
         return None
 
 
-def build_audio(clips, seed, category=None):
+SFX_CATALOGUE = ROOT / "assets" / "sfx-catalogue.txt"   # `earshot sounds`: id, length, what it is
+AMBIENCE_S = 8.0       # catalogue sounds this long or longer are backgrounds (rain, waves); shorter ones are moments
+
+
+def sfx_catalogue():
+    out = {}
+    try:
+        for line in SFX_CATALOGUE.read_text(encoding="utf-8").splitlines():
+            m = re.match(r"^(\S+/\S+)\s+([\d.]+) s\s+(.*)$", line)
+            if m:
+                out[m.group(1)] = (float(m.group(2)), m.group(3))
+    except OSError:
+        pass
+    return out
+
+
+def scene_sfx(scenes, starts, total, n, seed, work):
+    """Optional sound effects, only where the writer asked for one (scene "sfx": an earshot id).
+
+    Backgrounds (rain, waves, an engine) fill their scene quietly under the voice; a moment sound (a
+    riser, an impact) is placed so its loudest point lands on the scene's first word. Returns
+    (background track, moments track, scenes whose cut whoosh is replaced)."""
+    amb, hits, no_whoosh = np.zeros(n, np.float32), np.zeros(n, np.float32), set()
+    want = [(i, sc["sfx"]) for i, sc in enumerate(scenes or []) if sc.get("sfx")]
+    if not want:
+        return amb, hits, no_whoosh
+    import shutil
+    import soundfile as sf
+    from scipy.signal import resample_poly
+    cat, ends, made = sfx_catalogue(), starts[1:] + [total], []
+    exe = shutil.which("earshot")
+    for i, sid in want:
+        if not exe or sid not in cat:
+            print(f"scene {i}: sound effect '{sid}' skipped ({'earshot not installed' if not exe else 'not in the catalogue'})")
+            continue
+        long_ = cat[sid][0] >= AMBIENCE_S
+        dur = ends[i] - starts[i] + 0.4
+        out = Path(work) / f"sfx-{i}.wav"
+        cmd = [exe, "make", "--sound", sid, "--seed", str(seed + i), "--mono", "-o", str(out)] + \
+              (["--dur", f"{max(dur, 2):.2f}"] if long_ else [])
+        try:
+            subprocess.run(cmd, check=True, capture_output=True, timeout=240)
+            x, sr = sf.read(out, dtype="float32")
+        except Exception as e:  # noqa: BLE001
+            print(f"scene {i}: sound effect '{sid}' failed: {e}")
+            continue
+        if x.ndim > 1:
+            x = x.mean(axis=1)
+        if sr != SR:
+            g = math.gcd(int(sr), SR)
+            x = resample_poly(x, SR // g, int(sr) // g).astype(np.float32)
+        if long_:
+            k = int(dur * SR)
+            x = np.tile(x, int(math.ceil(k / max(1, len(x)))))[:k]
+            f = min(int(0.4 * SR), k // 3)
+            x[:f] *= np.linspace(0, 1, f, dtype=np.float32)
+            x[-f:] *= np.linspace(1, 0, f, dtype=np.float32)
+            x *= 0.025 / (np.sqrt(np.mean(x ** 2)) or 1.0)           # quiet: keeps the voice 25+ dB clear (tested)
+            a = int(starts[i] * SR)
+            amb[a:a + len(x)] += x[: max(0, n - a)]
+        else:
+            x *= 0.24 / (np.max(np.abs(x)) or 1.0)                   # ~11 dB under the voice's peaks
+            peak = int(np.argmax(np.abs(x)))
+            a = int((starts[i] - 0.05) * SR) - peak
+            if a < 0:
+                x, a = x[-a:], 0
+            hits[a:a + len(x)] += x[: max(0, n - a)]
+            no_whoosh.add(i)
+        made.append(f"{i}:{sid}")
+    try:
+        import qa
+        qa.NOTES["audio"]["sfx"] = made
+    except Exception:  # noqa: BLE001
+        pass
+    print(f"sound effects: {made or 'none'}")
+    return amb, hits, no_whoosh
+
+
+def build_audio(clips, seed, category=None, scenes=None, work=None):
     starts, t = [], LEAD
     for c in clips:
         starts.append(t)
@@ -374,17 +452,26 @@ def build_audio(clips, seed, category=None):
     env = np.convolve(np.abs(voice), np.ones(1800) / 1800, mode="same")
     env = np.clip(env / (np.max(env) or 1) * 3, 0, 1)
     music *= (1 - 0.62 * env).astype(np.float32)                   # duck under speech
+    amb, hits, no_whoosh = scene_sfx(scenes, starts, total, n, seed, work or ROOT / "out")
+    if np.any(amb):
+        on = np.convolve((amb != 0).astype(np.float32), np.ones(4800) / 4800, mode="same")
+        music *= (1 - 0.4 * on).astype(np.float32)                 # the beat steps back while a background plays
+        amb *= (1 - 0.8 * env).astype(np.float32)                  # and the background ducks under speech too
+    hits *= (1 - 0.5 * env).astype(np.float32)                    # a riser dips under words; its peak sits in the pause
+    bed = music + amb
     try:
         import qa
-        qa.NOTES["audio"]["music_snr_db"] = qa.speech_band_snr(voice, music, SR)
+        qa.NOTES["audio"]["music_snr_db"] = qa.speech_band_snr(voice, bed + hits, SR)   # everything under the voice
     except Exception as e:  # noqa: BLE001
         print(f"music level check skipped: {e}")
     fx = np.zeros(n, np.float32)
     w = whoosh(seed)
-    for s in starts[1:]:
+    for k, s in enumerate(starts[1:], 1):
+        if k in no_whoosh:                                         # a moment sound replaces this cut's whoosh
+            continue
         i = max(0, int((s - 0.1) * SR))
         fx[i:i + len(w)] += w[: n - i]
-    mix = voice + music + fx
+    mix = voice + bed + fx + hits
     mix = normalize_loudness(mix)
     hop = SR // FPS
     nf = int(math.ceil(total * FPS)) + 1
@@ -1170,7 +1257,7 @@ def render(script_path, out_dir, crf=18):
                 asr = check(clips, scenes, script.get("lang", "en"), SPOKEN[-len(scenes):])
         except Exception as e:  # noqa: BLE001
             print(f"listen-back check skipped: {e}")
-    mix, starts, total, loud = build_audio(clips, seed, script.get("category"))
+    mix, starts, total, loud = build_audio(clips, seed, script.get("category"), scenes, out_dir)
     sf.write(work / "audio.wav", mix, SR)
     build_ass(scenes, clips, starts, total, lc, accent, work / "caps.ass")
 

@@ -134,7 +134,7 @@ def problems(script, path=None):
             p.append(f"scene {i}: no braces or backslashes")
         if i == 1 and n > 16:
             p.append("scene 1 (the hook) must be 16 words or fewer")
-        for k in ("image", "image_query", "video", "video_query", "badge", "emoji"):
+        for k in ("image", "image_query", "video", "video_query", "sfx", "badge", "emoji"):
             if k in sc and not isinstance(sc[k], str):
                 p.append(f"scene {i}: {k} must be text")
     if scenes and not 55 <= total <= 105:
@@ -144,6 +144,22 @@ def problems(script, path=None):
     if scenes and visual < len(scenes) / 2:
         p.append("give at least half the scenes a drawing (svg / same_as), a photo (image / image_query) "
                  "or a clip (video / video_query)")
+    sfx = [(i, sc["sfx"]) for i, sc in enumerate(scenes, 1) if sc.get("sfx")]
+    if sfx:
+        AMBIENCE_S = 8.0   # same rule as render.py: this long or longer is a background
+        cat = {}
+        for line in (Path(__file__).resolve().parent.parent / "assets" / "sfx-catalogue.txt").read_text(encoding="utf-8").splitlines():
+            m = re.match(r"^(\S+/\S+)\s+([\d.]+) s\s+", line)
+            if m:
+                cat[m.group(1)] = (float(m.group(2)),)
+        for i, sid in sfx:
+            if sid not in cat:
+                p.append(f"scene {i}: sfx '{sid}' is not an id in assets/sfx-catalogue.txt")
+        if len(sfx) > 3:
+            p.append(f"{len(sfx)} sound effects: use them only where they matter (3 at most, most videos 0-2)")
+        moments = [sid for _, sid in sfx if sid in cat and cat[sid][0] < AMBIENCE_S]
+        if len(moments) > 1:
+            p.append(f"{len(moments)} moment sounds ({', '.join(moments)}): keep one, for the big reveal")
     for i, sc in enumerate(scenes, 1):
         if (sc.get("video") or sc.get("video_query")) and (sc.get("three") or sc.get("svg") or "same_as" in sc):
             p.append(f"scene {i}: a clip scene can't also be 3D or a drawing (the clip would be ignored)")
