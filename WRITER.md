@@ -320,9 +320,14 @@ Keep the 3D world for the hook and for anything you need to explain step by step
   for `"category": "space"`. Clips are muted, trimmed to the scene and credited automatically.
 - Never ask for footage of identifiable people as the subject, news footage, brand logos, sports
   broadcasts or film or TV scenes.
-- Required: run `python3 pipeline/preview.py` and look at the three frames of each clip. Make sure the
+- Pixabay's key lives only in GitHub, so check clips on GitHub: push the scripts to queue/, then
+  `gh api -X POST repos/johnbosdk/insta-auto-videos/actions/workflows/clip-preview.yml/dispatches -f ref=main -f "inputs[files]=queue/<file1> queue/<file2>"`.
+  About 2 minutes later, `git fetch origin clip-previews` has `clips.txt` (the clip id picked for each
+  scene) and `<id>-preview.jpg` (three frames per scene). Local `python3 pipeline/preview.py` only
+  sees Commons and NASA.
+- Required: look at the three frames of each clip on that sheet. Make sure the
   clip really shows what the scene says, with no faces, presenters, logos or text burned into it. If it
-  fits, copy the clip id it prints (`scene 2: clip pixabay:123456 (full)`) into `"video"` so the video uses
+  fits, copy the clip id from clips.txt (`scene 2: clip pixabay:123456 (full)`) into `"video"` and push again so the video uses
   exactly the clip you checked. If it doesn't fit, try other words. If preview can't fetch any clip,
   don't use a clip in that scene: use a photo or the 3D world instead.
 
