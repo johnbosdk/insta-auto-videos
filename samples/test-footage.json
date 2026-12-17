@@ -44,12 +44,14 @@
   {
    "show": "*35 km* every second",
    "say": "Each bit hits our air at 35 kilometres a second… [short pause] and burns up as a streak.",
-   "video_query": "meteor burning atmosphere"
+   "video_query": "meteor burning atmosphere",
+   "sfx": "pass/flyby"
   },
   {
    "show": "Up to *120* an hour",
    "say": "Rocky bits are bigger than comet dust, so Geminids burn brighter. Up to 120 an hour, in dark skies.",
-   "video_query": "night sky stars timelapse"
+   "video_query": "night sky stars timelapse",
+   "sfx": "wind/mountain"
   },
   {
    "same_as": 0,

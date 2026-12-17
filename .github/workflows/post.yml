@@ -71,6 +71,9 @@ jobs:
           sudo apt-get update -q
           sudo apt-get install -y -q ffmpeg fonts-noto-color-emoji libcairo2 tesseract-ocr tesseract-ocr-hin
           pip install -q -r requirements.txt
+          # sound effects (MIT; sounds made from CC0 models, no audio shipped); pinned to the checked version
+          pip install -q "earshot @ git+https://github.com/Leonxlnx/earshot@7a7f7c5c70d4a763a1eca4b3666af7c77e313f97" \
+            || echo "earshot not installed; videos get no sound effects"
           # free Chatterbox voices (MIT): CPU build of the torch version it pins, then the package
           if [ "${{ inputs.pron_lab }}" != "true" ]; then
             pip download -q chatterbox-tts --no-deps -d /tmp/cb
