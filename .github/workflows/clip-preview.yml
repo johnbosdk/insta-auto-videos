@@ -1,0 +1,57 @@
+name: Clip preview (for the writer)
+
+# The writer's own preview can't reach Pixabay (the key lives only in GitHub secrets), so this job runs
+# pipeline/preview.py here with the key and publishes the contact sheets and the clip ids it picked to the
+# 'clip-previews' branch. The writer looks at the sheets and pins the ids it approves in "video".
+on:
+  workflow_dispatch:
+    inputs:
+      files:
+        description: "Space-separated script paths, e.g. queue/2026-12-18-01-x.json"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install tools
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q ffmpeg fonts-noto-color-emoji libcairo2
+          pip install -q -r requirements.txt
+
+      - name: Preview
+        env:
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          FILES: ${{ inputs.files }}
+        run: |
+          mkdir -p /tmp/clips
+          for f in $FILES; do
+            echo "== $f" | tee -a /tmp/clips/clips.txt
+            python pipeline/preview.py "$f" 2>&1 | tee -a /tmp/clips/clips.txt || true
+          done
+          cp out/*-preview.jpg /tmp/clips/ 2>/dev/null || true
+
+      - name: Publish to the 'clip-previews' branch
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cd /tmp/clips
+          git init -q -b clip-previews
+          git config user.name "insta-bot"
+          git config user.email "insta-bot@users.noreply.github.com"
+          git add . && git commit -q -m "clip preview ${{ github.run_id }}"
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" clip-previews
