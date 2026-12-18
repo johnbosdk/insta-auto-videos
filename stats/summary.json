@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-18T13:59:34.100554+00:00",
+  "updated_at": "2026-12-18T15:20:41.470380+00:00",
   "account": {
     "username": "its.ai.abhishek",
     "followers_count": 1,
-    "media_count": 12,
+    "media_count": 13,
     "account_type": "PROFESSIONAL"
   },
   "follower_countries": {},
@@ -17,11 +17,11 @@
   "by_language": {
     "hinglish": {
       "videos": 9,
-      "avg_views": 724.8,
-      "avg_reach": 640.1,
+      "avg_views": 727.9,
+      "avg_reach": 644.0,
       "avg_shares": 0.1,
       "avg_saved": 0.4,
-      "avg_ig_reels_avg_watch_time": 18211.7
+      "avg_ig_reels_avg_watch_time": 18208.8
     },
     "en": {
       "videos": 1,
@@ -32,12 +32,12 @@
       "avg_ig_reels_avg_watch_time": 10803.0
     },
     "hi": {
-      "videos": 2,
-      "avg_views": 321.0,
-      "avg_reach": 274.5,
+      "videos": 3,
+      "avg_views": 258.0,
+      "avg_reach": 207.3,
       "avg_shares": 0.0,
-      "avg_saved": 0.5,
-      "avg_ig_reels_avg_watch_time": 10643.0
+      "avg_saved": 0.3,
+      "avg_ig_reels_avg_watch_time": 7095.3
     }
   },
   "by_hour_ist": {
@@ -75,19 +75,19 @@
     },
     "14": {
       "videos": 3,
-      "avg_views": 880.7,
-      "avg_reach": 714.0,
+      "avg_views": 889.3,
+      "avg_reach": 724.3,
       "avg_shares": 0.0,
       "avg_saved": 0.3,
-      "avg_ig_reels_avg_watch_time": 11744.7
+      "avg_ig_reels_avg_watch_time": 11743.7
     },
     "20": {
-      "videos": 1,
-      "avg_views": 912.0,
-      "avg_reach": 1085.0,
-      "avg_shares": 1.0,
+      "videos": 2,
+      "avg_views": 523.0,
+      "avg_reach": 581.0,
+      "avg_shares": 0.5,
       "avg_saved": 0.0,
-      "avg_ig_reels_avg_watch_time": 18445.0
+      "avg_ig_reels_avg_watch_time": 9211.0
     },
     "17": {
       "videos": 1,
@@ -101,11 +101,11 @@
   "by_label": {
     "Jaano Kyun": {
       "videos": 6,
-      "avg_views": 717.7,
-      "avg_reach": 600.2,
+      "avg_views": 722.0,
+      "avg_reach": 605.2,
       "avg_shares": 0.0,
       "avg_saved": 0.2,
-      "avg_ig_reels_avg_watch_time": 13189.7
+      "avg_ig_reels_avg_watch_time": 13189.2
     },
     "Jaano Kaise": {
       "videos": 1,
@@ -124,28 +124,28 @@
       "avg_ig_reels_avg_watch_time": 10803.0
     },
     "विज्ञान": {
-      "videos": 1,
-      "avg_views": 515.0,
-      "avg_reach": 433.0,
+      "videos": 2,
+      "avg_views": 323.5,
+      "avg_reach": 252.5,
       "avg_shares": 0.0,
-      "avg_saved": 1.0,
-      "avg_ig_reels_avg_watch_time": 12140.0
+      "avg_saved": 0.5,
+      "avg_ig_reels_avg_watch_time": 6070.0
     },
     "जानिए": {
       "videos": 1,
       "avg_views": 127.0,
-      "avg_reach": 116.0,
+      "avg_reach": 117.0,
       "avg_shares": 0.0,
       "avg_saved": 0.0,
       "avg_ig_reels_avg_watch_time": 9146.0
     },
     "Aaj Ka Din": {
       "videos": 1,
-      "avg_views": 912.0,
-      "avg_reach": 1085.0,
+      "avg_views": 914.0,
+      "avg_reach": 1090.0,
       "avg_shares": 1.0,
       "avg_saved": 0.0,
-      "avg_ig_reels_avg_watch_time": 18445.0
+      "avg_ig_reels_avg_watch_time": 18422.0
     },
     "Khabar": {
       "videos": 1,
@@ -157,6 +157,25 @@
     }
   },
   "videos": [
+    {
+      "id": "2026-12-18-03-why-snow-white",
+      "lang": "hi",
+      "label": "विज्ञान",
+      "title": "बर्फ़ तो जमा हुआ पानी है, फिर सफ़ेद क्यों दिखती है?",
+      "posted_at_ist": "2026-12-18 20:01",
+      "hour_ist": 20,
+      "duration": 43.24,
+      "permalink": "https://www.instagram.com/reel/DhF-KLLHDeJ/",
+      "views": 132,
+      "reach": 72,
+      "likes": 1,
+      "comments": 0,
+      "shares": 0,
+      "saved": 0,
+      "total_interactions": 1,
+      "ig_reels_avg_watch_time": 0,
+      "ig_reels_video_view_total_time": 0
+    },
     {
       "id": "asansol-chinakuri-mine",
       "lang": "hinglish",
@@ -185,15 +204,15 @@
       "hour_ist": 14,
       "duration": 45.66,
       "permalink": "https://www.instagram.com/reel/DhFWbWpyBKk/",
-      "views": 979,
-      "reach": 854,
+      "views": 1005,
+      "reach": 884,
       "likes": 5,
       "comments": 0,
       "shares": 0,
       "saved": 0,
       "total_interactions": 5,
-      "ig_reels_avg_watch_time": 10258,
-      "ig_reels_video_view_total_time": 9006955
+      "ig_reels_avg_watch_time": 10255,
+      "ig_reels_video_view_total_time": 9342378
     },
     {
       "id": "2026-12-18-01-bullet-train-nose",
@@ -223,15 +242,15 @@
       "hour_ist": 20,
       "duration": 43.32,
       "permalink": "https://www.instagram.com/reel/DhDck2DljsP/",
-      "views": 912,
-      "reach": 1085,
+      "views": 914,
+      "reach": 1090,
       "likes": 11,
       "comments": 0,
       "shares": 1,
       "saved": 0,
       "total_interactions": 12,
-      "ig_reels_avg_watch_time": 18445,
-      "ig_reels_video_view_total_time": 15365152
+      "ig_reels_avg_watch_time": 18422,
+      "ig_reels_video_view_total_time": 15382529
     },
     {
       "id": "2026-12-17-02-gold-916",
@@ -243,7 +262,7 @@
       "duration": 38.27,
       "permalink": "https://www.instagram.com/reel/DhCyXTGAZXE/",
       "views": 127,
-      "reach": 116,
+      "reach": 117,
       "likes": 0,
       "comments": 0,
       "shares": 0,
