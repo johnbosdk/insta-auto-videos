@@ -125,6 +125,18 @@ def use_trial(cfg, acct, sid):
     return int(hashlib.sha1(sid.encode()).hexdigest()[:4], 16) / 0xFFFF < tr.get("share", 0.25)
 
 
+def approved_video(script):
+    """The video (and its Editor report) the user approved, from the 'approved' branch."""
+    import subprocess
+    sid = script["id"]
+    subprocess.run(["git", "fetch", "-q", "--depth", "1", "origin", "approved"], check=True, cwd=ROOT)
+    OUT.mkdir(parents=True, exist_ok=True)
+    for name in (f"{sid}.mp4", f"{sid}.meta.json"):
+        with open(OUT / name, "wb") as fh:
+            subprocess.run(["git", "show", f"FETCH_HEAD:{name}"], stdout=fh, check=True, cwd=ROOT)
+    return json.loads((OUT / f"{sid}.meta.json").read_text())
+
+
 def process(path, cfg, dry_run=False):
     from render import render  # heavy imports only when needed
     from validate import problems
@@ -137,8 +149,13 @@ def process(path, cfg, dry_run=False):
     if issues:
         return fail(path, script, "invalid: " + "; ".join(issues))
 
-    meta = render(path, OUT)
-    print(f"rendered {meta['video']} ({meta['duration']} s)")
+    if script.get("approved_video"):
+        # 18 Dec 2026: the user watched this exact video and said yes: post that file, don't make a new one
+        meta = approved_video(script)
+        print(f"using the approved video {meta['video']} ({meta['duration']} s)")
+    else:
+        meta = render(path, OUT)
+        print(f"rendered {meta['video']} ({meta['duration']} s)")
     qa = meta.get("qa") or {"ok": False, "errors": ["no Editor Agent report"]}
     if not qa["ok"] and any("unclear" in e for e in qa["errors"]) and script.get("voice") != "polly":
         # Editor Agent fix: remake once with the clearest voice

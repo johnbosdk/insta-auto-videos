@@ -1,0 +1,141 @@
+{
+ "id": "asansol-chinakuri-mine",
+ "post_at": "2026-12-18T17:45:00+05:30",
+ "lang": "hinglish",
+ "category": "places",
+ "style": "3d",
+ "solemn": true,
+ "pronounce": {},
+ "label": "Khabar",
+ "title": "Asansol Chinakuri koyla khadaan haadsa: kya hua aur kyun",
+ "caption": "Asansol koyla khadaan haadsa: Chinakuri No. 3 colliery, Kulti\n13 December ki shaam Asansol ke paas Chinakuri No. 3 koyla khadaan mein dhamaka hua. Sarkari bulletin ke mutabik Guruvaar (17 Dec) raat tak kam se kam 36 logon ki maut ki pushti hui, aur kai mazdoor ab bhi andar phanse hain. Shak hai ki dhamaka methane gas se hua; zehreeli gas aur garmi ki wajah se bachaav dheere chal raha hai. Isi khadaan mein 1958 mein bhi bada haadsa hua tha. Koyla mantri ne desh ki sabhi khadaanon ki suraksha jaanch ka aadesh diya hai.\n\nVisuals AI se banaye gaye hain, asli ghatna ki footage nahi. Aankde badal rahe hain; taaza jaankari ke liye ECL aur sarkaar ke aadhikarik bulletin dekhein. Hamari samvednaayein peedit parivaaron ke saath hain.",
+ "hashtags": [
+  "#Asansol",
+  "#Chinakuri",
+  "#CoalMine",
+  "#WestBengal",
+  "#MineSafety"
+ ],
+ "sources": [
+  "https://www.thestatesman.com/cities/kolkata/chinakuri-death-toll-goes-up-to-36-as-three-more-bodies-found-1503675727.html",
+  "https://www.siasat.com/bengal-mine-blast-five-dead-53-still-trapped-3602096/",
+  "https://www.fireengineering.com/technical-rescue/confined-space-rescue/india-coal-mine-explosion-kills-two-people-and-leaves-at-least-53-workers-trapped/",
+  "https://particle.news/story/chinakuri-mine-death-toll-reaches-42-as-rescuers-push-into-final-700-metres",
+  "https://www.downtoearth.org.in/amp/story/mining/bengal-coal-mine-explosion-death-toll-reported-to-have-risen-to-18-around-40-workers-still-trapped"
+ ],
+ "scenes": [
+  {
+   "three": "export default function build({THREE, kit, params}) {\n  const {scene, camera} = kit.world({sky: 'dusk', fogDensity: 0.004, fov: 42});\n  scene.add(kit.ground({color: 0x1b1b22}));\n  kit.seed(5);\n  const steel = kit.mat(0x3a3f4a, {metal: 0.6, rough: 0.5});\n  const frame = new THREE.Group();\n  for (const x of [-4, 4]) { const leg = kit.box(0.6, 22, 0.6, steel); leg.position.set(x, 11, 0); leg.rotation.z = x > 0 ? 0.08 : -0.08; frame.add(leg); }\n  for (let y = 4; y < 22; y += 4) frame.add(kit.at(kit.box(8.5 - y * 0.12, 0.35, 0.35, steel), 0, y, 0));\n  const wheel = kit.torus(2.6, 0.25, steel); wheel.position.set(0, 23.5, 0); frame.add(wheel);\n  scene.add(frame);\n  for (let i = 0; i < 6; i++) { const h = kit.rand(3, 7); const b = kit.box(kit.rand(4, 9), h, kit.rand(4, 8), 0x2a2a30); b.position.set(kit.rand(-40, 40), h / 2, kit.rand(-60, -20)); scene.add(b); }\n  return {scene, camera, anchors: {}, bloom: {strength: 0.3, radius: 0.5, threshold: 0.85},\n    update(t) {\n      const D = params.duration || 6;\n      wheel.rotation.z = t * 0.4;\n      kit.shots(camera, [{t: 0, pos: [0, 8, 40], target: [0, 12, 0]}, {t: D, pos: [6, 9, 30], target: [0, 13, 0]}], t);\n    }};\n}",
+   "show": "Asansol khadaan *haadsa*",
+   "say": "13 दिसंबर की शाम, आसनसोल की एक कोयला खदान में ज़ोरदार धमाका हुआ।",
+   "say_roman": "13 December ki shaam, Asansol ki ek koyla khadaan mein zordaar dhamaka hua.",
+   "visual": "a coal mine at dusk near Asansol, a tall steel headframe tower with a winding wheel, dust and smoke drifting across the orange evening sky",
+   "pace": "slow",
+   "badge": "AI visuals · representational"
+  },
+  {
+   "same_as": 0,
+   "cut": true,
+   "show": "Chinakuri *No. 3*",
+   "say": "ये चिनाकुरी नंबर 3 खदान है, कुल्टी में, आसनसोल के पास।",
+   "say_roman": "Ye Chinakuri number 3 khadaan hai, Kulti mein, Asansol ke paas.",
+   "visual": "aerial view of a coal mining town in West Bengal, a mine headframe, black coal heaps and railway lines under a hazy winter sky, the camera slowly flying over",
+   "pace": "slow",
+   "big": "Chinakuri No. 3"
+  },
+  {
+   "same_as": 0,
+   "cut": true,
+   "show": "Kam se kam *36*",
+   "say": "गुरुवार रात तक, कम से कम 36 लोगों की मौत की पुष्टि हो चुकी थी।",
+   "say_roman": "Guruvaar raat tak, kam se kam 36 logon ki maut ki pushti ho chuki thi.",
+   "visual": "rows of small oil lamps and white flowers glowing at night beside a coal mine gate, flames flickering softly, quiet mourning mood",
+   "pace": "slow",
+   "big": "36+"
+  },
+  {
+   "same_as": 0,
+   "cut": true,
+   "show": "Talaash *jaari*",
+   "say": "और कई मज़दूर अब भी अंदर फँसे हैं, तलाश जारी है।",
+   "say_roman": "Aur kai mazdoor ab bhi andar phanse hain, talaash jaari hai.",
+   "visual": "bright rescue floodlights shining into a smoky mine shaft entrance at night, a winding wheel slowly turning, beams cutting through dust",
+   "pace": "slow"
+  },
+  {
+   "same_as": 0,
+   "cut": true,
+   "show": "*Methane* gas?",
+   "say": "शक है कि ये धमाका मीथेन गैस से हुआ।",
+   "say_roman": "Shak hai ki ye dhamaka methane gas se hua.",
+   "visual": "close-up of a black coal seam in a mine wall, a faint transparent gas shimmering out of cracks, eerie blue light, dust particles drifting",
+   "pace": "slow"
+  },
+  {
+   "same_as": 0,
+   "cut": true,
+   "show": "Ek *chingaari*",
+   "say": "हवा में इसकी मात्रा 5 से 15 प्रतिशत हो, तो एक चिंगारी काफ़ी है।",
+   "say_roman": "Hawa mein iski maatra 5 se 15 pratishat ho, to ek chingaari kaafi hai.",
+   "visual": "a single bright spark flying through a dark dusty mine tunnel, glowing embers falling in slow motion",
+   "pace": "slow",
+   "big": "5–15%"
+  },
+  {
+   "same_as": 0,
+   "cut": true,
+   "show": "Zehreeli *gas*",
+   "say": "धमाके के बाद अंदर ज़हरीली गैस और भारी गर्मी भर गई।",
+   "say_roman": "Dhamake ke baad andar zehreeli gas aur bhaari garmi bhar gayi.",
+   "visual": "thick grey smoke and heat haze filling a damaged underground tunnel, bent steel roof supports, embers glowing in the dark",
+   "pace": "slow"
+  },
+  {
+   "same_as": 0,
+   "cut": true,
+   "show": "Dheere *aage*",
+   "say": "इसलिए बचाव दल हवा ठीक करते हुए धीरे-धीरे आगे बढ़ रहे हैं।",
+   "say_roman": "Isliye bachaav dal hawa theek karte hue dheere-dheere aage badh rahe hain.",
+   "visual": "a large yellow ventilation duct snaking deep into a mine tunnel, air rushing through it, lamps glowing ahead in the darkness",
+   "pace": "slow"
+  },
+  {
+   "same_as": 0,
+   "cut": true,
+   "show": "*1958* mein bhi",
+   "say": "यही खदान 1958 में भी धमाका झेल चुकी है, तब कम से कम 175 जानें गईं।",
+   "say_roman": "Yahi khadaan 1958 mein bhi dhamaka jhel chuki hai, tab kam se kam 175 jaanein gayin.",
+   "visual": "an old rusty colliery headframe and winding wheel in faded sepia light, dust drifting, a quiet sense of history",
+   "pace": "slow",
+   "big": "1958"
+  },
+  {
+   "same_as": 0,
+   "cut": true,
+   "show": "*Chetaavni* pehle",
+   "say": "मज़दूरों की यूनियन का कहना है कि उसने ख़तरे की चेतावनी पहले ही दी थी।",
+   "say_roman": "Mazdooron ki union ka kehna hai ki usne khatre ki chetaavni pehle hi di thi.",
+   "visual": "a miner's yellow helmet and lamp resting on a wooden bench at a mine entrance at dusk, dust slowly drifting in the last light",
+   "pace": "slow"
+  },
+  {
+   "same_as": 0,
+   "cut": true,
+   "show": "Suraksha *jaanch*",
+   "say": "कोयला मंत्री ने अब देश की सभी खदानों की सुरक्षा जाँच का आदेश दिया है।",
+   "say_roman": "Koyla mantri ne ab desh ki sabhi khadaanon ki suraksha jaanch ka aadesh diya hai.",
+   "visual": "several coal mine headframes across a wide landscape at sunrise, morning haze, the camera slowly rising above them",
+   "pace": "slow"
+  },
+  {
+   "same_as": 0,
+   "cut": true,
+   "show": "*Samvednaayein*",
+   "say": "हमारी संवेदनाएँ उन सभी परिवारों के साथ हैं।",
+   "say_roman": "Hamari samvednaayein un sabhi parivaaron ke saath hain.",
+   "visual": "a single oil lamp glowing at dusk, a coal mine headframe silhouetted far in the distance, calm and respectful",
+   "pace": "slow"
+  }
+ ],
+ "approved_video": true
+}
