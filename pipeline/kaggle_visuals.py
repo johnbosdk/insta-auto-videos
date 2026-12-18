@@ -29,7 +29,7 @@ NEGATIVE = ("text, letters, words, numbers, caption, watermark, logo, signature,
             "worst quality, low quality, jpeg artifacts, noise")
 SLUG = "insta-visuals"
 # Hard cap, whatever Kaggle charges (the user's Kaggle limit is $10 a day and $100 a month):
-MAX_RUNS_DAY, MAX_RUNS_MONTH, MAX_MIN_PER_RUN = 4, 100, 45
+MAX_RUNS_DAY, MAX_RUNS_MONTH, MAX_MIN_PER_RUN = 5, 150, 45   # 4 reels a day + one retry
 USAGE = Path(__file__).resolve().parent.parent / "state" / "kaggle_usage.json"
 
 

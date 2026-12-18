@@ -50,7 +50,8 @@ the most successful Indian explainer Reels), `hi` (Hindi with Devanagari caption
 - After 14 days, compare `by_language` average watch time, shares and reach between Hinglish and Hindi
   and shift toward the stronger one, keeping at least one video a day in the other.
 
-**Times.** Start from `default_post_times_ist`. Once `by_hour_ist` has 3 or more
+**Times.** Start from `default_post_times_ist`. The user chose 4 reels a day from 19 Dec 2026 and dropped the
+9 a.m. slot (morning reels got the fewest views): never post before 12:00 IST. Once `by_hour_ist` has 3 or more
 videos per slot, move posts to the hours with the best average views. Keep posts at least 2 hours apart.
 
 **Learn from winners.** Look at the top 3 and bottom 3 videos of the last 14 days by
