@@ -309,13 +309,20 @@ Categories of the last two posts, in order: {json.dumps(prev_cats)}
 Pick {want + 4} topics, in posting order, and say each one's niche. For each give an existing English Wikipedia article that explains it.
 - Prefer a surprising, shareable explainer angle on something trending ("why", "how", "what is").
   If a trend is unsuitable, pick an evergreen curiosity topic connected to it instead.
-- Every topic belongs to one of these 5 niches; the {want} topics for today use different niches:
+- Every topic belongs to one of these 12 niches; the {want} topics for today use different niches:
 1. Ye kaise banta hai? (engineering marvels): how huge things are built or work: bridges in deep rivers, tunnels, dams, giant girders, ships, rockets, skyscrapers.
 2. Roz dekhte ho, matlab pata hai? (everyday things decoded): things people see daily without knowing why: road markings, plates on power towers, train wire zigzag, petrol nozzle click, holes in things.
 3. Ghar aur sadak ki safety ka science: practical, calm safety science: why not to leave the gas regulator on, why a closed room with an angithi or heater is dangerous in winter, lift and electricity safety; accurate, no medical advice, no fear-mongering, no news of deaths.
 4. Plane aur train ke raaz: aviation and Indian Railways curiosities: fog landings, tower lights, why rails have gaps, how pilots see at night.
 5. Agar aisa ho jaaye toh? (science what-ifs): science thought experiments: what if the Moon disappeared, what if Earth stopped spinning, what if all ice melted.
-- Only science, space, tech and engineering, nature, wonders of the world and everyday "why/how" topics.
+6. Jaanwaron ki superpowers: animal abilities explained: how owls see at night, why cats land on their feet, how bats fly in the dark, how a krait hunts.
+7. Brahmand ke raaz (space wonders): black holes, life on the ISS, why the night sky is dark, why the Moon always shows one face.
+8. Phone aur gadgets ke andar: how everyday tech works: phone night mode, why phones heat up, how UPI moves money, how to spot a hidden camera in a hotel room.
+9. Mausam ka science: weather people feel right now: fog and smog, why winter mornings are coldest, lightning, rainbows, monsoon.
+10. Duniya ki ajeeb jagah: strange real places and how science explains them: pink lakes, moving rocks, glowing beaches, a fire that never stops.
+11. Insaani shareer ki curiosities: harmless body curiosities only: why we yawn, why fingers wrinkle in water, why we get goosebumps; never illness, symptoms, treatment, diet or medicine.
+12. Inventions ki kahani: how everyday inventions began and how they work: the first flight, the zip, the microwave, the lift.
+- Only science, space, tech and engineering, nature, animals, weather, wonders of the world, inventions and everyday "why/how" topics.
   A trend about sport, money, prices, films or news may only be used for its science (why a cricket ball
   swings, why fog delays flights), never for the event itself.
 - Never pick: deaths, disasters, crime, violence, wars, elections, politicians, parties, religion, caste,

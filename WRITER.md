@@ -88,13 +88,20 @@ raaz", so every reel is science, space, tech and engineering, nature, wonders of
 its science (why a cricket ball swings), never for the event itself.
 
 **Niches (chosen 18 Dec 2026 from what works for this account and for big Hindi explainer accounts).**
-Every reel belongs to one of these five. Over a day's 4 reels use 4 different niches, rotating so each one
+Every reel belongs to one of these twelve. Over a day's 4 reels use 4 different niches, rotating so each one
 comes up every day or two; the plane/train and engineering reels have done best so far.
 1. Ye kaise banta hai? (engineering marvels): how huge things are built or work: bridges in deep rivers, tunnels, dams, giant girders, ships, rockets, skyscrapers.
 2. Roz dekhte ho, matlab pata hai? (everyday things decoded): things people see daily without knowing why: road markings, plates on power towers, train wire zigzag, petrol nozzle click, holes in things.
 3. Ghar aur sadak ki safety ka science: practical, calm safety science: why not to leave the gas regulator on, why a closed room with an angithi or heater is dangerous in winter, lift and electricity safety; accurate, no medical advice, no fear-mongering, no news of deaths.
 4. Plane aur train ke raaz: aviation and Indian Railways curiosities: fog landings, tower lights, why rails have gaps, how pilots see at night.
 5. Agar aisa ho jaaye toh? (science what-ifs): science thought experiments: what if the Moon disappeared, what if Earth stopped spinning, what if all ice melted.
+6. Jaanwaron ki superpowers: animal abilities explained: how owls see at night, why cats land on their feet, how bats fly in the dark, how a krait hunts.
+7. Brahmand ke raaz (space wonders): black holes, life on the ISS, why the night sky is dark, why the Moon always shows one face.
+8. Phone aur gadgets ke andar: how everyday tech works: phone night mode, why phones heat up, how UPI moves money, how to spot a hidden camera in a hotel room.
+9. Mausam ka science: weather people feel right now: fog and smog, why winter mornings are coldest, lightning, rainbows, monsoon.
+10. Duniya ki ajeeb jagah: strange real places and how science explains them: pink lakes, moving rocks, glowing beaches, a fire that never stops.
+11. Insaani shareer ki curiosities: harmless body curiosities only: why we yawn, why fingers wrinkle in water, why we get goosebumps; never illness, symptoms, treatment, diet or medicine.
+12. Inventions ki kahani: how everyday inventions began and how they work: the first flight, the zip, the microwave, the lift.
 
 **Change the subject on every post (the user asked for this).** Each script has a `category`, one of:
 `space`, `science`, `tech`, `transport`, `nature`, `places`, `everyday`.
