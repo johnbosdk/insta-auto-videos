@@ -35,7 +35,7 @@ concurrency:
 jobs:
   write:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@v4
         with:
@@ -63,6 +63,7 @@ jobs:
       - name: Write scripts if Claude hasn't
         env:
           GEMINI_WRITER_KEY: ${{ secrets.GEMINI_WRITER_KEY }}
+          PYTHONUNBUFFERED: "1"
         run: |
           args=""
           if [ "${{ inputs.dry_run }}" = "true" ]; then args="$args --dry-run"; fi
