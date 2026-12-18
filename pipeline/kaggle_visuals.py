@@ -24,6 +24,32 @@ STYLE = ("photorealistic 3D render, cinematic lighting, Unreal Engine 5, Octane 
 NEGATIVE = ("text, letters, words, numbers, caption, watermark, logo, signature, people, person, face, hands, "
             "cartoon, flat illustration, low poly, sketch, blurry, lowres, deformed, ugly, oversaturated")
 SLUG = "insta-visuals"
+# Hard cap, whatever Kaggle charges (the user's Kaggle limit is $10 a day and $100 a month):
+MAX_RUNS_DAY, MAX_RUNS_MONTH, MAX_MIN_PER_RUN = 4, 100, 30
+USAGE = Path(__file__).resolve().parent.parent / "state" / "kaggle_usage.json"
+
+
+def _usage():
+    from datetime import datetime, timezone
+    now = datetime.now(timezone.utc)
+    try:
+        u = json.loads(USAGE.read_text())
+    except (OSError, ValueError):
+        u = {}
+    day, month = now.strftime("%Y-%m-%d"), now.strftime("%Y-%m")
+    if u.get("day") != day:
+        u.update(day=day, runs_day=0)
+    if u.get("month") != month:
+        u.update(month=month, runs_month=0, minutes_month=0)
+    return u
+
+
+def _save_usage(u):
+    try:
+        USAGE.parent.mkdir(exist_ok=True)
+        USAGE.write_text(json.dumps(u, indent=1))
+    except OSError:
+        pass
 WIDTH, HEIGHT, STEPS = 768, 1344, 28
 
 KERNEL = r'''
@@ -89,6 +115,11 @@ def make(script, out_dir, wait_min=40):
     jobs = jobs_for(script)
     if not jobs:
         return {}
+    u = _usage()
+    if u["runs_day"] >= MAX_RUNS_DAY or u["runs_month"] >= MAX_RUNS_MONTH:
+        print(f"ai visuals: cap reached ({u['runs_day']} runs today, {u['runs_month']} this month), using the 3D world")
+        return {}
+    wait_min = min(wait_min, MAX_MIN_PER_RUN)
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     ref = f"{user}/{SLUG}"
@@ -102,8 +133,11 @@ def make(script, out_dir, wait_min=40):
             "dataset_sources": [], "competition_sources": [], "kernel_sources": []}), encoding="utf-8")
         rc, msg = _kaggle("kernels", "push", "-p", d)
         print("ai visuals: push:", msg[-300:])
-        if rc != 0:
+        if rc != 0 or "error" in msg.lower():
             return {}
+    u["runs_day"] += 1
+    u["runs_month"] += 1
+    _save_usage(u)
     t0, status = time.time(), ""
     time.sleep(30)
     while time.time() - t0 < wait_min * 60:
@@ -113,6 +147,10 @@ def make(script, out_dir, wait_min=40):
             break
         time.sleep(30)
     print(f"ai visuals: {status[-160:]} after {round(time.time() - t0)} s")
+    if not any(w in status.lower() for w in ("complete", "error", "cancel")):
+        _kaggle("kernels", "cancel", ref)                           # never leave a GPU running past the cap
+    u["minutes_month"] = round(u.get("minutes_month", 0) + (time.time() - t0) / 60, 1)
+    _save_usage(u)
     rc, msg = _kaggle("kernels", "output", ref, "-p", str(out_dir), timeout=600)
     if "complete" not in status.lower():
         log = next(iter(sorted(out_dir.glob("*.log"))), None)
