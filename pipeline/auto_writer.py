@@ -396,7 +396,7 @@ JSON: {{"options": [{{"say": "...", {'"say_roman": "...", ' if roman else ''}"sh
 
 
 def assemble(draft, topic, facts, lang, sid, post_at, seed):
-    scenes_in = [s for s in draft.get("scenes") or [] if isinstance(s, dict)][:8]
+    scenes_in = [s for s in draft.get("scenes") or [] if isinstance(s, dict)][:14]   # 8-14 short scenes now
     plan, photo_slots = B.visuals(topic["category"], max(len(scenes_in), 1), seed=seed)
     real = load_config().get("real_images", True) is not False     # off: realistic 3D only, no photos or clips
     slots_in = [i for i in photo_slots if i < len(scenes_in)] if real else []

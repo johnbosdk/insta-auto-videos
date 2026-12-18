@@ -187,7 +187,8 @@ def visuals(category, n_scenes, seed=1):
     """Visual plan for n scenes: 3D shots everywhere, photos of the subject in scenes 2, 4 and 6 (1-based)."""
     name = FOR_CATEGORY.get(category, "studio")
     t = TEMPLATES[name]
-    shots = t["shots"][:n_scenes - 1] + ["end"]
+    base = t["shots"]
+    shots = [base[i % len(base)] for i in range(max(n_scenes - 1, 0))] + ["end"]   # up to 14 scenes: shots repeat
     params0 = {"shot": shots[0], "seed": seed}
     if name == "studio":
         params0["color"] = COLOURS.get(category, 0x38bdf8)
