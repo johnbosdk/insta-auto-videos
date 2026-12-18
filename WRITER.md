@@ -145,8 +145,10 @@ watching a *story* that makes sense line by line. They scroll away from a list o
 6. **Ending.** One line the viewer could repeat to a friend, which leads back into the hook. The follow
    line is added automatically; never ask for likes, comments or shares.
 
-**Length:** 7–9 scenes, 110–150 spoken words (about 45–60 seconds). Each scene has 1–3 *complete* spoken
-sentences with a verb, 12–25 words.
+**Length:** 8–14 scenes, 80–150 spoken words (about 35–60 seconds). Each scene is ONE short *complete*
+spoken sentence with a verb (5–14 words, 2–4 seconds) about ONE thing that can be shown. Whenever the words
+move to a new place, time of day or object, start a new scene: the picture changes exactly when the words
+change ("…सुबह जल्दी हुई" → a moving dawn shot; "दिल्ली में…" → Delhi).
 
 **Language:** everyday spoken Hindi or Hinglish, as people really talk (बोलचाल, not textbook Hindi).
 Speak to the viewer as "आप". Explain every technical word in plain words the first time, or replace it
@@ -325,15 +327,20 @@ Credits are added automatically: a line in the caption plus a full page in `cred
 - At least half the scenes must have a drawing (`svg` / `same_as`), a photo (`image` / `image_query`)
   or a clip (`video` / `video_query`).
 
-### Realistic 3D pictures (every scene, required)
+### Realistic 3D moving shots (every scene, required)
 
-Every scene gets `"visual"`: ONE English sentence (10–25 words) describing a realistic, cinematic
-3D-rendered picture for that scene. Name the main object or place, the camera angle and the light, e.g.
-`"a gold ring on black velvet, tiny hallmark stamp in sharp focus, macro shot, soft studio light"`.
-Each picture is made on Kaggle's free GPU just before the video is made, and the 3D world is the
+Every scene gets `"visual"`: ONE English sentence (12–30 words) for a realistic, cinematic 3D-rendered
+*moving* shot that shows exactly what **this scene's words** say. Kaggle's free GPU makes a picture from it
+(Stable Diffusion XL) and then a 4-second moving clip of that picture (LTX-Video); the 3D world is the
 fallback, so keep `three` / `same_as` in the script as usual.
-- Show exactly what the scene's words are about, with one clear subject per picture.
-- Never people, faces, hands, text, letters, numbers, logos, brands or flags in the picture.
+- Name the place, object and time of day the words mention: words say Delhi → a recognisable Delhi
+  landmark or street; early morning → dawn light, mist, the sun just rising; the Earth's tilted axis → the
+  Earth tilted on its axis in space.
+- Say what moves: the sun sinking, mist drifting, clouds rolling, the camera slowly flying over the city.
+- Never people, faces, hands, text, letters, numbers, logos, brands or flags, and **never clocks, watches,
+  calendars, screens, signs or maps**: AI pictures can't draw their numbers correctly.
+- When the scene says one exact number, time or date, put it in `"big"` (at most 18 characters:
+  `"5:27 PM"`, `"22 Dec"`, `"23.4°"`, `"24 h 30 s"`). It appears large on screen while it is said.
 - Keep one look across the video: similar light and colours in every scene.
 
 ### Sound effects (only where they're needed)

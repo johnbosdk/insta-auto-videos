@@ -237,8 +237,10 @@ Hard rules:
   linking words (because, so, now imagine, that means / क्योंकि, इसलिए, अब सोचिए, यानी) -> one everyday
   comparison for the hardest part -> the payoff that answers the hook -> one line to remember that leads
   back into the hook.
-- 7 to 9 scenes, 110 to 150 spoken words in total (45-60 seconds). Each scene: 1 to 3 COMPLETE spoken
-  sentences with a verb, 12 to 25 words. Never headline fragments or lists of noun phrases.
+- 8 to 14 scenes, 80 to 150 spoken words in total (35-60 seconds). Each scene is ONE short COMPLETE spoken
+  sentence with a verb (5 to 14 words, 2 to 4 seconds) about ONE thing that can be shown: whenever the words
+  move to a new place, time of day or object, start a new scene, so the picture changes exactly when the
+  words change. Never headline fragments or lists of noun phrases.
 - Everyday spoken language, as people really talk; address the viewer as "aap". Explain every technical
   word in plain words the first time, or replace it.
 - Never use these stock lines: "asli kamaal aakhir mein", "aur aakhir mein ek badi galti", "aaiye jaante
@@ -250,10 +252,15 @@ Hard rules:
 - No braces, no backslashes, no quotes from songs, films, books or articles.
 - "show" is the on-screen headline: 2 to 6 words, with exactly one key word wrapped in *stars*.
 - "emoji": one common emoji for the scene.
-- "visual": ONE English sentence (10 to 25 words) describing a realistic, cinematic 3D-rendered picture for
-  this scene: the main object or place, the camera angle and the light, e.g. "a gold ring on black velvet,
-  tiny hallmark stamp in sharp focus, macro shot, soft studio light". Show what the scene talks about.
-  Never people, faces, hands, text, letters, numbers, logos or brands in the picture.
+- "visual": ONE English sentence (12 to 30 words) for a realistic, cinematic 3D-rendered MOVING shot that
+  shows exactly what THIS scene's words say. Name the place, object and time of day the words mention:
+  words say Delhi -> a recognisable Delhi landmark or street; words say early morning -> dawn light, mist,
+  the sun just rising; words say the Earth's tilted axis -> the Earth tilted on its axis in space. Say what
+  moves (the sun sinking, mist drifting, clouds rolling, the camera slowly flying over the city).
+  Never people, faces, hands, text, letters, numbers, logos, brands or flags, and never clocks, watches,
+  calendars, screens, signs or maps: AI pictures can't draw their numbers correctly.
+- "big": only when the scene says one exact number, time or date: that figure, at most 18 characters
+  ("5:27 PM", "22 Dec", "23.4°", "24 h 30 s"). It appears large on screen while it is said. Otherwise leave it out.
 - "clip": 2 to 5 plain English words for real stock footage of what should be moving on screen in this
   scene (e.g. "storm clouds lightning", "ocean waves rocks", "car engine pistons"). No people.
 - "image_query": 2 to 5 plain English words for a real photo of what the scene talks about (an object,
@@ -275,7 +282,7 @@ LANG_RULES = {
 
 SCHEMA = """Answer with JSON only:
 {"title": "...", "label": "...", "scenes": [{"show": "...", "say": "...", "say_roman": "(Hinglish only)",
-"pace": "fast|slow (optional)", "emoji": "...", "image_query": "...", "clip": "...", "visual": "..."}], "caption": "...", "hashtags": ["#..."],
+"pace": "fast|slow (optional)", "emoji": "...", "image_query": "...", "clip": "...", "visual": "...", "big": "..."}], "caption": "...", "hashtags": ["#..."],
 "pronounce": {"UnusualName": "how to say it"}}
 If the FACTS are not enough for an accurate, interesting video, answer {"skip": true, "reason": "..."}."""
 
@@ -407,6 +414,8 @@ def assemble(draft, topic, facts, lang, sid, post_at, seed):
                 sc["video_query"] = str(s["clip"])[:60]
         if s.get("visual"):                                  # realistic 3D picture made on Kaggle (render.py)
             sc["visual"] = str(s["visual"])[:300]
+        if s.get("big") and len(str(s["big"])) <= 18:      # exact figure shown large while it is said
+            sc["big"] = str(s["big"])
         scenes.append(sc)
     # the 3D world must be defined by scene 1 (index 0); photo scenes never sit at index 0
     tags = [t if str(t).startswith("#") else "#" + str(t) for t in (draft.get("hashtags") or [])][:5]

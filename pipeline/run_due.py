@@ -46,13 +46,14 @@ def pick_due(cfg):
         if now - last < timedelta(minutes=cfg.get("min_gap_minutes", 90)):
             return None, "too soon after the last post"
     due = []
+    lead = timedelta(minutes=cfg.get("render_lead_minutes", 0))
     for p in sorted(QUEUE.glob("*.json")):
         try:
             s = read_json(p)
             t = parse_time(s["post_at"])
         except Exception:  # noqa: BLE001
             continue
-        if t <= now:
+        if t - lead <= now:   # made early when the pictures take a while; posted at post_at (see process)
             due.append((t, p))
     if not due:
         return None, "nothing due"
@@ -75,6 +76,8 @@ CREDITS = ROOT / "credits"
 
 def build_caption(script, meta):
     cap = script["caption"].strip() + "\n\n" + " ".join(script["hashtags"])
+    if meta.get("ai_visuals"):   # LTX-Video's licence asks for AI-made video to be disclosed; Instagram's AI label too
+        cap += "\n\n🎨 Visuals: AI-generated 3D (Stable Diffusion XL, LTX-Video)"
     credits = meta.get("photo_credits") or []
     if credits:
         lines = [f"{'🎬' if c.get('kind') == 'video' else '📷'} {c['artist'][:60]} ({c['license']})" for c in credits[:8]]
@@ -156,6 +159,11 @@ def process(path, cfg, dry_run=False):
             return fail(path, script, f"the Editor Agent rejected it {script['attempts']} times: {qa['errors']}")
         write_json(path, script)
         raise RuntimeError(f"not posted, the Editor Agent found problems: {qa['errors']}")
+    wait = (parse_time(script["post_at"]) - now_utc()).total_seconds()
+    if 0 < wait < 3 * 3600:
+        import time
+        print(f"made early: waiting {wait / 60:.0f} min until the post time")
+        time.sleep(wait)
     import instagram as ig
     tok = ig.refresh_token()["token"]
     acct = ig.account(tok)

@@ -119,8 +119,8 @@ def problems(script, path=None):
     except Exception as e:  # noqa: BLE001
         p.append(f"post_at: {e}")
     scenes = script.get("scenes") or []
-    if not 5 <= len(scenes) <= 9:
-        p.append("needs 5-9 scenes")
+    if not 5 <= len(scenes) <= 14:
+        p.append("needs 5-14 scenes")
     total = 0
     for i, sc in enumerate(scenes, 1):
         say, show = sc.get("say", ""), sc.get("show", "")
@@ -134,11 +134,13 @@ def problems(script, path=None):
             p.append(f"scene {i}: no braces or backslashes")
         if i == 1 and n > 16:
             p.append("scene 1 (the hook) must be 16 words or fewer")
+        if sc.get("big") and (not isinstance(sc["big"], str) or len(sc["big"]) > 18):
+            p.append(f"scene {i}: 'big' is one short number, time or date (18 characters at most)")
         for k in ("image", "image_query", "video", "video_query", "sfx", "badge", "emoji"):
             if k in sc and not isinstance(sc[k], str):
                 p.append(f"scene {i}: {k} must be text")
-    if scenes and not 55 <= total <= 105:
-        p.append(f"narration should total 55-105 words (has {total}); shorter videos get watched to the end")
+    if scenes and not 55 <= total <= 150:
+        p.append(f"narration should total 55-150 words (has {total})")
     visual = sum(1 for sc in scenes if sc.get("image") or sc.get("image_query") or sc.get("svg")
                  or sc.get("three") or "same_as" in sc or sc.get("video") or sc.get("video_query"))
     if scenes and visual < len(scenes) / 2:

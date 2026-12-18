@@ -74,5 +74,6 @@
   "competitor_days": 45,
   "clean_layout": true,
   "real_images": false,
-  "ai_visuals": true
+  "ai_visuals": true,
+  "render_lead_minutes": 50
 }

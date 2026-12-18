@@ -25,7 +25,7 @@ NEGATIVE = ("text, letters, words, numbers, caption, watermark, logo, signature,
             "cartoon, flat illustration, low poly, sketch, blurry, lowres, deformed, ugly, oversaturated")
 SLUG = "insta-visuals"
 # Hard cap, whatever Kaggle charges (the user's Kaggle limit is $10 a day and $100 a month):
-MAX_RUNS_DAY, MAX_RUNS_MONTH, MAX_MIN_PER_RUN = 4, 100, 30
+MAX_RUNS_DAY, MAX_RUNS_MONTH, MAX_MIN_PER_RUN = 4, 100, 45
 USAGE = Path(__file__).resolve().parent.parent / "state" / "kaggle_usage.json"
 
 
@@ -51,28 +51,178 @@ def _save_usage(u):
     except OSError:
         pass
 WIDTH, HEIGHT, STEPS = 768, 1344, 28
+# Motion: each picture becomes a ~4 s moving clip with LTX-Video 2B distilled (Lightricks, LTX-Video Open
+# Weights License: free for anyone under $10M a year in revenue; videos must be disclosed as AI-made, which the
+# caption and Instagram's AI label do).
+MOTION = True
+VW, VH, NF = 576, 1024, 97            # 9:16, 97 frames = 4 s at 24 fps
+BUDGET_S = 36 * 60                    # no new clip starts after 36 minutes; those scenes keep the still picture
+MOTION_STYLE = ("Slow cinematic camera movement, gentle natural motion in the scene, smooth and steady, "
+                "photorealistic 3D render, soft volumetric light, highly detailed.")
 
-KERNEL = r'''
-import json, subprocess, sys, time, os
-subprocess.run([sys.executable, "-m", "pip", "install", "-q", "diffusers>=0.30", "accelerate", "safetensors"], check=False)
+KERNEL = r"""
+import json, os, subprocess, sys, threading, time
+T0 = time.time()
+os.environ["HF_HOME"] = "/tmp/hf"
+subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-U", "diffusers>=0.34", "transformers>=4.51",
+                "accelerate", "safetensors", "sentencepiece", "imageio", "imageio-ffmpeg", "hf_transfer"], check=False)
+try:
+    import hf_transfer  # noqa: F401
+    os.environ["HF_HUB_ENABLE_HF_TRANSFER"] = "1"
+except Exception:
+    pass
+import numpy as np
 import torch
-from diffusers import StableDiffusionXLPipeline, AutoencoderKL
+from PIL import Image
 jobs = json.loads(JOBS)
-t0 = time.time()
-vae = AutoencoderKL.from_pretrained("madebyollin/sdxl-vae-fp16-fix", torch_dtype=torch.float16)   # fp16 without black images
-pipe = StableDiffusionXLPipeline.from_pretrained("stabilityai/stable-diffusion-xl-base-1.0", vae=vae,
-                                                 torch_dtype=torch.float16, variant="fp16", use_safetensors=True).to("cuda")
-pipe.set_progress_bar_config(disable=True)
-print("loaded in", round(time.time() - t0), "s on", torch.cuda.get_device_name(0), flush=True)
-for j in jobs:
-    t = time.time()
-    g = torch.Generator("cuda").manual_seed(j["seed"])
-    img = pipe(prompt=j["prompt"], negative_prompt=NEGATIVE, width=W, height=H, num_inference_steps=STEPS,
-               guidance_scale=6.0, generator=g).images[0]
-    img.save(f"/kaggle/working/{j['name']}.png")
-    print("made", j["name"], round(time.time() - t), "s", flush=True)
-json.dump({"seconds": round(time.time() - t0), "gpu": torch.cuda.get_device_name(0)}, open("/kaggle/working/done.json", "w"))
-'''
+log = {"errors": [], "clips": {}, "pictures": {}}
+def note(*a):
+    print(f"[{round(time.time() - T0)} s]", *a, flush=True)
+def err(m):
+    log["errors"].append(str(m)[:400]); note("ERROR", str(m)[:400])
+NG = torch.cuda.device_count()
+log["gpu"] = [torch.cuda.get_device_name(i) for i in range(NG)]
+note("gpus", log["gpu"])
+
+BASE, TFILES = "Lightricks/LTX-Video-0.9.5", ["ltxv-2b-0.9.6-distilled-04-25.safetensors"]
+dl = {"tfiles": []}
+def download():
+    from huggingface_hub import snapshot_download, hf_hub_download
+    try:
+        dl["base"] = snapshot_download(BASE, allow_patterns=["model_index.json", "scheduler/*", "tokenizer/*",
+                                                             "text_encoder/*", "vae/*", "transformer/config.json"])
+        for f in TFILES:
+            try:
+                dl["tfiles"].append(hf_hub_download("Lightricks/LTX-Video", f))
+            except Exception as e:
+                err(f"download {f}: {e!r}")
+    except Exception as e:
+        err(f"download: {e!r}")
+    note("video model downloaded")
+th = threading.Thread(target=download)
+if MOTION:
+    th.start()
+
+# 1. the pictures (Stable Diffusion XL); on two GPUs they are made on the second one while clips use the first
+from diffusers import StableDiffusionXLPipeline, AutoencoderKL
+dev_img = "cuda:1" if (NG > 1 and MOTION) else "cuda:0"
+vae = AutoencoderKL.from_pretrained("madebyollin/sdxl-vae-fp16-fix", torch_dtype=torch.float16)
+sd = StableDiffusionXLPipeline.from_pretrained("stabilityai/stable-diffusion-xl-base-1.0", vae=vae,
+                                               torch_dtype=torch.float16, variant="fp16", use_safetensors=True).to(dev_img)
+sd.set_progress_bar_config(disable=True)
+ready = {}
+def pictures():
+    for j in jobs:
+        try:
+            g = torch.Generator(dev_img).manual_seed(j["seed"])
+            img = sd(prompt=j["prompt"], negative_prompt=NEGATIVE, width=W, height=H, num_inference_steps=STEPS,
+                     guidance_scale=6.0, generator=g).images[0]
+            p = f"/kaggle/working/{j['name']}.png"
+            img.save(p)
+            ready[j["name"]] = p
+            log["pictures"][j["name"]] = round(time.time() - T0)
+            note("picture", j["name"])
+        except Exception as e:
+            ready[j["name"]] = None
+            err(f"picture {j['name']}: {e!r}")
+pt = threading.Thread(target=pictures)
+pt.start()
+if not (NG > 1 and MOTION):
+    pt.join()
+    del sd
+    torch.cuda.empty_cache()
+
+# 2. the motion clips (LTX-Video 2B distilled, image to video)
+def clips():
+    th.join()
+    if not dl.get("base"):
+        return
+    from diffusers import LTXConditionPipeline, LTXVideoTransformer3DModel
+    from diffusers.pipelines.ltx.pipeline_ltx_condition import LTXVideoCondition
+    from transformers import T5EncoderModel, T5TokenizerFast
+    import imageio
+    base = dl["base"]
+    # the text encoder runs on the CPU in bfloat16: T5 overflows in float16 on these GPUs
+    torch.set_num_threads(os.cpu_count() or 4)
+    tok = T5TokenizerFast.from_pretrained(base, subfolder="tokenizer")
+    te = T5EncoderModel.from_pretrained(base, subfolder="text_encoder", torch_dtype=torch.bfloat16)
+    embs = {}
+    with torch.no_grad():
+        for j in jobs:
+            t = tok(j["motion"], padding="max_length", max_length=128, truncation=True,
+                    add_special_tokens=True, return_tensors="pt")
+            embs[j["name"]] = (te(t.input_ids, attention_mask=t.attention_mask)[0], t.attention_mask)
+    del te
+    import gc; gc.collect()
+    note("motion prompts ready")
+    DT, dev, tr = torch.float16, "cuda:0", None
+    for f in dl["tfiles"]:
+        try:
+            tr = LTXVideoTransformer3DModel.from_single_file(f, torch_dtype=DT)
+            log["video_model"] = os.path.basename(f)
+            break
+        except Exception as e:
+            err(f"transformer {os.path.basename(f)}: {e!r}")
+    if tr is None:
+        return
+    pipe = LTXConditionPipeline.from_pretrained(base, transformer=tr, text_encoder=None, tokenizer=None, torch_dtype=DT)
+    pipe.to(dev)
+    pipe.vae.enable_tiling()
+    pipe.set_progress_bar_config(disable=True)
+    note("video model loaded")
+    blank = 0
+    for j in jobs:
+        if time.time() - T0 > BUDGET:
+            err(f"time budget reached before {j['name']}")
+            break
+        while j["name"] not in ready and pt.is_alive():
+            time.sleep(2)
+        p = ready.get(j["name"])
+        if not p:
+            continue
+        t = time.time()
+        try:
+            img = Image.open(p).convert("RGB")
+            w0, h0 = img.size
+            cw = int(round(h0 * VW / VH))
+            x0 = max(0, (w0 - cw) // 2)
+            img = img.crop((x0, 0, x0 + cw, h0)).resize((VW, VH), Image.LANCZOS)
+            e, m = embs[j["name"]]
+            g = torch.Generator(dev).manual_seed(j["seed"])
+            fr = pipe(conditions=[LTXVideoCondition(image=img, frame_index=0)],
+                      prompt_embeds=e.to(dev, DT), prompt_attention_mask=m.to(dev),
+                      width=VW, height=VH, num_frames=NF, frame_rate=24, num_inference_steps=8, guidance_scale=1.0,
+                      decode_timestep=0.05, decode_noise_scale=0.025, image_cond_noise_scale=0.0,
+                      generator=g, output_type="np").frames[0]
+            fr = np.asarray(fr)
+            if not np.isfinite(fr).all() or float(fr.std()) < 0.02:
+                blank += 1
+                err(f"clip {j['name']}: blank frames")
+                if blank >= 2 and not log["clips"]:
+                    break
+                continue
+            u8 = (np.clip(fr, 0, 1) * 255).astype(np.uint8)
+            w = imageio.get_writer(f"/kaggle/working/{j['name']}.mp4", fps=24, codec="libx264", quality=9,
+                                   macro_block_size=16)
+            for f in u8:
+                w.append_data(f)
+            w.close()
+            log["clips"][j["name"]] = round(time.time() - t)
+            note("clip", j["name"], round(time.time() - t), "s")
+        except Exception as ex:
+            err(f"clip {j['name']}: {ex!r}")
+            if "out of memory" in repr(ex).lower():
+                torch.cuda.empty_cache()
+if MOTION:
+    try:
+        clips()
+    except Exception as e:
+        err(f"motion: {e!r}")
+pt.join()
+log["seconds"] = round(time.time() - T0)
+json.dump(log, open("/kaggle/working/done.json", "w"))
+note("done")
+"""
 
 
 def jobs_for(script):
@@ -82,7 +232,7 @@ def jobs_for(script):
         desc = (sc.get("visual") or "").strip()
         if desc:
             out.append({"name": f"scene{i:02d}", "scene": i, "seed": 1000 + i * 7,
-                        "prompt": f"{desc}, {STYLE}"})
+                        "prompt": f"{desc}, {STYLE}", "motion": f"{desc}. {MOTION_STYLE}"})
     return out
 
 
@@ -106,8 +256,9 @@ def _kaggle(*args, timeout=120):
     return 1, out
 
 
-def make(script, out_dir, wait_min=40):
-    """Returns {scene index: picture path}; {} if anything fails (the 3D world is used instead)."""
+def make(script, out_dir, wait_min=45):
+    """Returns {scene index: {"image": png, "clip": mp4 or None}}; {} if anything fails (the 3D world is used).
+    The same scenes in the same folder are not made twice (an Editor remake reuses them)."""
     user = os.environ.get("KAGGLE_USERNAME")
     if not user or not os.environ.get("KAGGLE_KEY"):
         print("ai visuals: no Kaggle key, using the 3D world")
@@ -115,17 +266,24 @@ def make(script, out_dir, wait_min=40):
     jobs = jobs_for(script)
     if not jobs:
         return {}
+    out_dir = Path(out_dir)
+    key = json.dumps([jobs, MOTION, VW, VH, NF], sort_keys=True)
+    if (out_dir / "jobs.json").exists() and (out_dir / "jobs.json").read_text() == key:
+        got = _collect(jobs, out_dir)
+        if got:
+            print(f"ai visuals: reusing the {len(got)} pictures made earlier")
+            return got
     u = _usage()
     if u["runs_day"] >= MAX_RUNS_DAY or u["runs_month"] >= MAX_RUNS_MONTH:
         print(f"ai visuals: cap reached ({u['runs_day']} runs today, {u['runs_month']} this month), using the 3D world")
         return {}
     wait_min = min(wait_min, MAX_MIN_PER_RUN)
-    out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     ref = f"{user}/{SLUG}"
     with tempfile.TemporaryDirectory() as d:
         code = (f"JOBS = {json.dumps(json.dumps(jobs))}\nNEGATIVE = {json.dumps(NEGATIVE)}\n"
-                f"W, H, STEPS = {WIDTH}, {HEIGHT}, {STEPS}\n" + KERNEL)
+                f"W, H, STEPS = {WIDTH}, {HEIGHT}, {STEPS}\nMOTION = {MOTION}\n"
+                f"VW, VH, NF, BUDGET = {VW}, {VH}, {NF}, {BUDGET_S}\n" + KERNEL)
         Path(d, "run.py").write_text(code, encoding="utf-8")
         Path(d, "kernel-metadata.json").write_text(json.dumps({
             "id": ref, "title": SLUG, "code_file": "run.py", "language": "python", "kernel_type": "script",
@@ -157,12 +315,25 @@ def make(script, out_dir, wait_min=40):
         if log:
             print("ai visuals: kernel log tail:\n" + log.read_text(errors="replace")[-1500:])
         return {}
+    try:
+        done = json.loads((out_dir / "done.json").read_text())
+        print("ai visuals: kaggle report:", json.dumps({k: done.get(k) for k in
+              ("gpu", "video_model", "seconds", "pictures", "clips", "errors")}, ensure_ascii=False)[:1500])
+    except (OSError, ValueError):
+        pass
+    got = _collect(jobs, out_dir)
+    (out_dir / "jobs.json").write_text(key)
+    print(f"ai visuals: {len(got)} of {len(jobs)} pictures, {sum(1 for v in got.values() if v['clip'])} moving")
+    return got
+
+
+def _collect(jobs, out_dir):
     got = {}
     for j in jobs:
         f = out_dir / f"{j['name']}.png"
         if f.exists() and f.stat().st_size > 50_000:
-            got[j["scene"]] = f
-    print(f"ai visuals: {len(got)} of {len(jobs)} pictures")
+            c = out_dir / f"{j['name']}.mp4"
+            got[j["scene"]] = {"image": f, "clip": c if c.exists() and c.stat().st_size > 30_000 else None}
     return got
 
 

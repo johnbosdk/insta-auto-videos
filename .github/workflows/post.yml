@@ -30,13 +30,13 @@ permissions:
   contents: write
 
 concurrency:
-  group: repo-write
+  group: post-videos
   cancel-in-progress: false
 
 jobs:
   post:
     runs-on: ubuntu-latest
-    timeout-minutes: 70
+    timeout-minutes: 110
     steps:
       - uses: actions/checkout@v4
         with:
@@ -146,7 +146,7 @@ jobs:
           git add -A queue posted failed state credits config.json
           if ! git diff --cached --quiet; then
             git commit -q -m "bot: posting update"
-            git pull -q --rebase -X theirs origin main && git push -q origin HEAD:main
+            for i in 1 2 3; do git pull -q --rebase -X theirs origin main && git push -q origin HEAD:main && break; sleep 7; done
           fi
 
       - name: Publish preview to the 'previews' branch

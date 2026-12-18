@@ -1182,12 +1182,46 @@ def clip_card_wh(w, h):
     return int(min(980, chh * w / h)), chh
 
 
+def ai_clip(src, dur, out_dir):
+    """Fits a ~4 s AI clip to the scene: slowed down a little if the scene is longer (played forward then
+    backward if it is much longer), scaled to the canvas, 30 fps, muted. Returns the path or None."""
+    try:
+        out_dir.mkdir(parents=True, exist_ok=True)
+        r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(src)],
+                           capture_output=True, text=True)
+        length = float(r.stdout.strip() or 0)
+        if length < 1:
+            return None
+        pingpong = dur / length > 1.8
+        f = max(1.0, dur / ((2 * length if pingpong else length) - 0.05))
+        ow, oh = BW + BW % 2, BH + BH % 2
+        chain = ("[0:v]split[a][b];[b]reverse[r];[a][r]concat=n=2:v=1:a=0[c];[c]" if pingpong else "[0:v]") + \
+            f"setpts={f:.4f}*PTS,scale={ow}:{oh}:flags=lanczos,unsharp=5:5:0.5,fps=30,setsar=1[v]"
+        out = Path(out_dir) / f"ai-{Path(src).stem}-{dur:.2f}.mp4"
+        cmd = ["ffmpeg", "-v", "error", "-y", "-i", str(src), "-filter_complex", chain, "-map", "[v]",
+               "-t", f"{dur:.2f}", "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "17",
+               "-pix_fmt", "yuv420p", str(out)]
+        if subprocess.run(cmd).returncode != 0 or not out.exists():
+            return None
+        return out
+    except Exception as e:  # noqa: BLE001
+        print(f"AI clip {src} not usable: {e}")
+        return None
+
+
 def load_clips(scenes, starts, total, out_dir, category=None):
     """Real footage for scenes with "video" / "video_query" (see footage.py). A scene without a
     usable clip falls back to its photo (if it has one) or the plain background."""
     clips, credits, used = [], [], set()
     vis, ends = [0.0] + starts[1:], starts[1:] + [total]
     for i, sc in enumerate(scenes):
+        if sc.get("video_file"):                                     # moving AI clip (kaggle_visuals.py)
+            path = ai_clip(sc["video_file"], ends[i] - vis[i] + 0.4, Path(out_dir) / "clips")
+            if path:
+                import footage
+                clips.append({"clip": footage.Clip(path, rows=BH), "mode": "full"})
+                print(f"scene {i}: moving AI clip")
+                continue
         want = sc.get("video") or sc.get("video_query")
         if not want or sc.get("three") or sc.get("svg") or i == 0:   # the opening keeps its own world
             clips.append(None)
@@ -1369,11 +1403,13 @@ def render(script_path, out_dir, crf=18):
                 sc["same_as"] = 0
             fixed.append(sc)
         scenes = fixed
+    ai_used = 0
     if config.get("ai_visuals") and any(sc.get("visual") for sc in scenes):
         # 18 Dec 2026: realistic 3D-render pictures for each scene, made on Kaggle's free GPU (kaggle_visuals.py).
         # A scene without a picture (Kaggle down, cap reached) keeps the 3D world.
         import kaggle_visuals
         got = kaggle_visuals.make({"scenes": scenes}, Path(out_dir) / "ai")
+        ai_used = len(got)
         if got:
             world = next((sc.get("three") for sc in scenes if sc.get("three")), None)
             new = []
@@ -1381,7 +1417,9 @@ def render(script_path, out_dir, crf=18):
                 if i in got:
                     sc = {k: v for k, v in sc.items()
                           if k not in ("same_as", "three", "svg", "image", "image_query", "video", "video_query", "cut")}
-                    sc["image_file"] = str(got[i])
+                    sc["image_file"] = str(got[i]["image"])
+                    if got[i].get("clip"):
+                        sc["video_file"] = str(got[i]["clip"])     # the moving version of the same picture
                 new.append(sc)
             for sc in new:                    # a 3D scene whose world-scene now shows a picture gets the world itself
                 ref = sc.get("same_as")
@@ -1389,7 +1427,8 @@ def render(script_path, out_dir, crf=18):
                     sc.pop("same_as", None)
                     sc["three"] = world
             scenes = new
-            print(f"ai visuals: {len(got)} of {len(scenes)} scenes use realistic 3D pictures")
+            print(f"ai visuals: {len(got)} of {len(scenes)} scenes use realistic 3D pictures, "
+                  f"{sum(1 for v in got.values() if v.get('clip'))} of them moving")
     photos, credits = load_photos(scenes, out_dir)
     clips, clip_credits = load_clips(scenes, starts, total, out_dir, script.get("category"))
     credits += [c for c in clip_credits if c not in credits]
@@ -1412,7 +1451,10 @@ def render(script_path, out_dir, crf=18):
              for i, p in enumerate(photos)]
     clean = config.get("clean_layout", False)
     if clean:   # 18 Dec 2026: the user found four layers of text cluttered; captions now carry the words
-        scenes = [dict(sc, badge=None, emoji=None, callouts=None, show=sc.get("show") if i == 0 else "")
+        # A short number, time or date the words say ("big": "5:27 PM") is shown large while it is said:
+        # AI pictures can't draw clock hands or dates correctly, so the exact figure comes from the script.
+        scenes = [dict(sc, badge=None, emoji=None, callouts=None,
+                       show=sc.get("show") if i == 0 else (f"*{sc['big'].strip()}*" if sc.get("big") else ""))
                   for i, sc in enumerate(scenes)]
     callouts = [sc.get("callouts") or [] for sc in scenes]
     co_sprites = [[callout_sprite(co, lc, accent) for co in cs] for cs in callouts]
@@ -1584,7 +1626,7 @@ def render(script_path, out_dir, crf=18):
     meta = {"id": sid, "duration": round(total, 2), "thumb_offset_ms": int(cover_t * 1000),
             "lang": script.get("lang", "en"), "video": mp4.name, "photo_credits": credits,
             "voice_engine": sorted(set(VOICE_USED)), "listen_back": asr,
-            "layouts": modes}
+            "layouts": modes, "ai_visuals": ai_used}
     try:   # Editor Agent: check the finished video before anything can post it
         meta["qa"] = qa.check(mp4, meta, scenes, starts, total, script.get("lang", "en"),
                               sheet=out_dir / f"{sid}.qa.jpg")
