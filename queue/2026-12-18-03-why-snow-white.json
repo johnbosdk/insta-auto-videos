@@ -1,0 +1,235 @@
+{
+ "id": "2026-12-18-03-why-snow-white",
+ "post_at": "2026-12-18T20:00:00+05:30",
+ "lang": "hi",
+ "category": "nature",
+ "style": "3d",
+ "pronounce": {},
+ "label": "विज्ञान",
+ "title": "बर्फ़ तो जमा हुआ पानी है, फिर सफ़ेद क्यों दिखती है?",
+ "hook_options": [
+  {
+   "say": "बर्फ़ तो जमा हुआ पानी है… फिर ये सफ़ेद क्यों दिखती है?",
+   "show": "बर्फ़ *सफ़ेद* क्यों?",
+   "style": "why does",
+   "score": 8
+  },
+  {
+   "say": "पानी साफ़, बर्फ़ का टुकड़ा साफ़… तो गिरती बर्फ़ सफ़ेद कैसे?",
+   "show": "साफ़ पानी, *सफ़ेद* बर्फ़?",
+   "style": "myth vs fact",
+   "score": 8
+  },
+  {
+   "say": "श्रीनगर में पहली बर्फ़ गिरी। पर ये सफ़ेद ही क्यों होती है?",
+   "show": "पहली बर्फ़, *सफ़ेद* क्यों?",
+   "style": "why does",
+   "score": 8
+  },
+  {
+   "say": "अगर बर्फ़ के दाने न होते, तो बर्फ़ किस रंग की दिखती?",
+   "show": "दाने न हों तो *रंग*?",
+   "style": "what if",
+   "score": 8
+  },
+  {
+   "say": "बर्फ़ सूरज की 90 प्रतिशत तक रोशनी लौटा देती है। कैसे?",
+   "show": "*90%* रोशनी वापस",
+   "style": "a striking number",
+   "score": 10
+  },
+  {
+   "say": "बर्फ़ के गोले का चूरा सफ़ेद क्यों होता है?",
+   "show": "गोले का चूरा *सफ़ेद*?",
+   "style": "everyone sees, nobody notices",
+   "score": 8
+  },
+  {
+   "say": "गहरी बर्फ़ नीली क्यों दिखती है?",
+   "show": "गहरी बर्फ़ *नीली*?",
+   "style": "why does",
+   "score": 8
+  },
+  {
+   "say": "बर्फ़ असल में सफ़ेद नहीं है। तो ये सफ़ेदी आती कहाँ से है?",
+   "show": "बर्फ़ *सफ़ेद* नहीं?",
+   "style": "myth vs fact",
+   "score": 8
+  },
+  {
+   "say": "क्या बर्फ़ का रंग पानी से अलग है?",
+   "show": "बर्फ़ का *असली रंग*",
+   "style": "is it",
+   "score": 8
+  },
+  {
+   "say": "हर कोई बर्फ़ को सफ़ेद कहता है, पर वजह कोई नहीं जानता।",
+   "show": "सफ़ेदी की *वजह*",
+   "style": "everyone sees, nobody notices",
+   "score": 5
+  }
+ ],
+ "scenes": [
+  {
+   "three": "export default function build({THREE, kit, params}) {\n  const shot = params.shot || 'hook';\n  const D = params.duration || 6;\n  const studio = shot === 'grains' || shot === 'colors';\n  const valley = shot === 'hook' || shot === 'town' || shot === 'end';\n  const {scene, camera} = kit.world(studio\n    ? {sky: 'studio', top: '#070d22', bottom: '#14224a', shadows: false}\n    : shot === 'gola'\n      ? {sky: 'night', top: '#0b1026', bottom: '#2a2f55', fogDensity: 0.02, shadows: true, keyPos: [10, 20, 14], shadowSize: 20}\n      : {sky: 'night', top: '#0b1434', bottom: '#4f64a0', fogColor: '#56689e', fogDensity: 0.007, shadows: true, keyPos: [-30, 40, 30], shadowSize: 40});\n  const key = scene.children.find(c => c.isDirectionalLight); if (key && !studio) { key.color.set(0xe8f0ff); key.intensity = 1.5; }\n  scene.add(new THREE.HemisphereLight(0xdfe9ff, 0x5a6890, studio ? 0.8 : 0.5));\n  kit.seed(1612);\n  const anchors = {};\n  const SNOW = kit.mat(0xeef3fb, {rough: 0.95, emissive: 0x141c30, ei: 0.5});\n  const ICE = kit.mat(0x8fd0ff, {opacity: 0.42, rough: 0.08, metal: 0.1, emissive: 0x1d4f7a, ei: 0.6});\n\n  const seg = (a, b, color, r = 0.05, ei = 2.2) => {          // a glowing straight ray from a to b\n    const A = new THREE.Vector3(...a), B = new THREE.Vector3(...b), L = A.distanceTo(B);\n    const m = kit.cyl(r, r, 1, kit.glowMat(color, ei), 6, {cast: false, receive: false});\n    m.geometry.translate(0, 0.5, 0);\n    m.position.copy(A); m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), B.clone().sub(A).normalize());\n    m.full = L; m.scale.set(1, 0.001, 1); scene.add(m); return m;\n  };\n  const grow = (m, p) => { m.visible = p > 0.001; m.scale.y = Math.max(0.001, m.full * Math.min(1, Math.max(0, p))); };\n\n  // falling snow for the outdoor shots\n  let flakes = null, flakeData = [];\n  const addFlakes = (cx, cz, w, h, n) => {\n    flakes = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(0.05, 0), kit.mat(0xffffff, {emissive: 0xffffff, ei: 0.5}), n);\n    for (let i = 0; i < n; i++) flakeData.push([cx + kit.rand(-w, w), kit.rand(0, h), cz + kit.rand(-w, w * 0.6), kit.rand(0.6, 1.3), kit.rand(0, 6.28), h]);\n    flakes.castShadow = false; scene.add(flakes);\n  };\n  const m4 = new THREE.Matrix4();\n  const tickFlakes = T => {\n    if (!flakes) return;\n    flakeData.forEach((f, i) => {\n      const yy = ((f[1] - T * f[3]) % f[5] + f[5]) % f[5];\n      const fx = f[0] + 0.3 * Math.sin(T * 0.8 + f[4]), cp = camera.position;\n      const near = (fx - cp.x) ** 2 + (yy - cp.y) ** 2 + (f[2] - cp.z) ** 2 < 36;\n      m4.makeTranslation(near ? 9999 : fx, near ? -99 : yy, f[2]); flakes.setMatrixAt(i, m4);\n    });\n    flakes.instanceMatrix.needsUpdate = true;\n  };\n\n  // ======================================================= the snowy valley\n  let block = null, mound = null, beam = null, townMark = null;\n  if (valley) {\n    scene.add(kit.ground({color: 0xeef3fb, bumpy: 1}));\n    scene.add(kit.moon({r: 10, pos: [-120, 160, -420]}));\n    for (let i = 0; i < 9; i++) {\n      const r = kit.rand(60, 110), h = kit.rand(50, 90), x = kit.rand(-320, 320), z = kit.rand(-420, -300);\n      const m = kit.mountain({r, h, color: 0x5b6b8c}); m.position.set(x, h / 2 - 2, z); scene.add(m);\n      const cap = kit.cone(r * 0.45, h * 0.45, SNOW, 6); cap.position.set(x, h - h * 0.225 - 2, z); scene.add(cap);\n    }\n    for (let i = 0; i < 70; i++) { const t = kit.tree({h: kit.rand(5, 9), color: 0x2e5a4a, color2: 0xe6eefc}); t.position.set(kit.rand(-90, 90), 0, kit.rand(-160, -18)); if (Math.abs(t.position.x) < 6 && t.position.z > -40) continue; scene.add(t); }\n    for (let i = 0; i < 26; i++) {\n      const h = kit.house({w: kit.rand(5, 8), d: kit.rand(5, 7), h: kit.rand(4, 7), color: kit.rand() < 0.5 ? 0x9c6b4a : 0xb08968, roof: 0xf4f8ff});\n      h.position.set(kit.rand(-60, 60), 0, kit.rand(-120, -40)); h.rotation.y = kit.rand(-0.4, 0.4); scene.add(h);\n    }\n    for (let i = 0; i < 30; i++) { const l = kit.glowLight(0xffc46b, {size: 0.35, cast: false, halo: 1.4}); l.position.set(kit.rand(-60, 60), kit.rand(1.5, 3.5), kit.rand(-120, -40)); scene.add(l); }\n    block = kit.box(2.2, 2.6, 1.4, ICE, {cast: false}); block.position.set(-1.0, 1.3, 0); block.rotation.y = 0.35; scene.add(block);\n    const edges = new THREE.LineSegments(new THREE.EdgesGeometry(block.geometry), new THREE.LineBasicMaterial({color: 0xbff0ff}));\n    const bGlow = kit.halo(0x7cc8ff, 3.2, 0.35); bGlow.position.set(-1.0, 1.4, 0.2); scene.add(bGlow);\n    block.add(edges);\n    mound = new THREE.Group();\n    const mb = kit.ball(1.35, SNOW, 2); mb.scale.set(1.2, 0.62, 1); mound.add(mb);\n    for (let i = 0; i < 7; i++) { const s = kit.ball(kit.rand(0.4, 0.8), SNOW, 1); s.position.set(kit.rand(-1.1, 1.1), kit.rand(0.3, 0.7), kit.rand(-0.6, 0.6)); s.scale.setScalar(0.8); mound.add(s); }\n    mound.position.set(1.6, 0.1, 0.3); scene.add(mound);\n    const bm = new THREE.Object3D(); bm.position.set(-1.0, 2.9, 0); scene.add(bm); anchors.block = bm;\n    const mm = new THREE.Object3D(); mm.position.set(1.6, 1.4, 0.3); scene.add(mm); anchors.mound = mm;\n    townMark = new THREE.Object3D(); townMark.position.set(0, 9, -70); scene.add(townMark); anchors.town = townMark;\n    if (shot === 'town') beam = seg([-9, 1.6, 0.4], [7, 1.2, -0.6], 0xfff3c4, 0.07, 2.6);\n    addFlakes(0, -2, 16, 14, 1100);\n  }\n\n  // ======================================================= macro: tiny ice grains (studio)\n  const grains = [];\n  if (studio) {\n    scene.add(kit.stars(500, 300));\n    const iceM = kit.mat(0xdff3ff, {opacity: 0.78, rough: 0.1, metal: 0.2, emissive: 0x2b5a80, ei: 0.6});\n    for (let i = 0; i < (shot === 'colors' ? 0 : 26); i++) {\n      const g = new THREE.Group();\n      if (i % 3 === 0) { for (let k = 0; k < 3; k++) { const arm = kit.box(2.2, 0.12, 0.28, iceM, {cast: false}); arm.rotation.y = k * Math.PI / 3; g.add(arm); } }\n      else g.add(kit.cyl(kit.rand(0.6, 1.1), kit.rand(0.6, 1.1), 0.18, iceM, 6, {cast: false}));\n      g.position.set(kit.rand(-4.5, 4.5), kit.rand(-1, 9), kit.rand(-4, 2)); g.rotation.set(kit.rand(0, 3), kit.rand(0, 3), kit.rand(0, 3));\n      g.spin = [kit.rand(-0.4, 0.4), kit.rand(-0.4, 0.4)]; scene.add(g); grains.push(g);\n    }\n  }\n  let zig = [], scatter = [];\n  if (shot === 'grains') {\n    const pts = [[-9, 10, 0], [-2.5, 6.2, -0.5], [1.8, 7.8, 0.4], [-1.2, 3.6, 0.6], [2.6, 2.4, -0.4], [-0.4, 5.0, 1.0]];\n    for (let i = 0; i < pts.length - 1; i++) zig.push(seg(pts[i], pts[i + 1], 0xfff3c4, 0.06, 1.5));\n    for (let k = 0; k < 14; k++) { const a = k / 14 * Math.PI * 2; scatter.push(seg([-0.4, 5.0, 1.0], [-0.4 + Math.cos(a) * 7, 5.0 + Math.sin(a) * 7, 1.0 + kit.rand(-1, 1)], 0xfff3c4, 0.035, 1.1)); }\n    const gm = new THREE.Object3D(); gm.position.set(1.8, 7.8, 0.4); scene.add(gm); anchors.grain = gm;\n  }\n  let sunRay = null, cols = [], eyeGlow = null;\n  if (shot === 'colors') {\n    const sun = kit.sun({r: 1.0}); sun.position.set(-3.2, 11.5, -2); scene.add(sun); anchors.sun = sun;\n    const snowBall = kit.ball(2.2, SNOW, 2); snowBall.scale.y = 0.7; snowBall.position.set(-1.2, 0.8, 0); scene.add(snowBall);\n    const eye = new THREE.Group(); eye.add(kit.ball(0.9, 0xf8fafc, 2)); eye.add(kit.at(kit.ball(0.45, 0x2563eb, 2), 0, 0, 0.62)); eye.add(kit.at(kit.ball(0.22, 0x0b1020, 2), 0, 0, 0.92));\n    eye.position.set(2.2, 7.2, 1.5); eye.lookAt(-1.2, 2.0, 0); scene.add(eye); anchors.eye = eye;\n    sunRay = seg([-3.2, 11.5, -2], [-1.0, 2.3, 0], 0xffffff, 0.08, 1.8);\n    const rainbow = [0xef4444, 0xf97316, 0xfacc15, 0x22c55e, 0x3b82f6, 0x8b5cf6];\n    rainbow.forEach((c, k) => { cols.push(seg([-2.4 + k * 0.5, 2.1, 0.3], [1.9 + (k - 2.5) * 0.1, 6.8 - (k - 2.5) * 0.06, 1.4], c, 0.08, 1.2)); });\n    eyeGlow = kit.halo(0xffffff, 4, 0.9); eyeGlow.position.copy(eye.position); scene.add(eyeGlow);\n    const sm = new THREE.Object3D(); sm.position.set(-1.2, 2.4, 0); scene.add(sm); anchors.snow = sm;\n  }\n\n  // ======================================================= the ice-gola cart\n  let shaver = null, heap = null, chips = [];\n  if (shot === 'gola') {\n    scene.add(kit.ground({color: 0x2b2f3a}));\n    for (let i = 0; i < 6; i++) { const l = kit.glowLight(0xffc46b, {size: 0.6, cast: false, halo: 2}); l.position.set(-14 + i * 6, 6, -14); scene.add(l); }\n    const cart = new THREE.Group();\n    cart.add(kit.at(kit.box(6, 0.4, 3, 0x9a5b2e), 0, 2.6, 0));\n    for (const [x, z] of [[-2.6, -1.2], [2.6, -1.2], [-2.6, 1.2], [2.6, 1.2]]) cart.add(kit.at(kit.cyl(0.12, 0.12, 2.4, 0x6b3f1f, 6), x, 1.2, z));\n    for (const s of [-1, 1]) { const w = kit.cyl(0.9, 0.9, 0.25, 0x1f2937, 16); w.rotation.x = Math.PI / 2; w.position.set(s * 1.8, 0.9, 1.6); cart.add(w); }\n    scene.add(cart);\n    const silli = kit.box(2.4, 1.6, 1.6, ICE, {cast: false}); silli.position.set(-1.2, 3.6, 0); scene.add(silli);\n    silli.add(new THREE.LineSegments(new THREE.EdgesGeometry(silli.geometry), new THREE.LineBasicMaterial({color: 0xe0f4ff})));\n    const gl = kit.halo(0x9bd7ff, 4, 0.25); gl.position.set(-1.2, 3.6, 0.9); scene.add(gl);\n    shaver = kit.box(1.2, 0.25, 1.0, kit.mat(0xcbd5e1, {metal: 0.7, rough: 0.3})); shaver.position.set(-1.2, 4.55, 0); scene.add(shaver);\n    const glass = kit.cyl(0.75, 0.55, 1.4, kit.mat(0xdbeafe, {opacity: 0.35, rough: 0.1}), 16, {cast: false}); glass.position.set(1.8, 3.5, 0.2); scene.add(glass);\n    heap = kit.cone(0.8, 1.2, SNOW, 9); heap.position.set(1.8, 4.3, 0.2); scene.add(heap);\n    for (let i = 0; i < 26; i++) { const c = kit.ball(0.06, SNOW, 0); scene.add(c); chips.push([c, kit.rand(0, 1), kit.rand(-0.3, 0.3)]); }\n    const sm = new THREE.Object3D(); sm.position.set(-1.2, 4.5, 0.6); scene.add(sm); anchors.silli = sm;\n    const hm = new THREE.Object3D(); hm.position.set(1.8, 5.0, 0.4); scene.add(hm); anchors.chura = hm;\n  }\n\n  // ======================================================= deep snow: the blue inside a crack\n  let deepRay = null;\n  if (shot === 'blue') {\n    scene.add(kit.ground({color: 0xeef3fb, bumpy: 1}));\n    for (const s of [-1, 1]) {\n      const wall = kit.box(14, 16, 10, SNOW); wall.position.set(s * 8.2, 8, -6); scene.add(wall);\n      for (let k = 0; k < 6; k++) {\n        const c = new THREE.Color().setHSL(0.56, 0.75, 0.62 - k * 0.07);\n        const layer = kit.box(0.3, 15.5 - k * 0.4, 9.6, kit.mat(c.getHex(), {emissive: c.getHex(), ei: 0.35 + k * 0.08}), {cast: false});\n        layer.position.set(s * (1.25 + k * 0.02), 8, -6 - k * 0.1); scene.add(layer);\n      }\n    }\n    const back = kit.box(2.6, 16, 0.4, kit.mat(0x1e4fa8, {emissive: 0x1e40af, ei: 0.7}), {cast: false}); back.position.set(0, 8, -11); scene.add(back);\n    for (let i = 0; i < 8; i++) { const s = kit.ball(kit.rand(1.5, 3.5), SNOW, 1); s.scale.y = 0.5; s.position.set(kit.rand(-14, 14), 16, kit.rand(-10, -2)); scene.add(s); }\n    deepRay = seg([0, 16.5, -1], [0, 2.0, -9], 0xbfe3ff, 0.08, 1.8);\n    const cm = new THREE.Object3D(); cm.position.set(0, 6, -6); scene.add(cm); anchors.crack = cm;\n    addFlakes(0, -2, 10, 16, 500);\n  }\n\n  return {\n    scene, camera, anchors,\n    bloom: {strength: studio ? 0.55 : 0.45, radius: 0.45, threshold: 0.82},\n    update(t) {\n      const T = t + (params.start || 0);\n      grains.forEach(g => { g.rotation.x += g.spin[0] * 0.03; g.rotation.y += g.spin[1] * 0.03; });\n      if (shot === 'hook') {\n        kit.shots(camera, [{t: 0, pos: [0.6, 3.2, 14], target: [0.3, 1.9, -1]}, {t: D, pos: [0.4, 2.8, 10.5], target: [0.3, 1.7, 0]}], t);\n      } else if (shot === 'town') {\n        grow(beam, kit.prog(t, D * 0.5, D * 0.85));\n        kit.shots(camera, [{t: 0, pos: [4, 9, -12], target: [0, 5, -80]}, {t: D * 0.45, pos: [3, 5, 4], target: [0, 3, -40]}, {t: D, pos: [1, 2.8, 8], target: [0, 1.6, 0]}], t);\n      } else if (shot === 'end') {\n        kit.orbit(camera, [0.3, 1.6, 0], 12.5 - t * 0.3, 3.4, 70 + t * 6);\n      } else if (shot === 'grains') {\n        zig.forEach((m, i) => grow(m, kit.prog(t, 0.3 + i * 0.5, 0.8 + i * 0.5)));\n        const sp = kit.prog(t, 0.3 + zig.length * 0.5, 1.4 + zig.length * 0.5);\n        scatter.forEach(m => grow(m, sp));\n        kit.orbit(camera, [0, 5, 0], 19, 5.5, 85 + t * 4);\n      } else if (shot === 'colors') {\n        grow(sunRay, kit.prog(t, 0.2, 1.2));\n        cols.forEach((m, k) => grow(m, kit.prog(t, 1.2 + k * 0.12, 2.4 + k * 0.12)));\n        const g = kit.prog(t, 2.6, 3.6); eyeGlow.visible = g > 0; eyeGlow.scale.setScalar(1 + 4 * g); eyeGlow.material.opacity = 0.85 * g;\n        kit.shots(camera, [{t: 0, pos: [0, 6, 19], target: [-0.3, 5.8, 0]}, {t: D, pos: [-0.3, 5.8, 16.5], target: [-0.3, 5.8, 0]}], t);\n      } else if (shot === 'gola') {\n        shaver.position.x = -1.2 + 0.8 * Math.sin(T * 6);\n        heap.scale.setScalar(0.5 + 0.5 * kit.prog(t, 0, D));\n        chips.forEach(([c, ph, dz]) => { const q = (T * 1.4 + ph) % 1; c.position.set(-0.4 + q * 2.0, 4.4 + 0.6 * Math.sin(Math.PI * q) - q * 0.2, dz); });\n        kit.shots(camera, [{t: 0, pos: [2, 7, 13.5], target: [0.3, 3.9, 0]}, {t: D, pos: [0.8, 6.6, 11.5], target: [0.3, 3.9, 0]}], t);\n      } else if (shot === 'blue') {\n        grow(deepRay, kit.prog(t, 0.4, 2.2));\n        kit.shots(camera, [{t: 0, pos: [1.5, 9, 20], target: [0, 7.5, -6]}, {t: D, pos: [0.4, 7.5, 9], target: [0, 6.5, -8]}], t);\n      }\n      tickFlakes(T);\n    },\n  };\n}\n",
+   "params": {
+    "shot": "hook"
+   },
+   "pace": "fast",
+   "show": "बर्फ़ *सफ़ेद* क्यों?",
+   "say": "बर्फ़ तो जमा हुआ पानी है… फिर ये सफ़ेद क्यों दिखती है?",
+   "callouts": [
+    {
+     "anchor": "block",
+     "title": "जमा पानी",
+     "text": "चिकनी बर्फ़: आर-पार",
+     "at": 1.2,
+     "side": "up"
+    },
+    {
+     "anchor": "mound",
+     "title": "गिरी बर्फ़",
+     "text": "एकदम सफ़ेद",
+     "at": 2.2,
+     "side": "up"
+    }
+   ]
+  },
+  {
+   "same_as": 0,
+   "cut": true,
+   "params": {
+    "shot": "town"
+   },
+   "show": "श्रीनगर में *पहली बर्फ़*",
+   "say": "इस हफ़्ते श्रीनगर में पहली बर्फ़ गिरी। वैसे बर्फ़ का चिकना टुकड़ा काँच जैसा होता है।",
+   "callouts": [
+    {
+     "anchor": "town",
+     "title": "16 दिसंबर",
+     "text": "श्रीनगर में सीज़न की पहली बर्फ़",
+     "at": 0.6,
+     "side": "down"
+    },
+    {
+     "anchor": "block",
+     "title": "काँच जैसी",
+     "text": "रोशनी सीधी पार",
+     "at": 4.2,
+     "side": "up"
+    }
+   ]
+  },
+  {
+   "same_as": 0,
+   "cut": true,
+   "params": {
+    "shot": "grains"
+   },
+   "show": "अरबों *नन्हे दाने*",
+   "say": "पर गिरती बर्फ़ अरबों नन्हे दानों से बनी है। रोशनी इनके किनारों से टकराकर हर तरफ़ बिखरती है।",
+   "callouts": [
+    {
+     "anchor": "grain",
+     "title": "नन्हे दाने",
+     "text": "हर दाने के कई किनारे",
+     "at": 1.0,
+     "side": "right"
+    }
+   ]
+  },
+  {
+   "same_as": 0,
+   "cut": true,
+   "params": {
+    "shot": "colors"
+   },
+   "show": "सारे रंग = *सफ़ेद*",
+   "say": "धूप में सारे रंग होते हैं, बर्फ़ सबको लौटाती है, और सब मिलकर सफ़ेद दिखते हैं।",
+   "callouts": [
+    {
+     "anchor": "snow",
+     "title": "80-90% धूप",
+     "text": "बर्फ़ वापस लौटा देती है",
+     "at": 1.6,
+     "side": "down"
+    },
+    {
+     "anchor": "eye",
+     "title": "सब रंग साथ",
+     "text": "आँख को दिखे सफ़ेद",
+     "at": 3.0,
+     "side": "up"
+    }
+   ]
+  },
+  {
+   "same_as": 0,
+   "cut": true,
+   "params": {
+    "shot": "gola"
+   },
+   "show": "सिल्ली साफ़, *चूरा सफ़ेद*",
+   "say": "<breath> गोले वाले भैया की सिल्ली आर-पार झलकती है, पर उसका चूरा सफ़ेद होता है।",
+   "callouts": [
+    {
+     "anchor": "silli",
+     "title": "सिल्ली",
+     "text": "एक चिकना टुकड़ा",
+     "at": 0.8,
+     "side": "up"
+    },
+    {
+     "anchor": "chura",
+     "title": "चूरा",
+     "text": "हज़ारों किनारे, इसलिए सफ़ेद",
+     "at": 2.4,
+     "side": "up"
+    }
+   ]
+  },
+  {
+   "same_as": 0,
+   "cut": true,
+   "params": {
+    "shot": "blue"
+   },
+   "pace": "slow",
+   "show": "गहरी बर्फ़ *नीली*",
+   "say": "और बहुत गहरी बर्फ़? [short pause] वो लाल रंग सोख लेती है, इसलिए हल्की नीली दिखती है।",
+   "callouts": [
+    {
+     "anchor": "crack",
+     "title": "कुछ फ़ुट गहरी",
+     "text": "लाल रंग सोखा, नीला बचा",
+     "at": 2.0,
+     "side": "up"
+    }
+   ]
+  },
+  {
+   "same_as": 0,
+   "cut": true,
+   "params": {
+    "shot": "end"
+   },
+   "show": "सफ़ेदी *किनारों* से",
+   "say": "यानी सफ़ेदी रंग से नहीं, बर्फ़ के अरबों किनारों से आती है।"
+  }
+ ],
+ "caption": "बर्फ़ सफ़ेद क्यों दिखती है? ❄️ श्रीनगर में सीज़न की पहली बर्फ़ के साथ जानिए इसका विज्ञान।\n\nचिकनी बर्फ़ से रोशनी सीधी पार हो जाती है, इसलिए वो काँच जैसी दिखती है। पर गिरती बर्फ़ अरबों नन्हे बर्फ़ीले दानों से बनी होती है। रोशनी उनके किनारों से टकराकर हर तरफ़ बिखर जाती है और सारे रंग लौट आते हैं, जो मिलकर सफ़ेद दिखते हैं। बर्फ़ सूरज की 80 से 90 प्रतिशत रोशनी लौटा देती है। कुछ फ़ुट गहरी बर्फ़ या ग्लेशियर में लाल रंग ज़्यादा सोख लिया जाता है, इसलिए वहाँ हल्का नीलापन दिखता है।",
+ "hashtags": [
+  "#snowfall",
+  "#kashmirsnow",
+  "#srinagar",
+  "#sciencefacts",
+  "#hindifacts"
+ ],
+ "sources": [
+  "https://livescience.com/why-is-snow-white.html",
+  "https://www.cbsnews.com/pittsburgh/news/hey-ray-snow-color-white",
+  "https://nsidc.org/learn/parts-cryosphere/snow/why-snow-matters",
+  "https://kashmirreader.com/2026/12/17/fresh-snowfall-in-kashmir-sgr-sees-seasons-first-snow/",
+  "https://kashmirobserver.net/2026/12/16/seasons-first-snowfall-blankets-kashmir-plains-higher-reaches/"
+ ]
+}
