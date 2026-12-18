@@ -80,8 +80,13 @@ when a competitor's reel on such a topic did well.
 clearly yes: a surprising fact, something useful, a "wait, really?" moment, or something
 tied to a shared experience (travel, phones, food, money basics, exams, cricket rules, space).
 
+**Stay on the channel's theme (the user chose this, 18 Dec 2026).** The bio says "Science • Tech • Duniya ke
+raaz", so every reel is science, space, tech and engineering, nature, wonders of the world or an everyday
+"why/how" question. No sport, money, prices, food trivia or news; a trend about those may only be used for
+its science (why a cricket ball swings), never for the event itself.
+
 **Change the subject on every post (the user asked for this).** Each script has a `category`, one of:
-`space`, `science`, `tech`, `transport`, `nature`, `money`, `sport`, `food`, `history`, `places`, `everyday`.
+`space`, `science`, `tech`, `transport`, `nature`, `places`, `everyday`.
 - A script's category must differ from the categories of the **2 posts before it**: the last posted
   videos (in `posted/`) and the earlier scripts in today's queue. The validator rejects repeats.
 - Within a week, use at least 6 different categories, so no single subject takes over the channel.
@@ -142,8 +147,10 @@ watching a *story* that makes sense line by line. They scroll away from a list o
 4. **One everyday comparison** for the hardest part, e.g. a day is like a train whose length stays the
    same while the whole train moves later.
 5. **Payoff.** Answer the hook clearly, with the most surprising detail.
-6. **Ending.** One line the viewer could repeat to a friend, which leads back into the hook. The follow
-   line is added automatically; never ask for likes, comments or shares.
+6. **Ending.** One line the viewer could repeat to a friend, which leads back into the hook.
+7. **A real question, the last scene.** One genuine question about the viewer's own life, city or guess,
+   answerable in a few words, ending with ? ("आपके शहर में आज सूरज कितने बजे ढला?"). The caption's last line
+   repeats it. The follow line is added automatically; never ask for likes, comments or shares.
 
 **Length:** 8–14 scenes, 80–150 spoken words (about 35–60 seconds). Each scene is ONE short *complete*
 spoken sentence with a verb (5–14 words, 2–4 seconds) about ONE thing that can be shown. Whenever the words
@@ -419,7 +426,7 @@ File: `queue/<id>.json`, where `id` = `YYYY-MM-DD-NN-short-slug` (lowercase, das
 - `category`: the subject area (see "Change the subject on every post"). Required.
 - `label`: a short tag such as Explained, Trending, Science, Tech, Space or Money.
   In Hindi: जानिए, ट्रेंडिंग or विज्ञान.
-- No `send_prompt`. Never ask viewers to send, share, comment, like, tag, save or follow, anywhere:
+- No `send_prompt`. Apart from the closing question, never ask viewers to send, share, comment, like, tag, save or follow, anywhere:
   not on screen, not in the narration, not in the caption. Instagram and Facebook treat explicit
   engagement requests as engagement bait and stop recommending the video to non-followers. Earn
   sends and comments with a surprising, useful fact instead. The validator rejects such requests.

@@ -74,8 +74,8 @@ def svg_problems(svg):
 
 
 # subject areas: every post must be in a different one from the 2 posts before it
-CATEGORIES = {"space", "science", "tech", "transport", "nature", "money", "sport", "food", "history", "places",
-              "everyday"}
+# 18 Dec 2026: the user chose to match the bio ("Science • Tech • Duniya ke raaz"): no sport, money, food or news.
+CATEGORIES = {"space", "science", "tech", "transport", "nature", "places", "everyday"}
 
 
 def variety_problems():
@@ -139,6 +139,9 @@ def problems(script, path=None):
         for k in ("image", "image_query", "video", "video_query", "sfx", "badge", "emoji"):
             if k in sc and not isinstance(sc[k], str):
                 p.append(f"scene {i}: {k} must be text")
+    if scenes and str(script.get("post_at", "")) >= "2026-12-19" and "?" not in TAG.sub(" ", scenes[-1].get("say", "")):
+        p.append("the last scene must ask the viewer one genuine question (ending with ?) about their own life, "
+                 "city or guess")
     if scenes and not 55 <= total <= 150:
         p.append(f"narration should total 55-150 words (has {total})")
     visual = sum(1 for sc in scenes if sc.get("image") or sc.get("image_query") or sc.get("svg")

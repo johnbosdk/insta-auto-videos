@@ -246,7 +246,9 @@ Hard rules:
 - Never use these stock lines: "asli kamaal aakhir mein", "aur aakhir mein ek badi galti", "aaiye jaante
   hain", "janiye", "doston", "kya aap jaante hain".
 - Honest hook: the video must fully answer it. No exaggeration, no clickbait.
-- Never ask viewers to like, share, send, comment, tag, save or follow, anywhere.
+- The LAST scene asks the viewer ONE genuine question about their own life, city or guess, answerable in a
+  few words, and ends with ? (e.g. "आपके शहर में आज सूरज कितने बजे ढला?", "आपको क्या लगता है, ये कैसे होता है?").
+- Never say like, share, send, comment, tag, save or follow anywhere: the question alone invites answers.
 - You may use [short pause], [pause] and <breath> (1-2 per scene) and the character … for suspense.
 - Every sentence ends with . ? ! or ।
 - No braces, no backslashes, no quotes from songs, films, books or articles.
@@ -265,7 +267,8 @@ Hard rules:
   scene (e.g. "storm clouds lightning", "ocean waves rocks", "car engine pistons"). No people.
 - "image_query": 2 to 5 plain English words for a real photo of what the scene talks about (an object,
   place, machine, animal or landscape; never a person, logo, poster or screenshot).
-- caption: first line a keyword-rich title, second line one plain sentence with the key fact.
+- caption: first line a keyword-rich title, second line one plain sentence with the key fact, last line the
+  same closing question as the last scene.
 - hashtags: 3 to 5 specific hashtags (not #viral or #fyp).
 - label: one short tag such as Explained, Science, Tech, Space, Money, Jaano Kyun.
 """
@@ -293,9 +296,9 @@ def choose_topics(gm, candidates, recent, prev_cats, want):
     inspiration = ("Hooks doing best right now on similar Indian explainer channels (for the STYLE of hook and "
                    "kind of topic only: never copy their wording, never remake their exact video):\n"
                    + json.dumps(hooks, ensure_ascii=False)) if hooks else ""
-    system = ("You pick topics for a curiosity explainer channel (science, space, tech, nature, money basics, "
-              "transport, food, sport rules and records, history of inventions, places, everyday 'why' questions). "
-              "Answer with JSON only.")
+    system = ("You pick topics for a curiosity explainer channel whose bio says 'Science • Tech • Duniya ke raaz': "
+              "science, space, tech and engineering, nature, wonders of the world, and everyday 'why' and 'how' "
+              "questions. Answer with JSON only.")
     prompt = f"""Today's trending searches and most-read articles:
 {json.dumps(candidates, ensure_ascii=False)}
 
@@ -306,9 +309,12 @@ Categories of the last two posts, in order: {json.dumps(prev_cats)}
 Pick {want + 4} topics, in posting order. For each give an existing English Wikipedia article that explains it.
 - Prefer a surprising, shareable explainer angle on something trending ("why", "how", "what is").
   If a trend is unsuitable, pick an evergreen curiosity topic connected to it instead.
+- Only science, space, tech and engineering, nature, wonders of the world and everyday "why/how" topics.
+  A trend about sport, money, prices, films or news may only be used for its science (why a cricket ball
+  swings, why fog delays flights), never for the event itself.
 - Never pick: deaths, disasters, crime, violence, wars, elections, politicians, parties, religion, caste,
   health or medical claims, vaccines, drugs, investment or crypto or betting tips, adult content, private
-  people, celebrity gossip, or a sports match result.
+  people, celebrity gossip, sports results, auctions, prices or business news.
 - category is one of {sorted(validate.CATEGORIES)}. Each topic's category must differ from the two before
   it (the last two posts count). Use as many different categories as you can.
 JSON: {{"topics": [{{"category": "...", "wikipedia_title": "...", "angle": "one line"}}]}}"""
