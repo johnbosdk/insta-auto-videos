@@ -155,9 +155,10 @@ DEFAULTS = {
                "rate": 1.08},
     "azure": {"hi": "hi-IN-MadhurNeural", "hinglish": "hi-IN-MadhurNeural", "en": "en-IN-PrabhatNeural",
               "rate": "+8%", "style": None,
-              # one per video, in turn: male Madhur, female Swara (the user chose Azure, 18 Dec 2026)
-              "voices": {"hi": ["hi-IN-MadhurNeural", "hi-IN-SwaraNeural"],
-                         "hinglish": ["hi-IN-MadhurNeural", "hi-IN-SwaraNeural"]}},
+              # 18 Dec 2026: the user picked Azure's expressive Arjun (MAI-Voice, preview) after a side-by-side test.
+              # It works on the free F0 tier. If it fails, Madhur (standard neural) takes over for that line.
+              "voices": {"hi": ["hi-IN-Arjun:MAI-Voice-2.1-Flash"], "hinglish": ["hi-IN-Arjun:MAI-Voice-2.1-Flash"]},
+              "expressive_style": "excited", "fallback": "hi-IN-MadhurNeural"},
 }
 
 
@@ -223,35 +224,68 @@ def google_tts(text, lang, vc):
     return _to_sr(audio, sr)
 
 
+def _tighten_pauses(audio, sr, max_pause=0.5):
+    """The expressive voices sometimes hold 3-4 s silences; keep every pause to at most max_pause."""
+    hop = max(1, int(0.02 * sr))
+    n = len(audio) // hop
+    if n == 0:
+        return audio
+    quiet = np.sqrt(np.mean(audio[:n * hop].reshape(n, hop) ** 2, axis=1)) < 0.01
+    keep, run = [], 0
+    for k in range(n):
+        run = run + 1 if quiet[k] else 0
+        if not quiet[k] or run * 0.02 <= max_pause:
+            keep.append(audio[k * hop:(k + 1) * hop])
+    return np.concatenate(keep + [audio[n * hop:]]).astype(np.float32)
+
+
 def azure_tts(text, lang, vc):
     key, region = os.environ.get("AZURE_SPEECH_KEY"), os.environ.get("AZURE_SPEECH_REGION", "centralindia")
     if not key:
         raise RuntimeError("AZURE_SPEECH_KEY not set")
-    name = AZURE_VOICE if (AZURE_VOICE and lang in ("hi", "hinglish")) else vc["azure"][lang]
-    loc = "-".join(name.split("-")[:2])
+    az = vc["azure"]
+    name = AZURE_VOICE if (AZURE_VOICE and lang in ("hi", "hinglish")) else az[lang]
     body = escape(text)                                     # the script's pause marks become real pauses
     for tag, ms in (("[short pause]", 300), ("[pause]", 650), ("&lt;breath&gt;", 200), ("&lt;break&gt;", 400)):
         body = body.replace(tag, f'<break time="{ms}ms"/>')
     body = re.sub(r"\[[^\]]*\]|&lt;/?[a-z_]+&gt;", "", body)   # any other tag is dropped, never read aloud
-    inner = f'<prosody rate="{vc["azure"].get("rate", "+0%")}">{body}</prosody>'
-    if vc["azure"].get("style"):
-        inner = f'<mstts:express-as style="{vc["azure"]["style"]}">{inner}</mstts:express-as>'
-    ssml = (f'<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" '
-            f'xmlns:mstts="https://www.w3.org/2001/mstts" xml:lang="{loc}">'
-            f'<voice name="{name}">{inner}</voice></speak>')
+
+    def ssml_for(voice):
+        loc = "-".join(voice.split("-")[:2])
+        if "MAI-Voice" in voice:                            # expressive voice: style only (no rate change)
+            style = az.get("expressive_style")
+            inner = f'<mstts:express-as style="{style}">{body}</mstts:express-as>' if style else body
+        else:
+            inner = f'<prosody rate="{az.get("rate", "+0%")}">{body}</prosody>'
+            if az.get("style"):
+                inner = f'<mstts:express-as style="{az["style"]}">{inner}</mstts:express-as>'
+        return (f'<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" '
+                f'xmlns:mstts="https://www.w3.org/2001/mstts" xml:lang="{loc}">'
+                f'<voice name="{voice}">{inner}</voice></speak>')
+
     import time as _time
-    for attempt in range(4):                                # the free tier allows ~20 requests a minute
-        r = requests.post(f"https://{region}.tts.speech.microsoft.com/cognitiveservices/v1", data=ssml.encode("utf-8"),
-                          headers={"Ocp-Apim-Subscription-Key": key, "Content-Type": "application/ssml+xml",
-                                   "X-Microsoft-OutputFormat": "riff-24khz-16bit-mono-pcm",
-                                   "User-Agent": "insta-auto-videos"}, timeout=60)
-        if r.status_code != 429:
-            break
-        _time.sleep(15 * (attempt + 1))
-    if r.status_code != 200:
-        raise RuntimeError(f"azure tts {r.status_code}: {r.text[:200]}")
-    audio, sr = sf.read(io.BytesIO(r.content), dtype="float32")
-    return _to_sr(audio, sr)
+    voices = [name] + ([az["fallback"]] if "MAI-Voice" in name and az.get("fallback") else [])
+    last = ""
+    for voice in voices:
+        for attempt in range(4):                            # the free tier allows ~20 requests a minute
+            r = requests.post(f"https://{region}.tts.speech.microsoft.com/cognitiveservices/v1",
+                              data=ssml_for(voice).encode("utf-8"),
+                              headers={"Ocp-Apim-Subscription-Key": key, "Content-Type": "application/ssml+xml",
+                                       "X-Microsoft-OutputFormat": "riff-24khz-16bit-mono-pcm",
+                                       "User-Agent": "insta-auto-videos"}, timeout=60)
+            if r.status_code != 429:
+                break
+            _time.sleep(15 * (attempt + 1))
+        if r.status_code == 200 and len(r.content) > 2000:
+            audio, sr = sf.read(io.BytesIO(r.content), dtype="float32")
+            if "MAI-Voice" in voice:
+                audio = _tighten_pauses(audio, sr)
+            elif voice != name:
+                print(f"azure: expressive voice failed, this line used {voice}")
+            return _to_sr(audio, sr)
+        last = f"azure tts {r.status_code} ({voice}): {r.text[:200]}"
+        print(last)
+    raise RuntimeError(last)
 
 
 PACE = {"slow": "100%", "normal": "110%", "fast": "118%"}
