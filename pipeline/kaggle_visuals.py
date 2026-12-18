@@ -60,9 +60,24 @@ def jobs_for(script):
     return out
 
 
+_ENV = None
+
+
 def _kaggle(*args, timeout=120):
-    r = subprocess.run(["kaggle", *args], capture_output=True, text=True, timeout=timeout)
-    return r.returncode, (r.stdout + r.stderr).strip()
+    """Runs the Kaggle tool. Newer Kaggle tokens go in KAGGLE_API_TOKEN, older keys in KAGGLE_KEY:
+    the first call finds out which one this account's key is and keeps using it."""
+    global _ENV
+    base = dict(os.environ)
+    tries = [_ENV] if _ENV else [dict(base, KAGGLE_API_TOKEN=base.get("KAGGLE_KEY", "")),
+                                 {k: v for k, v in base.items() if k != "KAGGLE_API_TOKEN"}]
+    out = ""
+    for env in tries:
+        r = subprocess.run(["kaggle", *args], capture_output=True, text=True, timeout=timeout, env=env)
+        out = (r.stdout + r.stderr).strip()
+        if "Generate New Token" not in out and "401" not in out and "Unauthorized" not in out:
+            _ENV = env
+            return r.returncode, out
+    return 1, out
 
 
 def make(script, out_dir, wait_min=40):
