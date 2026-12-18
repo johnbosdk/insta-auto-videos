@@ -19,10 +19,14 @@ import tempfile
 import time
 from pathlib import Path
 
-STYLE = ("photorealistic 3D render, cinematic lighting, Unreal Engine 5, Octane render, global illumination, "
-         "highly detailed, sharp focus, shallow depth of field, rich colours, vertical composition")
+STYLE = ("photorealistic cinematic 3D render, dramatic lighting, Unreal Engine 5, Octane render, global illumination, "
+         "ultra detailed, sharp focus, 8k, shallow depth of field, rich colours, vertical composition")
+# 18 Dec 2026: RealVisXL V5.0 (SG161222, CreativeML Open RAIL++-M like SDXL, commercial use allowed) is much more
+# realistic and detailed than SDXL base, at the same speed.
+PICTURE_MODEL = "SG161222/RealVisXL_V5.0"
 NEGATIVE = ("text, letters, words, numbers, caption, watermark, logo, signature, people, person, face, hands, "
-            "cartoon, flat illustration, low poly, sketch, blurry, lowres, deformed, ugly, oversaturated")
+            "cartoon, flat illustration, low poly, sketch, blurry, lowres, deformed, ugly, oversaturated, "
+            "worst quality, low quality, jpeg artifacts, noise")
 SLUG = "insta-visuals"
 # Hard cap, whatever Kaggle charges (the user's Kaggle limit is $10 a day and $100 a month):
 MAX_RUNS_DAY, MAX_RUNS_MONTH, MAX_MIN_PER_RUN = 4, 100, 45
@@ -55,10 +59,19 @@ WIDTH, HEIGHT, STEPS = 768, 1344, 28
 # Weights License: free for anyone under $10M a year in revenue; videos must be disclosed as AI-made, which the
 # caption and Instagram's AI label do).
 MOTION = True
-VW, VH, NF = 576, 1024, 97            # 9:16, 97 frames = 4 s at 24 fps
-BUDGET_S = 36 * 60                    # no new clip starts after 36 minutes; those scenes keep the still picture
-MOTION_STYLE = ("Slow cinematic camera movement, gentle natural motion in the scene, smooth and steady, "
-                "photorealistic 3D render, soft volumetric light, highly detailed.")
+VW, VH, NF = 704, 1248, 97            # ~9:16 (both sides divisible by 32), 97 frames = 4 s at 24 fps
+# Each clip is then sharpened to 1280x2272 with Real-ESRGAN (realesr-general-x4v3, BSD-3) instead of stretched.
+UP_W, UP_H = 1280, 2272
+# A clear camera move per scene, taking turns, so every shot visibly moves.
+MOVES = ["The camera pushes steadily forward into the scene.",
+         "The camera glides smoothly to the right past the subject.",
+         "The camera slowly orbits around the subject.",
+         "The camera rises upward, revealing more of the scene.",
+         "The camera flies forward low over the scene.",
+         "The camera slowly pulls back, revealing the wider scene."]
+BUDGET_S = 38 * 60                    # no new clip starts after 36 minutes; those scenes keep the still picture
+MOTION_STYLE = ("Clear, smooth cinematic motion, natural movement in the scene, photorealistic 3D render, "
+                "volumetric light, highly detailed, sharp.")
 
 KERNEL = r"""
 import json, os, subprocess, sys, threading, time
@@ -104,11 +117,20 @@ if MOTION:
     th.start()
 
 # 1. the pictures (Stable Diffusion XL); on two GPUs they are made on the second one while clips use the first
-from diffusers import StableDiffusionXLPipeline, AutoencoderKL
+from diffusers import StableDiffusionXLPipeline, AutoencoderKL, DPMSolverMultistepScheduler
 dev_img = "cuda:1" if (NG > 1 and MOTION) else "cuda:0"
 vae = AutoencoderKL.from_pretrained("madebyollin/sdxl-vae-fp16-fix", torch_dtype=torch.float16)
-sd = StableDiffusionXLPipeline.from_pretrained("stabilityai/stable-diffusion-xl-base-1.0", vae=vae,
-                                               torch_dtype=torch.float16, variant="fp16", use_safetensors=True).to(dev_img)
+try:
+    sd = StableDiffusionXLPipeline.from_pretrained(PICTURE_MODEL, vae=vae, torch_dtype=torch.float16, variant="fp16",
+                                                   use_safetensors=True)
+    log["picture_model"] = PICTURE_MODEL
+except Exception as e:
+    err(f"picture model {PICTURE_MODEL}: {e!r}")
+    sd = StableDiffusionXLPipeline.from_pretrained("stabilityai/stable-diffusion-xl-base-1.0", vae=vae,
+                                                   torch_dtype=torch.float16, variant="fp16", use_safetensors=True)
+    log["picture_model"] = "stabilityai/stable-diffusion-xl-base-1.0"
+sd.scheduler = DPMSolverMultistepScheduler.from_config(sd.scheduler.config, use_karras_sigmas=True)
+sd = sd.to(dev_img)
 sd.set_progress_bar_config(disable=True)
 ready = {}
 def pictures():
@@ -170,6 +192,47 @@ def clips():
     pipe.vae.enable_tiling()
     pipe.set_progress_bar_config(disable=True)
     note("video model loaded")
+    up = None
+    try:
+        import torch.nn as nn
+        import torch.nn.functional as F
+        import urllib.request
+        class SRVGG(nn.Module):   # Real-ESRGAN's compact model (realesr-general-x4v3), BSD-3-Clause
+            def __init__(s, nf=64, nc=32, scale=4):
+                super().__init__()
+                s.scale = scale
+                s.body = nn.ModuleList([nn.Conv2d(3, nf, 3, 1, 1), nn.PReLU(num_parameters=nf)])
+                for _ in range(nc):
+                    s.body.append(nn.Conv2d(nf, nf, 3, 1, 1))
+                    s.body.append(nn.PReLU(num_parameters=nf))
+                s.body.append(nn.Conv2d(nf, 3 * scale * scale, 3, 1, 1))
+                s.ups = nn.PixelShuffle(scale)
+            def forward(s, x):
+                o = x
+                for m in s.body:
+                    o = m(o)
+                return s.ups(o) + F.interpolate(x, scale_factor=s.scale, mode="nearest")
+        wp = "/tmp/realesr-general-x4v3.pth"
+        urllib.request.urlretrieve("https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.5.0/realesr-general-x4v3.pth", wp)
+        sdict = torch.load(wp, map_location="cpu")
+        up = SRVGG()
+        up.load_state_dict(sdict.get("params_ema") or sdict.get("params") or sdict)
+        up = up.half().to(dev).eval()
+        log["upscaler"] = "realesr-general-x4v3"
+    except Exception as e:
+        up = None
+        err(f"upscaler: {e!r}")
+    def sharpen(frames):
+        if up is None:
+            return frames
+        outs = []
+        with torch.no_grad():
+            for k in range(0, len(frames), 2):
+                x = torch.from_numpy(frames[k:k + 2]).to(dev).permute(0, 3, 1, 2).half() / 255.0
+                y = up(x).clamp(0, 1)
+                y = F.interpolate(y.float(), size=(UP_H, UP_W), mode="area")
+                outs.append((y.permute(0, 2, 3, 1) * 255).round().byte().cpu().numpy())
+        return np.concatenate(outs)
     blank = 0
     for j in jobs:
         if time.time() - T0 > BUDGET:
@@ -202,7 +265,11 @@ def clips():
                     break
                 continue
             u8 = (np.clip(fr, 0, 1) * 255).astype(np.uint8)
-            w = imageio.get_writer(f"/kaggle/working/{j['name']}.mp4", fps=24, codec="libx264", quality=9,
+            try:
+                u8 = sharpen(u8)
+            except Exception as ex:
+                err(f"sharpen {j['name']}: {ex!r}")
+            w = imageio.get_writer(f"/kaggle/working/{j['name']}.mp4", fps=24, codec="libx264", quality=8,
                                    macro_block_size=16)
             for f in u8:
                 w.append_data(f)
@@ -232,7 +299,8 @@ def jobs_for(script):
         desc = (sc.get("visual") or "").strip()
         if desc:
             out.append({"name": f"scene{i:02d}", "scene": i, "seed": 1000 + i * 7,
-                        "prompt": f"{desc}, {STYLE}", "motion": f"{desc}. {MOTION_STYLE}"})
+                        "prompt": f"{desc}, {STYLE}",
+                        "motion": f"{desc}. {MOVES[i % len(MOVES)]} {MOTION_STYLE}"})
     return out
 
 
@@ -267,7 +335,7 @@ def make(script, out_dir, wait_min=45):
     if not jobs:
         return {}
     out_dir = Path(out_dir)
-    key = json.dumps([jobs, MOTION, VW, VH, NF], sort_keys=True)
+    key = json.dumps([jobs, MOTION, VW, VH, NF, UP_W, PICTURE_MODEL], sort_keys=True)
     if (out_dir / "jobs.json").exists() and (out_dir / "jobs.json").read_text() == key:
         got = _collect(jobs, out_dir)
         if got:
@@ -282,8 +350,8 @@ def make(script, out_dir, wait_min=45):
     ref = f"{user}/{SLUG}"
     with tempfile.TemporaryDirectory() as d:
         code = (f"JOBS = {json.dumps(json.dumps(jobs))}\nNEGATIVE = {json.dumps(NEGATIVE)}\n"
-                f"W, H, STEPS = {WIDTH}, {HEIGHT}, {STEPS}\nMOTION = {MOTION}\n"
-                f"VW, VH, NF, BUDGET = {VW}, {VH}, {NF}, {BUDGET_S}\n" + KERNEL)
+                f"W, H, STEPS = {WIDTH}, {HEIGHT}, {STEPS}\nMOTION = {MOTION}\nPICTURE_MODEL = {json.dumps(PICTURE_MODEL)}\n"
+                f"VW, VH, NF, BUDGET = {VW}, {VH}, {NF}, {BUDGET_S}\nUP_W, UP_H = {UP_W}, {UP_H}\n" + KERNEL)
         Path(d, "run.py").write_text(code, encoding="utf-8")
         Path(d, "kernel-metadata.json").write_text(json.dumps({
             "id": ref, "title": SLUG, "code_file": "run.py", "language": "python", "kernel_type": "script",

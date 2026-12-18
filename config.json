@@ -61,7 +61,7 @@
     "enabled": true,
     "model": null
   },
-  "music_library": false,
+  "music_library": true,
   "competitors": [
     "atharv.decode",
     "3dwalaguru",

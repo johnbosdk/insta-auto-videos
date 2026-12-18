@@ -464,6 +464,7 @@ def build_audio(clips, seed, category=None, scenes=None, work=None):
     except Exception:  # noqa: BLE001
         use_library = False
     music = library_music(total, seed, category) if use_library and not SOLEMN else None
+    from_library = music is not None
     if music is None and SOLEMN:
         # 18 Dec 2026: news about people who died gets no beat: a quiet, slow low pad under the voice
         tt = np.arange(n, dtype=np.float32) / SR
@@ -472,10 +473,11 @@ def build_audio(clips, seed, category=None, scenes=None, work=None):
     if music is None:
         music = make_beat(total, seed)
     music = np.pad(music, (0, max(0, n - len(music))))[:n]
-    music *= (0.035 if SOLEMN else 0.07) / (np.sqrt(np.mean(music ** 2)) or 1.0)   # ~ -23 dBFS bed (-29 solemn)
+    level = 0.035 if SOLEMN else 0.045 if from_library else 0.07   # a full track sits lower than the soft beat
+    music *= level / (np.sqrt(np.mean(music ** 2)) or 1.0)   # ~ -23 dBFS beat, -27 track, -29 solemn
     env = np.convolve(np.abs(voice), np.ones(1800) / 1800, mode="same")
     env = np.clip(env / (np.max(env) or 1) * 3, 0, 1)
-    music *= (1 - 0.62 * env).astype(np.float32)                   # duck under speech
+    music *= (1 - (0.75 if from_library else 0.62) * env).astype(np.float32)   # duck under speech
     amb, hits, no_whoosh = scene_sfx(scenes, starts, total, n, seed, work or ROOT / "out")
     if np.any(amb):
         on = np.convolve((amb != 0).astype(np.float32), np.ones(4800) / 4800, mode="same")
