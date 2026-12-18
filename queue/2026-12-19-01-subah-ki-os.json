@@ -1,6 +1,6 @@
 {
  "id": "2026-12-19-01-subah-ki-os",
- "post_at": "2026-12-19T06:00:00+05:30",
+ "post_at": "2026-12-19T14:00:00+05:30",
  "lang": "hinglish",
  "category": "science",
  "style": "3d",
@@ -8,7 +8,7 @@
  "label": "Jaano Kyun",
  "writer": "claude-night",
  "title": "Sardiyon ki subah ghaas par os kahan se aati hai?",
- "caption": "Subah ghaas par os kahan se aati hai? 💧\nOs ka paani zameen ya baarish se nahi, hawa mein ghuli bhaap se aata hai. Saaf raat mein ghaas apni garmi aasmaan ki taraf chhod deti hai aur aaspaas ki hawa se zyaada thandi ho jaati hai; us thandi satah ko chhoote hi bhaap boondon mein badal jaati hai, bilkul thande gilaas ke baahar jaisi. Badal wali ya tez hawa wali raat mein os kam padti hai, aur suraj nikalte hi boondein phir bhaap ban jaati hain.\n\nAaj subah aapke yahan ghaas par os thi ya nahi?",
+ "caption": "Subah ghaas par os kahan se aati hai? 💧\nOs ka paani zameen ya baarish se nahi, hawa mein ghuli bhaap se aata hai. Saaf raat mein ghaas apni garmi aasmaan ki taraf chhod deti hai aur aaspaas ki hawa se zyaada thandi ho jaati hai; us thandi satah ko chhoote hi bhaap boondon mein badal jaati hai, bilkul thande gilaas ke baahar jaisi. Badal wali raat mein os kam padti hai, aur suraj nikalte hi boondein phir bhaap ban jaati hain.\n\nAaj subah aapke yahan ghaas par os thi ya nahi?",
  "hashtags": [
   "#dew",
   "#winter",
@@ -58,19 +58,6 @@
    "say": "ये पानी ज़मीन से नहीं, हवा से आता है।",
    "say_roman": "Ye paani zameen se nahi, hawa se aata hai.",
    "visual": "a faint glowing haze of moisture drifting low over a meadow at night under moonlight, the camera gliding just above the grass"
-  },
-  {
-   "same_as": 0,
-   "params": {
-    "shot": "top",
-    "seed": 353,
-    "color": 3718648
-   },
-   "cut": true,
-   "show": "*Bhaap* dikhti nahi",
-   "say": "हवा में हमेशा भाप घुली रहती है, जो दिखती नहीं।",
-   "say_roman": "Hawa mein hamesha bhaap ghuli rehti hai, jo dikhti nahi.",
-   "visual": "fine shimmering specks of moisture floating in cool night air above a dark field, soft blue moonlight, slow drifting motion"
   },
   {
    "same_as": 0,
@@ -136,19 +123,6 @@
    "say": "बादल वाली रात में ओस कम पड़ती है, क्योंकि बादल कंबल जैसे होते हैं।",
    "say_roman": "Baadal wali raat mein os kam padti hai, kyunki baadal kambal jaise hote hain.",
    "visual": "thick soft clouds covering the night sky over a sleeping Indian village like a blanket, faint moonlight glowing behind them, clouds rolling slowly"
-  },
-  {
-   "same_as": 0,
-   "params": {
-    "shot": "orbit",
-    "seed": 353,
-    "color": 3718648
-   },
-   "cut": true,
-   "show": "Tez hawa, *os nahi*",
-   "say": "और तेज़ हवा चले, तो भी ओस नहीं जम पाती।",
-   "say_roman": "Aur tez hawa chale, to bhi os nahi jam paati.",
-   "visual": "strong wind sweeping across a grass field at night, blades bending in waves, leaves blowing past the camera"
   },
   {
    "same_as": 0,

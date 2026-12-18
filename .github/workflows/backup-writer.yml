@@ -6,7 +6,6 @@ name: Backup script writer
 on:
   schedule:
     - cron: "20 2,4,6,9 * * *"   # 07:50, 09:50, 11:50, 14:50 IST (extra tries; does nothing once scripts exist)
-    - cron: "30 16,18 * * *"     # 22:00 and 00:00 IST: tomorrow's 06:00 reel (--morning)
   workflow_dispatch:
     inputs:
       dry_run:
@@ -71,7 +70,6 @@ jobs:
           if [ "${{ inputs.force }}" = "true" ]; then args="$args --force"; fi
           if [ -n "${{ inputs.date }}" ]; then args="$args --date ${{ inputs.date }}"; fi
           if [ "${{ inputs.check_sources }}" = "true" ]; then args="--check-sources"; fi
-          if [ "${{ github.event.schedule }}" = "30 16,18 * * *" ]; then args="$args --morning"; fi
           python pipeline/auto_writer.py $args
       - name: Queue them
         if: success() && inputs.dry_run != true

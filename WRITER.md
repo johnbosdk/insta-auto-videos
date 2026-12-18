@@ -27,7 +27,7 @@ itself; never ask for them (asking is engagement bait and kills recommendations)
    future videos (see "Pronunciation" below) before writing new scripts.
 5. Delete any `queue/` file whose `post_at` is in the past. Those topics are stale.
 6. If today's queue has scripts with `"writer": "backup"` (the free backup writer ran because you were
-   late), delete the ones not yet posted and write today's scripts yourself as usual (keep the 06:00 one).
+   late), delete the ones not yet posted and write today's scripts yourself as usual.
 
 ## 2. Decide how many videos, which languages, which times
 
@@ -50,10 +50,9 @@ the most successful Indian explainer Reels), `hi` (Hindi with Devanagari caption
 - After 14 days, compare `by_language` average watch time, shares and reach between Hinglish and Hindi
   and shift toward the stronger one, keeping at least one video a day in the other.
 
-**Times.** Start from `default_post_times_ist`. The user chose 4 reels a day from 19 Dec 2026: the first at
-06:00 IST, the others in the afternoon and evening (14:00, 19:30, 21:30). The 06:00 reel is written the evening
-before by the backup writer (`--morning`), because this writer runs at 06:38: count it among the day's 4, never
-delete it, and write only the remaining slots. Once `by_hour_ist` has 3 or more
+**Times.** Start from `default_post_times_ist`. The user chose 4 reels a day from 19 Dec 2026 and asked for
+the times that reach the most people: 14:00, 17:00, 19:30 and 21:30 IST (morning reels got the fewest views).
+Never post before 12:00 IST. Count any reel already queued for today among the 4 and write only the remaining slots. Once `by_hour_ist` has 3 or more
 videos per slot, move posts to the hours with the best average views. Keep posts at least 2 hours apart.
 
 **Learn from winners.** Look at the top 3 and bottom 3 videos of the last 14 days by
@@ -155,7 +154,8 @@ watching a *story* that makes sense line by line. They scroll away from a list o
    answerable in a few words, ending with ? ("आपके शहर में आज सूरज कितने बजे ढला?"). The caption's last line
    repeats it. The follow line is added automatically; never ask for likes, comments or shares.
 
-**Length:** 8–14 scenes, 80–150 spoken words (about 35–60 seconds). Each scene is ONE short *complete*
+**Length:** 8–12 scenes, 80–115 spoken words (about 35–45 seconds): shorter reels get watched to the end,
+which is what makes Instagram show them to more people. Each scene is ONE short *complete*
 spoken sentence with a verb (5–14 words, 2–4 seconds) about ONE thing that can be shown. Whenever the words
 move to a new place, time of day or object, start a new scene: the picture changes exactly when the words
 change ("…सुबह जल्दी हुई" → a moving dawn shot; "दिल्ली में…" → Delhi).
