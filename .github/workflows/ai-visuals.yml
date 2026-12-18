@@ -1,0 +1,46 @@
+name: AI visuals test (Kaggle)
+
+# Test only: makes the realistic 3D pictures for one script on Kaggle's free GPU and publishes small
+# copies to the 'ai-previews' branch. Changes nothing else.
+on:
+  workflow_dispatch:
+    inputs:
+      file:
+        description: "Script to make pictures for"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  pictures:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install
+        run: pip install -q kaggle pillow
+      - name: Make the pictures on Kaggle
+        env:
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+          KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+          FILE: ${{ inputs.file }}
+        run: python pipeline/kaggle_visuals.py "$FILE" --out out/ai | tee out-ai.txt
+      - name: Publish small copies to the 'ai-previews' branch
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p /tmp/ai && cp out-ai.txt /tmp/ai/
+          python - <<'PY'
+          from pathlib import Path
+          from PIL import Image
+          for f in sorted(Path("out/ai").glob("*.png")):
+              im = Image.open(f).convert("RGB"); im.thumbnail((384, 672)); im.save(f"/tmp/ai/{f.stem}.jpg", quality=85)
+          PY
+          cd /tmp/ai && git init -q -b ai-previews
+          git config user.name "insta-bot" && git config user.email "insta-bot@users.noreply.github.com"
+          git add . && git commit -q -m "ai previews ${{ github.run_id }}"
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" ai-previews
