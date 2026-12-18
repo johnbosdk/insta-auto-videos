@@ -22,7 +22,7 @@ jobs:
         with:
           python-version: "3.11"
       - name: Install
-        run: pip install -q kaggle pillow
+        run: pip install -q kaggle six pillow
       - name: Make the pictures on Kaggle
         env:
           KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
