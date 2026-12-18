@@ -306,9 +306,15 @@ Recently posted (do not repeat these topics): {json.dumps(recent, ensure_ascii=F
 {inspiration}
 Categories of the last two posts, in order: {json.dumps(prev_cats)}
 
-Pick {want + 4} topics, in posting order. For each give an existing English Wikipedia article that explains it.
+Pick {want + 4} topics, in posting order, and say each one's niche. For each give an existing English Wikipedia article that explains it.
 - Prefer a surprising, shareable explainer angle on something trending ("why", "how", "what is").
   If a trend is unsuitable, pick an evergreen curiosity topic connected to it instead.
+- Every topic belongs to one of these 5 niches; the {want} topics for today use different niches:
+1. Ye kaise banta hai? (engineering marvels): how huge things are built or work: bridges in deep rivers, tunnels, dams, giant girders, ships, rockets, skyscrapers.
+2. Roz dekhte ho, matlab pata hai? (everyday things decoded): things people see daily without knowing why: road markings, plates on power towers, train wire zigzag, petrol nozzle click, holes in things.
+3. Ghar aur sadak ki safety ka science: practical, calm safety science: why not to leave the gas regulator on, why a closed room with an angithi or heater is dangerous in winter, lift and electricity safety; accurate, no medical advice, no fear-mongering, no news of deaths.
+4. Plane aur train ke raaz: aviation and Indian Railways curiosities: fog landings, tower lights, why rails have gaps, how pilots see at night.
+5. Agar aisa ho jaaye toh? (science what-ifs): science thought experiments: what if the Moon disappeared, what if Earth stopped spinning, what if all ice melted.
 - Only science, space, tech and engineering, nature, wonders of the world and everyday "why/how" topics.
   A trend about sport, money, prices, films or news may only be used for its science (why a cricket ball
   swings, why fog delays flights), never for the event itself.
@@ -317,7 +323,7 @@ Pick {want + 4} topics, in posting order. For each give an existing English Wiki
   people, celebrity gossip, sports results, auctions, prices or business news.
 - category is one of {sorted(validate.CATEGORIES)}. Each topic's category must differ from the two before
   it (the last two posts count). Use as many different categories as you can.
-JSON: {{"topics": [{{"category": "...", "wikipedia_title": "...", "angle": "one line"}}]}}"""
+JSON: {{"topics": [{{"niche": 1, "category": "...", "wikipedia_title": "...", "angle": "one line"}}]}}"""
     return gm.ask(system, prompt, temperature=0.8).get("topics") or []
 
 
