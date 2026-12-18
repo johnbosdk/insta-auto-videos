@@ -30,9 +30,9 @@ jobs:
           key, region = os.environ["AZURE_SPEECH_KEY"], os.environ["AZURE_SPEECH_REGION"]
           line = ("सोचिए… साल का सबसे छोटा दिन बाईस दिसंबर है। तो सबसे जल्दी अँधेरा भी उसी दिन होना चाहिए, है ना? "
                   "<break time='350ms'/> पर ऐसा होता ही नहीं!")
-          tests = [("Kavya", "excited"), ("Priya", "surprised"), ("Dhruv", "excited"), ("Arjun", "excited"),
-                   ("Kavya", None), ("Madhur-old", None)]
-          for who, style in tests:
+          tests = [("Arjun", "excited", "A-chandrabindu", "सबसे जल्दी अँधेरा कब हुआ? आँख, पाँच, चाँद।"),
+                   ("Arjun", "excited", "B-anusvara", "सबसे जल्दी अंधेरा कब हुआ? आंख, पांच, चांद।")]
+          for who, style, label, line in tests:
               name = "hi-IN-MadhurNeural" if who == "Madhur-old" else f"hi-IN-{who}:MAI-Voice-2.1-Flash"
               body = line if not style else f'<mstts:express-as style="{style}">{line}</mstts:express-as>'
               ssml = (f'<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xmlns:mstts="https://www.w3.org/2001/mstts" '
@@ -40,7 +40,7 @@ jobs:
               r = requests.post(f"https://{region}.tts.speech.microsoft.com/cognitiveservices/v1", data=ssml.encode(),
                                 headers={"Ocp-Apim-Subscription-Key": key, "Content-Type": "application/ssml+xml",
                                          "X-Microsoft-OutputFormat": "riff-24khz-16bit-mono-pcm", "User-Agent": "insta-auto-videos"}, timeout=60)
-              tag = f"{who}-{style or 'plain'}"
+              tag = f"{who}-{label}"
               print(tag, r.status_code, r.text[:160] if r.status_code != 200 else f"{len(r.content)} bytes")
               if r.status_code == 200:
                   open(f"/tmp/vs/{tag}.wav", "wb").write(r.content)
