@@ -9,6 +9,14 @@ on:
         description: "Record ids to check (space-separated); empty = every Hindi/Hinglish reel"
         required: false
         default: ""
+      preview:
+        description: "Instead: a video on the previews branch, e.g. test-clean-layout.mp4 (word-by-word listen)"
+        required: false
+        default: ""
+      script:
+        description: "Its script, e.g. samples/test-clean-layout.json"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -37,7 +45,16 @@ jobs:
       - name: Listen again
         env:
           IDS: ${{ inputs.ids }}
-        run: python pipeline/selfcheck.py $IDS | tee out-report.txt
+          PREVIEW: ${{ inputs.preview }}
+          SCRIPT: ${{ inputs.script }}
+        run: |
+          mkdir -p out/selfcheck
+          if [ -n "$PREVIEW" ]; then
+            git fetch -q origin previews && git show "origin/previews:$PREVIEW" > /tmp/v.mp4
+            python pipeline/listen_file.py /tmp/v.mp4 "$SCRIPT" | tee out-report.txt
+          else
+            python pipeline/selfcheck.py $IDS | tee out-report.txt
+          fi
       - name: Publish the report to the 'selfcheck' branch
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
