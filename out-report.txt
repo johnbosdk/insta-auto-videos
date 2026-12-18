@@ -1,0 +1,14 @@
+[listen-back] model large-v3-turbo
+98 words in the script, 106 heard
+
+  1.0s  REPLACE script: बाईस  |  heard: 22  (sure 77%)
+ 11.6s  REPLACE script: सत्ताईस  |  heard: 27  (sure 94%)
+ 18.9s  REPLACE script: ऑर्बिट  |  heard: ओर्बिट  (sure 93%)
+ 20.7s  DELETE  script: और  |  heard: -
+ 21.4s  REPLACE script: झुकी  |  heard: जुकी  (sure 99%)
+ 25.3s  REPLACE script: चौबीस  |  heard: 24  (sure 94%)
+ 27.0s  REPLACE script: तीस  |  heard: 30  (sure 99%)
+ 33.4s  INSERT  script: -  |  heard: ऐसे और इंट्रेस्टिंग फैक्स जानने के लिए हमें फॉलो करें  (sure 91%)
+ 39.0s  DELETE  script: देर  |  heard: -
+
+9 places to listen to
