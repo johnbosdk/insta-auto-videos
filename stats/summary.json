@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-18T00:40:29.287086+00:00",
+  "updated_at": "2026-12-18T05:55:13.532607+00:00",
   "account": {
     "username": "its.ai.abhishek",
     "followers_count": 1,
-    "media_count": 9,
+    "media_count": 10,
     "account_type": "PROFESSIONAL"
   },
   "follower_countries": {},
@@ -16,12 +16,12 @@
   },
   "by_language": {
     "hinglish": {
-      "videos": 6,
-      "avg_views": 821.8,
-      "avg_reach": 684.2,
-      "avg_shares": 0.2,
-      "avg_saved": 0.7,
-      "avg_ig_reels_avg_watch_time": 17308.2
+      "videos": 7,
+      "avg_views": 789.3,
+      "avg_reach": 699.6,
+      "avg_shares": 0.1,
+      "avg_saved": 0.6,
+      "avg_ig_reels_avg_watch_time": 16406.9
     },
     "en": {
       "videos": 1,
@@ -66,12 +66,12 @@
       "avg_ig_reels_avg_watch_time": 10865.0
     },
     "9": {
-      "videos": 2,
-      "avg_views": 161.5,
-      "avg_reach": 133.0,
+      "videos": 3,
+      "avg_views": 164.0,
+      "avg_reach": 143.3,
       "avg_shares": 0.0,
       "avg_saved": 0.0,
-      "avg_ig_reels_avg_watch_time": 12428.5
+      "avg_ig_reels_avg_watch_time": 12529.0
     },
     "14": {
       "videos": 2,
@@ -83,21 +83,21 @@
     },
     "20": {
       "videos": 1,
-      "avg_views": 479.0,
-      "avg_reach": 450.0,
+      "avg_views": 904.0,
+      "avg_reach": 1078.0,
       "avg_shares": 1.0,
       "avg_saved": 0.0,
-      "avg_ig_reels_avg_watch_time": 19845.0
+      "avg_ig_reels_avg_watch_time": 18114.0
     }
   },
   "by_label": {
     "Jaano Kyun": {
-      "videos": 4,
-      "avg_views": 788.8,
-      "avg_reach": 645.8,
+      "videos": 5,
+      "avg_views": 664.8,
+      "avg_reach": 549.4,
       "avg_shares": 0.0,
       "avg_saved": 0.2,
-      "avg_ig_reels_avg_watch_time": 14070.2
+      "avg_ig_reels_avg_watch_time": 13802.2
     },
     "Jaano Kaise": {
       "videos": 1,
@@ -133,14 +133,33 @@
     },
     "Aaj Ka Din": {
       "videos": 1,
-      "avg_views": 479.0,
-      "avg_reach": 450.0,
+      "avg_views": 904.0,
+      "avg_reach": 1078.0,
       "avg_shares": 1.0,
       "avg_saved": 0.0,
-      "avg_ig_reels_avg_watch_time": 19845.0
+      "avg_ig_reels_avg_watch_time": 18114.0
     }
   },
   "videos": [
+    {
+      "id": "2026-12-18-01-bullet-train-nose",
+      "lang": "hinglish",
+      "label": "Jaano Kyun",
+      "title": "Bullet train ki naak itni lambi kyun hoti hai?",
+      "posted_at_ist": "2026-12-18 09:16",
+      "hour_ist": 9,
+      "duration": 44.18,
+      "permalink": "https://www.instagram.com/reel/DhE0WLRhBhp/",
+      "views": 169,
+      "reach": 163,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "saved": 0,
+      "total_interactions": 0,
+      "ig_reels_avg_watch_time": 12730,
+      "ig_reels_video_view_total_time": 2011407
+    },
     {
       "id": "2026-12-17-03-first-flight-1903",
       "lang": "hinglish",
@@ -150,15 +169,15 @@
       "hour_ist": 20,
       "duration": 43.32,
       "permalink": "https://www.instagram.com/reel/DhDck2DljsP/",
-      "views": 479,
-      "reach": 450,
-      "likes": 3,
+      "views": 904,
+      "reach": 1078,
+      "likes": 11,
       "comments": 0,
       "shares": 1,
       "saved": 0,
-      "total_interactions": 4,
-      "ig_reels_avg_watch_time": 19845,
-      "ig_reels_video_view_total_time": 8771634
+      "total_interactions": 12,
+      "ig_reels_avg_watch_time": 18114,
+      "ig_reels_video_view_total_time": 14944840
     },
     {
       "id": "2026-12-17-02-gold-916",
@@ -189,7 +208,7 @@
       "duration": 41.85,
       "permalink": "https://www.instagram.com/reel/DhCQdkmQP6c/",
       "views": 126,
-      "reach": 113,
+      "reach": 114,
       "likes": 2,
       "comments": 0,
       "shares": 0,
