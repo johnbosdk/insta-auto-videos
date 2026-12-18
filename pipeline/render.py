@@ -441,6 +441,9 @@ def scene_sfx(scenes, starts, total, n, seed, work):
     return amb, hits, no_whoosh
 
 
+SOLEMN = False   # set per video from the script's "solemn": true (news about deaths or disasters)
+
+
 def build_audio(clips, seed, category=None, scenes=None, work=None):
     starts, t = [], LEAD
     for c in clips:
@@ -460,11 +463,16 @@ def build_audio(clips, seed, category=None, scenes=None, work=None):
         use_library = json.loads((ROOT / "config.json").read_text()).get("music_library", False)
     except Exception:  # noqa: BLE001
         use_library = False
-    music = library_music(total, seed, category) if use_library else None
+    music = library_music(total, seed, category) if use_library and not SOLEMN else None
+    if music is None and SOLEMN:
+        # 18 Dec 2026: news about people who died gets no beat: a quiet, slow low pad under the voice
+        tt = np.arange(n, dtype=np.float32) / SR
+        music = sum(np.sin(2 * np.pi * f * tt) * a for f, a in ((110.0, 1.0), (164.8, 0.6), (220.0, 0.35)))
+        music = (music * (0.6 + 0.4 * np.sin(2 * np.pi * tt / 9.0))).astype(np.float32)
     if music is None:
         music = make_beat(total, seed)
     music = np.pad(music, (0, max(0, n - len(music))))[:n]
-    music *= 0.07 / (np.sqrt(np.mean(music ** 2)) or 1.0)          # ~ -23 dBFS bed
+    music *= (0.035 if SOLEMN else 0.07) / (np.sqrt(np.mean(music ** 2)) or 1.0)   # ~ -23 dBFS bed (-29 solemn)
     env = np.convolve(np.abs(voice), np.ones(1800) / 1800, mode="same")
     env = np.clip(env / (np.max(env) or 1) * 3, 0, 1)
     music *= (1 - 0.62 * env).astype(np.float32)                   # duck under speech
@@ -496,6 +504,8 @@ def build_audio(clips, seed, category=None, scenes=None, work=None):
     fx = np.zeros(n, np.float32)
     w = whoosh(seed)
     for k, s in enumerate(starts[1:], 1):
+        if SOLEMN:                                                 # no whooshes on a solemn video
+            break
         if k in no_whoosh:                                         # a moment sound replaces this cut's whoosh
             continue
         i = max(0, int((s - 0.1) * SR))
@@ -1305,7 +1315,9 @@ def render(script_path, out_dir, crf=18):
     lang = script.get("lang", "en")
     from common import posted_records
     from common import turn_count
-    follow = follow_line(lang, turn_count(), cfg) if handle else None
+    global SOLEMN
+    SOLEMN = bool(script.get("solemn"))
+    follow = follow_line(lang, turn_count(), cfg) if handle and not SOLEMN else None   # no follow ask on a tragedy
     scenes = with_spoken_follow(scenes, follow)
 
     import tts
@@ -1453,7 +1465,7 @@ def render(script_path, out_dir, crf=18):
     if clean:   # 18 Dec 2026: the user found four layers of text cluttered; captions now carry the words
         # A short number, time or date the words say ("big": "5:27 PM") is shown large while it is said:
         # AI pictures can't draw clock hands or dates correctly, so the exact figure comes from the script.
-        scenes = [dict(sc, badge=None, emoji=None, callouts=None,
+        scenes = [dict(sc, badge=sc.get("badge") if (SOLEMN and i == 0) else None, emoji=None, callouts=None,
                        show=sc.get("show") if i == 0 else (f"*{sc['big'].strip()}*" if sc.get("big") else ""))
                   for i, sc in enumerate(scenes)]
     callouts = [sc.get("callouts") or [] for sc in scenes]
