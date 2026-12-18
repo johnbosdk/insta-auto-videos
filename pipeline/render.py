@@ -139,7 +139,7 @@ SPOKEN = []
 RANDOM_VOICES = ("chatterbox", "chatterbox_hi", "chatterbox_hi3", "svara_f", "svara_m")
 
 
-def retake_unclear(asr, clips, scenes, lc, lang, extra, finish, tries=3):
+def retake_unclear(asr, clips, scenes, lc, lang, extra, finish, tries=5):
     """Re-record each scene in which the listen-back check heard unclear words and keep the clearest take.
     Only for voices that come out different on every take (Polly and Kokoro would repeat the same audio)."""
     import tts
