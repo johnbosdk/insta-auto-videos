@@ -281,6 +281,8 @@ def azure_tts(text, lang, vc):
             if "MAI-Voice" in voice:
                 audio = _tighten_pauses(audio, sr)
             elif voice != name:
+                global AZURE_FELL_BACK
+                AZURE_FELL_BACK = True                      # the video is redone in this voice, one voice per video
                 print(f"azure: expressive voice failed, this line used {voice}")
             return _to_sr(audio, sr)
         last = f"azure tts {r.status_code} ({voice}): {r.text[:200]}"
@@ -389,6 +391,7 @@ def kokoro_tts(text, lc):
 
 POLLY_VOICE = None   # which of the Polly voices this video uses (set by pick_video_voice)
 AZURE_VOICE = None   # which of the Azure voices this video uses (set by pick_video_voice)
+AZURE_FELL_BACK = False   # set when the expressive voice failed on a line
 
 
 def pick_video_voice(lang, n_posted, forced=None):

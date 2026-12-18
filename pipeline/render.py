@@ -145,7 +145,8 @@ def retake_unclear(asr, clips, scenes, lc, lang, extra, finish, tries=3):
     import tts
     from asr_check import check
     eng = VOICE_USED[-1] if VOICE_USED else None
-    if not asr or eng not in RANDOM_VOICES:
+    expressive = eng == "azure" and "MAI-Voice" in (tts.AZURE_VOICE or "")   # comes out different on every take
+    if not asr or not (eng in RANDOM_VOICES or expressive):
         return asr
     for i, rep in enumerate(asr):
         best = rep
@@ -185,8 +186,14 @@ def synth_voice(scenes, lc, lang="en", extra=None, voice=None):
             used.append(eng)
             spoken.append(tts.LAST_SPOKEN[-1])
             out.append(trim(np.asarray(audio, dtype=np.float32)))
-        if len(set(used)) == 1 or attempt == 1:
+        fell_back = getattr(tts, "AZURE_FELL_BACK", False)    # Arjun failed on a line and Madhur stood in
+        if (len(set(used)) == 1 and not fell_back) or attempt == 1:
             break
+        if fell_back:
+            tts.AZURE_FELL_BACK = False
+            tts.AZURE_VOICE = tts.voice_config()["azure"].get("fallback", "hi-IN-MadhurNeural")
+            print(f"expressive voice failed on a line, redoing every scene with {tts.AZURE_VOICE}")
+            continue
         tts.VIDEO_VOICE = next(e for e in used if e != tts.VIDEO_VOICE)
         print(f"voice changed part-way, redoing every scene with {tts.VIDEO_VOICE}")
     tts.VIDEO_VOICE = None
@@ -1282,12 +1289,17 @@ def render(script_path, out_dir, crf=18):
             asr = retake_unclear(asr, clips, scenes, lc, script.get("lang", "en"), script.get("pronounce"),
                                  lambda c, sc: polish_voice(c) * energy.get(sc.get("pace"), 1.0))
             worst = min((r.get("match", 1) for r in asr or []), default=1)
-            if worst < 0.85 and VOICE_USED and VOICE_USED[-1] in RANDOM_VOICES:
-                # still unclear after retakes: redo the whole video with Polly, the clearest voice
-                print(f"listen-back still {worst:.0%} after retakes: redoing the video with polly")
+            expressive = VOICE_USED and VOICE_USED[-1] == "azure" and "MAI-Voice" in (tts.AZURE_VOICE or "")
+            if worst < 0.85 and VOICE_USED and (VOICE_USED[-1] in RANDOM_VOICES or expressive):
+                # still unclear after retakes: redo the whole video with a steady voice (one voice per video).
+                # Expressive Arjun -> Azure's standard Madhur; the free voices -> Polly.
+                redo = "azure" if expressive else "polly"
+                if expressive:
+                    tts.AZURE_VOICE = tts.voice_config()["azure"].get("fallback", "hi-IN-MadhurNeural")
+                print(f"listen-back still {worst:.0%} after retakes: redoing the video with {tts.AZURE_VOICE if expressive else redo}")
                 del VOICE_USED[-len(scenes):], SPOKEN[-len(scenes):]
                 clips = [polish_voice(c) * energy.get(sc.get("pace"), 1.0) for c, sc in
-                         zip(synth_voice(scenes, lc, script.get("lang", "en"), script.get("pronounce"), "polly"),
+                         zip(synth_voice(scenes, lc, script.get("lang", "en"), script.get("pronounce"), redo),
                              scenes)]
                 asr = check(clips, scenes, script.get("lang", "en"), SPOKEN[-len(scenes):])
             for r in asr or []:              # the voice kept going after its last word (babble): cut it off there
