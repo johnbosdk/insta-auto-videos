@@ -474,6 +474,8 @@ def main():
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--date", help="plan this day (YYYY-MM-DD) instead of today, for tests")
     ap.add_argument("--check-sources", action="store_true", help="only test the topic and fact sources")
+    ap.add_argument("--morning", action="store_true",
+                    help="run the evening before: write tomorrow's early reel(s) (slots before 12:00 IST) only")
     a = ap.parse_args()
     if a.check_sources:
         c = google_trends("IN") + google_trends("US") + wiki_most_read()
@@ -492,18 +494,30 @@ def main():
         return 0
     tz, now = local_tz(cfg), now_utc()
     local = now.astimezone(tz)
-    if not a.date and not a.force and (local.hour, local.minute) < (7, 30):
+    if not a.date and not a.force and not a.morning and (local.hour, local.minute) < (7, 30):
         print(f"backup writer: {local:%H:%M} is too early: Claude's writer runs at 06:38, "
               "so today's backup scripts are only written from 07:30")
         return 0
     day = datetime.strptime(a.date, "%Y-%m-%d").date() if a.date else None
+    if a.morning and not day:
+        day = local.date() + timedelta(days=1)
     today, slots = todays_slots(cfg, now, day)
+    if a.morning:                     # 19 Dec 2026: the 06:00 reel is written the evening before
+        slots = [s for s in slots if s.hour < 12]
     have = queued_for(today, tz)
     done_today = [r for r in posted_records() if parse_time(r["posted_at"]).astimezone(tz).date() == today]
-    if (have or done_today) and not a.force:
-        print(f"backup writer: today's scripts already exist ({len(have)} queued, {len(done_today)} posted), nothing to do")
+    taken = []
+    for f in have:
+        try:
+            taken.append(parse_time(read_json(f)["post_at"]))
+        except Exception:  # noqa: BLE001
+            pass
+    taken += [parse_time(r.get("post_at") or r["posted_at"]) for r in done_today]
+    if not a.force:                   # only the slots no queued or posted reel covers (e.g. the 06:00 one)
+        slots = [s for s in slots if all(abs((s - x).total_seconds()) > 45 * 60 for x in taken)]
+    if not slots and not a.force:
+        print(f"backup writer: the day's scripts already exist ({len(have)} queued, {len(done_today)} posted), nothing to do")
         return 0
-    slots = slots[len(done_today):] if not a.force else slots
     if not slots:
         print("backup writer: no posting slots left today")
         return 0

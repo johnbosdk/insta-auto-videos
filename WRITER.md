@@ -27,7 +27,7 @@ itself; never ask for them (asking is engagement bait and kills recommendations)
    future videos (see "Pronunciation" below) before writing new scripts.
 5. Delete any `queue/` file whose `post_at` is in the past. Those topics are stale.
 6. If today's queue has scripts with `"writer": "backup"` (the free backup writer ran because you were
-   late), delete the ones not yet posted and write today's scripts yourself as usual.
+   late), delete the ones not yet posted and write today's scripts yourself as usual (keep the 06:00 one).
 
 ## 2. Decide how many videos, which languages, which times
 
@@ -50,8 +50,10 @@ the most successful Indian explainer Reels), `hi` (Hindi with Devanagari caption
 - After 14 days, compare `by_language` average watch time, shares and reach between Hinglish and Hindi
   and shift toward the stronger one, keeping at least one video a day in the other.
 
-**Times.** Start from `default_post_times_ist`. The user chose 4 reels a day from 19 Dec 2026 and dropped the
-9 a.m. slot (morning reels got the fewest views): never post before 12:00 IST. Once `by_hour_ist` has 3 or more
+**Times.** Start from `default_post_times_ist`. The user chose 4 reels a day from 19 Dec 2026: the first at
+06:00 IST, the others in the afternoon and evening (14:00, 19:30, 21:30). The 06:00 reel is written the evening
+before by the backup writer (`--morning`), because this writer runs at 06:38: count it among the day's 4, never
+delete it, and write only the remaining slots. Once `by_hour_ist` has 3 or more
 videos per slot, move posts to the hours with the best average views. Keep posts at least 2 hours apart.
 
 **Learn from winners.** Look at the top 3 and bottom 3 videos of the last 14 days by
