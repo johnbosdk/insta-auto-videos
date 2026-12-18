@@ -245,6 +245,7 @@ def azure_tts(text, lang, vc):
         raise RuntimeError("AZURE_SPEECH_KEY not set")
     az = vc["azure"]
     name = AZURE_VOICE if (AZURE_VOICE and lang in ("hi", "hinglish")) else az[lang]
+    text = text.replace("\u0901", "\u0902")                 # ँ -> ं: Arjun misread अँधेरा ("andhera are"), 18 Dec 2026
     body = escape(text)                                     # the script's pause marks become real pauses
     for tag, ms in (("[short pause]", 300), ("[pause]", 650), ("&lt;breath&gt;", 200), ("&lt;break&gt;", 400)):
         body = body.replace(tag, f'<break time="{ms}ms"/>')
