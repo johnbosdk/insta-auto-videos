@@ -21,7 +21,7 @@ on:
 permissions:
   contents: read
   issues: write
-  actions: read
+  actions: write    # also starts one-time jobs from state/run_once.json
 
 jobs:
   watch:
@@ -35,6 +35,33 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -q requests cryptography
+      - name: Start one-time jobs that are due (state/run_once.json)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          python - <<'PY'
+          import json, os, subprocess
+          from datetime import datetime, timezone
+          try:
+              jobs = json.load(open("state/run_once.json"))
+          except (OSError, ValueError):
+              jobs = []
+          now = datetime.now(timezone.utc)
+          for j in jobs:
+              after = datetime.fromisoformat(j["after"])
+              if now < after or (now - after).total_seconds() > 2 * 86400:
+                  continue
+              runs = json.loads(subprocess.run(["gh", "api", f"repos/{os.environ['REPO']}/actions/workflows/{j['workflow']}/runs?per_page=20"],
+                                               capture_output=True, text=True).stdout or "{}").get("workflow_runs", [])
+              if any(datetime.fromisoformat(r["created_at"].replace("Z", "+00:00")) >= after for r in runs):
+                  continue                                   # already started once since it was due
+              cmd = ["gh", "api", "-X", "POST", f"repos/{os.environ['REPO']}/actions/workflows/{j['workflow']}/dispatches", "-f", "ref=main"]
+              for k, v in (j.get("inputs") or {}).items():
+                  cmd += ["-f", f"inputs[{k}]={v}"]
+              r = subprocess.run(cmd, capture_output=True, text=True)
+              print("started", j["workflow"], "ok" if r.returncode == 0 else r.stderr[:200])
+          PY
       - name: Check everything
         env:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
