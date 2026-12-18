@@ -172,7 +172,12 @@ def unclear(expected, heard, spoken=None, lang=None):
     for tag, i1, i2, j1, j2 in sm.get_opcodes():
         if tag == "equal":
             continue
-        if (j2 - j1) - (i2 - i1) >= 3:                 # 3+ heard words the script doesn't have: babble
+        extra = (j2 - j1) - (i2 - i1)
+        if tag == "insert":                             # a heard word the script doesn't have ("15", "अरे"): a slip
+            ins = [g for g in got[j1:j2] if len(fold(g)) > 1]
+            if ins:
+                flagged.append("extra words: " + " ".join(ins[:4]))
+        elif extra >= 2:                                # replaced by more words than the script has: babble
             flagged.append("extra words: " + " ".join(got[j1:j2][:4]))
         lo, hi = max(0, j1 - 1), min(len(got), j2 + 1)
         span = got[lo:hi]
