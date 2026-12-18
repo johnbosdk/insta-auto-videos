@@ -1369,6 +1369,27 @@ def render(script_path, out_dir, crf=18):
                 sc["same_as"] = 0
             fixed.append(sc)
         scenes = fixed
+    if config.get("ai_visuals") and any(sc.get("visual") for sc in scenes):
+        # 18 Dec 2026: realistic 3D-render pictures for each scene, made on Kaggle's free GPU (kaggle_visuals.py).
+        # A scene without a picture (Kaggle down, cap reached) keeps the 3D world.
+        import kaggle_visuals
+        got = kaggle_visuals.make({"scenes": scenes}, Path(out_dir) / "ai")
+        if got:
+            world = next((sc.get("three") for sc in scenes if sc.get("three")), None)
+            new = []
+            for i, sc in enumerate(scenes):
+                if i in got:
+                    sc = {k: v for k, v in sc.items()
+                          if k not in ("same_as", "three", "svg", "image", "image_query", "video", "video_query", "cut")}
+                    sc["image_file"] = str(got[i])
+                new.append(sc)
+            for sc in new:                    # a 3D scene whose world-scene now shows a picture gets the world itself
+                ref = sc.get("same_as")
+                if ref is not None and world and not new[int(ref)].get("three"):
+                    sc.pop("same_as", None)
+                    sc["three"] = world
+            scenes = new
+            print(f"ai visuals: {len(got)} of {len(scenes)} scenes use realistic 3D pictures")
     photos, credits = load_photos(scenes, out_dir)
     clips, clip_credits = load_clips(scenes, starts, total, out_dir, script.get("category"))
     credits += [c for c in clip_credits if c not in credits]

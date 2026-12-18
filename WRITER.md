@@ -325,6 +325,17 @@ Credits are added automatically: a line in the caption plus a full page in `cred
 - At least half the scenes must have a drawing (`svg` / `same_as`), a photo (`image` / `image_query`)
   or a clip (`video` / `video_query`).
 
+### Realistic 3D pictures (every scene, required)
+
+Every scene gets `"visual"`: ONE English sentence (10–25 words) describing a realistic, cinematic
+3D-rendered picture for that scene. Name the main object or place, the camera angle and the light, e.g.
+`"a gold ring on black velvet, tiny hallmark stamp in sharp focus, macro shot, soft studio light"`.
+Each picture is made on Kaggle's free GPU just before the video is made, and the 3D world is the
+fallback, so keep `three` / `same_as` in the script as usual.
+- Show exactly what the scene's words are about, with one clear subject per picture.
+- Never people, faces, hands, text, letters, numbers, logos, brands or flags in the picture.
+- Keep one look across the video: similar light and colours in every scene.
+
 ### Sound effects (only where they're needed)
 
 Most scenes need no sound effect: the voice, the soft beat and the whoosh on each cut are enough.

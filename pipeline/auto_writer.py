@@ -250,6 +250,10 @@ Hard rules:
 - No braces, no backslashes, no quotes from songs, films, books or articles.
 - "show" is the on-screen headline: 2 to 6 words, with exactly one key word wrapped in *stars*.
 - "emoji": one common emoji for the scene.
+- "visual": ONE English sentence (10 to 25 words) describing a realistic, cinematic 3D-rendered picture for
+  this scene: the main object or place, the camera angle and the light, e.g. "a gold ring on black velvet,
+  tiny hallmark stamp in sharp focus, macro shot, soft studio light". Show what the scene talks about.
+  Never people, faces, hands, text, letters, numbers, logos or brands in the picture.
 - "clip": 2 to 5 plain English words for real stock footage of what should be moving on screen in this
   scene (e.g. "storm clouds lightning", "ocean waves rocks", "car engine pistons"). No people.
 - "image_query": 2 to 5 plain English words for a real photo of what the scene talks about (an object,
@@ -271,7 +275,7 @@ LANG_RULES = {
 
 SCHEMA = """Answer with JSON only:
 {"title": "...", "label": "...", "scenes": [{"show": "...", "say": "...", "say_roman": "(Hinglish only)",
-"pace": "fast|slow (optional)", "emoji": "...", "image_query": "...", "clip": "..."}], "caption": "...", "hashtags": ["#..."],
+"pace": "fast|slow (optional)", "emoji": "...", "image_query": "...", "clip": "...", "visual": "..."}], "caption": "...", "hashtags": ["#..."],
 "pronounce": {"UnusualName": "how to say it"}}
 If the FACTS are not enough for an accurate, interesting video, answer {"skip": true, "reason": "..."}."""
 
@@ -401,6 +405,8 @@ def assemble(draft, topic, facts, lang, sid, post_at, seed):
             sc.update(vis)
             if real and 0 < i < len(scenes_in) - 1 and s.get("clip"):   # real footage first; 3D shot as fallback
                 sc["video_query"] = str(s["clip"])[:60]
+        if s.get("visual"):                                  # realistic 3D picture made on Kaggle (render.py)
+            sc["visual"] = str(s["visual"])[:300]
         scenes.append(sc)
     # the 3D world must be defined by scene 1 (index 0); photo scenes never sit at index 0
     tags = [t if str(t).startswith("#") else "#" + str(t) for t in (draft.get("hashtags") or [])][:5]
