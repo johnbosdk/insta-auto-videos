@@ -52,6 +52,11 @@ def _page_reel(pid, ptok, vid):
 
 
 def publish_reel(page, video_path, description, log=print):
+    return finish_reel(page, upload_reel(page, video_path, log), description, log)
+
+
+def upload_reel(page, video_path, log=print):
+    """Upload the video to the Page (not published yet); returns the video id."""
     pid, ptok = page["id"], page["access_token"]
     s = _check(requests.post(f"{GRAPH}/{VER}/{pid}/video_reels", timeout=60,
                              data={"upload_phase": "start", "access_token": ptok}))
@@ -62,6 +67,12 @@ def publish_reel(page, video_path, description, log=print):
     with open(video_path, "rb") as fh:
         _check(requests.post(url, data=fh, timeout=600, headers={
             "Authorization": f"OAuth {ptok}", "offset": "0", "file_size": str(size)}))
+    return vid
+
+
+def finish_reel(page, vid, description, log=print):
+    """Publish an uploaded video as a Page reel and wait for its link."""
+    pid, ptok = page["id"], page["access_token"]
     fin = {"upload_phase": "finish", "video_id": vid, "video_state": "PUBLISHED",
            "description": description, "access_token": ptok, "is_ai_generated": "true"}   # AI info label
     try:
@@ -102,6 +113,34 @@ def publish_reel(page, video_path, description, log=print):
             return {"video_id": vid, "permalink": link}
         time.sleep(15)
     return {"video_id": vid, "permalink": "", "note": "still processing"}
+
+
+def maybe_prepare(cfg, video_path, log=print):
+    """Upload to the Facebook Page ahead of the post time; None if Facebook is off or the upload failed."""
+    fb_cfg = cfg.get("facebook") or {}
+    token = os.environ.get("FB_PAGE_TOKEN", "").strip()
+    if not fb_cfg.get("enabled") or not token:
+        return None
+    try:
+        page = page_access(token, fb_cfg)
+        return {"page": page, "vid": upload_reel(page, video_path, log), "video": str(video_path)}
+    except Exception as e:  # noqa: BLE001
+        log(f"facebook: upload failed, will try again at the post time ({str(e)[:200]})")
+        return {"error": str(e)[:300], "video": str(video_path)}
+
+
+def maybe_finish(cfg, prep, caption, log=print):
+    if prep is None:
+        return None
+    if "error" in prep:   # the early upload failed: try the whole thing once more now
+        return maybe_publish(cfg, prep["video"], caption, log)
+    try:
+        res = finish_reel(prep["page"], prep["vid"], caption, log)
+        log(f"facebook: posted {res.get('permalink') or res['video_id']}")
+        return res
+    except Exception as e:  # noqa: BLE001
+        log(f"facebook: not posted ({str(e)[:300]})")
+        return {"error": str(e)[:300]}
 
 
 def maybe_publish(cfg, video_path, caption, log=print):

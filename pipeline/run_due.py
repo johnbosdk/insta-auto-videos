@@ -46,14 +46,17 @@ def pick_due(cfg):
         if now - last < timedelta(minutes=cfg.get("min_gap_minutes", 90)):
             return None, "too soon after the last post"
     due = []
-    lead = timedelta(minutes=cfg.get("render_lead_minutes", 0))
+    fallback = timedelta(minutes=cfg.get("render_lead_minutes", 0))
+    ready = timedelta(minutes=cfg.get("ready_lead_minutes", 25))
+    idx = rendered_index()
     for p in sorted(QUEUE.glob("*.json")):
         try:
             s = read_json(p)
             t = parse_time(s["post_at"])
         except Exception:  # noqa: BLE001
             continue
-        if t - lead <= now:   # made early when the pictures take a while; posted at post_at (see process)
+        lead = ready if (s.get("approved_video") or s.get("id") in idx) else fallback
+        if t - lead <= now:   # uploaded early, published at post_at (see process)
             due.append((t, p))
     if not due:
         return None, "nothing due"
@@ -125,16 +128,112 @@ def use_trial(cfg, acct, sid):
     return int(hashlib.sha1(sid.encode()).hexdigest()[:4], 16) / 0xFFFF < tr.get("share", 0.25)
 
 
-def approved_video(script):
-    """The video (and its Editor report) the user approved, from the 'approved' branch."""
+RENDERED = ROOT / "state" / "rendered.json"   # reels already made early (files on the 'rendered' branch)
+EARLY_HOURS = 18
+
+
+def rendered_index():
+    try:
+        return read_json(RENDERED)
+    except Exception:  # noqa: BLE001
+        return {}
+
+
+def branch_video(sid, branch):
+    """A finished video and its Editor report from a branch ('approved' or 'rendered')."""
     import subprocess
-    sid = script["id"]
-    subprocess.run(["git", "fetch", "-q", "--depth", "1", "origin", "approved"], check=True, cwd=ROOT)
+    subprocess.run(["git", "fetch", "-q", "--depth", "1", "origin", branch], check=True, cwd=ROOT)
     OUT.mkdir(parents=True, exist_ok=True)
     for name in (f"{sid}.mp4", f"{sid}.meta.json"):
         with open(OUT / name, "wb") as fh:
             subprocess.run(["git", "show", f"FETCH_HEAD:{name}"], stdout=fh, check=True, cwd=ROOT)
     return json.loads((OUT / f"{sid}.meta.json").read_text())
+
+
+def approved_video(script):
+    """The video (and its Editor report) the user approved, from the 'approved' branch."""
+    return branch_video(script["id"], "approved")
+
+
+def render_checked(path, script):
+    """Make the video and run the Editor; remake once with the clearest voice if words were unclear."""
+    from render import render
+    meta = render(path, OUT)
+    print(f"rendered {meta['video']} ({meta['duration']} s)")
+    qa = meta.get("qa") or {"ok": False, "errors": ["no Editor Agent report"]}
+    if not qa["ok"] and any("unclear" in e for e in qa["errors"]) and script.get("voice") != "polly":
+        print("editor: remaking with the polly voice")
+        retry = dict(script, voice="polly")
+        tmp = OUT / f"{script['id']}.polly.json"
+        write_json(tmp, retry)
+        meta = render(tmp, OUT)
+        tmp.unlink(missing_ok=True)
+        qa = meta.get("qa") or qa
+    return meta, qa
+
+
+def needs_early(cfg, now=None):
+    """Queued reels due within EARLY_HOURS that haven't been made yet, earliest first."""
+    now = now or now_utc()
+    idx, out = rendered_index(), []
+    for p in QUEUE.glob("*.json"):
+        try:
+            s = read_json(p)
+            t = parse_time(s["post_at"])
+        except Exception:  # noqa: BLE001
+            continue
+        if s.get("approved_video") or s["id"] in idx:
+            continue
+        if now + timedelta(minutes=cfg.get("render_lead_minutes", 70)) < t <= now + timedelta(hours=EARLY_HOURS):
+            out.append((t, p, s))
+    return sorted(out)
+
+
+def prerender(cfg):
+    """19 Dec 2026: make the next reel hours before its post time, so it posts at the exact minute.
+    Files go to the 'rendered' branch (only reels still queued are kept), the list to state/rendered.json."""
+    import shutil
+    import subprocess
+    import tempfile
+    from validate import problems
+    todo = needs_early(cfg)
+    if not todo:
+        print("make early: nothing to make")
+        return
+    t, p, s = todo[0]
+    if problems(s, p):
+        print(f"make early: {p.name} has problems; it will be checked again at its post time")
+        return
+    print(f"make early: {s['id']} (posts {s['post_at']})")
+    meta, qa = render_checked(p, s)
+    if not qa["ok"]:
+        print(f"make early: the Editor rejected it ({qa['errors']}); it will be made again at its post time")
+        return
+    queued = set()
+    for q in QUEUE.glob("*.json"):
+        try:
+            queued.add(read_json(q)["id"])
+        except Exception:  # noqa: BLE001
+            pass
+    idx = {k: v for k, v in rendered_index().items() if k in queued}
+    work = Path(tempfile.mkdtemp())
+    if idx:
+        subprocess.run(["git", "fetch", "-q", "--depth", "1", "origin", "rendered"], check=True, cwd=ROOT)
+        for sid in idx:
+            for name in (f"{sid}.mp4", f"{sid}.meta.json"):
+                with open(work / name, "wb") as fh:
+                    subprocess.run(["git", "show", f"FETCH_HEAD:{name}"], stdout=fh, check=True, cwd=ROOT)
+    shutil.copy(OUT / meta["video"], work / f"{s['id']}.mp4")
+    write_json(work / f"{s['id']}.meta.json", meta)
+    url = f"https://x-access-token:{os.environ['GH_TOKEN']}@github.com/{os.environ['GITHUB_REPOSITORY']}.git"
+    git = ["git", "-c", "user.name=insta-bot", "-c", "user.email=insta-bot@users.noreply.github.com"]
+    subprocess.run(["git", "init", "-q", "-b", "rendered"], check=True, cwd=work)
+    subprocess.run(git + ["add", "."], check=True, cwd=work)
+    subprocess.run(git + ["commit", "-q", "-m", f"made early: {', '.join(sorted(list(idx) + [s['id']]))}"], check=True, cwd=work)
+    subprocess.run(["git", "push", "-q", "-f", url, "rendered"], check=True, cwd=work)
+    idx[s["id"]] = {"made_at": now_utc().isoformat(), "post_at": s["post_at"], "duration": meta["duration"]}
+    write_json(RENDERED, idx)
+    print(f"make early: {s['id']} ready ({meta['duration']} s); {len(todo) - 1} more to make")
 
 
 def process(path, cfg, dry_run=False):
@@ -149,23 +248,21 @@ def process(path, cfg, dry_run=False):
     if issues:
         return fail(path, script, "invalid: " + "; ".join(issues))
 
+    meta = None
     if script.get("approved_video"):
         # 18 Dec 2026: the user watched this exact video and said yes: post that file, don't make a new one
         meta = approved_video(script)
         print(f"using the approved video {meta['video']} ({meta['duration']} s)")
+    elif not dry_run and script["id"] in rendered_index():
+        try:
+            meta = branch_video(script["id"], "rendered")
+            print(f"using the video made early {meta['video']} ({meta['duration']} s)")
+        except Exception as e:  # noqa: BLE001
+            print(f"the video made early is missing ({e}); making it now")
+    if meta is not None:
+        qa = meta.get("qa") or {"ok": False, "errors": ["no Editor Agent report"]}
     else:
-        meta = render(path, OUT)
-        print(f"rendered {meta['video']} ({meta['duration']} s)")
-    qa = meta.get("qa") or {"ok": False, "errors": ["no Editor Agent report"]}
-    if not qa["ok"] and any("unclear" in e for e in qa["errors"]) and script.get("voice") != "polly":
-        # Editor Agent fix: remake once with the clearest voice
-        print("editor: remaking with the polly voice")
-        retry = dict(script, voice="polly")
-        tmp = OUT / f"{script['id']}.polly.json"
-        write_json(tmp, retry)
-        meta = render(tmp, OUT)
-        tmp.unlink(missing_ok=True)
-        qa = meta.get("qa") or qa
+        meta, qa = render_checked(path, script)
     if dry_run:
         print(f"editor report: {json.dumps(qa, ensure_ascii=False)}")
         return
@@ -176,20 +273,24 @@ def process(path, cfg, dry_run=False):
             return fail(path, script, f"the Editor Agent rejected it {script['attempts']} times: {qa['errors']}")
         write_json(path, script)
         raise RuntimeError(f"not posted, the Editor Agent found problems: {qa['errors']}")
-    wait = (parse_time(script["post_at"]) - now_utc()).total_seconds()
-    if 0 < wait < 3 * 3600:
-        import time
-        print(f"made early: waiting {wait / 60:.0f} min until the post time")
-        time.sleep(wait)
     import instagram as ig
+    import facebook
     tok = ig.refresh_token()["token"]
     acct = ig.account(tok)
     caption = build_caption(script, meta)
     write_credits(script, meta)
     trial = use_trial(cfg, acct, script["id"])
     try:
-        res = ig.publish_reel(tok, acct["ig_id"], OUT / meta["video"], caption, meta["thumb_offset_ms"],
-                              trial=trial)
+        # 19 Dec 2026: upload and let Instagram process it before the post time, then publish on the minute
+        prep = ig.prepare_reel(tok, acct["ig_id"], OUT / meta["video"], caption, meta["thumb_offset_ms"],
+                               trial=trial)
+        fb_prep = facebook.maybe_prepare(cfg, OUT / meta["video"])
+        wait = (parse_time(script["post_at"]) - now_utc()).total_seconds()
+        if 0 < wait < 3 * 3600:
+            import time
+            print(f"ready: waiting {wait / 60:.1f} min to publish at {script['post_at']}")
+            time.sleep(wait)
+        res = ig.publish_prepared(tok, acct["ig_id"], prep)
     except Exception as e:  # noqa: BLE001
         script["attempts"] = script.get("attempts", 0) + 1
         script["last_error"] = str(e)[:500]
@@ -197,8 +298,7 @@ def process(path, cfg, dry_run=False):
             return fail(path, script, f"publish failed {script['attempts']} times: {e}")
         write_json(path, script)
         raise
-    import facebook
-    fb = facebook.maybe_publish(cfg, OUT / meta["video"], caption)
+    fb = facebook.maybe_finish(cfg, fb_prep, caption)
     rec = dict(script)
     rec.update(res)
     if fb is not None:
@@ -220,8 +320,12 @@ def main():
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--file")
+    ap.add_argument("--prerender", action="store_true", help="make the next queued reel early")
     a = ap.parse_args()
     cfg = load_config()
+    if a.prerender:
+        prerender(cfg)
+        return
     if a.file:
         if a.dry_run:  # test render of any script file, nothing is moved or posted
             from render import render
@@ -232,6 +336,10 @@ def main():
     path, reason = pick_due(cfg)
     if a.check:
         gh_output("due", "true" if path else "false")
+        early = needs_early(cfg)
+        gh_output("prerender", "true" if early else "false")
+        if early:
+            print(f"to make early: {[s['id'] for _, _, s in early]}")
         print(reason)
         return
     if not path:

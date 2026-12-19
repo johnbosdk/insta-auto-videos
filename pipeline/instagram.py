@@ -138,7 +138,14 @@ def publishing_quota(token, ig_id):
 
 
 def publish_reel(token, ig_id, video_path, caption, thumb_offset_ms=0, trial=False, log=print, ai_label=True):
-    """Resumable upload straight to Meta, so the video never needs public hosting.
+    """Upload, process and publish in one go (see prepare_reel / publish_prepared)."""
+    return publish_prepared(token, ig_id, prepare_reel(token, ig_id, video_path, caption, thumb_offset_ms,
+                                                       trial=trial, log=log, ai_label=ai_label))
+
+
+def prepare_reel(token, ig_id, video_path, caption, thumb_offset_ms=0, trial=False, log=print, ai_label=True):
+    """Resumable upload straight to Meta and wait until Instagram has processed it, without publishing,
+    so the reel can go live at the exact post time (19 Dec 2026). Returns {"cid", "trial"}.
 
     trial=True posts it as a Trial Reel: shown to non-followers first, and
     Instagram shares it with followers automatically if it performs well.
@@ -191,6 +198,12 @@ def publish_reel(token, ig_id, video_path, caption, thumb_offset_ms=0, trial=Fal
         time.sleep(15)
     else:
         raise IGError("processing timed out")
+    log(f"container {cid} processed, ready to publish")
+    return {"cid": cid, "trial": trial}
+
+
+def publish_prepared(token, ig_id, prep):
+    cid, trial = prep["cid"], prep["trial"]
     m = post(f"{ig_id}/media_publish", token, creation_id=cid)
     media_id = m["id"]
     info = get(media_id, token, fields="permalink,timestamp")

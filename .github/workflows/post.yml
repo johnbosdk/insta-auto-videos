@@ -1,4 +1,5 @@
 name: Post due videos
+run-name: ${{ inputs.prerender && 'Make reels early' || 'Post due videos' }}
 
 on:
   schedule:
@@ -25,12 +26,17 @@ on:
         description: "Check that posting would work, without posting anything"
         type: boolean
         default: false
+      prerender:
+        description: "Make the next queued reel early (posts then go out on the exact minute)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
-  group: post-videos
+  group: ${{ inputs.prerender && 'make-early' || 'post-videos' }}   # making reels early never blocks posting
   cancel-in-progress: false
 
 jobs:
@@ -57,7 +63,21 @@ jobs:
             echo "due=false" >> "$GITHUB_OUTPUT"; exit 0
           fi
           if [ -n "$TEST_FILE" ]; then echo "due=true" >> "$GITHUB_OUTPUT"; echo "test render"; exit 0; fi
+          if [ "${{ inputs.prerender }}" = "true" ]; then echo "due=true" >> "$GITHUB_OUTPUT"; echo "make early"; exit 0; fi
           python3 pipeline/run_due.py --check
+
+      - name: Start making upcoming reels early
+        if: steps.check.outputs.prerender == 'true' && !inputs.prerender && inputs.test_file == ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          busy=$(gh run list -R "${{ github.repository }}" -w post.yml -L 20 --json displayTitle,status \
+                 -q '[.[] | select(.displayTitle=="Make reels early" and (.status=="in_progress" or .status=="queued" or .status=="waiting" or .status=="pending"))] | length')
+          if [ "${busy:-0}" = "0" ]; then
+            gh workflow run post.yml -R "${{ github.repository }}" -f prerender=true && echo "started making the next reel early"
+          else
+            echo "a reel is already being made early"
+          fi
 
       - uses: actions/setup-python@v5
         if: steps.check.outputs.due == 'true'
@@ -128,6 +148,8 @@ jobs:
           AZURE_SPEECH_REGION: ${{ secrets.AZURE_SPEECH_REGION || vars.AZURE_SPEECH_REGION || 'centralindia' }}
           TEST_FILE: ${{ inputs.test_file }}
           ASR_CHECK: "1"
+          GH_TOKEN: ${{ github.token }}
+          KAGGLE_SLUG: ${{ inputs.prerender && 'insta-visuals' || 'insta-visuals-b' }}
         run: |
           if [ "${{ inputs.pron_lab }}" = "true" ]; then
             sudo apt-get install -y -q espeak-ng
@@ -136,6 +158,7 @@ jobs:
             python pipeline/pron_lab.py; exit 0
           fi
           if [ -n "$TEST_FILE" ]; then python pipeline/run_due.py --file "$TEST_FILE" --dry-run; exit 0; fi
+          if [ "${{ inputs.prerender }}" = "true" ]; then python pipeline/run_due.py --prerender; exit 0; fi
           python pipeline/run_due.py ${{ inputs.dry_run && '--dry-run' || '' }}
 
       - name: Save state

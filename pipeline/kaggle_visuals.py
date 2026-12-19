@@ -27,9 +27,9 @@ PICTURE_MODEL = "SG161222/RealVisXL_V5.0"
 NEGATIVE = ("text, letters, words, numbers, caption, watermark, logo, signature, people, person, face, hands, "
             "cartoon, flat illustration, low poly, sketch, blurry, lowres, deformed, ugly, oversaturated, "
             "worst quality, low quality, jpeg artifacts, noise")
-SLUG = "insta-visuals"
+SLUG = os.environ.get("KAGGLE_SLUG", "insta-visuals")   # early renders and fallbacks use different kernels
 # Hard cap, whatever Kaggle charges (the user's Kaggle limit is $10 a day and $100 a month):
-MAX_RUNS_DAY, MAX_RUNS_MONTH, MAX_MIN_PER_RUN = 6, 180, 45   # 4 reels a day + a test + a retry
+MAX_RUNS_DAY, MAX_RUNS_MONTH, MAX_MIN_PER_RUN = 8, 220, 45   # 4 reels a day + tests + retries
 USAGE = Path(__file__).resolve().parent.parent / "state" / "kaggle_usage.json"
 
 
