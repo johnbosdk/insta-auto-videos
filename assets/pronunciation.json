@@ -310,7 +310,24 @@
   "क्रिकेटर": "cricketer",
   "बजट": "budget",
   "फ़ीस": "fees",
-  "फीस": "fees"
+  "फीस": "fees",
+  "रेलवे": "railway",
+  "एफ़िल": "Eiffel",
+  "आर्च": "arch",
+  "केबल": "cable",
+  "रोपवे": "ropeway",
+  "ट्रॉली": "trolley",
+  "मोनोऑक्साइड": "monoxide",
+  "हीटर": "heater",
+  "लाइट्स": "lights",
+  "डिम": "dim",
+  "नोटिस": "notice",
+  "केबिन": "cabin",
+  "सिनेमा": "cinema",
+  "हॉल": "hall",
+  "एग्ज़िट": "exit",
+  "साइन": "sign",
+  "प्रैक्टिस": "practice"
  },
  "hi_rules": [
   [

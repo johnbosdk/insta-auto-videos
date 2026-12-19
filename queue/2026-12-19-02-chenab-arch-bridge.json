@@ -1,0 +1,291 @@
+{
+ "id": "2026-12-19-02-chenab-arch-bridge",
+ "post_at": "2026-12-19T17:00:00+05:30",
+ "lang": "hinglish",
+ "category": "places",
+ "style": "3d",
+ "niche": "Ye kaise banta hai? (engineering marvels)",
+ "pronounce": {},
+ "label": "Jaano Kaise",
+ "title": "Eiffel Tower se ooncha railway pul, gehri ghaati ke upar bana kaise?",
+ "hook_options": [
+  {
+   "say": "लगभग 360 मीटर ऊँचा रेलवे पुल, एफ़िल टावर से भी ज़्यादा… बना कैसे?",
+   "say_roman": "Lagbhag 360 metre ooncha railway pul, Eiffel Tower se bhi zyaada… bana kaise?",
+   "show": "Eiffel se *ooncha* pul",
+   "style": "how is it built + a striking number",
+   "score": 10
+  },
+  {
+   "say": "ये रेलवे पुल एफ़िल टावर से भी ऊँचा है… बना कैसे?",
+   "say_roman": "Ye railway pul Eiffel Tower se bhi ooncha hai… bana kaise?",
+   "show": "Eiffel se *ooncha* pul",
+   "style": "how is it built",
+   "score": 8
+  },
+  {
+   "say": "नदी से 359 मीटर ऊपर ट्रेन… ये पुल बना कैसे?",
+   "say_roman": "Nadi se 359 metre upar train… ye pul bana kaise?",
+   "show": "*359 m* upar train",
+   "style": "a striking number",
+   "score": 10
+  },
+  {
+   "say": "गहरी घाटी में एक भी खंभा नहीं, फिर पुल टिका कैसे?",
+   "say_roman": "Gehri ghaati mein ek bhi khamba nahi, phir pul tika kaise?",
+   "show": "Khamba *nahi*, phir bhi pul",
+   "style": "why does",
+   "score": 8
+  },
+  {
+   "say": "अगर बीच में खंभा न लगे, तो पुल कैसे बनेगा?",
+   "say_roman": "Agar beech mein khamba na lage, to pul kaise banega?",
+   "show": "Bina khambe ka *pul*?",
+   "style": "what if",
+   "score": 8
+  },
+  {
+   "say": "हवा में लटके पुल के टुकड़े, वहाँ पहुँचे कैसे?",
+   "say_roman": "Hawa mein latke pul ke tukde, wahan pahunche kaise?",
+   "show": "Tukde *hawa* mein kaise?",
+   "style": "how is it built",
+   "score": 8
+  },
+  {
+   "say": "दुनिया का सबसे ऊँचा रेलवे पुल भारत में है… कहाँ?",
+   "say_roman": "Duniya ka sabse ooncha railway pul Bharat mein hai… kahan?",
+   "show": "Sabse *ooncha* rail pul",
+   "style": "myth vs fact",
+   "score": 8
+  },
+  {
+   "say": "दो किनारों से बना आधा-आधा पुल, बीच में कैसे मिला?",
+   "say_roman": "Do kinaaron se bana aadha-aadha pul, beech mein kaise mila?",
+   "show": "Aadha-aadha *pul*",
+   "style": "how is it built",
+   "score": 10
+  },
+  {
+   "say": "5.6 मीटर के एक टुकड़े ने पूरा पुल कैसे जोड़ा?",
+   "say_roman": "5.6 metre ke ek tukde ne poora pul kaise joda?",
+   "show": "Aakhri tukda *5.6 m*",
+   "style": "a striking number",
+   "score": 10
+  },
+  {
+   "say": "कश्मीर की ट्रेन बादलों के ऊपर से क्यों गुज़रती है?",
+   "say_roman": "Kashmir ki train baadalon ke upar se kyun guzarti hai?",
+   "show": "Baadalon ke *upar* train",
+   "style": "why does",
+   "score": 8
+  },
+  {
+   "say": "260 किलोमीटर की आँधी भी इस पुल को क्यों नहीं हिलाती?",
+   "say_roman": "260 kilometre ki aandhi bhi is pul ko kyun nahi hilaati?",
+   "show": "*260 km/h* aandhi",
+   "style": "is it dangerous",
+   "score": 10
+  }
+ ],
+ "scenes": [
+  {
+   "three": "export default function build({THREE, kit, params}) {\n  const shot = params.shot || 'hook';\n  const DUR = params.duration || 4;\n  const BUILDING = ['gap', 'towers', 'trolley', 'halves', 'join'].includes(shot);\n  const {scene, camera} = kit.world({sky: 'dusk', fogDensity: 0.0016, fogColor: 0x8e7790, fov: 46, shadowSize: 170, keyPos: [140, 170, 90]});\n  kit.seed(11);\n\n  // ---- the gorge: two rock walls running along Z, river far below\n  const wall = (s, c) => kit.extrude([[s * 420, -4], [s * 12, -4], [s * 28, 14], [s * 47, 34], [s * 62, 58], [s * 70, 72], [s * 420, 72]], 900, c, {bevel: false});\n  scene.add(wall(-1, 0x7d6c60), wall(1, 0x6f5f55));\n  for (const s of [-1, 1]) {\n    scene.add(kit.at(kit.box(350, 1.2, 900, 0x3f6b3a, {cast: false}), s * 245, 72.4, 0));\n    for (let i = 0; i < 26; i++) {\n      const tr = kit.tree({h: kit.rand(5, 9)});\n      tr.position.set(s * kit.rand(78, 170), 72.6, kit.rand(-160, 120)); scene.add(tr);\n    }\n  }\n  for (let i = 0; i < 9; i++) {\n    const m = kit.mountain({r: kit.rand(70, 120), h: kit.rand(110, 190), color: i % 2 ? 0x4a3f5c : 0x3b3552});\n    m.position.set(kit.rand(-320, 320), 60, kit.rand(-620, -420)); scene.add(m);\n  }\n  const river = kit.ocean({size: 900, color: 0x1f8c8c, waves: 0.5});\n  river.position.y = 1.5; scene.add(river);\n  for (let i = 0; i < 10; i++) {\n    const c = kit.cloud({size: kit.rand(3, 5), opacity: 0.55});\n    c.position.set(kit.rand(-30, 30), kit.rand(8, 20), kit.rand(-220, -20)); scene.add(c);\n  }\n\n  // ---- the arch: two steel ribs following a curve from the slopes up to just under the deck\n  const SPAN = 47, YS = 34, YC = 70;\n  const archY = x => YS + (YC - YS) * (1 - (x / SPAN) * (x / SPAN));\n  const steel = kit.mat(0xb4452f, {rough: 0.45, metal: 0.45});\n  const segs = [];\n  const N = 30;\n  for (let i = 0; i < N; i++) {\n    const u0 = -1 + 2 * i / N, u1 = -1 + 2 * (i + 1) / N;\n    const x0 = u0 * SPAN, x1 = u1 * SPAN, y0 = archY(x0), y1 = archY(x1);\n    const len = Math.hypot(x1 - x0, y1 - y0) + 0.15, ang = Math.atan2(y1 - y0, x1 - x0);\n    const g = new THREE.Group();\n    for (const z of [-2.7, 2.7]) g.add(kit.at(kit.box(len, 2.4, 1.3, steel), 0, 0, z));\n    g.add(kit.at(kit.box(len * 0.9, 0.5, 5.4, steel), 0, -0.8, 0));\n    g.position.set((x0 + x1) / 2, (y0 + y1) / 2, 0); g.rotation.z = ang;\n    g.userData.u = (u0 + u1) / 2;\n    scene.add(g); segs.push(g);\n  }\n  const crown = new THREE.Object3D(); crown.position.set(0, YC + 1, 0); scene.add(crown);\n\n  // ---- deck, columns, track (finished bridge only)\n  const deck = new THREE.Group();\n  deck.add(kit.at(kit.box(300, 2.4, 7.5, 0x8d939b), 0, 73.9, 0));\n  const tk = kit.track({length: 300, ballast: false}); tk.rotation.y = Math.PI / 2; tk.position.y = 75.1; deck.add(tk);\n  for (let x = -42; x <= 42; x += 7) {\n    const h = 73 - archY(x);\n    if (h > 1) deck.add(kit.at(kit.box(1.3, h, 5.8, steel), x, archY(x) + h / 2, 0));\n  }\n  for (const s of [-1, 1]) for (let x = 52; x <= 68; x += 8) deck.add(kit.at(kit.box(2.2, 30, 5, 0x9aa0a8), s * x, 58, 0));\n  for (let x = -140; x <= 140; x += 20) {\n    const l = kit.glowLight(0xffd28a, {size: 0.4, cast: false}); l.position.set(x, 76.5, 3.9); deck.add(l);\n  }\n  scene.add(deck);\n\n  // ---- the train (forward = +X after turning)\n  const train = new THREE.Group();\n  const loco = kit.locomotive({color: 0xf1f5f9, stripe: 0x1d4ed8}); train.add(loco);\n  for (let k = 1; k <= 6; k++) train.add(kit.at(kit.wagon({color: 0xe2e8f0}), 0, 0, k * 14.2));\n  train.rotation.y = -Math.PI / 2; train.position.y = 75.4;\n  scene.add(train);\n\n  // ---- construction: cable-crane towers, cables, trolley, tie-back cables\n  const site = new THREE.Group();\n  const TX = 112, TY = 72, TH = 28;\n  const cableY = x => TY + TH - 9 * (1 - (x / TX) * (x / TX));\n  let towerTop = null;\n  for (const s of [-1, 1]) {\n    const tw = new THREE.Group();\n    for (const dx of [-2.5, 2.5]) for (const dz of [-3.5, 3.5]) tw.add(kit.at(kit.box(0.9, TH, 0.9, 0xfacc15), dx, TH / 2, dz));\n    for (let y = 4; y < TH; y += 5) { tw.add(kit.at(kit.box(5.6, 0.5, 0.5, 0xfacc15), 0, y, 3.5)); tw.add(kit.at(kit.box(5.6, 0.5, 0.5, 0xfacc15), 0, y, -3.5)); }\n    tw.add(kit.at(kit.box(7, 1.2, 9, 0x6b7280), 0, TH, 0));\n    const bl = kit.glowLight(0xff3030, {size: 0.6, cast: false}); bl.position.set(0, TH + 1.4, 0); tw.add(bl); tw.userData.light = bl;\n    tw.position.set(s * TX, TY, 0); site.add(tw);\n    if (s < 0) towerTop = bl;\n  }\n  const cableMat = kit.mat(0x2b3038, {rough: 0.6, metal: 0.5});\n  for (const z of [-2.5, 2.5]) {\n    const pts = []; for (let i = 0; i <= 40; i++) { const x = -TX + 2 * TX * i / 40; pts.push(new THREE.Vector3(x, cableY(x), z)); }\n    site.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 80, 0.22, 6, false), cableMat));\n  }\n  const trolley = new THREE.Group();\n  trolley.add(kit.at(kit.box(3, 1.2, 6.5, 0xfbbf24), 0, 0, 0));\n  for (const dz of [-2, 2]) trolley.add(kit.at(kit.cyl(0.08, 0.08, 6, 0x1f2937, 4), 0, -3.5, dz));\n  const piece = kit.at(kit.box(7, 2.4, 6.2, steel), 0, -7.4, 0); trolley.add(piece);\n  site.add(trolley);\n  const unit = new THREE.CylinderGeometry(0.16, 0.16, 1, 5);\n  const stay = () => { const m = new THREE.Mesh(unit, cableMat); site.add(m); return m; };\n  const setLine = (m, a, b) => {\n    const A = new THREE.Vector3(...a), B = new THREE.Vector3(...b), d = B.clone().sub(A);\n    m.position.copy(A).add(B).multiplyScalar(0.5); m.scale.set(1, d.length(), 1);\n    m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize());\n  };\n  const stays = [stay(), stay(), stay(), stay()];\n  for (const s of [-1, 1]) site.add(kit.at(kit.box(1.6, 20, 1.6, 0x9ca3af), s * 74, 82, 0));\n  const finalPiece = kit.box(5.6, 2.6, 6.4, kit.mat(0xf59e0b, {emissive: 0xf59e0b, ei: 0.2, rough: 0.4, metal: 0.4}));\n  site.add(finalPiece);\n  const tip = new THREE.Object3D(); scene.add(tip);\n  scene.add(site);\n\n  let prog = 1;\n  const setProg = p => {\n    prog = p;\n    segs.forEach(g => { g.visible = Math.abs(g.userData.u) >= 1 - p - 1e-6; });\n    const xt = SPAN * (1 - p);\n    tip.position.set(-xt, archY(-xt) + 1.5, 0);\n    setLine(stays[0], [-xt, archY(-xt) + 1, 2.8], [-74, 92, 0.5]);\n    setLine(stays[1], [-xt, archY(-xt) + 1, -2.8], [-74, 92, -0.5]);\n    setLine(stays[2], [xt, archY(xt) + 1, 2.8], [74, 92, 0.5]);\n    setLine(stays[3], [xt, archY(xt) + 1, -2.8], [74, 92, -0.5]);\n  };\n  deck.visible = !BUILDING; train.visible = !BUILDING; site.visible = BUILDING;\n  setProg(BUILDING ? ({gap: 0.38, towers: 0.48, trolley: 0.55, halves: 0.6, join: 0.94}[shot]) : 1);\n  finalPiece.visible = shot === 'join';\n  trolley.visible = shot === 'towers' || shot === 'trolley';\n\n  return {\n    scene, camera,\n    bloom: {strength: 0.55, radius: 0.5, threshold: 0.86},\n    anchors: {arch: crown, gap: crown, train: loco.lights.head, tower: towerTop, piece, tip},\n    update(t) {\n      const T = t + (params.start || 0);\n      site.children.forEach(c => c.userData && c.userData.light && c.userData.light.setOn(kit.blink(T, 1.4, 0.35)));\n      if (shot === 'hook') {\n        train.position.x = -95 + 11 * t;\n        kit.shots(camera, [{t: 0, pos: [60, 44, 210], target: [0, 80, 0]}, {t: DUR, pos: [30, 50, 150], target: [0, 82, 0]}], t);\n      } else if (shot === 'train') {\n        train.position.x = -30 + 9 * t;\n        kit.look(camera, [train.position.x + 32, 68 + t * 0.8, 54], [train.position.x - 6, 81, 0]);\n      } else if (shot === 'gorge') {\n        train.position.x = -200;\n        kit.shots(camera, [{t: 0, pos: [26, 98, 46], target: [0, 18, 0]}, {t: DUR, pos: [-8, 96, 40], target: [0, 14, 0]}], t);\n      } else if (shot === 'arch') {\n        train.position.x = -200;\n        kit.shots(camera, [{t: 0, pos: [-64, 34, 76], target: [-8, 66, 0]}, {t: DUR, pos: [-12, 44, 70], target: [8, 72, 0]}], t);\n      } else if (shot === 'gap') {\n        kit.shots(camera, [{t: 0, pos: [0, 58, 150], target: [0, 62, 0]}, {t: DUR, pos: [10, 62, 125], target: [0, 64, 0]}], t);\n      } else if (shot === 'towers') {\n        const x = -104 + 12 * t; trolley.position.set(x, cableY(x) - 0.6, 0);\n        kit.shots(camera, [{t: 0, pos: [-84, 94, 120], target: [-106, 92, 0]}, {t: DUR, pos: [-72, 96, 112], target: [-96, 92, 0]}], t);\n      } else if (shot === 'trolley') {\n        const x = -78 + 11 * t; trolley.position.set(x, cableY(x) - 0.6, 0);\n        kit.look(camera, [x - 16, cableY(x) + 4, 30], [x + 2, cableY(x) - 6, 0]);\n      } else if (shot === 'halves') {\n        setProg(kit.lerp(0.6, 0.93, kit.smooth(kit.prog(t, 0.2, DUR - 0.3))));\n        kit.shots(camera, [{t: 0, pos: [-6, 58, 125], target: [0, 70, 0]}, {t: DUR, pos: [8, 62, 105], target: [0, 72, 0]}], t);\n      } else if (shot === 'join') {\n        const p = kit.easeOut(kit.prog(t, 0.1, 2.4));\n        finalPiece.position.set(0, kit.lerp(96, YC, p), 0);\n        if (p >= 1) setProg(1);\n        finalPiece.material.emissiveIntensity = p >= 1 ? 0.25 + 0.6 * kit.pulse(T, 0.8) : 0.2;\n        kit.shots(camera, [{t: 0, pos: [20, 76, 44], target: [0, 76, 0]}, {t: DUR, pos: [12, 74, 36], target: [0, 75, 0]}], t);\n      } else if (shot === 'ride') {\n        train.position.x = -10 + 8 * t;\n        kit.look(camera, [train.position.x + 3, 80, 7.5], [0, 10, 130]);\n      } else {\n        train.position.x = -60 + 10 * t;\n        kit.shots(camera, [{t: 0, pos: [24, 58, 120], target: [0, 80, 0]}, {t: DUR, pos: [64, 50, 240], target: [0, 84, 0]}], t);\n      }\n    },\n  };\n}",
+   "params": {
+    "shot": "hook"
+   },
+   "pace": "fast",
+   "show": "Eiffel se *ooncha* pul",
+   "big": "359 m",
+   "say": "लगभग 360 मीटर ऊँचा रेलवे पुल, एफ़िल टावर से भी ज़्यादा… बना कैसे?",
+   "say_roman": "Lagbhag 360 metre ooncha railway pul, Eiffel Tower se bhi zyaada… bana kaise?",
+   "visual": "a giant red steel arch railway bridge spanning a deep Himalayan gorge at golden hour, mist drifting far below, the camera slowly flying toward it",
+   "callouts": [
+    {
+     "anchor": "arch",
+     "title": "Chenab Bridge",
+     "text": "Jammu-Kashmir",
+     "at": 1.2,
+     "side": "up"
+    }
+   ]
+  },
+  {
+   "same_as": 0,
+   "params": {
+    "shot": "train"
+   },
+   "cut": true,
+   "show": "Nadi ke *upar* train",
+   "say": "कश्मीर जाने वाली ट्रेन, इसी पुल से नदी के ऊपर गुज़रती है।",
+   "say_roman": "Kashmir jaane wali train, isi pul se nadi ke upar guzarti hai.",
+   "callouts": [
+    {
+     "anchor": "train",
+     "title": "359 m",
+     "text": "nadi tal se oonchai",
+     "at": 1.4,
+     "side": "up"
+    }
+   ],
+   "visual": "a modern white passenger train crossing a towering steel arch bridge high above a turquoise mountain river, clouds drifting below the deck, camera tracking alongside"
+  },
+  {
+   "same_as": 0,
+   "params": {
+    "shot": "gorge"
+   },
+   "cut": true,
+   "show": "Beech mein *khamba* nahi",
+   "say": "नीचे गहरी घाटी है, बीच में एक भी खंभा नहीं।",
+   "say_roman": "Neeche gehri ghaati hai, beech mein ek bhi khamba nahi.",
+   "visual": "looking straight down from a high bridge deck into a deep rocky Himalayan gorge with a fast turquoise river, empty air below, mist moving slowly"
+  },
+  {
+   "same_as": 0,
+   "params": {
+    "shot": "arch"
+   },
+   "cut": true,
+   "show": "Ek *arch* uthata bhaar",
+   "say": "सारा भार एक घुमावदार स्टील आर्च उठाता है।",
+   "say_roman": "Saara bhaar ek ghumaavdaar steel arch uthata hai.",
+   "visual": "a huge curved red steel truss arch rising from both slopes of a mountain gorge, sunlight glinting on the steel, camera gliding along the curve",
+   "callouts": [
+    {
+     "anchor": "arch",
+     "title": "Steel arch",
+     "text": "467 m lamba",
+     "at": 1.0,
+     "side": "up"
+    }
+   ]
+  },
+  {
+   "same_as": 0,
+   "params": {
+    "shot": "gap"
+   },
+   "cut": true,
+   "show": "Tukde rakhein *kaise*?",
+   "say": "पर हवा में टुकड़े रखे कैसे जाएँ?",
+   "say_roman": "Par hawa mein tukde rakhe kaise jaayein?",
+   "visual": "two half-built steel arch arms reaching out over a deep gorge from opposite slopes, a wide empty gap of sky between them, clouds moving"
+  },
+  {
+   "same_as": 0,
+   "params": {
+    "shot": "towers"
+   },
+   "cut": true,
+   "show": "Towers ke beech *cable*",
+   "say": "दोनों किनारों पर टावर लगाकर, बीच में केबल ताने गए।",
+   "say_roman": "Dono kinaaron par tower lagaakar, beech mein cable taane gaye.",
+   "visual": "tall steel lattice towers on both cliffs of a mountain gorge with thick cables stretched between them across the valley, cables swaying gently, camera panning across",
+   "callouts": [
+    {
+     "anchor": "tower",
+     "title": "Cable crane",
+     "text": "130 m oonche tower",
+     "at": 1.4,
+     "side": "down"
+    }
+   ]
+  },
+  {
+   "same_as": 0,
+   "params": {
+    "shot": "trolley"
+   },
+   "cut": true,
+   "show": "*Ropeway* jaisi trolley",
+   "say": "स्टील के टुकड़े रोपवे की ट्रॉली जैसे, केबल पर लटककर पहुँचे।",
+   "say_roman": "Steel ke tukde ropeway ki trolley jaise, cable par latakkar pahunche.",
+   "visual": "a heavy red steel girder segment hanging below a yellow cable trolley gliding slowly across a deep mountain valley, like a ropeway car, soft evening light",
+   "callouts": [
+    {
+     "anchor": "piece",
+     "title": "36 tonne tak",
+     "text": "ek baar mein ek tukda",
+     "at": 1.2,
+     "side": "down"
+    }
+   ]
+  },
+  {
+   "same_as": 0,
+   "params": {
+    "shot": "halves"
+   },
+   "cut": true,
+   "show": "Dono taraf se *aadha-aadha*",
+   "say": "आर्च दोनों तरफ़ से आधा-आधा बढ़ा, जैसे दो हाथ मिलने आएँ।",
+   "say_roman": "Arch dono taraf se aadha-aadha badha, jaise do haath milne aayein.",
+   "visual": "two curved steel arch halves extending toward each other from opposite slopes of a gorge, held back by diagonal cables, the gap closing slowly, golden hour",
+   "callouts": [
+    {
+     "anchor": "tip",
+     "title": "Peeche bandha",
+     "text": "cables ne thaama har aadha arch",
+     "at": 1.6,
+     "side": "up"
+    }
+   ]
+  },
+  {
+   "same_as": 0,
+   "params": {
+    "shot": "join"
+   },
+   "cut": true,
+   "show": "Aakhri tukda *5.6 m*",
+   "big": "5.6 m",
+   "say": "अप्रैल 2021 में, 5.6 मीटर के आख़िरी टुकड़े ने दोनों को जोड़ा।",
+   "say_roman": "April 2021 mein, 5.6 metre ke aakhri tukde ne dono ko joda.",
+   "visual": "a final glowing steel segment being lowered into the narrow gap at the top of a giant red arch high above a gorge, clouds drifting, dramatic sunset light",
+   "callouts": [
+    {
+     "anchor": "gap",
+     "title": "Arch closure",
+     "text": "5 April 2021",
+     "at": 2.4,
+     "side": "up"
+    }
+   ]
+  },
+  {
+   "same_as": 0,
+   "params": {
+    "shot": "end"
+   },
+   "cut": true,
+   "show": "Do haath, *ek pul*",
+   "say": "यानी ये ऊँचा पुल, हवा में दो हाथ मिलाकर बना।",
+   "say_roman": "Yaani ye ooncha pul, hawa mein do haath milaakar bana.",
+   "visual": "a completed red steel arch railway bridge high above a misty Himalayan river valley at sunset, a white train gliding across, camera pulling back slowly"
+  },
+  {
+   "same_as": 0,
+   "params": {
+    "shot": "ride"
+   },
+   "cut": true,
+   "show": "*Dar* ya maza?",
+   "say": "आपको इस पुल पर ट्रेन में डर लगेगा, या मज़ा आएगा?",
+   "say_roman": "Aapko is pul par train mein dar lagega, ya mazaa aayega?",
+   "visual": "the view sideways from a moving train high on an arch bridge, a deep green gorge and turquoise river far below, clouds passing beneath, gentle motion"
+  }
+ ],
+ "caption": "Chenab Bridge: Eiffel Tower se ooncha railway pul kaise bana? 🌉\nNadi tal se 359 metre upar, 467 metre lamba steel arch, aur gehri ghaati mein beech mein ek bhi khamba nahi.\n\nDono kinaaron par lagbhag 130 metre oonche tower khade karke unke beech cable taane gaye. Steel ke tukde ropeway ki trolley ki tarah in cables par latak kar pahunche, aur arch dono taraf se aadha-aadha aage badha, peeche se mote cables se bandha hua. 5 April 2021 ko sabse upar 5.6 metre ke aakhri tukde ne dono hisson ko jod diya. Ab Kashmir jaane wali trainein isi pul se guzarti hain.\n\nAapko is pul par train mein dar lagega, ya mazaa aayega?",
+ "hashtags": [
+  "#chenabbridge",
+  "#engineering",
+  "#indianrailways",
+  "#kashmir",
+  "#jaanokaise"
+ ],
+ "sources": [
+  "https://pib.gov.in/PressReleasePage.aspx?PRID=1709652",
+  "https://enr.com/articles/52189-worlds-highest-railroad-arch-crossing-takes-shape-in-himalayas",
+  "https://www.railway-technology.com/projects/chenab-bridge-jammu/"
+ ]
+}

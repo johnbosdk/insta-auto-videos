@@ -1,0 +1,255 @@
+{
+ "id": "2026-12-19-04-plane-lights-dim",
+ "post_at": "2026-12-19T21:30:00+05:30",
+ "lang": "hinglish",
+ "category": "transport",
+ "style": "3d",
+ "niche": "Plane aur train ke raaz",
+ "pronounce": {},
+ "label": "Jaano Kyun",
+ "title": "Raat ki landing se pehle plane ki lights dim kyun hoti hain?",
+ "hook_options": [
+  {
+   "say": "रात की लैंडिंग से पहले, प्लेन की लाइट्स डिम क्यों होती हैं?",
+   "say_roman": "Raat ki landing se pehle, plane ki lights dim kyun hoti hain?",
+   "show": "Landing se pehle *andhera*?",
+   "style": "why does",
+   "score": 8
+  },
+  {
+   "say": "लैंडिंग से पहले केबिन में अंधेरा, बिजली बचाने के लिए? नहीं।",
+   "say_roman": "Landing se pehle cabin mein andhera, bijli bachaane ke liye? Nahi.",
+   "show": "Bijli bachaana? *Nahi*",
+   "style": "myth vs fact",
+   "score": 8
+  },
+  {
+   "say": "लैंडिंग के वक़्त खिड़की खुली रखने को क्यों कहते हैं?",
+   "say_roman": "Landing ke waqt khidki khuli rakhne ko kyun kehte hain?",
+   "show": "Khidki *khuli* kyun?",
+   "style": "why does",
+   "score": 8
+  },
+  {
+   "say": "अगर लैंडिंग पर बिजली चली जाए, तो आप क्या देख पाएँगे?",
+   "say_roman": "Agar landing par bijli chali jaaye, to aap kya dekh paayenge?",
+   "show": "Bijli gayi, *phir*?",
+   "style": "what if",
+   "score": 8
+  },
+  {
+   "say": "प्लेन की डिम लाइट, आपकी आँखों के लिए क्यों है?",
+   "say_roman": "Plane ki dim light, aapki aankhon ke liye kyun hai?",
+   "show": "Dim light, *aankhon* ke liye",
+   "style": "why does",
+   "score": 8
+  },
+  {
+   "say": "प्लेन के फ़्लोर पर ये चमकती पट्टी किसलिए है?",
+   "say_roman": "Plane ke floor par ye chamakti patti kisliye hai?",
+   "show": "Floor par *chamakti patti*",
+   "style": "something everyone sees",
+   "score": 8
+  },
+  {
+   "say": "आँखों को अंधेरे की आदत में 20 मिनट से ज़्यादा लगते हैं, तो प्लेन क्या करता है?",
+   "say_roman": "Aankhon ko andhere ki aadat mein 20 minute se zyaada lagte hain, to plane kya karta hai?",
+   "show": "*20-30 min* ka khel",
+   "style": "a striking number",
+   "score": 8
+  },
+  {
+   "say": "क्या लैंडिंग पर केबिन की लाइट बंद करना ख़तरनाक नहीं?",
+   "say_roman": "Kya landing par cabin ki light band karna khatarnaak nahi?",
+   "show": "Andhera *khatarnaak*?",
+   "style": "is it dangerous",
+   "score": 8
+  },
+  {
+   "say": "सिनेमा हॉल और प्लेन की लैंडिंग में क्या एक जैसा है?",
+   "say_roman": "Cinema hall aur plane ki landing mein kya ek jaisa hai?",
+   "show": "Cinema hall aur *plane*",
+   "style": "something everyone sees",
+   "score": 8
+  },
+  {
+   "say": "रात की हर फ़्लाइट में लैंडिंग से पहले अंधेरा क्यों किया जाता है?",
+   "say_roman": "Raat ki har flight mein landing se pehle andhera kyun kiya jaata hai?",
+   "show": "Har landing par *andhera*",
+   "style": "why does",
+   "score": 8
+  }
+ ],
+ "scenes": [
+  {
+   "three": "export default function build({THREE, kit, params}) {\n  const shot = params.shot || 'hook';\n  const DUR = params.duration || 4;\n  const EXT = ['hook', 'landing', 'ask'].includes(shot);\n  const {scene, camera} = kit.world({sky: 'night', fogDensity: EXT ? 0.0026 : 0.0015, fov: EXT ? 44 : 62, shadowSize: 60});\n  kit.seed(31);\n  let hemi = null, key = null;\n  scene.traverse(o => { if (o.isHemisphereLight) hemi = o; if (o.isDirectionalLight) key = o; });\n\n  // ================= exterior: city, runway, approach lights, airliner\n  const ext = new THREE.Group();\n  ext.add(kit.city({size: 520, blocks: 12, z0: -560, lit: 0.55, maxH: 40,\n                    clear: [[0, -100, 55], [0, -200, 55], [0, -300, 55], [0, -400, 55], [0, -500, 55]]}));\n  const rw = kit.runway({length: 420, w: 30}); rw.position.set(0, 0.12, -300); ext.add(rw);\n  const rabbit = [];\n  for (let i = 0; i < 14; i++) { const l = kit.glowLight(0xffffff, {size: 0.7, cast: false, halo: 1.2}); l.position.set(0, 0.6, -86 + i * 11); ext.add(l); rabbit.push(l); }\n  ext.add(kit.moon({pos: [-220, 260, -700]}));\n  scene.add(ext);\n  const plane = kit.airplane(); scene.add(plane);\n\n  // ================= cabin interior at x = 400\n  const CX = 400, L = 40, cab = new THREE.Group();\n  cab.add(kit.at(kit.box(6.4, 0.2, L, 0x374151), 0, -0.1, 0), kit.at(kit.box(6.4, 0.2, L, 0x9ca3af), 0, 3.7, 0));\n  for (const s of [-1, 1]) {\n    cab.add(kit.at(kit.box(0.2, 1.4, L, 0xd1d5db), s * 3.2, 0.7, 0), kit.at(kit.box(0.2, 1.7, L, 0xd1d5db), s * 3.2, 2.85, 0));\n    for (let z = -L / 2; z <= L / 2; z += 1.6) cab.add(kit.at(kit.box(0.2, 0.6, 0.9, 0xd1d5db), s * 3.2, 1.7, z));\n    cab.add(kit.at(kit.box(0.9, 0.5, L - 2, 0x94a3b8), s * 2.6, 3.2, 0));\n  }\n  cab.add(kit.at(kit.box(6.4, 3.8, 0.2, 0x9ca3af), 0, 1.8, -L / 2), kit.at(kit.box(6.4, 3.8, 0.2, 0x9ca3af), 0, 1.8, L / 2));\n  cab.add(kit.at(kit.box(1.1, 2.3, 0.06, 0x6b7280), -2.2, 1.15, -L / 2 + 0.12));\n  const seatC = kit.mat(0x1e3a8a, {rough: 0.7}), backC = kit.mat(0x1e40af, {rough: 0.7});\n  for (let z = -17; z <= 17; z += 1.6) for (const x of [-2.15, -1.35, 1.35, 2.15]) {\n    cab.add(kit.at(kit.box(0.72, 0.22, 0.7, seatC), x, 0.55, z), kit.at(kit.box(0.72, 1.0, 0.14, backC), x, 1.1, z + 0.36));\n  }\n  const ceilMat = kit.glowMat(0xfff4d6, 1.6);\n  for (const s of [-1, 1]) cab.add(kit.at(kit.box(0.25, 0.06, L - 2, ceilMat), s * 1.75, 3.58, 0));\n  const ceilLights = [];\n  for (let z = -16; z <= 16; z += 8) { const l = new THREE.PointLight(0xfff1d6, 8, 14, 2); l.position.set(0, 2.5, z); cab.add(l); ceilLights.push(l); }\n  const stripMat = kit.glowMat(0x22c55e, 0.7);\n  for (const s of [-1, 1]) cab.add(kit.at(kit.box(0.05, 0.03, L - 4, stripMat), s * 0.5, 0.02, 0));\n  const exitMat = kit.glowMat(0x22c55e, 2.2), exits = [];\n  for (const x of [-2.2, 2.2]) { const e = kit.at(kit.box(0.9, 0.3, 0.06, exitMat), x, 2.95, -L / 2 + 0.16); cab.add(e); exits.push(e); }\n  const shades = [];\n  for (let z = -19.2; z <= 19.2; z += 1.6) for (const s of [-1, 1]) {\n    const sh = kit.at(kit.box(0.05, 0.6, 0.7, 0xf3f4f6), s * 3.07, 1.7, z); cab.add(sh); shades.push({sh, z, s});\n  }\n  const setShade = (sh, open) => { sh.scale.y = Math.max(0.04, 1 - open); sh.position.y = 1.7 + 0.29 * open; };\n  cab.position.x = CX; scene.add(cab);\n  const stripA = new THREE.Object3D(); stripA.position.set(CX + 0.5, 0.06, -6); scene.add(stripA);\n  const winA = new THREE.Object3D(); winA.position.set(CX + 3.2, 1.7, 0); scene.add(winA);\n  const ceilA = new THREE.Object3D(); ceilA.position.set(CX + 1.75, 3.55, -6); scene.add(ceilA);\n  // runway and city lights streaming past the right-hand windows\n  const outside = [];\n  for (let i = 0; i < 46; i++) {\n    const h = kit.halo(i % 3 ? 0xffe2a8 : 0xffffff, kit.rand(1.2, 2.4), 0.95);\n    h.userData = {x: CX + (i % 2 ? kit.rand(12, 16) : kit.rand(30, 60)), y: kit.rand(-4, -1.5), z: kit.rand(-60, 60), v: i % 2 ? 34 : 14};\n    scene.add(h); outside.push(h);\n  }\n\n  // ================= a cartoon eye at x = -400\n  const EX = -400, eye = new THREE.Group();\n  eye.add(kit.ball(3, kit.mat(0xf8fafc, {flat: false, rough: 0.35}), 4));\n  const iris = kit.cyl(1.35, 1.35, 0.2, kit.mat(0x8b5a2b, {flat: false, rough: 0.5}), 40); iris.rotation.x = Math.PI / 2; iris.position.z = 2.72; eye.add(iris);\n  const pupil = kit.cyl(1, 1, 0.24, kit.mat(0x050505, {flat: false, rough: 0.3}), 40); pupil.rotation.x = Math.PI / 2; pupil.position.z = 2.8; eye.add(pupil);\n  eye.add(kit.at(kit.ball(0.22, kit.glowMat(0xffffff, 1.5), 2), 0.7, 0.75, 2.95));\n  eye.position.set(EX, 10, 0); scene.add(eye);\n  const lamp = kit.glowLight(0xffe4b5, {size: 1.0, intensity: 40, distance: 40}); lamp.position.set(EX + 6, 15, 5); scene.add(lamp);\n\n  // ================= a dark cinema hall at x = -200 with a bright doorway behind\n  const HX = -200, hall = new THREE.Group();\n  hall.add(kit.at(kit.box(30, 0.2, 40, 0x1f2937), 0, -0.1, 0), kit.at(kit.box(24, 10, 0.3, 0x374151), 0, 7, -19.5));\n  for (const s of [-1, 1]) hall.add(kit.at(kit.box(0.3, 12, 40, 0x111827), s * 15, 6, 0));\n  hall.add(kit.at(kit.box(30, 12, 0.3, 0x111827), 0, 6, 20));\n  for (let r = 0; r < 10; r++) for (let c = 0; c < 12; c++) {\n    const x = -11 + c * 2, z = -12 + r * 2.6, y = r * 0.35;\n    hall.add(kit.at(kit.box(1.6, 0.5, 1.2, 0x7f1d1d), x, 0.6 + y, z), kit.at(kit.box(1.6, 1.4, 0.25, 0x991b1b), x, 1.2 + y, z + 0.6));\n  }\n  const doorGlow = kit.at(kit.box(3.2, 5.4, 0.1, kit.glowMat(0xfffbeb, 3)), 6, 2.7, 19.8); hall.add(doorGlow);\n  const dl = new THREE.PointLight(0xfff7e0, 120, 50, 2); dl.position.set(6, 3, 17); hall.add(dl);\n  hall.position.x = HX; scene.add(hall);\n\n  // ================= per-shot light levels\n  const LV = {dimcabin: 1, blackout: 0.3, adapt: 0, predim: 0.3, floor: 0.2, window: 0.3}[shot] ?? 1;\n  const setLevel = v => { ceilMat.emissiveIntensity = 0.04 + 1.5 * v; ceilLights.forEach(l => { l.intensity = 8 * v; }); };\n  setLevel(LV);\n  shades.forEach(({sh}) => setShade(sh, 1));\n\n  return {\n    scene, camera,\n    bloom: {strength: EXT ? 0.75 : 0.4, radius: 0.5, threshold: EXT ? 0.82 : 0.9},\n    anchors: {plane: plane.lights.beacon, ceiling: ceilA, strip: stripA, exit: exits[0], window: winA, eye: pupil},\n    update(t) {\n      const T = t + (params.start || 0), p = kit.prog(t, 0.2, DUR - 0.2);\n      rabbit.forEach((l, i) => l.setOn(Math.floor((T * 9) % 14) === 13 - i ? 1 : 0.08));\n      plane.lights.beacon.setOn(kit.blink(T, 1.1, 0.12)); plane.lights.tail.setOn(kit.blink(T, 1.1, 0.08, 0.4));\n      outside.forEach(h => { const d = h.userData; h.position.set(d.x, d.y, ((d.z + T * d.v + 60) % 120) - 60); });\n      if (hemi) hemi.intensity = EXT ? 1.0 : 0.5;\n      if (key) key.intensity = EXT ? 1.4 : 0.1;\n\n      if (shot === 'hook') {\n        plane.position.set(0, kit.lerp(46, 30, p), kit.lerp(90, 10, p)); plane.rotation.x = 0.04;\n        kit.look(camera, [plane.position.x + 9, plane.position.y + 5, plane.position.z + 26], [plane.position.x - 1, plane.position.y + 1, plane.position.z - 12]);\n      } else if (shot === 'landing') {\n        const z = kit.lerp(-110, -190, p), y = Math.max(1.6, kit.lerp(9, 0.5, kit.prog(t, 0, DUR * 0.7)));\n        plane.position.set(0, y, z); plane.rotation.x = 0.06 * (y > 1.7 ? 1 : 0);\n        kit.look(camera, [22, 4.5, z + 26], [0, y + 3, z - 2]);\n      } else if (shot === 'ask') {\n        plane.position.set(0, kit.lerp(10, 44, p), kit.lerp(-330, -430, p)); plane.rotation.x = 0.18;\n        kit.shots(camera, [{t: 0, pos: [30, 8, -290], target: [0, 16, -340]}, {t: DUR, pos: [40, 14, -320], target: [0, 44, -420]}], t);\n      } else if (shot === 'dimcabin') {\n        setLevel(kit.lerp(1, 0.28, kit.smooth(kit.prog(t, 0.6, 2.6))));\n        if (hemi) hemi.intensity = 0.12 + 0.4 * (1 - kit.smooth(kit.prog(t, 0.6, 2.6)));\n        kit.shots(camera, [{t: 0, pos: [CX, 2.4, 17], target: [CX, 1.6, -10]}, {t: DUR, pos: [CX, 2.3, 12], target: [CX, 1.5, -10]}], t);\n      } else if (shot === 'blackout') {\n        const off = t > 1.0 ? 0 : (t > 0.7 ? (Math.sin(t * 60) > 0 ? 0.3 : 0) : 0.3);\n        setLevel(off); if (hemi) hemi.intensity = t > 1.0 ? 0.025 : 0.14;\n        kit.look(camera, [CX + 0.3, 2.2, 10 - t * 0.4], [CX, 1.5, -10]);\n      } else if (shot === 'adapt') {\n        setLevel(0); if (hemi) hemi.intensity = kit.lerp(0.02, 0.42, kit.smooth(p));\n        kit.shots(camera, [{t: 0, pos: [CX - 0.4, 2.1, 6], target: [CX, 1.4, -14]}, {t: DUR, pos: [CX - 0.2, 2.0, 3], target: [CX, 1.4, -14]}], t);\n      } else if (shot === 'predim') {\n        if (hemi) hemi.intensity = 0.16;\n        kit.shots(camera, [{t: 0, pos: [CX - 1.4, 2.2, 8], target: [CX + 3.2, 1.4, -2]}, {t: DUR, pos: [CX - 1.0, 2.1, 6], target: [CX + 3.2, 1.4, -4]}], t);\n      } else if (shot === 'floor') {\n        if (hemi) hemi.intensity = 0.08;\n        exitMat.emissiveIntensity = 1.6 + 1.0 * kit.pulse(T, 1.2);\n        kit.shots(camera, [{t: 0, pos: [CX, 0.7, 14], target: [CX, 0.9, -20]}, {t: DUR, pos: [CX, 0.6, 6], target: [CX, 1.0, -20]}], t);\n      } else if (shot === 'window') {\n        if (hemi) hemi.intensity = 0.14;\n        const o = kit.smooth(kit.prog(t, 0.3, 1.8));\n        shades.forEach(({sh, z, s}) => setShade(sh, s > 0 && Math.abs(z) < 2.5 ? o : 1));\n        kit.shots(camera, [{t: 0, pos: [CX + 1.2, 1.9, 2.4], target: [CX + 3.3, 1.65, -0.3]}, {t: DUR, pos: [CX + 1.6, 1.85, 1.6], target: [CX + 3.3, 1.65, -0.2]}], t);\n      } else if (shot === 'eye') {\n        const d = kit.smooth(kit.prog(t, 0.4, DUR - 0.3));\n        lamp.setOn(1 - 0.85 * d); if (hemi) hemi.intensity = kit.lerp(0.7, 0.25, d);\n        const r = kit.lerp(0.42, 1.05, d); pupil.scale.set(r, 1, r);\n        eye.rotation.y = Math.sin(T * 0.6) * 0.08;\n        kit.shots(camera, [{t: 0, pos: [EX, 11.5, 12], target: [EX, 11.6, 0]}, {t: DUR, pos: [EX, 11.3, 9.5], target: [EX, 11.4, 0]}], t);\n      } else if (shot === 'cinema') {\n        if (hemi) hemi.intensity = 0.13;\n        kit.shots(camera, [{t: 0, pos: [HX - 2, 4.5, -6], target: [HX + 6, 2.6, 19]}, {t: DUR, pos: [HX - 1, 4.2, -2], target: [HX + 6, 2.6, 19]}], t);\n      }\n    },\n  };\n}",
+   "params": {
+    "shot": "hook"
+   },
+   "pace": "fast",
+   "show": "Landing se pehle *andhera*?",
+   "say": "रात की लैंडिंग से पहले, प्लेन की लाइट्स डिम क्यों होती हैं?",
+   "say_roman": "Raat ki landing se pehle, plane ki lights dim kyun hoti hain?",
+   "visual": "an airliner descending toward a brightly lit runway at night over a glowing city, cabin windows glowing softly, the camera following beside the wing"
+  },
+  {
+   "same_as": 0,
+   "params": {
+    "shot": "dimcabin"
+   },
+   "cut": true,
+   "show": "Cabin mein *andhera* sa",
+   "say": "कभी नोटिस किया? केबिन में अंधेरा सा हो जाता है।",
+   "say_roman": "Kabhi notice kiya? Cabin mein andhera sa ho jaata hai.",
+   "visual": "inside an empty airplane cabin at night as the overhead lights slowly dim to a soft warm glow, rows of empty blue seats, gentle forward motion",
+   "callouts": [
+    {
+     "anchor": "ceiling",
+     "title": "Dim light",
+     "text": "landing se pehle",
+     "at": 1.6,
+     "side": "down"
+    }
+   ]
+  },
+  {
+   "same_as": 0,
+   "params": {
+    "shot": "eye"
+   },
+   "cut": true,
+   "show": "Raaz *aankhon* mein",
+   "say": "इसका राज़ आपकी आँखों में छुपा है।",
+   "say_roman": "Iska raaz aapki aankhon mein chhupa hai.",
+   "visual": "a dark airplane window at night slowly revealing twinkling city lights below as the cabin glow fades, calm slow motion"
+  },
+  {
+   "same_as": 0,
+   "params": {
+    "shot": "blackout"
+   },
+   "cut": true,
+   "show": "Bijli gayi, *ekdum andhera*",
+   "say": "अगर लैंडिंग के वक़्त बिजली जाए, केबिन एकदम अंधेरा हो जाएगा।",
+   "say_roman": "Agar landing ke waqt bijli jaaye, cabin ekdum andhera ho jaayega.",
+   "visual": "an empty airplane cabin suddenly going dark at night, only a faint glow from the windows, rows of seats in silhouette, slow camera move"
+  },
+  {
+   "same_as": 0,
+   "params": {
+    "shot": "adapt"
+   },
+   "cut": true,
+   "show": "Aankhon ko *waqt* lagta hai",
+   "big": "20-30 min",
+   "say": "आँखों को अंधेरे की पूरी आदत पड़ने में, 20 से 30 मिनट लगते हैं।",
+   "say_roman": "Aankhon ko andhere ki poori aadat padne mein, 20 se 30 minute lagte hain.",
+   "visual": "a very dark airplane cabin where the shapes of seats slowly become visible as the darkness softens, subtle blue light, camera drifting forward"
+  },
+  {
+   "same_as": 0,
+   "params": {
+    "shot": "cinema"
+   },
+   "cut": true,
+   "show": "Dhoop se *cinema hall*",
+   "say": "जैसे धूप से सिनेमा हॉल में घुसें, तो कुछ नहीं दिखता।",
+   "say_roman": "Jaise dhoop se cinema hall mein ghusein, to kuch nahi dikhta.",
+   "visual": "an empty dark cinema hall seen from inside, bright daylight pouring through the open entrance door, rows of red seats barely visible in silhouette"
+  },
+  {
+   "same_as": 0,
+   "params": {
+    "shot": "predim"
+   },
+   "cut": true,
+   "show": "Lights pehle hi *dim*",
+   "say": "इसलिए लाइट्स पहले ही डिम कर देते हैं।",
+   "say_roman": "Isliye lights pehle hi dim kar dete hain.",
+   "visual": "rows of empty airplane seats under softly dimmed warm cabin lights during a night approach, runway lights streaming past the windows, camera gliding"
+  },
+  {
+   "same_as": 0,
+   "params": {
+    "shot": "floor"
+   },
+   "cut": true,
+   "show": "Floor par *chamakti patti*",
+   "say": "तब फ़्लोर की चमकती पट्टी और एग्ज़िट साइन साफ़ दिखते हैं।",
+   "say_roman": "Tab floor ki chamakti patti aur exit sign saaf dikhte hain.",
+   "visual": "glowing green floor path lighting strips running along a dark airplane aisle, the camera gliding low along the floor toward the front of the cabin",
+   "callouts": [
+    {
+     "anchor": "strip",
+     "title": "Floor path light",
+     "text": "andhere mein raasta",
+     "at": 0.9,
+     "side": "up"
+    },
+    {
+     "anchor": "exit",
+     "title": "Exit",
+     "text": "darwaze ka ishaara",
+     "at": 2.2,
+     "side": "down"
+    }
+   ]
+  },
+  {
+   "same_as": 0,
+   "params": {
+    "shot": "window"
+   },
+   "cut": true,
+   "show": "Khidki *khuli* rakho",
+   "say": "और खिड़की भी खुली रखवाते हैं, ताकि बाहर का हाल दिखे।",
+   "say_roman": "Aur khidki bhi khuli rakhwaate hain, taaki bahar ka haal dikhe.",
+   "visual": "an airplane window shade sliding open at night, the wing and runway lights rushing past outside during landing, soft dim cabin glow",
+   "callouts": [
+    {
+     "anchor": "window",
+     "title": "Khuli khidki",
+     "text": "bahar ka haal dikhe",
+     "at": 1.6,
+     "side": "left"
+    }
+   ]
+  },
+  {
+   "same_as": 0,
+   "params": {
+    "shot": "landing"
+   },
+   "cut": true,
+   "show": "Aankhon ki *practice*",
+   "say": "यानी डिम लाइट, अंधेरे के लिए आँखों की प्रैक्टिस है।",
+   "say_roman": "Yaani dim light, andhere ke liye aankhon ki practice hai.",
+   "visual": "an airliner touching down on a wet runway at night, runway lights reflecting on the surface, spray from the wheels, camera tracking low beside it"
+  },
+  {
+   "same_as": 0,
+   "params": {
+    "shot": "ask"
+   },
+   "cut": true,
+   "show": "*Din* ya raat?",
+   "say": "आपकी पिछली फ़्लाइट दिन में थी, या रात में?",
+   "say_roman": "Aapki pichhli flight din mein thi, ya raat mein?",
+   "visual": "an airliner climbing into a starry night sky above a glowing city, navigation lights blinking, the camera slowly pulling away"
+  }
+ ],
+ "caption": "Raat ki landing se pehle plane ki lights dim kyun hoti hain? ✈️\nTaaki emergency mein cabin ki bijli chali jaaye, to aapki aankhen pehle se andhere ke liye taiyaar hon.\n\nTakeoff aur landing flight ke sabse naazuk pal hote hain. Tez roshni se andhere mein aankhon ko poori tarah adjust hone mein 20 se 30 minute lagte hain, isliye cabin pehle hi dim kar diya jaata hai. Dim cabin mein floor ki chamakti path lights aur exit sign saaf dikhte hain, aur khuli khidki se bahar ka haal bhi dikhta rehta hai.\n\nAapki pichhli flight din mein thi, ya raat mein?",
+ "hashtags": [
+  "#aviation",
+  "#planefacts",
+  "#flightsafety",
+  "#jaanokyun",
+  "#science"
+ ],
+ "sources": [
+  "https://www.afar.com/magazine/why-airplanes-dim-cabin-lights-for-takeoff-and-landing",
+  "https://time.com/4602400/airplane-lights-dim-takeoff",
+  "https://mentalfloss.com/transportation/planes-and-airports/why-planes-dim-lights-during-takeoff-and-landing",
+  "https://en.wikipedia.org/wiki/Adaptation_(eye)"
+ ]
+}

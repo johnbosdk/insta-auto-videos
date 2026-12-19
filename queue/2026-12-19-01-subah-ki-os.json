@@ -150,5 +150,63 @@
    "say_roman": "Aaj subah aapke yahan ghaas par os thi ya nahi?",
    "visual": "a single dew drop hanging from the tip of a green leaf, reflecting the rising sun, the camera slowly circling around it"
   }
+ ],
+ "hook_options": [
+  {
+   "say": "सर्दियों की सुबह घास पर ये पानी की बूँदें आती कहाँ से हैं?",
+   "say_roman": "Sardiyon ki subah ghaas par ye paani ki boondein aati kahan se hain?",
+   "show": "Os *kahan* se aati hai?",
+   "style": "why does",
+   "score": 8
+  },
+  {
+   "say": "रात में बारिश नहीं हुई, फिर घास गीली कैसे?",
+   "say_roman": "Raat mein baarish nahi hui, phir ghaas geeli kaise?",
+   "show": "Baarish *nahi*, phir bhi geela",
+   "style": "something everyone sees",
+   "score": 8
+  },
+  {
+   "say": "ओस आसमान से गिरती है? असल में नहीं।",
+   "say_roman": "Os aasmaan se girti hai? Asal mein nahi.",
+   "show": "Os *girti* nahi",
+   "style": "myth vs fact",
+   "score": 8
+  },
+  {
+   "say": "अगर रात में बादल हों, तो ओस क्यों नहीं पड़ती?",
+   "say_roman": "Agar raat mein baadal hon, to os kyun nahi padti?",
+   "show": "Baadal = *kam os*",
+   "style": "what if",
+   "score": 8
+  },
+  {
+   "say": "ठंडे गिलास और सुबह की घास में क्या एक जैसा है?",
+   "say_roman": "Thande gilaas aur subah ki ghaas mein kya ek jaisa hai?",
+   "show": "Gilaas aur *ghaas*",
+   "style": "something everyone sees",
+   "score": 8
+  },
+  {
+   "say": "घास हवा से भी ज़्यादा ठंडी कैसे हो जाती है?",
+   "say_roman": "Ghaas hawa se bhi zyaada thandi kaise ho jaati hai?",
+   "show": "Ghaas *zyaada* thandi",
+   "style": "why does",
+   "score": 8
+  },
+  {
+   "say": "सूरज निकलते ही ओस कहाँ गायब हो जाती है?",
+   "say_roman": "Suraj nikalte hi os kahan gaayab ho jaati hai?",
+   "show": "Os *gaayab* kahan?",
+   "style": "why does",
+   "score": 8
+  },
+  {
+   "say": "एक रात में घास पर इतना पानी कैसे जमा होता है?",
+   "say_roman": "Ek raat mein ghaas par itna paani kaise jama hota hai?",
+   "show": "Ek raat, *itna* paani",
+   "style": "how is it done",
+   "score": 8
+  }
  ]
 }
