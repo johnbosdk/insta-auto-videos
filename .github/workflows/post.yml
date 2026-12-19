@@ -36,7 +36,7 @@ permissions:
   actions: write
 
 concurrency:
-  group: ${{ inputs.prerender && 'make-early' || 'post-videos' }}   # making reels early never blocks posting
+  group: ${{ inputs.prerender && 'make-early' || (inputs.test_file != '' && 'tests' || 'post-videos') }}   # early-making and tests never block posting
   cancel-in-progress: false
 
 jobs:
