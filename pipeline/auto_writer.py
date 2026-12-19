@@ -526,8 +526,12 @@ def main():
         except Exception:  # noqa: BLE001
             pass
     taken += [parse_time(r.get("post_at") or r["posted_at"]) for r in done_today]
-    if not a.force:                   # only the slots no queued or posted reel covers (e.g. the 06:00 one)
+    if not a.force:
+        # 19 Dec 2026 fix: count first. Past slots get moved to later hours by todays_slots, so matching times
+        # alone made a 5th reel at 23:10 when the day's 4 were already queued or posted.
+        free = len(slots) - len(have) - len(done_today)
         slots = [s for s in slots if all(abs((s - x).total_seconds()) > 45 * 60 for x in taken)]
+        slots = [s for s in slots if s.astimezone(tz).hour < 23][:max(free, 0)]   # never a late-night extra
     if not slots and not a.force:
         print(f"backup writer: the day's scripts already exist ({len(have)} queued, {len(done_today)} posted), nothing to do")
         return 0
