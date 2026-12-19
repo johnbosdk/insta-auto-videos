@@ -1,0 +1,207 @@
+{
+ "id": "2026-12-19-01-air-traffic-control-radar-beacon-system",
+ "post_at": "2026-12-19T23:10:00+05:30",
+ "lang": "hinglish",
+ "category": "transport",
+ "style": "3d",
+ "writer": "backup",
+ "pronounce": {
+  "Transponder": "tran-spon-der",
+  "Megahertz": "mega-hertz"
+ },
+ "label": "Jaano Kyun",
+ "title": "Radar Kaise Pehchanta Hai Planes Ko?",
+ "scenes": [
+  {
+   "show": "Tracking plane *altitude*",
+   "say": "35000 फीट ऊपर उड़ते प्लेन की सटीक ऊंचाई ज़मीन पर कैसे पता चलती है?",
+   "say_roman": "35000 feet upar udte plane ki sateek unchai zameen par kaise pata chalti hai?",
+   "emoji": "✈️",
+   "three": "export default function build({THREE, kit, params}) {\n  const shot = params.shot || 'hook';\n  const {scene, camera} = kit.world({sky: 'night', fogDensity: 0.006});\n  kit.seed(params.seed || 42);\n  scene.add(kit.ground({color: 0x16213a}));\n  scene.add(kit.city({size: 300, blocks: 10, lit: 0.5, z0: -260, clear: [[0, -30, 26], [-22, 24, 30], [18, 4, 18]]}));\n  scene.add(kit.moon({pos: [-180, 300, -700]}));\n  const tower = new THREE.Group();\n  for (let k = 0; k < 9; k++) { const s = kit.cyl(1.7 - k * 0.11, 1.8 - k * 0.11, 10, k % 2 ? 0xf8fafc : 0xf97316, 8); s.position.y = 5 + k * 10; tower.add(s); }\n  const top = kit.glowLight(0xff2020, {size: 1.3, intensity: 40, distance: 90, halo: 1.2}); top.position.y = 91; tower.add(top);\n  tower.position.set(0, 0, -30); scene.add(tower);\n  for (let i = 0; i < 14; i++) { const c = kit.cloud({size: kit.rand(1.5, 3), opacity: 0.85}); c.position.set(kit.rand(-120, 120), kit.rand(110, 150), kit.rand(-220, 40)); scene.add(c); }\n  const plane = kit.airplane(); scene.add(plane);\n  const car = kit.car({color: 0xef4444}); scene.add(car);\n  return {\n    scene, camera, bloom: {strength: 1.0, radius: 0.6, threshold: 0.78}, anchors: {top, plane: plane.lights.beacon, car},\n    update(t) {\n      const T = t + (params.start || 0);\n      top.setOn(kit.blink(T, 1.8, 0.45));\n      plane.lights.beacon.setOn(kit.blink(T, 1.1, 0.12)); plane.lights.tail.setOn(kit.blink(T, 1.1, 0.08, 0.3));\n      const pz = 70 - t * 24; plane.position.set(-20, 112, pz);\n      car.position.set(-22, 0, 40 - ((T * 9) % 60)); car.rotation.y = 0;\n      if (shot === 'hook') kit.shots(camera, [{t: 0, pos: [-34, 5, 34], target: [0, 45, -30]}, {t: 6, pos: [-16, 34, 6], target: [0, 88, -30]}], t);\n      else if (shot === 'plane') kit.look(camera, [-4, 120, pz + 34], [-20, 112, pz - 10]);\n      else if (shot === 'city') kit.orbit(camera, [0, 20, -90], 150, 70, 20 + t * 6);\n      else if (shot === 'street') kit.look(camera, [-15, 2.6, 46], [-22, 3, -6]);\n      else if (shot === 'top') kit.shots(camera, [{t: 0, pos: [0, 200, 60], target: [0, 0, -80]}, {t: 6, pos: [20, 180, 40], target: [0, 0, -80]}], t);\n      else kit.shots(camera, [{t: 0, pos: [-16, 34, 6], target: [0, 88, -30]}, {t: 6, pos: [-34, 5, 34], target: [0, 45, -30]}], t);\n    },\n  };\n}",
+   "params": {
+    "shot": "hook",
+    "seed": 353
+   },
+   "visual": "An airliner cruising smoothly through golden evening clouds high in the atmosphere while the camera slowly rotates around it."
+  },
+  {
+   "show": "Double *Radar* Power",
+   "say": "क्योंकि घने बादलों के पार आंखें नहीं, बल्कि दो खास रडार काम करते हैं।",
+   "say_roman": "Kyunki ghane baadlon ke paar aankhein nahi, balki do khaas radar kaam karte hain.",
+   "emoji": "📡",
+   "same_as": 0,
+   "params": {
+    "shot": "plane",
+    "seed": 353
+   },
+   "cut": true,
+   "visual": "A ground radar dome at an airport rotating continuously against a dramatic overcast twilight sky as fog drifts across the field."
+  },
+  {
+   "show": "Primary *Echo*",
+   "say": "पहला प्राइमरी रडार सिर्फ विमान की धातु से टकराकर लौटने वाली किरणें पकड़ता है।",
+   "say_roman": "Pehla primary radar sirf vimaan ki dhaatu se takraakar lautne waali kiraney pakadta hai.",
+   "emoji": "🌐",
+   "same_as": 0,
+   "params": {
+    "shot": "city",
+    "seed": 353
+   },
+   "cut": true,
+   "visual": "A large curved metal radar dish spinning atop a tower, reflecting pulses of light into the dark stormy night sky."
+  },
+  {
+   "show": "1030 MHz *Question*",
+   "say": "इसलिए घूमता हुआ सेकेंडरी रडार 1030 मेगाहर्ट्ज पर सीधे सवाल भेजता है।",
+   "say_roman": "Isliye ghoomta hua secondary radar 1030 megahertz par seedhe sawaal bhejta hai.",
+   "emoji": "📻",
+   "same_as": 0,
+   "params": {
+    "shot": "street",
+    "seed": 353
+   },
+   "cut": true,
+   "visual": "A secondary antenna array sweeping across the horizon, casting an invisible glowing vertical beam through morning mist toward the sky.",
+   "big": "1030 MHz"
+  },
+  {
+   "show": "1090 MHz *Answer*",
+   "say": "अब सोचिए, प्लेन का ट्रांसपॉन्डर 1090 मेगाहर्ट्ज पर फौरन उसका जवाब लौटाता है।",
+   "say_roman": "Ab sochiye, plane ka transponder 1090 megahertz par fauran uska jawaab lautata hai.",
+   "emoji": "⚡",
+   "same_as": 0,
+   "params": {
+    "shot": "top",
+    "seed": 353
+   },
+   "cut": true,
+   "visual": "The underside of a commercial airplane cruising high in the sky, showing a small antenna pulsing with a subtle blue energy wave.",
+   "big": "1090 MHz"
+  },
+  {
+   "show": "Roll Call *System*",
+   "say": "यानी जैसे रोल नंबर पुकारते ही छात्र अपनी हाजिरी और नाम बताता है।",
+   "say_roman": "Yaani jaise roll number pukaarte hi chhaatra apni haaziri aur naam bataata hai.",
+   "emoji": "🎙️",
+   "same_as": 0,
+   "params": {
+    "shot": "plane",
+    "seed": 353
+   },
+   "cut": true,
+   "visual": "Two glowing radio wave pulses passing and intersecting each other mid-air between clouds during a bright golden sunrise."
+  },
+  {
+   "show": "Secret *Code*",
+   "say": "यह सिग्नल 4 डिजिट का कोड और प्लेन की सटीक ऊंचाई भेजता है।",
+   "say_roman": "Yeh signal 4 digit ka code aur plane ki sateek unchai bhejta hai.",
+   "emoji": "🔢",
+   "same_as": 0,
+   "params": {
+    "shot": "city",
+    "seed": 353
+   },
+   "cut": true,
+   "visual": "An airliner climbing steeply into blue skies leaving white condensation trails while the camera pans upward into the clear stratosphere.",
+   "big": "4 Digits"
+  },
+  {
+   "show": "Sky *Tracking*",
+   "say": "इसी ऑटोमैटिक बातचीत से स्क्रीन पर हर विमान का पूरा ब्यौरा दिखता है।",
+   "say_roman": "Isi automatic baatcheet se screen par har vimaan ka poora byora dikhta hai.",
+   "emoji": "🖥️",
+   "same_as": 0,
+   "params": {
+    "shot": "end",
+    "seed": 353
+   },
+   "cut": true,
+   "visual": "A sleek modern passenger jet slicing smoothly through sunset clouds as faint golden light traces along its fuselage."
+  },
+  {
+   "show": "Your *Turn*",
+   "say": "क्या आपने कभी आसमान में एक साथ दो उड़ते प्लेन देखे हैं?",
+   "say_roman": "Kya aapne kabhi aasman mein ek saath do udte plane dekhe hain?",
+   "emoji": "👀",
+   "same_as": 0,
+   "params": {
+    "shot": "end",
+    "seed": 353
+   },
+   "cut": true,
+   "visual": "A wide view of twin vapor trails crisscrossing high in an orange dusk sky over distant mountain peaks."
+  }
+ ],
+ "caption": "How Air Traffic Radar Tracks Planes\nAir traffic control uses ground radars and airplane transponders communicating on 1030 and 1090 MHz to track altitude and squawk codes.\nKya aapne kabhi aasman mein ek saath do udte plane dekhe hain?",
+ "hashtags": [
+  "#AviationTech",
+  "#AirTrafficControl",
+  "#ScienceExplained",
+  "#Planes"
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Air_traffic_control_radar_beacon_system"
+ ],
+ "hook_options": [
+  {
+   "say": "35000 फीट ऊपर उड़ते प्लेन की सटीक ऊंचाई ज़मीन पर कैसे पता चलती है?",
+   "show": "Tracking plane *altitude*",
+   "score": 10,
+   "style": "how is ... built / done?"
+  },
+  {
+   "say": "आसमान में उड़ते हजारों प्लेन की सही ऊंचाई जमीन पर कैसे दिखती है?",
+   "show": "Air Radar *Secrets*",
+   "score": 10,
+   "style": "first draft"
+  },
+  {
+   "say": "1030 और 1090 मेगाहर्ट्ज़ पर प्लेन ज़मीन से कौन सी सीक्रेट बात करता है?",
+   "show": "Secret *1030 MHz* signals",
+   "score": 10,
+   "style": "a striking number"
+  },
+  {
+   "say": "रडार स्क्रीन पर हर प्लेन के साथ 4 डिजिट का कोड क्यों दिखता है?",
+   "show": "Mystery *4-digit* code",
+   "score": 10,
+   "style": "something everyone sees but nobody notices"
+  },
+  {
+   "say": "4 डिजिट का कोड और दो रडार मिलकर प्लेन की टक्कर कैसे रोकते हैं?",
+   "show": "Preventing *mid-air* crash",
+   "score": 10,
+   "style": "a striking number"
+  },
+  {
+   "say": "ज़मीन से बिना देखे 35000 फीट पर उड़ते प्लेan की पहचान कैसे होती है?",
+   "show": "Identifying *planes* blind",
+   "score": 10,
+   "style": "how is ... built / done?"
+  },
+  {
+   "say": "घने बादलों के बीच भी एटीसी को प्लेन की सटीक ऊंचाई कैसे दिखती है?",
+   "show": "Seeing through *clouds*",
+   "score": 8,
+   "style": "why does ... ?"
+  },
+  {
+   "say": "क्या रडार सिर्फ धातु से टकराकर प्लेन की सटीक ऊंचाई पकड़ लेता है?",
+   "show": "Radar reflection *myth*",
+   "score": 8,
+   "style": "myth vs fact"
+  },
+  {
+   "say": "क्या हो अगर ज़मीन पर बैठे कंट्रोलर को प्लेन की सही ऊंचाई ना दिखे?",
+   "show": "Blind *air traffic* control?",
+   "score": 8,
+   "style": "what if ...?"
+  },
+  {
+   "say": "आसमान में उड़ते प्लेन से ज़मीन का रडार बिना आवाज़ कैसे बातें करता है?",
+   "show": "Silent *radar* talk",
+   "score": 8,
+   "style": "something everyone sees but nobody notices"
+  }
+ ]
+}
