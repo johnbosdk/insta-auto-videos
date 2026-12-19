@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18T20:49:32.351483+00:00",
+  "updated_at": "2026-12-19T00:40:22.893645+00:00",
   "account": {
     "username": "its.ai.abhishek",
     "followers_count": 1,
@@ -17,11 +17,11 @@
   "by_language": {
     "hinglish": {
       "videos": 9,
-      "avg_views": 739.8,
-      "avg_reach": 653.1,
+      "avg_views": 745.9,
+      "avg_reach": 658.0,
       "avg_shares": 0.1,
       "avg_saved": 0.4,
-      "avg_ig_reels_avg_watch_time": 15232.0
+      "avg_ig_reels_avg_watch_time": 15318.2
     },
     "en": {
       "videos": 1,
@@ -33,11 +33,11 @@
     },
     "hi": {
       "videos": 3,
-      "avg_views": 587.7,
-      "avg_reach": 522.0,
+      "avg_views": 588.0,
+      "avg_reach": 522.7,
       "avg_shares": 0.0,
       "avg_saved": 0.7,
-      "avg_ig_reels_avg_watch_time": 15832.3
+      "avg_ig_reels_avg_watch_time": 15830.7
     }
   },
   "by_hour_ist": {
@@ -83,19 +83,19 @@
     },
     "20": {
       "videos": 2,
-      "avg_views": 1017.5,
-      "avg_reach": 1053.5,
+      "avg_views": 1018.0,
+      "avg_reach": 1054.5,
       "avg_shares": 0.5,
       "avg_saved": 0.5,
-      "avg_ig_reels_avg_watch_time": 22316.5
+      "avg_ig_reels_avg_watch_time": 22314.0
     },
     "17": {
       "videos": 1,
-      "avg_views": 16.0,
-      "avg_reach": 10.0,
+      "avg_views": 71.0,
+      "avg_reach": 54.0,
       "avg_shares": 0.0,
       "avg_saved": 0.0,
-      "avg_ig_reels_avg_watch_time": 11782.0
+      "avg_ig_reels_avg_watch_time": 12558.0
     }
   },
   "by_label": {
@@ -125,11 +125,11 @@
     },
     "विज्ञान": {
       "videos": 2,
-      "avg_views": 818.0,
-      "avg_reach": 724.5,
+      "avg_views": 818.5,
+      "avg_reach": 725.5,
       "avg_shares": 0.0,
       "avg_saved": 1.0,
-      "avg_ig_reels_avg_watch_time": 19175.5
+      "avg_ig_reels_avg_watch_time": 19173.0
     },
     "जानिए": {
       "videos": 1,
@@ -149,11 +149,11 @@
     },
     "Khabar": {
       "videos": 1,
-      "avg_views": 16.0,
-      "avg_reach": 10.0,
+      "avg_views": 71.0,
+      "avg_reach": 54.0,
       "avg_shares": 0.0,
       "avg_saved": 0.0,
-      "avg_ig_reels_avg_watch_time": 11782.0
+      "avg_ig_reels_avg_watch_time": 12558.0
     }
   },
   "videos": [
@@ -166,15 +166,15 @@
       "hour_ist": 20,
       "duration": 43.24,
       "permalink": "https://www.instagram.com/reel/DhF-KLLHDeJ/",
-      "views": 1121,
-      "reach": 1016,
+      "views": 1122,
+      "reach": 1018,
       "likes": 16,
       "comments": 0,
       "shares": 0,
       "saved": 1,
       "total_interactions": 17,
-      "ig_reels_avg_watch_time": 26211,
-      "ig_reels_video_view_total_time": 26971127
+      "ig_reels_avg_watch_time": 26206,
+      "ig_reels_video_view_total_time": 26992537
     },
     {
       "id": "asansol-chinakuri-mine",
@@ -185,15 +185,15 @@
       "hour_ist": 17,
       "duration": 49.9,
       "permalink": "https://www.instagram.com/reel/DhFvDGli1fk/",
-      "views": 16,
-      "reach": 10,
+      "views": 71,
+      "reach": 54,
       "likes": 0,
       "comments": 0,
       "shares": 0,
       "saved": 0,
       "total_interactions": 0,
-      "ig_reels_avg_watch_time": 11782,
-      "ig_reels_video_view_total_time": 129609
+      "ig_reels_avg_watch_time": 12558,
+      "ig_reels_video_view_total_time": 665612
     },
     {
       "id": "2026-12-18-02-ipl-28-crore-18",
