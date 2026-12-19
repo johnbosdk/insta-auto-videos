@@ -1,0 +1,141 @@
+{
+  "id": "test-diorama",
+  "duration": 45.93,
+  "thumb_offset_ms": 400,
+  "lang": "hinglish",
+  "video": "test-diorama.mp4",
+  "photo_credits": [],
+  "voice_engine": [
+    "azure"
+  ],
+  "listen_back": [
+    {
+      "scene": 0,
+      "expected": "लगभग 360 मीटर ऊँचा रेलवे पुल, एफ़िल टावर से भी ज़्यादा… बना कैसे?",
+      "voice_text": "लगभग तीन सौ साठ metre ऊँचा railway पुल, Eiffel tower से भी ज़्यादा… बना कैसे?",
+      "heard": "लगभग 360 मेटर उचा रेलवे पुल, आइफिल टावर से भी जादा, बना कैसे?",
+      "unclear_words": [],
+      "match": 1.0,
+      "tail_cut": null
+    },
+    {
+      "scene": 1,
+      "expected": "कश्मीर जाने वाली ट्रेन, इसी पुल से नदी के ऊपर गुज़रती है।",
+      "voice_text": "कश्मीर जाने वाली train, इसी पुल से नदी के ऊपर गुज़रती है।",
+      "heard": "कश्मीर जाने वाली ट्रेन इसी पुल से नदी के उपर गुजरती है.",
+      "unclear_words": [],
+      "match": 1.0,
+      "tail_cut": null
+    },
+    {
+      "scene": 2,
+      "expected": "नीचे गहरी घाटी है, बीच में एक भी खंभा नहीं।",
+      "voice_text": "नीचे गहरी घाटी है, बीच में एक भी खंभा नहीं।",
+      "heard": "नीचे गहरी घाटी है, बीच में एक भी खंबा नहीं.",
+      "unclear_words": [],
+      "match": 1.0,
+      "tail_cut": null
+    },
+    {
+      "scene": 3,
+      "expected": "सारा भार एक घुमावदार स्टील आर्च उठाता है।",
+      "voice_text": "सारा भार एक घुमावदार steel arch उठाता है।",
+      "heard": "सारा भार एक गुमावदार स्टील आर्च उठाता है,",
+      "unclear_words": [],
+      "match": 1.0,
+      "tail_cut": null
+    },
+    {
+      "scene": 4,
+      "expected": "पर हवा में टुकड़े रखे कैसे जाएँ?",
+      "voice_text": "पर हवा में टुकड़े रखे कैसे जाएँ?",
+      "heard": "पर हवा में टुकड़े रखे कैसे जाएं?",
+      "unclear_words": [],
+      "match": 1.0,
+      "tail_cut": null
+    },
+    {
+      "scene": 5,
+      "expected": "दोनों किनारों पर टावर लगाकर, बीच में केबल ताने गए।",
+      "voice_text": "दोनों किनारों पर tower लगाकर, बीच में cable ताने गए।",
+      "heard": "दोनों किनारों पर टावर लगा कर बीच में केबल ताने गए.",
+      "unclear_words": [],
+      "match": 1.0,
+      "tail_cut": null
+    },
+    {
+      "scene": 6,
+      "expected": "स्टील के टुकड़े रोपवे की ट्रॉली जैसे, केबल पर लटककर पहुँचे।",
+      "voice_text": "steel के टुकड़े ropeway की trolley जैसे, cable पर लटककर पहुँचे।",
+      "heard": "स्टील के टुकडे रोपवे की ट्रॉली जैसे केबल पर लटक कर पहुंचे।",
+      "unclear_words": [],
+      "match": 1.0,
+      "tail_cut": null
+    },
+    {
+      "scene": 7,
+      "expected": "आर्च दोनों तरफ़ से आधा-आधा बढ़ा, जैसे दो हाथ मिलने आएँ।",
+      "voice_text": "arch दोनों तरफ़ से आधा-आधा बढ़ा, जैसे दो हाथ मिलने आएँ।",
+      "heard": "आर्च, दोनों तरफ से आधा-ाधा बढ़ा, जैसे दो हाथ मिलने आएं.",
+      "unclear_words": [],
+      "match": 1.0,
+      "tail_cut": null
+    },
+    {
+      "scene": 8,
+      "expected": "अप्रैल 2021 में, 5.6 मीटर के आख़िरी टुकड़े ने दोनों को जोड़ा।",
+      "voice_text": "अप्रैल दो हज़ार इक्कीस में, पाँच दशमलव छह metre के आख़िरी टुकड़े ने दोनों को जोड़ा।",
+      "heard": "अप्रेल 2021 में 5.6 मेटर के आखरी टुकडे ने दोनों को जोड़ा.",
+      "unclear_words": [],
+      "match": 1.0,
+      "tail_cut": null
+    },
+    {
+      "scene": 9,
+      "expected": "यानी ये ऊँचा पुल, हवा में दो हाथ मिलाकर बना।",
+      "voice_text": "यानी ये ऊँचा पुल, हवा में दो हाथ मिलाकर बना।",
+      "heard": "यानि ये उंचा पुल हवा में दो हाथ मिलाकर बना.",
+      "unclear_words": [],
+      "match": 1.0,
+      "tail_cut": null
+    },
+    {
+      "scene": 10,
+      "expected": "रोज़ नए इंटरेस्टिंग फ़ैक्ट्स के लिए हमें फ़ॉलो करें। [short pause] आपको इस पुल पर ट्रेन में डर लगेगा, या मज़ा आएगा?",
+      "voice_text": "रोज़ नए interesting facts के लिए हमें follow करें। [short pause] आपको इस पुल पर train में डर लगेगा, या मज़ा आएगा?",
+      "heard": "रोज नए इंट्रेस्टिंग फैक्ट्स के लिए हमें फॉलो करें। आपको इस पुल पर ट्रेन में डर लगेगा या मज़ा आएगा?",
+      "unclear_words": [],
+      "match": 1.0,
+      "tail_cut": null
+    }
+  ],
+  "layouts": [
+    "full",
+    "full",
+    "full",
+    "full",
+    "full",
+    "full",
+    "full",
+    "full",
+    "full",
+    "full",
+    "full"
+  ],
+  "ai_visuals": 11,
+  "qa": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "info": {
+      "duration": 45.93,
+      "loudness_lufs": -14.1,
+      "music_below_voice_db": 30.9,
+      "listen_back_worst": 1.0,
+      "headline_read": [
+        0.72,
+        0.8
+      ]
+    }
+  }
+}
