@@ -860,6 +860,18 @@ def scene_card(sc, lc, accent, photo_mode, send_prompt=None, handle=None, follow
     return cv2.cvtColor(np.array(card.crop(bbox)), cv2.COLOR_RGBA2BGRA), bbox
 
 
+def brand_mark(name, accent):
+    """The channel's small mark in the top-right corner of every frame (19 Dec 2026), like big explainer channels."""
+    f = ImageFont.truetype(str(FONTS / "Poppins-Bold.ttf"), 30)
+    tw = int(f.getlength(name))
+    im = Image.new("RGBA", (tw + 74, 58), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle((0, 0, tw + 72, 56), radius=28, fill=(10, 12, 18, 150))
+    d.ellipse((18, 19, 36, 37), fill=accent + (255,))
+    d.text((48, 28), name, font=f, fill=(255, 255, 255, 230), anchor="lm")
+    return cv2.cvtColor(np.array(im), cv2.COLOR_RGBA2BGRA)
+
+
 def top_label(label, accent, lc):
     im = Image.new("RGBA", (W, 320), (0, 0, 0, 0))
     lf = font_for(lc["ui_font"], label)
@@ -1422,7 +1434,7 @@ def render(script_path, out_dir, crf=18):
         # 18 Dec 2026: realistic 3D-render pictures for each scene, made on Kaggle's free GPU (kaggle_visuals.py).
         # A scene without a picture (Kaggle down, cap reached) keeps the 3D world.
         import kaggle_visuals
-        got = kaggle_visuals.make({"scenes": scenes}, Path(out_dir) / "ai")
+        got = kaggle_visuals.make({"scenes": scenes, "look": script.get("look")}, Path(out_dir) / "ai")
         ai_used = len(got)
         if got:
             world = next((sc.get("three") for sc in scenes if sc.get("three")), None)
@@ -1485,6 +1497,7 @@ def render(script_path, out_dir, crf=18):
                         follow=follow[0] if follow and i == len(scenes) - 1 else None)
              for i, sc in enumerate(scenes)]
     label, label_box = top_label(script.get("label", "Explained"), accent, lc)
+    mark = brand_mark("Its Ai Abhishek", accent) if clean else None
     vis_starts = [0.0] + starts[1:]
     ends = starts[1:] + [total]
     white = np.full((H, W, 3), 255, np.uint8)
@@ -1584,6 +1597,8 @@ def render(script_path, out_dir, crf=18):
             blend(frame, label, label_box[0], label_box[1])
         else:
             blend(frame, CAP_SCRIM, 0, CAP_SCRIM_Y)      # soft dark band so captions read on any picture
+            if mark is not None:
+                blend(frame, mark, W - mark.shape[1] - 34, 168)
 
         card, box = cards[si]
         if si == 0:                                   # hook fully visible from frame 1 (it's the cover)

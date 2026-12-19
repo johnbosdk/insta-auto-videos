@@ -29,7 +29,7 @@ NEGATIVE = ("text, letters, words, numbers, caption, watermark, logo, signature,
             "worst quality, low quality, jpeg artifacts, noise")
 SLUG = "insta-visuals"
 # Hard cap, whatever Kaggle charges (the user's Kaggle limit is $10 a day and $100 a month):
-MAX_RUNS_DAY, MAX_RUNS_MONTH, MAX_MIN_PER_RUN = 5, 150, 45   # 4 reels a day + one retry
+MAX_RUNS_DAY, MAX_RUNS_MONTH, MAX_MIN_PER_RUN = 6, 180, 45   # 4 reels a day + a test + a retry
 USAGE = Path(__file__).resolve().parent.parent / "state" / "kaggle_usage.json"
 
 
@@ -137,7 +137,7 @@ def pictures():
     for j in jobs:
         try:
             g = torch.Generator(dev_img).manual_seed(j["seed"])
-            img = sd(prompt=j["prompt"], negative_prompt=NEGATIVE, width=W, height=H, num_inference_steps=STEPS,
+            img = sd(prompt=j["prompt"], negative_prompt=j.get("negative", NEGATIVE), width=W, height=H, num_inference_steps=STEPS,
                      guidance_scale=6.0, generator=g).images[0]
             p = f"/kaggle/working/{j['name']}.png"
             img.save(p)
@@ -292,15 +292,41 @@ note("done")
 """
 
 
+# 19 Dec 2026: the "diorama" look, learned from the reels the user liked best: every line shown as a 3D
+# miniature that explains it (cut-away views, size comparisons, glowing gas/air/heat), on one dark studio floor
+# with a faint glowing grid, so the channel has one recognisable look. Tiny figures are allowed, never faces.
+DIORAMA_STYLE = ("highly detailed 3D miniature diorama, cut-away cross-section view, standing on a dark matte studio "
+                 "floor with a faint glowing cyan grid, plain dark background, glowing teal and orange accent lights, "
+                 "soft studio lighting, Octane render, Blender, tilt-shift depth of field, clean 3D infographic look, "
+                 "vertical composition, ultra detailed, sharp focus")
+DIORAMA_NEGATIVE = ("text, letters, words, numbers, caption, watermark, logo, signature, close-up face, portrait, hands, "
+                    "deformed figures, extra limbs, cartoon, flat illustration, low poly, sketch, blurry, lowres, "
+                    "deformed, ugly, oversaturated, worst quality, low quality, jpeg artifacts, noise, map, country outline")
+DIORAMA_MOTION = ("The miniature scene comes alive: glowing particles drift, lights pulse, small parts move. "
+                  "Smooth cinematic motion, highly detailed 3D render, sharp.")
+LOOKS = {"cinematic": (STYLE, NEGATIVE, MOTION_STYLE), "diorama": (DIORAMA_STYLE, DIORAMA_NEGATIVE, DIORAMA_MOTION)}
+
+
+def look_of(script):
+    name = script.get("look")
+    if not name:
+        try:
+            name = json.loads((Path(__file__).resolve().parent.parent / "config.json").read_text()).get("visual_look")
+        except (OSError, ValueError):
+            name = None
+    return name if name in LOOKS else "cinematic"
+
+
 def jobs_for(script):
     """One picture per scene that describes its visual."""
+    style, negative, motion = LOOKS[look_of(script)]
     out = []
     for i, sc in enumerate(script.get("scenes", [])):
         desc = (sc.get("visual") or "").strip()
         if desc:
             out.append({"name": f"scene{i:02d}", "scene": i, "seed": 1000 + i * 7,
-                        "prompt": f"{desc}, {STYLE}",
-                        "motion": f"{desc}. {MOVES[i % len(MOVES)]} {MOTION_STYLE}"})
+                        "prompt": f"{desc}, {style}", "negative": negative,
+                        "motion": f"{desc}. {MOVES[i % len(MOVES)]} {motion}"})
     return out
 
 
