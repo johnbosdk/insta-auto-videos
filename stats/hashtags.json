@@ -1,0 +1,13 @@
+{
+ "updated_at": "2026-12-19T04:35:56.442169+00:00",
+ "note": "Inspiration only: never copy.",
+ "tags": {},
+ "errors": {
+  "3danimation": "GET https://graph.facebook.com/v25.0/ig_hashtag_search -> 400: {\"error\":{\"message\":\"(#10) To use 'Instagram Public Content Access', your use of this endpoint must be reviewed and approved by Facebook. To submit this 'Instagram Public Content Access' feature for review please read our documentation o",
+  "aianimation": "GET https://graph.facebook.com/v25.0/ig_hashtag_search -> 400: {\"error\":{\"message\":\"(#10) To use 'Instagram Public Content Access', your use of this endpoint must be reviewed and approved by Facebook. To submit this 'Instagram Public Content Access' feature for review please read our documentation o",
+  "aivideo": "GET https://graph.facebook.com/v25.0/ig_hashtag_search -> 400: {\"error\":{\"message\":\"(#10) To use 'Instagram Public Content Access', your use of this endpoint must be reviewed and approved by Facebook. To submit this 'Instagram Public Content Access' feature for review please read our documentation o",
+  "sciencefacts": "GET https://graph.facebook.com/v25.0/ig_hashtag_search -> 400: {\"error\":{\"message\":\"(#10) To use 'Instagram Public Content Access', your use of this endpoint must be reviewed and approved by Facebook. To submit this 'Instagram Public Content Access' feature for review please read our documentation o",
+  "engineering": "GET https://graph.facebook.com/v25.0/ig_hashtag_search -> 400: {\"error\":{\"message\":\"(#10) To use 'Instagram Public Content Access', your use of this endpoint must be reviewed and approved by Facebook. To submit this 'Instagram Public Content Access' feature for review please read our documentation o",
+  "factsinhindi": "GET https://graph.facebook.com/v25.0/ig_hashtag_search -> 400: {\"error\":{\"message\":\"(#10) To use 'Instagram Public Content Access', your use of this endpoint must be reviewed and approved by Facebook. To submit this 'Instagram Public Content Access' feature for review please read our documentation o"
+ }
+}
