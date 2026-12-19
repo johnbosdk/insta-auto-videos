@@ -74,7 +74,8 @@ jobs:
           busy=$(gh run list -R "${{ github.repository }}" -w post.yml -L 20 --json displayTitle,status \
                  -q '[.[] | select(.displayTitle=="Make reels early" and (.status=="in_progress" or .status=="queued" or .status=="waiting" or .status=="pending"))] | length')
           if [ "${busy:-0}" = "0" ]; then
-            gh workflow run post.yml -R "${{ github.repository }}" -f prerender=true && echo "started making the next reel early"
+            gh api -X POST "repos/${{ github.repository }}/actions/workflows/post.yml/dispatches" \
+              -f ref=main -f "inputs[prerender]=true" && echo "started making the next reel early"
           else
             echo "a reel is already being made early"
           fi
