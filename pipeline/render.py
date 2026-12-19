@@ -1217,10 +1217,16 @@ def ai_clip(src, dur, out_dir):
         if length < 1:
             return None
         pingpong = dur / length > 1.8
+        # a dark clip gets lifted (the first seconds decide whether people keep watching)
+        cap = cv2.VideoCapture(str(src))
+        ok, fr0 = cap.read()
+        cap.release()
+        lum = float(cv2.cvtColor(fr0, cv2.COLOR_BGR2GRAY).mean()) if ok else 128.0
+        lift = f"eq=gamma={min(1.6, 1.0 + (85 - lum) / 85):.2f}," if lum < 85 else ""
         f = max(1.0, dur / ((2 * length if pingpong else length) - 0.05))
         ow, oh = BW + BW % 2, BH + BH % 2
         chain = ("[0:v]split[a][b];[b]reverse[r];[a][r]concat=n=2:v=1:a=0[c];[c]" if pingpong else "[0:v]") + \
-            f"setpts={f:.4f}*PTS,scale={ow}:{oh}:flags=lanczos,unsharp=5:5:0.5,fps=30,setsar=1[v]"
+            f"setpts={f:.4f}*PTS,{lift}scale={ow}:{oh}:flags=lanczos,unsharp=5:5:0.5,fps=30,setsar=1[v]"
         out = Path(out_dir) / f"ai-{Path(src).stem}-{dur:.2f}.mp4"
         cmd = ["ffmpeg", "-v", "error", "-y", "-i", str(src), "-filter_complex", chain, "-map", "[v]",
                "-t", f"{dur:.2f}", "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "17",
@@ -1527,7 +1533,7 @@ def render(script_path, out_dir, crf=18):
     cmd = ["ffmpeg", "-y", "-loglevel", "error",
            "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
            "-i", "audio.wav",
-           "-vf", ("vignette=angle=PI/5,eq=contrast=1.05:saturation=1.10," if clean else "")
+           "-vf", ("eq=contrast=1.05:saturation=1.12:brightness=0.02," if clean else "")   # no vignette: keep it bright
            + f"ass=caps.ass:fontsdir={FONTS}:shaping=complex",
            "-c:v", "libx264", "-preset", "veryfast", "-crf", str(crf), "-pix_fmt", "yuv420p",
            "-profile:v", "high", "-r", str(FPS),

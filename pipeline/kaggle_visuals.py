@@ -304,7 +304,15 @@ DIORAMA_NEGATIVE = ("text, letters, words, numbers, caption, watermark, logo, si
                     "deformed, ugly, oversaturated, worst quality, low quality, jpeg artifacts, noise, map, country outline")
 DIORAMA_MOTION = ("The miniature scene comes alive: glowing particles drift, lights pulse, small parts move. "
                   "Smooth cinematic motion, highly detailed 3D render, sharp.")
-LOOKS = {"cinematic": (STYLE, NEGATIVE, MOTION_STYLE), "diorama": (DIORAMA_STYLE, DIORAMA_NEGATIVE, DIORAMA_MOTION)}
+# 19 Dec 2026: the dark diorama opened at ~10% brightness and half the viewers swiped away in the first
+# seconds (skip rate 44-50% vs 27-38% on the best older reels). Same miniatures, bright and high-key.
+BRIGHT_STYLE = ("highly detailed 3D miniature diorama, cut-away cross-section view, standing on a light grey studio floor "
+                "with a subtle glowing cyan grid, bright soft studio lighting, high-key lighting, clean light blue-grey "
+                "gradient background, vivid saturated colours, glowing teal and orange accents, Octane render, Blender, "
+                "tilt-shift depth of field, clean 3D infographic look, vertical composition, ultra detailed, sharp focus")
+BRIGHT_NEGATIVE = DIORAMA_NEGATIVE + ", dark, underexposed, gloomy, low light, black background, night"
+LOOKS = {"cinematic": (STYLE, NEGATIVE, MOTION_STYLE), "diorama": (DIORAMA_STYLE, DIORAMA_NEGATIVE, DIORAMA_MOTION),
+         "diorama_bright": (BRIGHT_STYLE, BRIGHT_NEGATIVE, DIORAMA_MOTION)}
 
 
 def look_of(script):
