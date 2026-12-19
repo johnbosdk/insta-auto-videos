@@ -1,0 +1,141 @@
+{
+  "id": "2026-12-19-04-plane-lights-dim",
+  "duration": 39.1,
+  "thumb_offset_ms": 400,
+  "lang": "hinglish",
+  "video": "2026-12-19-04-plane-lights-dim.mp4",
+  "photo_credits": [],
+  "voice_engine": [
+    "azure"
+  ],
+  "listen_back": [
+    {
+      "scene": 0,
+      "expected": "रात की लैंडिंग से पहले, प्लेन की लाइट्स डिम क्यों होती हैं?",
+      "voice_text": "रात की landing से पहले, plane की lights dim क्यों होती हैं?",
+      "heard": "रात की लैंडिंग से पहले प्लेन की लाइट्स डिम क्यूं होती हैं?",
+      "unclear_words": [],
+      "match": 1.0,
+      "tail_cut": null
+    },
+    {
+      "scene": 1,
+      "expected": "कभी नोटिस किया? केबिन में अंधेरा सा हो जाता है।",
+      "voice_text": "कभी notice किया? cabin में अंधेरा सा हो जाता है।",
+      "heard": "कभी नोटिस किया, कैबिन में अंधेरा सा हो जाता है.",
+      "unclear_words": [],
+      "match": 1.0,
+      "tail_cut": null
+    },
+    {
+      "scene": 2,
+      "expected": "इसका राज़ आपकी आँखों में छुपा है।",
+      "voice_text": "इसका राज़ आपकी आँखों में छुपा है।",
+      "heard": "इसका राज आपकी आँखों में छुपा है",
+      "unclear_words": [],
+      "match": 1.0,
+      "tail_cut": null
+    },
+    {
+      "scene": 3,
+      "expected": "अगर लैंडिंग के वक़्त बिजली जाए, केबिन एकदम अंधेरा हो जाएगा।",
+      "voice_text": "अगर landing के वक़्त बिजली जाए, cabin एकदम अंधेरा हो जाएगा।",
+      "heard": "अगर लैंडिंग के वक्त बिजली जाए, कैबिन एकदम अंधेरा हो जाएगा.",
+      "unclear_words": [],
+      "match": 1.0,
+      "tail_cut": null
+    },
+    {
+      "scene": 4,
+      "expected": "आँखों को अंधेरे की पूरी आदत पड़ने में, 20 से 30 मिनट लगते हैं।",
+      "voice_text": "आँखों को अंधेरे की पूरी आदत पड़ने में, बीस से तीस minute लगते हैं।",
+      "heard": "आखों को अंधेरे की पूरी आदत पढ़ने में 20-30 मिनिट लगते हैं.",
+      "unclear_words": [],
+      "match": 1.0,
+      "tail_cut": null
+    },
+    {
+      "scene": 5,
+      "expected": "जैसे धूप से सिनेमा हॉल में घुसें, तो कुछ नहीं दिखता।",
+      "voice_text": "जैसे धूप से cinema hall में घुसें, तो कुछ नहीं दिखता।",
+      "heard": "जैसे धूप से सिनमा हॉल में घुसें, तो कुछ नहीं दिखता।",
+      "unclear_words": [],
+      "match": 1.0,
+      "tail_cut": null
+    },
+    {
+      "scene": 6,
+      "expected": "इसलिए लाइट्स पहले ही डिम कर देते हैं।",
+      "voice_text": "इसलिए lights पहले ही dim कर देते हैं।",
+      "heard": "इसलिए lights पहले ही dim कर देते हैं.",
+      "unclear_words": [],
+      "match": 1.0,
+      "tail_cut": null
+    },
+    {
+      "scene": 7,
+      "expected": "तब फ़्लोर की चमकती पट्टी और एग्ज़िट साइन साफ़ दिखते हैं।",
+      "voice_text": "तब floor की चमकती पट्टी और exit sign साफ़ दिखते हैं।",
+      "heard": "तब फ्लोर की चमकती पट्टी और एक्जिट साइन साफ दिखते हैं।",
+      "unclear_words": [],
+      "match": 1.0,
+      "tail_cut": null
+    },
+    {
+      "scene": 8,
+      "expected": "और खिड़की भी खुली रखवाते हैं, ताकि बाहर का हाल दिखे।",
+      "voice_text": "और खिड़की भी खुली रखवाते हैं, ताकि बाहर का हाल दिखे।",
+      "heard": "और खिड़की भी खुली रखवाते हैं ताकि बाहर का हाल दिखे.",
+      "unclear_words": [],
+      "match": 1.0,
+      "tail_cut": null
+    },
+    {
+      "scene": 9,
+      "expected": "यानी डिम लाइट, अंधेरे के लिए आँखों की प्रैक्टिस है।",
+      "voice_text": "यानी dim light, अंधेरे के लिए आँखों की practice है।",
+      "heard": "यानि डिम लाइट, अंधेरे के लिए आँखों की प्रैक्टिस है.",
+      "unclear_words": [],
+      "match": 1.0,
+      "tail_cut": null
+    },
+    {
+      "scene": 10,
+      "expected": "रोज़ नए इंटरेस्टिंग फ़ैक्ट्स के लिए हमें फ़ॉलो करें। [short pause] आपकी पिछली फ़्लाइट दिन में थी, या रात में?",
+      "voice_text": "रोज़ नए interesting facts के लिए हमें follow करें। [short pause] आपकी पिछली flight दिन में थी, या रात में?",
+      "heard": "रोज नए इंट्रेस्टिंग फैक्ट्स के लिए हमें फॉलो करें, आपकी पिछली फ्लाइट दिन में थी या रात में?",
+      "unclear_words": [],
+      "match": 1.0,
+      "tail_cut": null
+    }
+  ],
+  "layouts": [
+    "full",
+    "full",
+    "full",
+    "full",
+    "full",
+    "full",
+    "full",
+    "full",
+    "full",
+    "full",
+    "full"
+  ],
+  "ai_visuals": 11,
+  "qa": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "info": {
+      "duration": 39.1,
+      "loudness_lufs": -14.1,
+      "music_below_voice_db": 29.0,
+      "listen_back_worst": 1.0,
+      "headline_read": [
+        0.59,
+        0.64
+      ]
+    }
+  }
+}
