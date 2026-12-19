@@ -98,7 +98,7 @@
    "big": "359 m",
    "say": "लगभग 360 मीटर ऊँचा रेलवे पुल, एफ़िल टावर से भी ज़्यादा… बना कैसे?",
    "say_roman": "Lagbhag 360 metre ooncha railway pul, Eiffel Tower se bhi zyaada… bana kaise?",
-   "visual": "a giant red steel arch railway bridge spanning a deep Himalayan gorge at golden hour, mist drifting far below, the camera slowly flying toward it",
+   "visual": "a 3D miniature diorama of a giant red steel arch railway bridge towering high above a deep cut-away Himalayan gorge, a tiny Eiffel Tower model far below it on the riverbank, much shorter than the bridge, the camera slowly circling",
    "callouts": [
     {
      "anchor": "arch",
@@ -127,7 +127,7 @@
      "side": "up"
     }
    ],
-   "visual": "a modern white passenger train crossing a towering steel arch bridge high above a turquoise mountain river, clouds drifting below the deck, camera tracking alongside"
+   "visual": "a tiny white passenger train crossing a red steel arch bridge high above a little turquoise river in a cut-away mountain gorge, wisps of cloud drifting below the deck"
   },
   {
    "same_as": 0,
@@ -138,7 +138,7 @@
    "show": "Beech mein *khamba* nahi",
    "say": "नीचे गहरी घाटी है, बीच में एक भी खंभा नहीं।",
    "say_roman": "Neeche gehri ghaati hai, beech mein ek bhi khamba nahi.",
-   "visual": "looking straight down from a high bridge deck into a deep rocky Himalayan gorge with a fast turquoise river, empty air below, mist moving slowly"
+   "visual": "a cut-away diorama of a very deep V-shaped rocky gorge with a turquoise river at the bottom, a bridge deck high above with empty air under it and no pillar in the middle"
   },
   {
    "same_as": 0,
@@ -149,7 +149,7 @@
    "show": "Ek *arch* uthata bhaar",
    "say": "सारा भार एक घुमावदार स्टील आर्च उठाता है।",
    "say_roman": "Saara bhaar ek ghumaavdaar steel arch uthata hai.",
-   "visual": "a huge curved red steel truss arch rising from both slopes of a mountain gorge, sunlight glinting on the steel, camera gliding along the curve",
+   "visual": "a red steel arch bridge with glowing orange arrows showing the train's weight flowing down the curved arch into both rocky slopes of a miniature gorge, arrows pulsing",
    "callouts": [
     {
      "anchor": "arch",
@@ -169,7 +169,7 @@
    "show": "Tukde rakhein *kaise*?",
    "say": "पर हवा में टुकड़े रखे कैसे जाएँ?",
    "say_roman": "Par hawa mein tukde rakhe kaise jaayein?",
-   "visual": "two half-built steel arch arms reaching out over a deep gorge from opposite slopes, a wide empty gap of sky between them, clouds moving"
+   "visual": "two half-built red steel arch arms reaching toward each other from opposite cliffs of a miniature gorge, a wide empty gap of air between them, a faint glowing outline of the missing middle"
   },
   {
    "same_as": 0,
@@ -180,7 +180,7 @@
    "show": "Towers ke beech *cable*",
    "say": "दोनों किनारों पर टावर लगाकर, बीच में केबल ताने गए।",
    "say_roman": "Dono kinaaron par tower lagaakar, beech mein cable taane gaye.",
-   "visual": "tall steel lattice towers on both cliffs of a mountain gorge with thick cables stretched between them across the valley, cables swaying gently, camera panning across",
+   "visual": "two tall steel towers on opposite cliffs of a miniature mountain gorge with glowing cyan cables stretched across the valley between them, cables gently swaying",
    "callouts": [
     {
      "anchor": "tower",
@@ -200,7 +200,7 @@
    "show": "*Ropeway* jaisi trolley",
    "say": "स्टील के टुकड़े रोपवे की ट्रॉली जैसे, केबल पर लटककर पहुँचे।",
    "say_roman": "Steel ke tukde ropeway ki trolley jaise, cable par latakkar pahunche.",
-   "visual": "a heavy red steel girder segment hanging below a yellow cable trolley gliding slowly across a deep mountain valley, like a ropeway car, soft evening light",
+   "visual": "a tiny red steel girder hanging below a yellow cable trolley gliding along a glowing cable across a miniature mountain valley, like a ropeway car",
    "callouts": [
     {
      "anchor": "piece",
@@ -220,7 +220,7 @@
    "show": "Dono taraf se *aadha-aadha*",
    "say": "आर्च दोनों तरफ़ से आधा-आधा बढ़ा, जैसे दो हाथ मिलने आएँ।",
    "say_roman": "Arch dono taraf se aadha-aadha badha, jaise do haath milne aayein.",
-   "visual": "two curved steel arch halves extending toward each other from opposite slopes of a gorge, held back by diagonal cables, the gap closing slowly, golden hour",
+   "visual": "two curved red steel arch halves extending toward each other from both slopes of a miniature gorge, held back by glowing diagonal cables, the gap almost closed",
    "callouts": [
     {
      "anchor": "tip",
@@ -241,7 +241,7 @@
    "big": "5.6 m",
    "say": "अप्रैल 2021 में, 5.6 मीटर के आख़िरी टुकड़े ने दोनों को जोड़ा।",
    "say_roman": "April 2021 mein, 5.6 metre ke aakhri tukde ne dono ko joda.",
-   "visual": "a final glowing steel segment being lowered into the narrow gap at the top of a giant red arch high above a gorge, clouds drifting, dramatic sunset light",
+   "visual": "a final glowing orange steel segment being lowered into the narrow gap at the very top of a red steel arch over a miniature gorge, sparks of light around it",
    "callouts": [
     {
      "anchor": "gap",
@@ -261,7 +261,7 @@
    "show": "Do haath, *ek pul*",
    "say": "यानी ये ऊँचा पुल, हवा में दो हाथ मिलाकर बना।",
    "say_roman": "Yaani ye ooncha pul, hawa mein do haath milaakar bana.",
-   "visual": "a completed red steel arch railway bridge high above a misty Himalayan river valley at sunset, a white train gliding across, camera pulling back slowly"
+   "visual": "a completed red steel arch railway bridge over a misty miniature gorge, a tiny white train crossing, small clouds floating below the deck, hero view"
   },
   {
    "same_as": 0,
@@ -272,7 +272,7 @@
    "show": "*Dar* ya maza?",
    "say": "आपको इस पुल पर ट्रेन में डर लगेगा, या मज़ा आएगा?",
    "say_roman": "Aapko is pul par train mein dar lagega, ya mazaa aayega?",
-   "visual": "the view sideways from a moving train high on an arch bridge, a deep green gorge and turquoise river far below, clouds passing beneath, gentle motion"
+   "visual": "a tiny white train high on a red arch bridge above a deep miniature gorge, little clouds drifting under the train, warm and cool lights glowing"
   }
  ],
  "caption": "Chenab Bridge: Eiffel Tower se ooncha railway pul kaise bana? 🌉\nNadi tal se 359 metre upar, 467 metre lamba steel arch, aur gehri ghaati mein beech mein ek bhi khamba nahi.\n\nDono kinaaron par lagbhag 130 metre oonche tower khade karke unke beech cable taane gaye. Steel ke tukde ropeway ki trolley ki tarah in cables par latak kar pahunche, aur arch dono taraf se aadha-aadha aage badha, peeche se mote cables se bandha hua. 5 April 2021 ko sabse upar 5.6 metre ke aakhri tukde ne dono hisson ko jod diya. Ab Kashmir jaane wali trainein isi pul se guzarti hain.\n\nAapko is pul par train mein dar lagega, ya mazaa aayega?",

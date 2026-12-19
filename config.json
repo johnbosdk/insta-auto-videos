@@ -75,5 +75,6 @@
   "clean_layout": true,
   "real_images": false,
   "ai_visuals": true,
-  "render_lead_minutes": 70
+  "render_lead_minutes": 70,
+  "visual_look": "diorama"
 }
