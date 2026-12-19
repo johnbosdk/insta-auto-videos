@@ -1,0 +1,236 @@
+{
+  "id": "2026-12-19-01-subah-ki-os",
+  "post_at": "2026-12-19T14:00:00+05:30",
+  "lang": "hinglish",
+  "category": "science",
+  "style": "3d",
+  "pronounce": {},
+  "label": "Jaano Kyun",
+  "writer": "claude-night",
+  "title": "Sardiyon ki subah ghaas par os kahan se aati hai?",
+  "caption": "Subah ghaas par os kahan se aati hai? 💧\nOs ka paani zameen ya baarish se nahi, hawa mein ghuli bhaap se aata hai. Saaf raat mein ghaas apni garmi aasmaan ki taraf chhod deti hai aur aaspaas ki hawa se zyaada thandi ho jaati hai; us thandi satah ko chhoote hi bhaap boondon mein badal jaati hai, bilkul thande gilaas ke baahar jaisi. Badal wali raat mein os kam padti hai, aur suraj nikalte hi boondein phir bhaap ban jaati hain.\n\nAaj subah aapke yahan ghaas par os thi ya nahi?",
+  "hashtags": [
+    "#dew",
+    "#winter",
+    "#science",
+    "#jaanokyun",
+    "#nature"
+  ],
+  "sources": [
+    "https://en.wikipedia.org/wiki/Dew"
+  ],
+  "scenes": [
+    {
+      "three": "export default function build({THREE, kit, params}) {\n  const shot = params.shot || 'hook';\n  const accent = params.color || 0x38bdf8;\n  const {scene, camera} = kit.world({sky: 'studio'});\n  kit.seed(params.seed || 5);\n  scene.add(kit.at(kit.cyl(14, 15, 1.2, 0x1e293b, 48), 0, -0.6, 0));\n  const ring = kit.torus(15.2, 0.16, kit.glowMat(accent, 0.9)); ring.rotation.x = Math.PI / 2; ring.position.y = 0.06;\n  scene.add(ring);\n  const hero = new THREE.Group();\n  const core = kit.ball(3.0, kit.mat(accent, {emissive: accent, ei: 0.35, rough: 0.35, metal: 0.25}), 1);\n  const shell = new THREE.Mesh(new THREE.IcosahedronGeometry(4.5, 0),\n    new THREE.MeshBasicMaterial({color: accent, wireframe: true, transparent: true, opacity: 0.55}));\n  const orb1 = kit.torus(6.3, 0.09, kit.glowMat(0xfef3c7, 0.7));\n  const orb2 = kit.torus(7.3, 0.07, kit.glowMat(accent, 0.7));\n  hero.add(core, shell, orb1, orb2); hero.position.y = 7; scene.add(hero);\n  const sats = [];\n  for (let i = 0; i < 12; i++) {\n    const g = [kit.box(1, 1, 1, accent), kit.cone(0.7, 1.4, 0xfef3c7), kit.ball(0.6, 0xf472b6, 1)][i % 3];\n    scene.add(g);\n    sats.push({g, r: kit.rand(9, 14), h: kit.rand(2.5, 12), sp: kit.rand(0.2, 0.45) * (i % 2 ? 1 : -1), ph: kit.rand(0, 6.28)});\n  }\n  const lamps = [];\n  for (let i = 0; i < 8; i++) {\n    const a = i / 8 * Math.PI * 2, l = kit.glowLight(accent, {size: 0.5, intensity: 6, distance: 30});\n    l.position.set(Math.cos(a) * 15.2, 0.4, Math.sin(a) * 15.2); scene.add(l); lamps.push(l);\n  }\n  const pts = [];\n  for (let i = 0; i < 400; i++) pts.push(kit.rand(-40, 40), kit.rand(0, 30), kit.rand(-40, 40));\n  const pg = new THREE.BufferGeometry(); pg.setAttribute('position', new THREE.Float32BufferAttribute(pts, 3));\n  const dust = new THREE.Points(pg, new THREE.PointsMaterial({color: accent, size: 0.18, transparent: true, opacity: 0.7}));\n  scene.add(dust);\n  return {\n    scene, camera, bloom: {strength: 0.45, radius: 0.5, threshold: 0.85}, anchors: {hero},\n    update(t) {\n      const T = t + (params.start || 0);\n      hero.rotation.y = T * 0.4; shell.rotation.x = T * 0.3;\n      orb1.rotation.x = Math.PI / 2 + Math.sin(T * 0.7) * 0.4; orb2.rotation.set(1.0, T * 0.6, 0);\n      hero.position.y = 7 + Math.sin(T * 1.3) * 0.4;\n      dust.rotation.y = T * 0.03;\n      lamps.forEach((l, k) => l.setOn(0.5 + 0.5 * kit.pulse(T + k * 0.3, 2.4)));\n      sats.forEach(s => {\n        const a = s.ph + T * s.sp;\n        s.g.position.set(Math.cos(a) * s.r, s.h + Math.sin(T + s.ph) * 0.6, Math.sin(a) * s.r);\n        s.g.rotation.set(T, T * 0.7, 0);\n      });\n      if (shot === 'hook') kit.shots(camera, [{t: 0, pos: [0, 9, 34], target: [0, 7, 0]}, {t: 6, pos: [6, 8, 24], target: [0, 7, 0]}], t);\n      else if (shot === 'orbit') kit.orbit(camera, [0, 7, 0], 27, 4, T * 12);\n      else if (shot === 'close') kit.shots(camera, [{t: 0, pos: [4, 8, 14], target: [0, 7, 0]}, {t: 6, pos: [-4, 9, 13], target: [0, 7, 0]}], t);\n      else if (shot === 'top') kit.shots(camera, [{t: 0, pos: [0, 34, 10], target: [0, 4, 0]}, {t: 6, pos: [6, 30, 14], target: [0, 4, 0]}], t);\n      else if (shot === 'low') kit.shots(camera, [{t: 0, pos: [18, 1.5, 18], target: [0, 8, 0]}, {t: 6, pos: [12, 1.5, 22], target: [0, 9, 0]}], t);\n      else kit.shots(camera, [{t: 0, pos: [6, 8, 24], target: [0, 7, 0]}, {t: 6, pos: [0, 9, 34], target: [0, 7, 0]}], t);\n    },\n  };\n}",
+      "params": {
+        "shot": "hook",
+        "seed": 353,
+        "color": 3718648
+      },
+      "show": "Os *kahan* se aati hai?",
+      "say": "सर्दियों की सुबह घास पर ये पानी की बूँदें आती कहाँ से हैं?",
+      "say_roman": "Sardiyon ki subah ghaas par ye paani ki boondein aati kahan se hain?",
+      "visual": "macro shot of sparkling dew drops on green grass blades at winter sunrise, golden light glinting, soft mist drifting behind",
+      "pace": "fast"
+    },
+    {
+      "same_as": 0,
+      "params": {
+        "shot": "orbit",
+        "seed": 353,
+        "color": 3718648
+      },
+      "cut": true,
+      "show": "Baarish *nahi*, phir bhi geela",
+      "say": "रात में बारिश नहीं हुई, फिर भी सब कुछ भीगा हुआ है।",
+      "say_roman": "Raat mein baarish nahi hui, phir bhi sab kuch bheega hua hai.",
+      "visual": "a quiet Indian garden at dawn, wet leaves and a wooden bench shining with tiny droplets, mist moving slowly between the plants"
+    },
+    {
+      "same_as": 0,
+      "params": {
+        "shot": "close",
+        "seed": 353,
+        "color": 3718648
+      },
+      "cut": true,
+      "show": "Paani *hawa* se",
+      "say": "ये पानी ज़मीन से नहीं, हवा से आता है।",
+      "say_roman": "Ye paani zameen se nahi, hawa se aata hai.",
+      "visual": "a faint glowing haze of moisture drifting low over a meadow at night under moonlight, the camera gliding just above the grass"
+    },
+    {
+      "same_as": 0,
+      "params": {
+        "shot": "low",
+        "seed": 353,
+        "color": 3718648
+      },
+      "cut": true,
+      "show": "Garmi *aasmaan* ki or",
+      "say": "रात में घास अपनी गर्मी आसमान की ओर छोड़ देती है।",
+      "say_roman": "Raat mein ghaas apni garmi aasmaan ki or chhod deti hai.",
+      "visual": "grass blades under a clear starry winter sky, a faint warm glow rising from the ground into the cold air, stars twinkling"
+    },
+    {
+      "same_as": 0,
+      "params": {
+        "shot": "orbit",
+        "seed": 353,
+        "color": 3718648
+      },
+      "cut": true,
+      "show": "Ghaas zyaada *thandi*",
+      "say": "इसलिए घास, आसपास की हवा से भी ज़्यादा ठंडी हो जाती है।",
+      "say_roman": "Isliye ghaas, aaspaas ki hawa se bhi zyaada thandi ho jaati hai.",
+      "visual": "close-up of cold blue-tinted grass blades at night, a thin cold mist hugging the ground, the camera slowly pushing in"
+    },
+    {
+      "same_as": 0,
+      "params": {
+        "shot": "close",
+        "seed": 353,
+        "color": 3718648
+      },
+      "cut": true,
+      "show": "Bhaap ban gayi *paani*",
+      "say": "ठंडी घास को छूते ही हवा की भाप पानी बन जाती है।",
+      "say_roman": "Thandi ghaas ko chhoote hi hawa ki bhaap paani ban jaati hai.",
+      "visual": "tiny water droplets slowly forming and growing on a single grass blade, extreme macro, glistening in soft dawn light"
+    },
+    {
+      "same_as": 0,
+      "params": {
+        "shot": "end",
+        "seed": 353,
+        "color": 3718648
+      },
+      "cut": true,
+      "show": "Thanda *gilaas*",
+      "say": "बिल्कुल वैसे, जैसे ठंडे गिलास के बाहर बूँदें आ जाती हैं।",
+      "say_roman": "Bilkul waise, jaise thande gilaas ke baahar boondein aa jaati hain.",
+      "visual": "a cold glass of water on a wooden table covered in condensation droplets, one drop sliding slowly down, soft morning window light"
+    },
+    {
+      "same_as": 0,
+      "params": {
+        "shot": "hook",
+        "seed": 353,
+        "color": 3718648
+      },
+      "cut": true,
+      "show": "Baadal = *kambal*",
+      "say": "बादल वाली रात में ओस कम पड़ती है, क्योंकि बादल कंबल जैसे होते हैं।",
+      "say_roman": "Baadal wali raat mein os kam padti hai, kyunki baadal kambal jaise hote hain.",
+      "visual": "thick soft clouds covering the night sky over a sleeping Indian village like a blanket, faint moonlight glowing behind them, clouds rolling slowly"
+    },
+    {
+      "same_as": 0,
+      "params": {
+        "shot": "close",
+        "seed": 353,
+        "color": 3718648
+      },
+      "cut": true,
+      "show": "Phir *bhaap*",
+      "say": "सूरज निकलते ही ये बूँदें फिर भाप बनकर उड़ जाती हैं।",
+      "say_roman": "Suraj nikalte hi ye boondein phir bhaap bankar ud jaati hain.",
+      "visual": "sunrise over a dewy meadow, thin vapour rising from the shining grass into warm golden light, the camera rising slowly"
+    },
+    {
+      "same_as": 0,
+      "params": {
+        "shot": "end",
+        "seed": 353,
+        "color": 3718648
+      },
+      "cut": true,
+      "show": "Aapke yahan *os*?",
+      "say": "आज सुबह आपके यहाँ घास पर ओस थी या नहीं?",
+      "say_roman": "Aaj subah aapke yahan ghaas par os thi ya nahi?",
+      "visual": "a single dew drop hanging from the tip of a green leaf, reflecting the rising sun, the camera slowly circling around it"
+    }
+  ],
+  "hook_options": [
+    {
+      "say": "सर्दियों की सुबह घास पर ये पानी की बूँदें आती कहाँ से हैं?",
+      "say_roman": "Sardiyon ki subah ghaas par ye paani ki boondein aati kahan se hain?",
+      "show": "Os *kahan* se aati hai?",
+      "style": "why does",
+      "score": 8
+    },
+    {
+      "say": "रात में बारिश नहीं हुई, फिर घास गीली कैसे?",
+      "say_roman": "Raat mein baarish nahi hui, phir ghaas geeli kaise?",
+      "show": "Baarish *nahi*, phir bhi geela",
+      "style": "something everyone sees",
+      "score": 8
+    },
+    {
+      "say": "ओस आसमान से गिरती है? असल में नहीं।",
+      "say_roman": "Os aasmaan se girti hai? Asal mein nahi.",
+      "show": "Os *girti* nahi",
+      "style": "myth vs fact",
+      "score": 8
+    },
+    {
+      "say": "अगर रात में बादल हों, तो ओस क्यों नहीं पड़ती?",
+      "say_roman": "Agar raat mein baadal hon, to os kyun nahi padti?",
+      "show": "Baadal = *kam os*",
+      "style": "what if",
+      "score": 8
+    },
+    {
+      "say": "ठंडे गिलास और सुबह की घास में क्या एक जैसा है?",
+      "say_roman": "Thande gilaas aur subah ki ghaas mein kya ek jaisa hai?",
+      "show": "Gilaas aur *ghaas*",
+      "style": "something everyone sees",
+      "score": 8
+    },
+    {
+      "say": "घास हवा से भी ज़्यादा ठंडी कैसे हो जाती है?",
+      "say_roman": "Ghaas hawa se bhi zyaada thandi kaise ho jaati hai?",
+      "show": "Ghaas *zyaada* thandi",
+      "style": "why does",
+      "score": 8
+    },
+    {
+      "say": "सूरज निकलते ही ओस कहाँ गायब हो जाती है?",
+      "say_roman": "Suraj nikalte hi os kahan gaayab ho jaati hai?",
+      "show": "Os *gaayab* kahan?",
+      "style": "why does",
+      "score": 8
+    },
+    {
+      "say": "एक रात में घास पर इतना पानी कैसे जमा होता है?",
+      "say_roman": "Ek raat mein ghaas par itna paani kaise jama hota hai?",
+      "show": "Ek raat, *itna* paani",
+      "style": "how is it done",
+      "score": 8
+    }
+  ],
+  "media_id": "18481673698136794",
+  "permalink": "https://www.instagram.com/reel/DhH4lTms-ZI/",
+  "timestamp": "2026-12-19T08:30:04+0000",
+  "trial": false,
+  "facebook": {
+    "video_id": "1521926933368658",
+    "permalink": "https://www.facebook.com/reel/1521926933368658/"
+  },
+  "posted_at": "2026-12-19T08:30:45.716421+00:00",
+  "duration": 36.74,
+  "photo_credits": [],
+  "qa": {
+    "warnings": [],
+    "info": {
+      "duration": 36.74,
+      "loudness_lufs": -14.1,
+      "music_below_voice_db": 28.0,
+      "listen_back_worst": 1.0,
+      "headline_read": [
+        0.81
+      ]
+    }
+  },
+  "unclear_words": []
+}
