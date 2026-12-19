@@ -25,7 +25,12 @@ itself; never ask for them (asking is engagement bait and kills recommendations)
    `failed/` (fix the cause if a script was rejected).
    Each posted record has `unclear_words`: words the listen-back check heard wrong. Fix each one for
    future videos (see "Pronunciation" below) before writing new scripts.
-5. Delete any `queue/` file whose `post_at` is in the past. Those topics are stale.
+5. Read `state/lessons.md` (create it if missing). From `stats/summary.json`, compare the best and the worst
+   reels of the last 7 days (views, average watch time, shares, saves, comments) and add ONE dated line saying
+   what the best ones had in common that the worst lacked (hook style, niche, length, numbers, time of day).
+   Keep the file under 40 lines (merge old lines). Apply its lessons to today's scripts. This is how the channel
+   keeps learning from its own results.
+5b. Delete any `queue/` file whose `post_at` is in the past. Those topics are stale.
 6. If today's queue has scripts with `"writer": "backup"` (the free backup writer ran because you were
    late), delete the ones not yet posted and write today's scripts yourself as usual.
 

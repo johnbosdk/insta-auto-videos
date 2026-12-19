@@ -1498,6 +1498,24 @@ def render(script_path, out_dir, crf=18):
              for i, sc in enumerate(scenes)]
     label, label_box = top_label(script.get("label", "Explained"), accent, lc)
     mark = brand_mark("Its Ai Abhishek", accent) if clean else None
+    count_cards = {}          # 19 Dec 2026: a "big" figure counts up from 0 in its first 0.6 s
+    if clean:
+        for i, sc in enumerate(scenes):
+            sh = sc.get("show") or ""
+            m = re.search(r"\d[\d,]*(?:\.\d+)?", sh)
+            if i == 0 or not m or any(ch in sh for ch in ":-/"):
+                continue
+            num = m.group(0)
+            dec = len(num.split(".")[1]) if "." in num else 0
+            val = float(num.replace(",", ""))
+            if (dec == 0 and (val < 10 or 1800 <= val <= 2100)) or val <= 0:
+                continue      # small counts and years don't count up
+            steps = []
+            for k in range(1, 11):
+                v = val * ease_out(k / 10)
+                txt = f"{v:,.{dec}f}" if "," in num else f"{v:.{dec}f}"
+                steps.append(scene_card(dict(sc, show=sh.replace(num, txt, 1)), lc, accent, modes[i]))
+            count_cards[i] = steps
     vis_starts = [0.0] + starts[1:]
     ends = starts[1:] + [total]
     white = np.full((H, W, 3), 255, np.uint8)
@@ -1509,7 +1527,8 @@ def render(script_path, out_dir, crf=18):
     cmd = ["ffmpeg", "-y", "-loglevel", "error",
            "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
            "-i", "audio.wav",
-           "-vf", f"ass=caps.ass:fontsdir={FONTS}:shaping=complex",
+           "-vf", ("vignette=angle=PI/5,eq=contrast=1.05:saturation=1.10," if clean else "")
+           + f"ass=caps.ass:fontsdir={FONTS}:shaping=complex",
            "-c:v", "libx264", "-preset", "veryfast", "-crf", str(crf), "-pix_fmt", "yuv420p",
            "-profile:v", "high", "-r", str(FPS),
            "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
@@ -1577,7 +1596,14 @@ def render(script_path, out_dir, crf=18):
         elif clips[si] is not None:                    # real footage: it moves, so only a gentle zoom
             bg, clip_card = clip_frame(clips[si], ts)
             z = 1.0 + 0.04 * smooth(prog)
-            frame = view(bg, z * punch, 0, 0)
+            out_k = max(0.0, 1 - (ends[si] - t) / 0.16) if si + 1 < len(scenes) else 0.0
+            zt = z * punch * (1 + 0.14 * out_k ** 2)
+            frame = view(bg, zt, 0, 0)
+            amt = max(out_k, (punch_k - 0.6) / 0.4) if clean else 0.0
+            if amt > 0.15:                             # zoom blur through the cut, like an editor's transition
+                f2 = view(bg, zt * (1 + 0.035 * amt), 0, 0)
+                f3 = view(bg, zt * (1 + 0.07 * amt), 0, 0)
+                frame = cv2.addWeighted(cv2.addWeighted(frame, 0.5, f2, 0.5, 0), 0.67, f3, 0.33, 0)
             if clip_card is not None:
                 s = (1.0 + 0.03 * prog) * (1 + 0.04 * punch_k)
                 img = cv2.resize(clip_card, None, fx=s, fy=s, interpolation=cv2.INTER_LINEAR)
@@ -1601,6 +1627,8 @@ def render(script_path, out_dir, crf=18):
                 blend(frame, mark, W - mark.shape[1] - 34, 168)
 
         card, box = cards[si]
+        if si in count_cards and ts < 0.6:
+            card, box = count_cards[si][min(9, int(ts / 0.06))]
         if si == 0:                                   # hook fully visible from frame 1 (it's the cover)
             alpha, sc_ = 1.0, 1.0 + 0.05 * (1 - ease_out(min(1.0, ts / 0.5)))
         else:
@@ -1633,7 +1661,7 @@ def render(script_path, out_dir, crf=18):
         cx = box[0] + card.shape[1] / 2
         blend(frame, img, int(cx - img.shape[1] / 2), int(cy - img.shape[0] / 2), alpha)
 
-        if si > 0 and ts < 0.07 and not cont[si]:     # quick flash on a real cut
+        if si > 0 and ts < 0.07 and not cont[si] and not (clean and clips[si] is not None):   # flash on a cut
             frame = cv2.addWeighted(frame, 0.78, white, 0.22, 0)
         cv2.rectangle(frame, (0, 0), (int(W * t / total), 10), accent_bgr, -1)
         if cover is None and t >= cover_t:
