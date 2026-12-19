@@ -1,14 +1,14 @@
 {
-  "updated_at": "2026-12-19T16:40:29.128888+00:00",
+  "updated_at": "2026-12-19T19:57:51.265871+00:00",
   "account": {
     "username": "its.ai.abhishek",
     "followers_count": 1,
-    "media_count": 17,
+    "media_count": 18,
     "account_type": "PROFESSIONAL"
   },
   "follower_countries": {},
   "publishing_quota": {
-    "quota_usage": 4,
+    "quota_usage": 5,
     "config": {
       "quota_total": 100,
       "quota_duration": 86400
@@ -16,12 +16,12 @@
   },
   "by_language": {
     "hinglish": {
-      "videos": 12,
-      "avg_views": 597.2,
-      "avg_reach": 518.2,
+      "videos": 13,
+      "avg_views": 565.6,
+      "avg_reach": 499.6,
       "avg_shares": 0.1,
       "avg_saved": 0.3,
-      "avg_ig_reels_avg_watch_time": 13452.7
+      "avg_ig_reels_avg_watch_time": 13887.8
     },
     "en": {
       "videos": 1,
@@ -33,21 +33,21 @@
     },
     "hi": {
       "videos": 4,
-      "avg_views": 482.5,
-      "avg_reach": 425.5,
+      "avg_views": 487.8,
+      "avg_reach": 431.0,
       "avg_shares": 0.0,
       "avg_saved": 1.0,
-      "avg_ig_reels_avg_watch_time": 14217.0
+      "avg_ig_reels_avg_watch_time": 14104.5
     }
   },
   "by_hour_ist": {
     "21": {
       "videos": 3,
-      "avg_views": 646.0,
-      "avg_reach": 528.0,
+      "avg_views": 650.0,
+      "avg_reach": 564.3,
       "avg_shares": 0.0,
       "avg_saved": 0.3,
-      "avg_ig_reels_avg_watch_time": 10810.0
+      "avg_ig_reels_avg_watch_time": 13525.7
     },
     "22": {
       "videos": 1,
@@ -58,12 +58,12 @@
       "avg_ig_reels_avg_watch_time": 27700.0
     },
     "23": {
-      "videos": 1,
-      "avg_views": 156.0,
-      "avg_reach": 129.0,
+      "videos": 2,
+      "avg_views": 158.5,
+      "avg_reach": 141.5,
       "avg_shares": 0.0,
       "avg_saved": 0.0,
-      "avg_ig_reels_avg_watch_time": 10803.0
+      "avg_ig_reels_avg_watch_time": 10974.0
     },
     "9": {
       "videos": 3,
@@ -75,11 +75,11 @@
     },
     "14": {
       "videos": 4,
-      "avg_views": 730.5,
-      "avg_reach": 593.0,
+      "avg_views": 733.8,
+      "avg_reach": 596.0,
       "avg_shares": 0.0,
       "avg_saved": 0.2,
-      "avg_ig_reels_avg_watch_time": 11694.5
+      "avg_ig_reels_avg_watch_time": 11678.2
     },
     "20": {
       "videos": 2,
@@ -91,37 +91,37 @@
     },
     "17": {
       "videos": 2,
-      "avg_views": 120.5,
-      "avg_reach": 109.0,
+      "avg_views": 121.0,
+      "avg_reach": 110.0,
       "avg_shares": 0.0,
       "avg_saved": 0.0,
-      "avg_ig_reels_avg_watch_time": 9990.0
+      "avg_ig_reels_avg_watch_time": 9931.0
     },
     "19": {
       "videos": 1,
-      "avg_views": 148.0,
-      "avg_reach": 125.0,
+      "avg_views": 169.0,
+      "avg_reach": 147.0,
       "avg_shares": 0.0,
       "avg_saved": 2.0,
-      "avg_ig_reels_avg_watch_time": 9264.0
+      "avg_ig_reels_avg_watch_time": 8814.0
     }
   },
   "by_label": {
     "Jaano Kyun": {
-      "videos": 8,
-      "avg_views": 589.1,
-      "avg_reach": 479.4,
+      "videos": 9,
+      "avg_views": 544.3,
+      "avg_reach": 456.7,
       "avg_shares": 0.0,
       "avg_saved": 0.1,
-      "avg_ig_reels_avg_watch_time": 11918.4
+      "avg_ig_reels_avg_watch_time": 12730.4
     },
     "Jaano Kaise": {
       "videos": 2,
-      "avg_views": 711.5,
-      "avg_reach": 594.0,
+      "avg_views": 712.0,
+      "avg_reach": 595.0,
       "avg_shares": 0.0,
       "avg_saved": 1.5,
-      "avg_ig_reels_avg_watch_time": 18963.5
+      "avg_ig_reels_avg_watch_time": 18904.5
     },
     "Space": {
       "videos": 1,
@@ -133,11 +133,11 @@
     },
     "विज्ञान": {
       "videos": 3,
-      "avg_views": 600.7,
-      "avg_reach": 528.0,
+      "avg_views": 607.7,
+      "avg_reach": 535.3,
       "avg_shares": 0.0,
       "avg_saved": 1.3,
-      "avg_ig_reels_avg_watch_time": 15831.0
+      "avg_ig_reels_avg_watch_time": 15681.0
     },
     "जानिए": {
       "videos": 1,
@@ -166,6 +166,25 @@
   },
   "videos": [
     {
+      "id": "2026-12-19-01-air-traffic-control-radar-beacon-system",
+      "lang": "hinglish",
+      "label": "Jaano Kyun",
+      "title": "Radar Kaise Pehchanta Hai Planes Ko?",
+      "posted_at_ist": "2026-12-19 23:10",
+      "hour_ist": 23,
+      "duration": 50.24,
+      "permalink": "https://www.instagram.com/reel/DhI2WLyhSQW/",
+      "views": 161,
+      "reach": 154,
+      "likes": 3,
+      "comments": 0,
+      "shares": 0,
+      "saved": 0,
+      "total_interactions": 3,
+      "ig_reels_avg_watch_time": 11145,
+      "ig_reels_video_view_total_time": 1705261
+    },
+    {
       "id": "2026-12-19-04-plane-lights-dim",
       "lang": "hinglish",
       "label": "Jaano Kyun",
@@ -174,15 +193,15 @@
       "hour_ist": 21,
       "duration": 39.1,
       "permalink": "https://www.instagram.com/reel/DhIsFATITlN/",
-      "views": 125,
-      "reach": 6,
+      "views": 137,
+      "reach": 115,
       "likes": 0,
       "comments": 0,
       "shares": 0,
       "saved": 0,
       "total_interactions": 0,
-      "ig_reels_avg_watch_time": 4736,
-      "ig_reels_video_view_total_time": 23681
+      "ig_reels_avg_watch_time": 12883,
+      "ig_reels_video_view_total_time": 1533157
     },
     {
       "id": "2026-12-19-03-band-kamre-angithi",
@@ -193,15 +212,15 @@
       "hour_ist": 19,
       "duration": 43.21,
       "permalink": "https://www.instagram.com/reel/DhIeBWYA0NV/",
-      "views": 148,
-      "reach": 125,
-      "likes": 2,
+      "views": 169,
+      "reach": 147,
+      "likes": 3,
       "comments": 0,
       "shares": 0,
       "saved": 2,
-      "total_interactions": 4,
-      "ig_reels_avg_watch_time": 9264,
-      "ig_reels_video_view_total_time": 1185859
+      "total_interactions": 5,
+      "ig_reels_avg_watch_time": 8814,
+      "ig_reels_video_view_total_time": 1330917
     },
     {
       "id": "2026-12-19-02-chenab-arch-bridge",
@@ -212,15 +231,15 @@
       "hour_ist": 17,
       "duration": 49.39,
       "permalink": "https://www.instagram.com/reel/DhINMPZhzI_/",
-      "views": 126,
-      "reach": 116,
+      "views": 127,
+      "reach": 118,
       "likes": 1,
       "comments": 0,
       "shares": 0,
       "saved": 0,
       "total_interactions": 1,
-      "ig_reels_avg_watch_time": 10227,
-      "ig_reels_video_view_total_time": 1186374
+      "ig_reels_avg_watch_time": 10109,
+      "ig_reels_video_view_total_time": 1192919
     },
     {
       "id": "2026-12-19-01-subah-ki-os",
@@ -231,15 +250,15 @@
       "hour_ist": 14,
       "duration": 36.74,
       "permalink": "https://www.instagram.com/reel/DhH4lTms-ZI/",
-      "views": 148,
-      "reach": 115,
+      "views": 161,
+      "reach": 127,
       "likes": 2,
       "comments": 0,
       "shares": 0,
       "saved": 0,
       "total_interactions": 2,
-      "ig_reels_avg_watch_time": 11267,
-      "ig_reels_video_view_total_time": 1363348
+      "ig_reels_avg_watch_time": 11202,
+      "ig_reels_video_view_total_time": 1501113
     },
     {
       "id": "2026-12-18-03-why-snow-white",
