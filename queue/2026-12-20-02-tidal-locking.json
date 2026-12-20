@@ -1,0 +1,192 @@
+{
+ "id": "2026-12-20-02-tidal-locking",
+ "post_at": "2026-12-20T17:00:00+05:30",
+ "lang": "hi",
+ "category": "space",
+ "style": "3d",
+ "writer": "backup",
+ "pronounce": {},
+ "label": "Space",
+ "title": "चाँद का दूसरा हिस्सा क्यों नहीं दिखता?",
+ "scenes": [
+  {
+   "show": "*करोड़ों* साल का राज़",
+   "say": "करोड़ों सालों से चाँद का पिछला हिस्सा हमसे क्यों छुपा हुआ है?",
+   "emoji": "🌕",
+   "three": "export default function build({THREE, kit, params}) {\n  const shot = params.shot || 'hook';\n  const {scene, camera} = kit.world({sky: 'space', starCount: 2600});\n  kit.seed(params.seed || 9);\n  const sun = kit.sun({r: 9}); sun.position.set(-160, 40, -260); scene.add(sun);\n  const sunLight = new THREE.PointLight(0xfff0d0, 2.2, 0, 0); sunLight.position.copy(sun.position); scene.add(sunLight);\n  const earth = kit.planet({r: 10}); scene.add(earth);\n  const moon = kit.ball(2.6, kit.mat(0xcbd5e1, {rough: 1}), 2); scene.add(moon);\n  const orbit = kit.torus(26, 0.05, kit.glowMat(0x93c5fd, 0.8)); orbit.rotation.x = Math.PI / 2; scene.add(orbit);\n  const sat = kit.group(kit.box(1.2, 1.2, 2, 0xe5e7eb), kit.at(kit.box(5, 0.1, 1.6, kit.glowMat(0x1d4ed8, 0.6)), 0, 0, 0));\n  scene.add(sat);\n  const rocket = kit.rocket(); rocket.scale.setScalar(0.6); scene.add(rocket);\n  const rp = [];\n  for (let i = 0; i < 3000; i++) { const a = kit.rand(0, Math.PI * 2), r = kit.rand(60, 75); rp.push(Math.cos(a) * r, kit.rand(-2, 2), Math.sin(a) * r); }\n  const bg = new THREE.BufferGeometry(); bg.setAttribute('position', new THREE.Float32BufferAttribute(rp, 3));\n  const belt = new THREE.Points(bg, new THREE.PointsMaterial({color: 0xd6c3a0, size: 0.35, transparent: true, opacity: 0.85}));\n  belt.rotation.x = 0.25; scene.add(belt);\n  return {\n    scene, camera, bloom: {strength: 0.75, radius: 0.6, threshold: 0.78}, anchors: {earth, moon, rocket},\n    update(t) {\n      const T = t + (params.start || 0);\n      earth.rotation.y = T * 0.15;\n      moon.position.set(Math.cos(T * 0.2) * 26, 0, Math.sin(T * 0.2) * 26);\n      sat.position.set(Math.cos(-T * 0.5) * 15, 4, Math.sin(-T * 0.5) * 15); sat.rotation.y = -T * 0.5;\n      belt.rotation.y = T * 0.02;\n      rocket.position.set(18, -14 + (shot === 'rocket' ? t * 4 : 0), 18); rocket.visible = shot === 'rocket';\n      if (shot === 'hook') kit.shots(camera, [{t: 0, pos: [0, 8, 90], target: [0, 0, 0]}, {t: 6, pos: [10, 6, 42], target: [0, 0, 0]}], t);\n      else if (shot === 'orbit') kit.orbit(camera, [0, 0, 0], 44, 10, T * 10);\n      else if (shot === 'moon') { const m = moon.position; kit.look(camera, [m.x + 7, 3, m.z + 9], [m.x, 0, m.z]); }\n      else if (shot === 'sun') kit.shots(camera, [{t: 0, pos: [30, 10, 60], target: [-160, 40, -260]}, {t: 6, pos: [20, 14, 50], target: [-120, 30, -200]}], t);\n      else if (shot === 'rocket') kit.look(camera, [34, -6 + t * 3, 40], [18, -10 + t * 4, 18]);\n      else if (shot === 'belt') kit.shots(camera, [{t: 0, pos: [0, 40, 120], target: [0, 0, 0]}, {t: 6, pos: [30, 30, 100], target: [0, 0, 0]}], t);\n      else kit.shots(camera, [{t: 0, pos: [10, 6, 42], target: [0, 0, 0]}, {t: 6, pos: [0, 8, 90], target: [0, 0, 0]}], t);\n    },\n  };\n}",
+   "params": {
+    "shot": "hook",
+    "seed": 355
+   },
+   "visual": "A glowing full moon slowly rotates in the dark starry sky while drifting closer to the camera."
+  },
+  {
+   "show": "हमेशा अनदेखा *हिस्सा*",
+   "say": "चाँद का दूसरा हिस्सा धरती की तरफ कभी नहीं मुड़ता।",
+   "emoji": "🌑",
+   "same_as": 0,
+   "params": {
+    "shot": "orbit",
+    "seed": 355
+   },
+   "cut": true,
+   "visual": "The shadowed far side of the moon smoothly revolves against the vast dark backdrop of deep space."
+  },
+  {
+   "show": "अपनी धुरी पर *घूमना*",
+   "say": "ऐसा इसलिए है क्योंकि चाँद अपने अक्ष पर ठीक उतने ही समय में घूमता है।",
+   "emoji": "🔄",
+   "same_as": 0,
+   "params": {
+    "shot": "moon",
+    "seed": 355
+   },
+   "cut": true,
+   "visual": "A cinematic 3D model of the Moon slowly spinning on its vertical axis amid bright distant stars."
+  },
+  {
+   "show": "धरती की *परिक्रमा*",
+   "say": "यानी जितने समय में वह धरती का एक पूरा चक्कर लगाता है।",
+   "emoji": "🌍",
+   "same_as": 0,
+   "params": {
+    "shot": "sun",
+    "seed": 355
+   },
+   "cut": true,
+   "visual": "The Moon smoothly glides in a curved elliptical orbit around the glowing blue Earth in space."
+  },
+  {
+   "show": "एक जैसा *संतुलन*",
+   "say": "अब सोचिए, जैसे कोई किसी गोले के सामने लगातार अपना चेहरा रखकर घूमे।",
+   "emoji": "💫",
+   "same_as": 0,
+   "params": {
+    "shot": "rocket",
+    "seed": 355
+   },
+   "cut": true,
+   "visual": "Two celestial spheres slowly orbit around each other with consistent lighting in the blackness of space."
+  },
+  {
+   "show": "गुरुत्वाकर्षण का *खिंचाव*",
+   "say": "करोड़ों सालों में धरती के गुरुत्वाकर्षण ने चाँद की घूर्णन गति धीमी कर दी।",
+   "emoji": "🧲",
+   "same_as": 0,
+   "params": {
+    "shot": "belt",
+    "seed": 355
+   },
+   "cut": true,
+   "visual": "Invisible gravitational force lines subtly shimmer as the blue Earth exerts pull on the nearby Moon."
+  },
+  {
+   "show": "टाइडल *लॉकिंग*",
+   "say": "विज्ञान में इस खिंचाव और संतुलन को टाइडल लॉकिंग कहते हैं।",
+   "emoji": "🔒",
+   "same_as": 0,
+   "params": {
+    "shot": "orbit",
+    "seed": 355
+   },
+   "cut": true,
+   "visual": "The Moon becomes locked in stable synchronous motion alongside Earth under cinematic cosmic sunlight."
+  },
+  {
+   "show": "बँधा हुआ *चेहरा*",
+   "say": "इसलिए सदियों से हमें चाँद का वही एक चेहरा नज़र आता है।",
+   "emoji": "✨",
+   "same_as": 0,
+   "params": {
+    "shot": "end",
+    "seed": 355
+   },
+   "cut": true,
+   "visual": "The illuminated cratered surface of the Moon shines steadily as it faces the rotating blue planet."
+  },
+  {
+   "show": "रात का *आसमान*",
+   "say": "क्या आपने कभी रात में चाँद के दाग़ों को ध्यान से देखा है?",
+   "emoji": "🔭",
+   "same_as": 0,
+   "params": {
+    "shot": "end",
+    "seed": 355
+   },
+   "cut": true,
+   "visual": "A high-resolution view of the bright moon crater details glowing softly against the dark starry night."
+  }
+ ],
+ "caption": "चाँद का दूसरा हिस्सा क्यों नहीं दिखता?\nचाँद अपने अक्ष पर घूमने और धरती का चक्कर लगाने में बराबर समय लेता है, जिसे टाइडल लॉकिंग कहते हैं।\nक्या आपने कभी रात में चाँद के दाग़ों को ध्यान से देखा है?",
+ "hashtags": [
+  "#SpaceFacts",
+  "#MoonFacts",
+  "#AstronomyHindi",
+  "#ScienceHindi"
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Tidal_locking"
+ ],
+ "hook_options": [
+  {
+   "say": "करोड़ों सालों से चाँद का पिछला हिस्सा हमसे क्यों छुपा हुआ है?",
+   "show": "*करोड़ों* साल का राज़",
+   "score": 10,
+   "style": "a striking number"
+  },
+  {
+   "say": "चाँद पर दिखने वाले ये दाग़ हमेशा एक ही जगह क्यों रहते हैं?",
+   "show": "चाँद के *दाग़*",
+   "score": 8,
+   "style": "something everyone sees but nobody notices"
+  },
+  {
+   "say": "हम आसमान में हमेशा चंद्रमा का सिर्फ एक ही चेहरा क्यों देखते हैं?",
+   "show": "चाँद का *रहस्य*",
+   "score": 8,
+   "style": "first draft"
+  },
+  {
+   "say": "चाँद का दूसरा हिस्सा धरती की तरफ कभी क्यों नहीं मुड़ता?",
+   "show": "चाँद का *दूसरा* हिस्सा",
+   "score": 8,
+   "style": "why does ... ?"
+  },
+  {
+   "say": "हम ज़िंदगी भर आसमान में चाँद का सिर्फ एक ही चेहरा क्यों देखते हैं?",
+   "show": "चाँद का *एक* चेहरा",
+   "score": 8,
+   "style": "something everyone sees but nobody notices"
+  },
+  {
+   "say": "धरती का गुरुत्वाकर्षण चाँद को एक ही जगह कैसे लॉक करके रखता है?",
+   "show": "धरती का *खिंचाव*",
+   "score": 8,
+   "style": "how is ... built / done?"
+  },
+  {
+   "say": "चाँद गोल घूमता है, फिर भी अपनी पीठ कभी क्यों नहीं दिखाता?",
+   "show": "चाँद की *पीठ*",
+   "score": 8,
+   "style": "myth vs fact"
+  },
+  {
+   "say": "धरती का चक्कर लगाते हुए चाँद का चेहरा हमेशा हमारी तरफ क्यों रहता है?",
+   "show": "चाँद का *रहस्य*",
+   "score": 8,
+   "style": "why does ... ?"
+  },
+  {
+   "say": "चाँद अपनी धुरी पर घूमता है, फिर भी उसका चेहरा स्थिर क्यों लगता है?",
+   "show": "चाँद का *घूमना*",
+   "score": 8,
+   "style": "why does ... ?"
+  },
+  {
+   "say": "क्या चाँद का दूसरा हिस्सा सच में कभी धरती के सामने नहीं आता?",
+   "show": "चाँद का *दूसरा* पहलू",
+   "score": 8,
+   "style": "myth vs fact"
+  }
+ ]
+}

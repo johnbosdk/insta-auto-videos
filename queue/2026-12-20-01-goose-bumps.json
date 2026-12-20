@@ -1,0 +1,210 @@
+{
+ "id": "2026-12-20-01-goose-bumps",
+ "post_at": "2026-12-20T14:00:00+05:30",
+ "lang": "hinglish",
+ "category": "science",
+ "style": "3d",
+ "writer": "backup",
+ "pronounce": {},
+ "label": "Science",
+ "title": "Why We Get Goosebumps",
+ "scenes": [
+  {
+   "show": "Lakhs of *hairs* react",
+   "say": "शरीर के लाखों बाल ठंड में एक साथ सीधे कैसे खड़े होते हैं?",
+   "say_roman": "Sharir ke laakhon baal thand mein ek saath seedhe kaise khade hote hain?",
+   "emoji": "🥶",
+   "three": "export default function build({THREE, kit, params}) {\n  const shot = params.shot || 'hook';\n  const accent = params.color || 0x38bdf8;\n  const {scene, camera} = kit.world({sky: 'studio'});\n  kit.seed(params.seed || 5);\n  scene.add(kit.at(kit.cyl(14, 15, 1.2, 0x1e293b, 48), 0, -0.6, 0));\n  const ring = kit.torus(15.2, 0.16, kit.glowMat(accent, 0.9)); ring.rotation.x = Math.PI / 2; ring.position.y = 0.06;\n  scene.add(ring);\n  const hero = new THREE.Group();\n  const core = kit.ball(3.0, kit.mat(accent, {emissive: accent, ei: 0.35, rough: 0.35, metal: 0.25}), 1);\n  const shell = new THREE.Mesh(new THREE.IcosahedronGeometry(4.5, 0),\n    new THREE.MeshBasicMaterial({color: accent, wireframe: true, transparent: true, opacity: 0.55}));\n  const orb1 = kit.torus(6.3, 0.09, kit.glowMat(0xfef3c7, 0.7));\n  const orb2 = kit.torus(7.3, 0.07, kit.glowMat(accent, 0.7));\n  hero.add(core, shell, orb1, orb2); hero.position.y = 7; scene.add(hero);\n  const sats = [];\n  for (let i = 0; i < 12; i++) {\n    const g = [kit.box(1, 1, 1, accent), kit.cone(0.7, 1.4, 0xfef3c7), kit.ball(0.6, 0xf472b6, 1)][i % 3];\n    scene.add(g);\n    sats.push({g, r: kit.rand(9, 14), h: kit.rand(2.5, 12), sp: kit.rand(0.2, 0.45) * (i % 2 ? 1 : -1), ph: kit.rand(0, 6.28)});\n  }\n  const lamps = [];\n  for (let i = 0; i < 8; i++) {\n    const a = i / 8 * Math.PI * 2, l = kit.glowLight(accent, {size: 0.5, intensity: 6, distance: 30});\n    l.position.set(Math.cos(a) * 15.2, 0.4, Math.sin(a) * 15.2); scene.add(l); lamps.push(l);\n  }\n  const pts = [];\n  for (let i = 0; i < 400; i++) pts.push(kit.rand(-40, 40), kit.rand(0, 30), kit.rand(-40, 40));\n  const pg = new THREE.BufferGeometry(); pg.setAttribute('position', new THREE.Float32BufferAttribute(pts, 3));\n  const dust = new THREE.Points(pg, new THREE.PointsMaterial({color: accent, size: 0.18, transparent: true, opacity: 0.7}));\n  scene.add(dust);\n  return {\n    scene, camera, bloom: {strength: 0.45, radius: 0.5, threshold: 0.85}, anchors: {hero},\n    update(t) {\n      const T = t + (params.start || 0);\n      hero.rotation.y = T * 0.4; shell.rotation.x = T * 0.3;\n      orb1.rotation.x = Math.PI / 2 + Math.sin(T * 0.7) * 0.4; orb2.rotation.set(1.0, T * 0.6, 0);\n      hero.position.y = 7 + Math.sin(T * 1.3) * 0.4;\n      dust.rotation.y = T * 0.03;\n      lamps.forEach((l, k) => l.setOn(0.5 + 0.5 * kit.pulse(T + k * 0.3, 2.4)));\n      sats.forEach(s => {\n        const a = s.ph + T * s.sp;\n        s.g.position.set(Math.cos(a) * s.r, s.h + Math.sin(T + s.ph) * 0.6, Math.sin(a) * s.r);\n        s.g.rotation.set(T, T * 0.7, 0);\n      });\n      if (shot === 'hook') kit.shots(camera, [{t: 0, pos: [0, 9, 34], target: [0, 7, 0]}, {t: 6, pos: [6, 8, 24], target: [0, 7, 0]}], t);\n      else if (shot === 'orbit') kit.orbit(camera, [0, 7, 0], 27, 4, T * 12);\n      else if (shot === 'close') kit.shots(camera, [{t: 0, pos: [4, 8, 14], target: [0, 7, 0]}, {t: 6, pos: [-4, 9, 13], target: [0, 7, 0]}], t);\n      else if (shot === 'top') kit.shots(camera, [{t: 0, pos: [0, 34, 10], target: [0, 4, 0]}, {t: 6, pos: [6, 30, 14], target: [0, 4, 0]}], t);\n      else if (shot === 'low') kit.shots(camera, [{t: 0, pos: [18, 1.5, 18], target: [0, 8, 0]}, {t: 6, pos: [12, 1.5, 22], target: [0, 9, 0]}], t);\n      else kit.shots(camera, [{t: 0, pos: [6, 8, 24], target: [0, 7, 0]}, {t: 6, pos: [0, 9, 34], target: [0, 7, 0]}], t);\n    },\n  };\n}",
+   "params": {
+    "shot": "hook",
+    "seed": 354,
+    "color": 3718648
+   },
+   "visual": "Frost crystals rapidly spreading across an icy dark surface as cold misty air swirls under deep blue studio lighting."
+  },
+  {
+   "show": "Nervous *System* Alert",
+   "say": "तेज ठंड में शरीर का सिंपैथेटिक नर्वस सिस्टम तुरंत एक्टिव हो जाता है।",
+   "say_roman": "Tez thand mein sharir ka sympathetic nervous system turant active ho jaata hai.",
+   "emoji": "⚡",
+   "same_as": 0,
+   "params": {
+    "shot": "orbit",
+    "seed": 354,
+    "color": 3718648
+   },
+   "cut": true,
+   "visual": "Glowing blue electrical impulses travelling smoothly along microscopic nerve pathways inside a dark abstract biological space."
+  },
+  {
+   "show": "Tiny *Muscles* Contract",
+   "say": "क्योंकि बालों की जड़ों से जुड़ी छोटी मांसपेशियां तुरंत सिकुड़ने लगती हैं।",
+   "say_roman": "Kyunki baalon ki jadon se judi chhoti maanspeshiyan turant sikudne lagti hain.",
+   "emoji": "🔬",
+   "same_as": 0,
+   "params": {
+    "shot": "close",
+    "seed": 354,
+    "color": 3718648
+   },
+   "cut": true,
+   "visual": "A detailed 3D microscopic view of hair follicle roots tightening and contracting amidst translucent skin tissue layers."
+  },
+  {
+   "show": "Hair *Stands* Up",
+   "say": "इसलिए त्वचा का हर एक बाल एकदम सीधा तन जाता है।",
+   "say_roman": "Isliye twacha ka har ek baal ekdam seedha tan jaata hai.",
+   "emoji": "📈",
+   "same_as": 0,
+   "params": {
+    "shot": "top",
+    "seed": 354,
+    "color": 3718648
+   },
+   "cut": true,
+   "visual": "A single strand of hair rising upward vertically on textured surface as the cinematic camera tilts up smoothly."
+  },
+  {
+   "show": "Trapping Warm *Air*",
+   "say": "अब सोचिए, यह बिल्कुल एक गर्म रजाई की तरह हवा को फंसा लेता है।",
+   "say_roman": "Ab sochiye, yeh bilkul ek garam rajai ki tarah hawa ko fansa leta hai.",
+   "emoji": "🌬️",
+   "same_as": 0,
+   "params": {
+    "shot": "low",
+    "seed": 354,
+    "color": 3718648
+   },
+   "cut": true,
+   "visual": "Golden warm light particles trapped securely beneath a dense woven thermal fiber mesh during a freezing cold draft."
+  },
+  {
+   "show": "Natural *Fur* Shield",
+   "say": "जानवरों में यह घने बाल फुलाकर कड़ाके की ठंड से बचाता है।",
+   "say_roman": "Jaanwaron mein yeh ghane baal phulakar kadake ki thand se bachata hai.",
+   "emoji": "🐾",
+   "same_as": 0,
+   "params": {
+    "shot": "orbit",
+    "seed": 354,
+    "color": 3718648
+   },
+   "cut": true,
+   "visual": "Thick dense animal fur rippling smoothly as cold snowy wind blows across a frozen mountain valley."
+  },
+  {
+   "show": "Scaring Away *Enemies*",
+   "say": "यानी खतरे के वक्त बिल्ली भी खुद को बड़ा दिखाने के लिए बाल फुलाती है।",
+   "say_roman": "Yaani khatre ke waqt billi bhi khud ko bada dikhane ke liye baal phulati hai.",
+   "emoji": "🐱",
+   "same_as": 0,
+   "params": {
+    "shot": "close",
+    "seed": 354,
+    "color": 3718648
+   },
+   "cut": true,
+   "visual": "An arched back silhouette of a cat puffing its fur against dramatic golden rim lighting in misty twilight."
+  },
+  {
+   "show": "Ancient *Survival* Reflex",
+   "say": "इंसानों के बाल कम हैं, लेकिन यह पुराना सुरक्षा चक्र आज भी काम करता है।",
+   "say_roman": "Insaanon ke baal kam hain, lekin yeh puraana suraksha chakra aaj bhi kaam karta hai.",
+   "emoji": "🧬",
+   "same_as": 0,
+   "params": {
+    "shot": "end",
+    "seed": 354,
+    "color": 3718648
+   },
+   "cut": true,
+   "visual": "A glowing golden DNA double helix slowly rotating in dark space as subtle glowing dust particles drift past."
+  },
+  {
+   "show": "Your *Experience*?",
+   "say": "आपको आखिरी बार डर या ठंड से गूज़बम्प्स कब महसूस हुए थे?",
+   "say_roman": "Aapko aakhiri baar darr ya thand se goosebumps kab mehsoos hue the?",
+   "emoji": "🤔",
+   "same_as": 0,
+   "params": {
+    "shot": "end",
+    "seed": 354,
+    "color": 3718648
+   },
+   "cut": true,
+   "visual": "Dense cold fog and mist rolling silently over dark pine trees under an overcast winter twilight sky."
+  }
+ ],
+ "caption": "The Science Behind Goosebumps\nCold surroundings or intense fear cause tiny arrector pili muscles to contract and pull body hair upright.\nAapko aakhiri baar darr ya thand se goosebumps kab mehsoos hue the?",
+ "hashtags": [
+  "#Goosebumps",
+  "#HumanBodyFacts",
+  "#BiologyExplained",
+  "#ScienceFacts"
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Goose_bumps"
+ ],
+ "hook_options": [
+  {
+   "say": "शरीर के लाखों बाल ठंड में एक साथ सीधे कैसे खड़े होते हैं?",
+   "show": "Lakhs of *hairs* react",
+   "score": 10,
+   "style": "a striking number"
+  },
+  {
+   "say": "ठंड में रोंगटे खड़े होना शरीर की इनबिल्ट रजाई कैसे बन जाता है?",
+   "show": "Body's natural *rajai* trick",
+   "score": 8,
+   "style": "something everyone sees but nobody notices"
+  },
+  {
+   "say": "सर्दियों में या डर लगते ही हमारे रोंगटे अचानक क्यों खड़े होते हैं?",
+   "show": "Why *Goosebumps* Happen?",
+   "score": 8,
+   "style": "first draft"
+  },
+  {
+   "say": "ठंड लगते ही हमारे रोंगटे अचानक क्यों खड़े हो जाते हैं?",
+   "show": "Why skin gets *goosebumps*",
+   "score": 8,
+   "style": "why does ... ?"
+  },
+  {
+   "say": "डर या ठंड में त्वचा के बाल बिल्कुल सीधे कैसे तन जाते हैं?",
+   "show": "How *hair* stands straight",
+   "score": 8,
+   "style": "how is ... built / done?"
+  },
+  {
+   "say": "क्या होगा अगर ठंड में शरीर का सिंपैथेटिक नर्वस सिस्टम एक्टिव हो जाए?",
+   "show": "Nervous system *reaction* tested",
+   "score": 8,
+   "style": "what if ...?"
+  },
+  {
+   "say": "अचानक रोंगटे खड़े होना क्या किसी खतरे का पुराना सिग्नल है?",
+   "show": "Danger *signal* on skin?",
+   "score": 8,
+   "style": "is it dangerous if ...?"
+  },
+  {
+   "say": "खतरे के वक्त बिल्ली की तरह इंसानों के बाल भी क्यों तनते हैं?",
+   "show": "Why hair puffs in *fear*",
+   "score": 8,
+   "style": "why does ... ?"
+  },
+  {
+   "say": "त्वचा के खड़े बाल ठंड में गर्म हवा कैसे रोकते हैं?",
+   "show": "Skin traps warm *air*",
+   "score": 8,
+   "style": "something everyone sees but nobody notices"
+  },
+  {
+   "say": "बालों की जड़ वाली छोटी मांसपेशियां सिकुड़कर रोंगटे कैसे खड़ा करती हैं?",
+   "show": "Tiny *muscles* pulling hair",
+   "score": 8,
+   "style": "how is ... built / done?"
+  }
+ ]
+}

@@ -1,0 +1,199 @@
+{
+ "id": "2026-12-20-04-retroreflector",
+ "post_at": "2026-12-20T21:30:00+05:30",
+ "lang": "hinglish",
+ "category": "everyday",
+ "style": "3d",
+ "writer": "backup",
+ "pronounce": {
+  "Retroreflector": "Retro-reflector"
+ },
+ "label": "Science",
+ "title": "Why Cat's Eyes Glow Without Electricity",
+ "scenes": [
+  {
+   "show": "How 3 surfaces *reflect*",
+   "say": "सिर्फ 3 दीवारों की मदद से कैट्स आइज बिना लाइट के कैसे जलती हैं?",
+   "say_roman": "Sirf 3 deewaron ki madad se cat's eyes bina light ke kaise jalti hain?",
+   "emoji": "✨",
+   "three": "export default function build({THREE, kit, params}) {\n  const shot = params.shot || 'hook';\n  const accent = params.color || 0x38bdf8;\n  const {scene, camera} = kit.world({sky: 'studio'});\n  kit.seed(params.seed || 5);\n  scene.add(kit.at(kit.cyl(14, 15, 1.2, 0x1e293b, 48), 0, -0.6, 0));\n  const ring = kit.torus(15.2, 0.16, kit.glowMat(accent, 0.9)); ring.rotation.x = Math.PI / 2; ring.position.y = 0.06;\n  scene.add(ring);\n  const hero = new THREE.Group();\n  const core = kit.ball(3.0, kit.mat(accent, {emissive: accent, ei: 0.35, rough: 0.35, metal: 0.25}), 1);\n  const shell = new THREE.Mesh(new THREE.IcosahedronGeometry(4.5, 0),\n    new THREE.MeshBasicMaterial({color: accent, wireframe: true, transparent: true, opacity: 0.55}));\n  const orb1 = kit.torus(6.3, 0.09, kit.glowMat(0xfef3c7, 0.7));\n  const orb2 = kit.torus(7.3, 0.07, kit.glowMat(accent, 0.7));\n  hero.add(core, shell, orb1, orb2); hero.position.y = 7; scene.add(hero);\n  const sats = [];\n  for (let i = 0; i < 12; i++) {\n    const g = [kit.box(1, 1, 1, accent), kit.cone(0.7, 1.4, 0xfef3c7), kit.ball(0.6, 0xf472b6, 1)][i % 3];\n    scene.add(g);\n    sats.push({g, r: kit.rand(9, 14), h: kit.rand(2.5, 12), sp: kit.rand(0.2, 0.45) * (i % 2 ? 1 : -1), ph: kit.rand(0, 6.28)});\n  }\n  const lamps = [];\n  for (let i = 0; i < 8; i++) {\n    const a = i / 8 * Math.PI * 2, l = kit.glowLight(accent, {size: 0.5, intensity: 6, distance: 30});\n    l.position.set(Math.cos(a) * 15.2, 0.4, Math.sin(a) * 15.2); scene.add(l); lamps.push(l);\n  }\n  const pts = [];\n  for (let i = 0; i < 400; i++) pts.push(kit.rand(-40, 40), kit.rand(0, 30), kit.rand(-40, 40));\n  const pg = new THREE.BufferGeometry(); pg.setAttribute('position', new THREE.Float32BufferAttribute(pts, 3));\n  const dust = new THREE.Points(pg, new THREE.PointsMaterial({color: accent, size: 0.18, transparent: true, opacity: 0.7}));\n  scene.add(dust);\n  return {\n    scene, camera, bloom: {strength: 0.45, radius: 0.5, threshold: 0.85}, anchors: {hero},\n    update(t) {\n      const T = t + (params.start || 0);\n      hero.rotation.y = T * 0.4; shell.rotation.x = T * 0.3;\n      orb1.rotation.x = Math.PI / 2 + Math.sin(T * 0.7) * 0.4; orb2.rotation.set(1.0, T * 0.6, 0);\n      hero.position.y = 7 + Math.sin(T * 1.3) * 0.4;\n      dust.rotation.y = T * 0.03;\n      lamps.forEach((l, k) => l.setOn(0.5 + 0.5 * kit.pulse(T + k * 0.3, 2.4)));\n      sats.forEach(s => {\n        const a = s.ph + T * s.sp;\n        s.g.position.set(Math.cos(a) * s.r, s.h + Math.sin(T + s.ph) * 0.6, Math.sin(a) * s.r);\n        s.g.rotation.set(T, T * 0.7, 0);\n      });\n      if (shot === 'hook') kit.shots(camera, [{t: 0, pos: [0, 9, 34], target: [0, 7, 0]}, {t: 6, pos: [6, 8, 24], target: [0, 7, 0]}], t);\n      else if (shot === 'orbit') kit.orbit(camera, [0, 7, 0], 27, 4, T * 12);\n      else if (shot === 'close') kit.shots(camera, [{t: 0, pos: [4, 8, 14], target: [0, 7, 0]}, {t: 6, pos: [-4, 9, 13], target: [0, 7, 0]}], t);\n      else if (shot === 'top') kit.shots(camera, [{t: 0, pos: [0, 34, 10], target: [0, 4, 0]}, {t: 6, pos: [6, 30, 14], target: [0, 4, 0]}], t);\n      else if (shot === 'low') kit.shots(camera, [{t: 0, pos: [18, 1.5, 18], target: [0, 8, 0]}, {t: 6, pos: [12, 1.5, 22], target: [0, 9, 0]}], t);\n      else kit.shots(camera, [{t: 0, pos: [6, 8, 24], target: [0, 7, 0]}, {t: 6, pos: [0, 9, 34], target: [0, 7, 0]}], t);\n    },\n  };\n}",
+   "params": {
+    "shot": "hook",
+    "seed": 357,
+    "color": 16020150
+   },
+   "visual": "A cinematic close-up of amber road studs embedded in dark wet asphalt glowing vividly as car headlights sweep across the empty night highway."
+  },
+  {
+   "show": "Highway *safety* secret",
+   "say": "रात में यही छोटे रिफ्लेक्टर्स हमें सही रास्ता दिखाकर हादसों से बचाते हैं।",
+   "say_roman": "Raat mein yahi chhotey reflectors humein sahi rasta dikhakar haadson se bachate hain.",
+   "emoji": "🛣️",
+   "same_as": 0,
+   "params": {
+    "shot": "orbit",
+    "seed": 357,
+    "color": 16020150
+   },
+   "cut": true,
+   "visual": "Camera gliding low along a dark curved highway as yellow lane dividers and embedded road reflectors brightly guide the road path ahead."
+  },
+  {
+   "show": "Normal *mirror* reflection",
+   "say": "एक नॉर्मल आईना रोशनी को किसी दूसरे कोण पर मोड़ देता है।",
+   "say_roman": "Ek normal aaina roshni ko kisi doosre kon par mod deta hai.",
+   "emoji": "🪞",
+   "same_as": 0,
+   "params": {
+    "shot": "close",
+    "seed": 357,
+    "color": 16020150
+   },
+   "cut": true,
+   "visual": "A beam of bright white light hitting a flat glass mirror at an angle and reflecting away into the dark surrounding space."
+  },
+  {
+   "show": "Smart *retroreflector* tech",
+   "say": "लेकिन कैट्स आईज रोशनी को ठीक वापस उसी तरफ भेजती हैं।",
+   "say_roman": "Lekin cat's eyes roshni ko theek wapas usi taraf bhejati hain.",
+   "emoji": "🔬",
+   "same_as": 0,
+   "params": {
+    "shot": "top",
+    "seed": 357,
+    "color": 16020150
+   },
+   "cut": true,
+   "visual": "A 3D cutaway view of a durable road stud showing tiny precision-engineered glass prisms aligned inside the protective casing."
+  },
+  {
+   "show": "Inside the *cube*",
+   "say": "इनके अंदर क्यूब के कोने जैसी 3 आपस में जुड़ी सतहें होती हैं।",
+   "say_roman": "Inke andar cube ke kone jaisi 3 aapas mein judi satahein hoti hain.",
+   "emoji": "🧊",
+   "same_as": 0,
+   "params": {
+    "shot": "low",
+    "seed": 357,
+    "color": 16020150
+   },
+   "cut": true,
+   "visual": "Three mutually perpendicular mirrored panels forming the inner corner of a cube catching incoming light in a dark virtual chamber.",
+   "big": "3"
+  },
+  {
+   "show": "Light bounces *back*",
+   "say": "रोशनी तीनों दीवारों से टकराकर सीधी कार की हेडलाइट की तरफ लौटती है।",
+   "say_roman": "Roshni teeno deewaron se takraakar seedhi car ki headlight ki taraf laut-ti hai.",
+   "emoji": "↩️",
+   "same_as": 0,
+   "params": {
+    "shot": "orbit",
+    "seed": 357,
+    "color": 16020150
+   },
+   "cut": true,
+   "visual": "A light beam bouncing off three perpendicular corner mirrors inside a transparent structure and returning precisely along its incoming path."
+  },
+  {
+   "show": "Zero *electricity* glow",
+   "say": "इसलिए ड्राइवर की आंखों तक पूरी रोशनी पहुंचते ही ये जलती दिखती हैं।",
+   "say_roman": "Isliye driver ki aankhon tak poori roshni pahunchte hi ye jalti dikhti hain.",
+   "emoji": "💡",
+   "same_as": 0,
+   "params": {
+    "shot": "close",
+    "seed": 357,
+    "color": 16020150
+   },
+   "cut": true,
+   "visual": "A wide perspective shot along an empty night highway as dozens of embedded road reflectors gleam brilliantly under sweeping vehicle lights."
+  },
+  {
+   "show": "Seen on *highways*?",
+   "say": "क्या आपने कभी रात में ड्राइविंग के दौरान इन्हें देखा है?",
+   "say_roman": "Kya aapne kabhi raat mein driving ke doran inhein dekha hai?",
+   "emoji": "❓",
+   "same_as": 0,
+   "params": {
+    "shot": "end",
+    "seed": 357,
+    "color": 16020150
+   },
+   "cut": true,
+   "visual": "Camera floating low over a sweeping mountain road at twilight where amber reflectors gleam along the dark curved asphalt."
+  }
+ ],
+ "caption": "How Cat's Eyes Glow Without Electricity\nRetroreflectors bounce car headlight light directly back to the driver using perpendicular inner reflective surfaces.\nKya aapne kabhi raat mein driving ke doran inhein dekha hai?",
+ "hashtags": [
+  "#RoadSafety",
+  "#ScienceFacts",
+  "#HowItWorks",
+  "#Physics"
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Retroreflector"
+ ],
+ "hook_options": [
+  {
+   "say": "सिर्फ 3 दीवारों की मदद से कैट्स आइज बिना लाइट के कैसे जलती हैं?",
+   "show": "How 3 surfaces *reflect*",
+   "score": 10,
+   "style": "how is ... built / done?"
+  },
+  {
+   "say": "सड़क पर दिखने वाली कैट्स आइज बिना बिजली के इतना तेज़ कैसे चमकती हैं?",
+   "show": "*Cat's eyes* without electricity?",
+   "score": 8,
+   "style": "something everyone sees but nobody notices"
+  },
+  {
+   "say": "सड़क पर लगी कैट्स आईज बिना बिजली के इतना तेज़ कैसे चमकती हैं?",
+   "show": "*Glowing* road studs?",
+   "score": 8,
+   "style": "first draft"
+  },
+  {
+   "say": "बिना किसी बैटरी या वायर के ये कैट्स आइज रात में क्यों चमकती हैं?",
+   "show": "Why cat's eyes *glow*?",
+   "score": 8,
+   "style": "why does ... ?"
+  },
+  {
+   "say": "बिना बिजली के सड़क की कैट्स आइज इतनी ब्राइट रोशनी कैसे देती हैं?",
+   "show": "How cat's eyes *work*?",
+   "score": 8,
+   "style": "how is ... built / done?"
+  },
+  {
+   "say": "सड़क पर लगी ये 3 सतहों वाली कैट्स आइज बिना बिजली के कैसे चमकती हैं?",
+   "show": "*3 surfaces* inside cat's eyes",
+   "score": 8,
+   "style": "a striking number"
+  },
+  {
+   "say": "क्या हो अगर रात में सड़क की कैट्स आइज अचानक चमकना बंद कर दें?",
+   "show": "What if cat's eyes *stop*?",
+   "score": 8,
+   "style": "what if ...?"
+  },
+  {
+   "say": "रोज़ सड़क पर दिखने वाली कैट्स आइज में कोई बल्ब क्यों नहीं होता?",
+   "show": "*No bulb* in cat's eyes",
+   "score": 8,
+   "style": "something everyone sees but nobody notices"
+  },
+  {
+   "say": "कार की हेडलाइट पड़ते ही कैट्स आइज इतनी तेज़ क्यों चमकने लगती हैं?",
+   "show": "Why cat's eyes *shine*?",
+   "score": 8,
+   "style": "why does ... ?"
+  },
+  {
+   "say": "कैट्स आइज में कोई लाइट नहीं होती, फिर भी ये रात में कैसे चमकती हैं?",
+   "show": "*Zero power* glowing reflectors",
+   "score": 6,
+   "style": "myth vs fact"
+  }
+ ]
+}

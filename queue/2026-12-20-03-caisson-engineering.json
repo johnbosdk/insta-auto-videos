@@ -1,0 +1,216 @@
+{
+ "id": "2026-12-20-03-caisson-engineering",
+ "post_at": "2026-12-20T19:30:00+05:30",
+ "lang": "hinglish",
+ "category": "transport",
+ "style": "3d",
+ "writer": "backup",
+ "pronounce": {
+  "Caisson": "kay-sawn"
+ },
+ "label": "Science",
+ "title": "Nadi Ke Beech Bridge Pillars Kaise Bante Hain?",
+ "scenes": [
+  {
+   "show": "Bridge *Pillars* Secret",
+   "say": "गहरी नदी के बीच कंक्रीट के भारी पिलर कैसे टिकते हैं?",
+   "say_roman": "Gehri nadi ke beech concrete ke bhaari pillar kaise tikte hain?",
+   "emoji": "🌊",
+   "three": "export default function build({THREE, kit, params}) {\n  const shot = params.shot || 'hook';\n  const {scene, camera} = kit.world({sky: 'night', fogDensity: 0.006});\n  kit.seed(params.seed || 42);\n  scene.add(kit.ground({color: 0x16213a}));\n  scene.add(kit.city({size: 300, blocks: 10, lit: 0.5, z0: -260, clear: [[0, -30, 26], [-22, 24, 30], [18, 4, 18]]}));\n  scene.add(kit.moon({pos: [-180, 300, -700]}));\n  const tower = new THREE.Group();\n  for (let k = 0; k < 9; k++) { const s = kit.cyl(1.7 - k * 0.11, 1.8 - k * 0.11, 10, k % 2 ? 0xf8fafc : 0xf97316, 8); s.position.y = 5 + k * 10; tower.add(s); }\n  const top = kit.glowLight(0xff2020, {size: 1.3, intensity: 40, distance: 90, halo: 1.2}); top.position.y = 91; tower.add(top);\n  tower.position.set(0, 0, -30); scene.add(tower);\n  for (let i = 0; i < 14; i++) { const c = kit.cloud({size: kit.rand(1.5, 3), opacity: 0.85}); c.position.set(kit.rand(-120, 120), kit.rand(110, 150), kit.rand(-220, 40)); scene.add(c); }\n  const plane = kit.airplane(); scene.add(plane);\n  const car = kit.car({color: 0xef4444}); scene.add(car);\n  return {\n    scene, camera, bloom: {strength: 1.0, radius: 0.6, threshold: 0.78}, anchors: {top, plane: plane.lights.beacon, car},\n    update(t) {\n      const T = t + (params.start || 0);\n      top.setOn(kit.blink(T, 1.8, 0.45));\n      plane.lights.beacon.setOn(kit.blink(T, 1.1, 0.12)); plane.lights.tail.setOn(kit.blink(T, 1.1, 0.08, 0.3));\n      const pz = 70 - t * 24; plane.position.set(-20, 112, pz);\n      car.position.set(-22, 0, 40 - ((T * 9) % 60)); car.rotation.y = 0;\n      if (shot === 'hook') kit.shots(camera, [{t: 0, pos: [-34, 5, 34], target: [0, 45, -30]}, {t: 6, pos: [-16, 34, 6], target: [0, 88, -30]}], t);\n      else if (shot === 'plane') kit.look(camera, [-4, 120, pz + 34], [-20, 112, pz - 10]);\n      else if (shot === 'city') kit.orbit(camera, [0, 20, -90], 150, 70, 20 + t * 6);\n      else if (shot === 'street') kit.look(camera, [-15, 2.6, 46], [-22, 3, -6]);\n      else if (shot === 'top') kit.shots(camera, [{t: 0, pos: [0, 200, 60], target: [0, 0, -80]}, {t: 6, pos: [20, 180, 40], target: [0, 0, -80]}], t);\n      else kit.shots(camera, [{t: 0, pos: [-16, 34, 6], target: [0, 88, -30]}, {t: 6, pos: [-34, 5, 34], target: [0, 45, -30]}], t);\n    },\n  };\n}",
+   "params": {
+    "shot": "hook",
+    "seed": 356
+   },
+   "visual": "A massive river with fast churning water flows around a newly built concrete bridge foundation under morning sunlight."
+  },
+  {
+   "show": "Impossible *Task*",
+   "say": "पानी के बहाव में सीधा सीमेंट डालना तो बिल्कुल नामुमकिन है।",
+   "say_roman": "Paani ke bahaav mein seedha cement daalna toh bilkul naamumkin hai.",
+   "emoji": "⚠️",
+   "same_as": 0,
+   "params": {
+    "shot": "plane",
+    "seed": 356
+   },
+   "cut": true,
+   "visual": "Turbulent muddy river rapids swirl vigorously, creating foamy white water currents across the wide river channel."
+  },
+  {
+   "show": "Watertight *Caisson*",
+   "say": "इसलिए इंजीनियर नदी में केसॉन नाम का एक वॉटरटाइट ढांचा उतारते हैं।",
+   "say_roman": "Isliye engineer nadi mein caisson naam ka ek watertight dhaancha utaarte hain.",
+   "emoji": "🏗️",
+   "same_as": 0,
+   "params": {
+    "shot": "city",
+    "seed": 356
+   },
+   "cut": true,
+   "visual": "A colossal cylindrical steel caisson structure is lowered vertically into the deep river by heavy construction cranes."
+  },
+  {
+   "show": "Hollow *Chamber*",
+   "say": "अब सोचिए, [short pause] यह पानी में धकेला गया एक विशाल खोखला डिब्बा है।",
+   "say_roman": "Ab sochiye, [short pause] yeh paani mein dhakela gaya ek vishaal khokhla dibba hai.",
+   "emoji": "📦",
+   "same_as": 0,
+   "params": {
+    "shot": "street",
+    "seed": 356
+   },
+   "cut": true,
+   "visual": "A cutaway view reveals the giant hollow caisson tube standing upright deep within the murky river bed."
+  },
+  {
+   "show": "Steel *Cutting* Edge",
+   "say": "इसके निचले स्टील के नुकीले किनारे भारी वजन से कीचड़ काटते हैं।",
+   "say_roman": "Iske nichle steel ke nukeelay kinaare bhaari vajan se keechad kaatte hain.",
+   "emoji": "⚙️",
+   "same_as": 0,
+   "params": {
+    "shot": "top",
+    "seed": 356
+   },
+   "cut": true,
+   "visual": "The sharp angled steel cutting shoe at the bottom of the structure sinks steadily through wet riverbed silt."
+  },
+  {
+   "show": "Excavating *Mud*",
+   "say": "फिर क्रेन अंदर से सारी गीली मिट्टी बाहर खींच लेती है।",
+   "say_roman": "Phir crane andar se saari geeli mitti baahar kheench leti hai.",
+   "emoji": "🚜",
+   "same_as": 0,
+   "params": {
+    "shot": "plane",
+    "seed": 356
+   },
+   "cut": true,
+   "visual": "A heavy clamshell mechanical bucket descends deep inside the circular vertical shaft and scoops out wet river silt."
+  },
+  {
+   "show": "Water *Out*",
+   "say": "यानी पंप और कंप्रेस्ड हवा से सारा पानी बाहर धकेल दिया जाता है।",
+   "say_roman": "Yaani pump aur compressed hawa se saara paani baahar dhakel diya jaata hai.",
+   "emoji": "💨",
+   "same_as": 0,
+   "params": {
+    "shot": "city",
+    "seed": 356
+   },
+   "cut": true,
+   "visual": "Thick heavy pipes forcefully discharge large volumes of pumped water out of the caisson into the river."
+  },
+  {
+   "show": "Solid *Concrete*",
+   "say": "क्योंकि मजबूत चट्टान मिलते ही पूरे बक्से में ठोस कंक्रीट भर दी जाती है।",
+   "say_roman": "Kyonki mazboot chattaan milte hi poore bakse mein thos concrete bhar di jaati hai.",
+   "emoji": "🧱",
+   "same_as": 0,
+   "params": {
+    "shot": "end",
+    "seed": 356
+   },
+   "cut": true,
+   "visual": "Wet grey concrete pours continuously through a vertical steel pipe, filling up the dry excavated rocky foundation chamber."
+  },
+  {
+   "show": "Permanent *Pillar*",
+   "say": "ऐसे यह खोखला डिब्बा हमेशा के लिए एक मजबूत खंभा बन जाता है।",
+   "say_roman": "Aise yeh khokhla dibba hamesha ke liye ek mazboot khambha ban jaata hai.",
+   "emoji": "🏛️",
+   "same_as": 0,
+   "params": {
+    "shot": "hook",
+    "seed": 356
+   },
+   "cut": true,
+   "visual": "A massive finished concrete pier stands rock solid in the rushing river current under a bright sunset sky."
+  },
+  {
+   "show": "Longest *Bridge*?",
+   "say": "आपने अपनी जिंदगी में सबसे लंबा पुल कौन सा देखा है?",
+   "say_roman": "Aapne apni zindagi mein sabse lamba pul kaun sa dekha hai?",
+   "emoji": "🌉",
+   "same_as": 0,
+   "params": {
+    "shot": "end",
+    "seed": 356
+   },
+   "cut": true,
+   "visual": "The camera slowly glides above a long scenic river bridge extending across a wide river at golden hour."
+  }
+ ],
+ "caption": "How Bridge Pillars Are Built in Deep Water\nEngineers sink massive caissons to build dry foundations in deep riverbeds.\nAapne apni zindagi mein sabse lamba pul kaun sa dekha hai?",
+ "hashtags": [
+  "#civilengineering",
+  "#bridgeconstruction",
+  "#howitsmade",
+  "#infrastructure"
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Caisson_(engineering)"
+ ],
+ "hook_options": [
+  {
+   "say": "बहती नदी के बीच हज़ारों टन भारी कंक्रीट पिलर कैसे बनते हैं?",
+   "show": "Building bridge *pillars* underwater",
+   "score": 10,
+   "style": "how is ... built / done?"
+  },
+  {
+   "say": "50 फुट गहरे पानी में कंक्रीट का इतना भारी पिलर कैसे टिकता है?",
+   "show": "*50 foot* deep foundation",
+   "score": 10,
+   "style": "a striking number"
+  },
+  {
+   "say": "गहरी नदी के बीच कंक्रीट के भारी पिलर कैसे टिकते हैं?",
+   "show": "Bridge *Pillars* Secret",
+   "score": 8,
+   "style": "first draft"
+  },
+  {
+   "say": "क्या होगा अगर बहती नदी में सीधा गीला सीमेंट डाल दिया जाए?",
+   "show": "Pouring *cement* in river?",
+   "score": 8,
+   "style": "what if ...?"
+  },
+  {
+   "say": "तेज़ बहाव में सीमेंट बह क्यों नहीं जाता जब पिलर बनता है?",
+   "show": "Why cement doesn't *wash* away",
+   "score": 8,
+   "style": "why does ... ?"
+  },
+  {
+   "say": "पानी के अंदर ज़मीन खोदकर कंक्रीट का खंभा कैसे खड़ा करते हैं?",
+   "show": "Digging under *river* water",
+   "score": 8,
+   "style": "how is ... built / done?"
+  },
+  {
+   "say": "नदी का पानी रोके बिना पुल का पिलर नीचे कैसे बनाया जाता है?",
+   "show": "Building underwater *pillars*",
+   "score": 8,
+   "style": "how is ... built / done?"
+  },
+  {
+   "say": "क्या तेज़ बहाव में नदी का पिलर बह जाने का ख़तरा नहीं होता?",
+   "show": "Can strong *currents* collapse pillars?",
+   "score": 8,
+   "style": "is it dangerous if ...?"
+  },
+  {
+   "say": "नदी के पिलर बनाने के लिए यह विशाल खोखला डिब्बा क्यों डुबोते हैं?",
+   "show": "Why sink this giant *box*?",
+   "score": 8,
+   "style": "why does ... ?"
+  },
+  {
+   "say": "नदी पर बने पुल तो सब देखते हैं, पर पिलर की नींव कैसे डलती है?",
+   "show": "Hidden bridge *foundation* secret",
+   "score": 6,
+   "style": "something everyone sees but nobody notices"
+  }
+ ]
+}
