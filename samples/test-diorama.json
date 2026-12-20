@@ -4,6 +4,7 @@
  "lang": "hinglish",
  "category": "places",
  "style": "3d",
+ "picture_model": "z-image",
  "niche": "Ye kaise banta hai? (engineering marvels)",
  "pronounce": {},
  "label": "Jaano Kaise",
@@ -287,6 +288,5 @@
   "https://pib.gov.in/PressReleasePage.aspx?PRID=1709652",
   "https://enr.com/articles/52189-worlds-highest-railroad-arch-crossing-takes-shape-in-himalayas",
   "https://www.railway-technology.com/projects/chenab-bridge-jammu/"
- ],
- "look": "diorama"
+ ]
 }

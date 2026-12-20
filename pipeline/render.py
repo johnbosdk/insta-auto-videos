@@ -1440,7 +1440,8 @@ def render(script_path, out_dir, crf=18):
         # 18 Dec 2026: realistic 3D-render pictures for each scene, made on Kaggle's free GPU (kaggle_visuals.py).
         # A scene without a picture (Kaggle down, cap reached) keeps the 3D world.
         import kaggle_visuals
-        got = kaggle_visuals.make({"scenes": scenes, "look": script.get("look")}, Path(out_dir) / "ai")
+        got = kaggle_visuals.make({"scenes": scenes, "look": script.get("look"),
+                                   "picture_model": script.get("picture_model")}, Path(out_dir) / "ai")
         ai_used = len(got)
         if got:
             world = next((sc.get("three") for sc in scenes if sc.get("three")), None)
