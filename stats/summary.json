@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-20T05:39:44.853541+00:00",
+  "updated_at": "2026-12-20T14:50:55.570153+00:00",
   "account": {
     "username": "its.ai.abhishek",
     "followers_count": 1,
-    "media_count": 18,
+    "media_count": 21,
     "account_type": "PROFESSIONAL"
   },
   "follower_countries": {},
@@ -16,12 +16,12 @@
   },
   "by_language": {
     "hinglish": {
-      "videos": 13,
-      "avg_views": 566.5,
-      "avg_reach": 500.4,
+      "videos": 15,
+      "avg_views": 506.6,
+      "avg_reach": 446.0,
       "avg_shares": 0.1,
       "avg_saved": 0.3,
-      "avg_ig_reels_avg_watch_time": 13868.7
+      "avg_ig_reels_avg_watch_time": 13271.1
     },
     "en": {
       "videos": 1,
@@ -32,12 +32,12 @@
       "avg_ig_reels_avg_watch_time": 10803.0
     },
     "hi": {
-      "videos": 4,
-      "avg_views": 489.2,
-      "avg_reach": 432.0,
+      "videos": 5,
+      "avg_views": 418.0,
+      "avg_reach": 370.2,
       "avg_shares": 0.0,
-      "avg_saved": 1.0,
-      "avg_ig_reels_avg_watch_time": 14065.2
+      "avg_saved": 0.8,
+      "avg_ig_reels_avg_watch_time": 14171.8
     }
   },
   "by_hour_ist": {
@@ -51,19 +51,19 @@
     },
     "22": {
       "videos": 1,
-      "avg_views": 1297.0,
-      "avg_reach": 1072.0,
+      "avg_views": 1298.0,
+      "avg_reach": 1073.0,
       "avg_shares": 0.0,
       "avg_saved": 3.0,
-      "avg_ig_reels_avg_watch_time": 27700.0
+      "avg_ig_reels_avg_watch_time": 27686.0
     },
     "23": {
       "videos": 2,
-      "avg_views": 159.0,
+      "avg_views": 159.5,
       "avg_reach": 141.5,
       "avg_shares": 0.0,
       "avg_saved": 0.0,
-      "avg_ig_reels_avg_watch_time": 11077.0
+      "avg_ig_reels_avg_watch_time": 11043.0
     },
     "9": {
       "videos": 3,
@@ -74,12 +74,12 @@
       "avg_ig_reels_avg_watch_time": 12551.3
     },
     "14": {
-      "videos": 4,
-      "avg_views": 735.8,
-      "avg_reach": 597.8,
+      "videos": 5,
+      "avg_views": 613.8,
+      "avg_reach": 499.4,
       "avg_shares": 0.0,
       "avg_saved": 0.2,
-      "avg_ig_reels_avg_watch_time": 11606.5
+      "avg_ig_reels_avg_watch_time": 10946.8
     },
     "20": {
       "videos": 2,
@@ -90,54 +90,54 @@
       "avg_ig_reels_avg_watch_time": 22247.0
     },
     "17": {
-      "videos": 2,
-      "avg_views": 121.5,
-      "avg_reach": 110.5,
+      "videos": 3,
+      "avg_views": 124.0,
+      "avg_reach": 113.3,
       "avg_shares": 0.0,
       "avg_saved": 0.0,
-      "avg_ig_reels_avg_watch_time": 9896.0
+      "avg_ig_reels_avg_watch_time": 11530.0
     },
     "19": {
-      "videos": 1,
-      "avg_views": 175.0,
-      "avg_reach": 151.0,
+      "videos": 2,
+      "avg_views": 143.0,
+      "avg_reach": 116.5,
       "avg_shares": 0.0,
-      "avg_saved": 2.0,
-      "avg_ig_reels_avg_watch_time": 8657.0
+      "avg_saved": 1.0,
+      "avg_ig_reels_avg_watch_time": 9502.5
     }
   },
   "by_label": {
     "Jaano Kyun": {
       "videos": 9,
-      "avg_views": 545.4,
-      "avg_reach": 457.7,
+      "avg_views": 545.7,
+      "avg_reach": 457.9,
       "avg_shares": 0.0,
       "avg_saved": 0.1,
-      "avg_ig_reels_avg_watch_time": 12710.7
+      "avg_ig_reels_avg_watch_time": 12695.4
     },
     "Jaano Kaise": {
-      "videos": 2,
-      "avg_views": 712.5,
-      "avg_reach": 595.5,
+      "videos": 3,
+      "avg_views": 511.0,
+      "avg_reach": 423.3,
       "avg_shares": 0.0,
-      "avg_saved": 1.5,
-      "avg_ig_reels_avg_watch_time": 18869.5
+      "avg_saved": 1.0,
+      "avg_ig_reels_avg_watch_time": 16091.0
     },
     "Space": {
-      "videos": 1,
-      "avg_views": 156.0,
-      "avg_reach": 129.0,
+      "videos": 2,
+      "avg_views": 142.5,
+      "avg_reach": 124.0,
       "avg_shares": 0.0,
       "avg_saved": 0.0,
-      "avg_ig_reels_avg_watch_time": 10803.0
+      "avg_ig_reels_avg_watch_time": 12800.5
     },
     "विज्ञान": {
       "videos": 3,
-      "avg_views": 609.7,
-      "avg_reach": 536.7,
+      "avg_views": 611.0,
+      "avg_reach": 538.0,
       "avg_shares": 0.0,
       "avg_saved": 1.3,
-      "avg_ig_reels_avg_watch_time": 15628.7
+      "avg_ig_reels_avg_watch_time": 15562.0
     },
     "जानिए": {
       "videos": 1,
@@ -162,9 +162,74 @@
       "avg_shares": 0.0,
       "avg_saved": 0.0,
       "avg_ig_reels_avg_watch_time": 9753.0
+    },
+    "Science": {
+      "videos": 1,
+      "avg_views": 125.0,
+      "avg_reach": 104.0,
+      "avg_shares": 0.0,
+      "avg_saved": 0.0,
+      "avg_ig_reels_avg_watch_time": 8377.0
     }
   },
   "videos": [
+    {
+      "id": "2026-12-20-03-starship-double-catch",
+      "lang": "hinglish",
+      "label": "Jaano Kaise",
+      "title": "SpaceX ka tower poora rocket hawa mein kaise pakadta hai?",
+      "posted_at_ist": "2026-12-20 19:30",
+      "hour_ist": 19,
+      "duration": 45.28,
+      "permalink": "https://www.instagram.com/reel/DhLDJdiTxa9/",
+      "views": 107,
+      "reach": 78,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "saved": 0,
+      "total_interactions": 0,
+      "ig_reels_avg_watch_time": 10548,
+      "ig_reels_video_view_total_time": 812219
+    },
+    {
+      "id": "2026-12-20-02-tidal-locking",
+      "lang": "hi",
+      "label": "Space",
+      "title": "चाँद का दूसरा हिस्सा क्यों नहीं दिखता?",
+      "posted_at_ist": "2026-12-20 17:00",
+      "hour_ist": 17,
+      "duration": 37.81,
+      "permalink": "https://www.instagram.com/reel/DhKx89HqBtc/",
+      "views": 129,
+      "reach": 119,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "saved": 0,
+      "total_interactions": 0,
+      "ig_reels_avg_watch_time": 14798,
+      "ig_reels_video_view_total_time": 1746167
+    },
+    {
+      "id": "2026-12-20-01-goose-bumps",
+      "lang": "hinglish",
+      "label": "Science",
+      "title": "Why We Get Goosebumps",
+      "posted_at_ist": "2026-12-20 14:00",
+      "hour_ist": 14,
+      "duration": 42.68,
+      "permalink": "https://www.instagram.com/reel/DhKduqTMzNk/",
+      "views": 125,
+      "reach": 104,
+      "likes": 2,
+      "comments": 0,
+      "shares": 0,
+      "saved": 0,
+      "total_interactions": 2,
+      "ig_reels_avg_watch_time": 8377,
+      "ig_reels_video_view_total_time": 921571
+    },
     {
       "id": "2026-12-19-01-air-traffic-control-radar-beacon-system",
       "lang": "hinglish",
@@ -174,15 +239,15 @@
       "hour_ist": 23,
       "duration": 50.24,
       "permalink": "https://www.instagram.com/reel/DhI2WLyhSQW/",
-      "views": 162,
+      "views": 163,
       "reach": 154,
       "likes": 3,
       "comments": 0,
       "shares": 0,
       "saved": 0,
       "total_interactions": 3,
-      "ig_reels_avg_watch_time": 11351,
-      "ig_reels_video_view_total_time": 1748056
+      "ig_reels_avg_watch_time": 11283,
+      "ig_reels_video_view_total_time": 1748899
     },
     {
       "id": "2026-12-19-04-plane-lights-dim",
@@ -212,15 +277,15 @@
       "hour_ist": 19,
       "duration": 43.21,
       "permalink": "https://www.instagram.com/reel/DhIeBWYA0NV/",
-      "views": 175,
-      "reach": 151,
+      "views": 179,
+      "reach": 155,
       "likes": 3,
       "comments": 0,
       "shares": 0,
       "saved": 2,
       "total_interactions": 5,
-      "ig_reels_avg_watch_time": 8657,
-      "ig_reels_video_view_total_time": 1341906
+      "ig_reels_avg_watch_time": 8457,
+      "ig_reels_video_view_total_time": 1353254
     },
     {
       "id": "2026-12-19-02-chenab-arch-bridge",
@@ -250,15 +315,15 @@
       "hour_ist": 14,
       "duration": 36.74,
       "permalink": "https://www.instagram.com/reel/DhH4lTms-ZI/",
-      "views": 169,
-      "reach": 134,
+      "views": 170,
+      "reach": 136,
       "likes": 2,
       "comments": 0,
       "shares": 0,
       "saved": 0,
       "total_interactions": 2,
-      "ig_reels_avg_watch_time": 10915,
-      "ig_reels_video_view_total_time": 1539023
+      "ig_reels_avg_watch_time": 10846,
+      "ig_reels_video_view_total_time": 1540214
     },
     {
       "id": "2026-12-18-03-why-snow-white",
@@ -478,15 +543,15 @@
       "hour_ist": 22,
       "duration": 41.29,
       "permalink": "https://www.instagram.com/reel/Dg-kKkmuiRd/",
-      "views": 1297,
-      "reach": 1072,
+      "views": 1298,
+      "reach": 1073,
       "likes": 13,
       "comments": 0,
       "shares": 0,
       "saved": 3,
       "total_interactions": 16,
-      "ig_reels_avg_watch_time": 27700,
-      "ig_reels_video_view_total_time": 29611736
+      "ig_reels_avg_watch_time": 27686,
+      "ig_reels_video_view_total_time": 29624340
     },
     {
       "id": "2026-12-15-01-tower-red-light",
