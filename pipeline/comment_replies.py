@@ -26,7 +26,7 @@ import instagram as ig  # noqa: E402
 ROOT = Path(__file__).resolve().parent.parent
 DONE = ROOT / "state" / "replied.json"
 IDEAS = ROOT / "state" / "comment_ideas.json"
-MAX_PER_RUN = 15
+MAX_PER_RUN = 10
 MAX_AGE = timedelta(days=3)
 
 PRAISE = re.compile(r"^[\s\W]*(nice|good|great|wow|super|superb|awesome|amazing|osm|op|mast|badhiya|bdiya|zabardast|"
@@ -99,10 +99,34 @@ def writer():
         return None
 
 
+def quick_ask(gem, prompt):
+    """One quick try per free model (the free tier is often busy): a reply can wait for the next run."""
+    import urllib.error
+    import urllib.request
+    from auto_writer import GEMINI
+    body = {"systemInstruction": {"parts": [{"text": SYSTEM}]},
+            "contents": [{"role": "user", "parts": [{"text": prompt}]}],
+            "generationConfig": {"responseMimeType": "application/json", "temperature": 0.8}}
+    for model in gem.models[:5]:
+        req = urllib.request.Request(f"{GEMINI}/models/{model}:generateContent", data=json.dumps(body).encode(),
+                                     method="POST", headers={"Content-Type": "application/json",
+                                                             "x-goog-api-key": gem.key})
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                d = json.loads(r.read().decode("utf-8"))
+            parts = d["candidates"][0]["content"]["parts"]
+            text = "".join(x.get("text", "") for x in parts if not x.get("thought"))
+            return json.loads(re.sub(r"^```(json)?|```$", "", text.strip()).strip())
+        except (urllib.error.URLError, TimeoutError, ConnectionError, KeyError, IndexError, ValueError) as e:
+            print(f"gemini {model}: {str(e)[:80]}")
+            time.sleep(4)
+    raise RuntimeError("all free models busy")
+
+
 def compose(gem, caption, text):
     if gem:
         try:
-            r = gem.ask(SYSTEM, f"Reel caption:\n{(caption or '')[:400]}\n\nComment:\n{text}", temperature=0.8)
+            r = quick_ask(gem, f"Reel caption:\n{(caption or '')[:400]}\n\nComment:\n{text}")
             reply = (r.get("reply") or "").strip() or None
             if reply and (re.search(r"https?://|www\.|@\w|#\w", reply)
                           or re.search(r"\b(follow|subscribe|like|share)\b", reply, re.I)
