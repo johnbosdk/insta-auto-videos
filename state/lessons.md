@@ -1,3 +1,4 @@
 # What this channel has learned (newest first; the daily writer adds one line a day)
 
+- 2026-12-20: All five 19 Dec reels (ATC radar, plane lights, Chenab bridge, angithi, os) stopped at 128-175 views even in the best niches, while the 900-1,500 winners (dew in a night match, Srinagar snow, IPL auction, first-flight anniversary, fog landings) each named that day's news in the first words: the trend beats the niche. Shares and saves are still near zero on every reel, so reach is the only signal so far.
 - 2026-12-19: Reels that explain with visuals (fog landing, tower light, dew factor) got 900-1,500 views; 9 a.m. posts and topics without a clear 'why' got under 200. Big Hindi explainer accounts win with a size-comparison hook plus a question, three numbered reasons, and 3D miniatures that explain each line.

@@ -1,0 +1,267 @@
+{
+ "id": "2026-12-20-04-sabse-chhota-din-thand",
+ "post_at": "2026-12-20T21:30:00+05:30",
+ "lang": "hinglish",
+ "category": "science",
+ "style": "3d",
+ "niche": "Mausam ka science",
+ "pronounce": {},
+ "label": "Jaano Kyun",
+ "title": "Kal saal ka sabse chhota din, phir sabse zyada thand January mein kyun?",
+ "hook_options": [
+  {
+   "say": "कल साल का सबसे छोटा दिन, फिर कड़ाके की ठंड जनवरी में क्यों?",
+   "say_roman": "Kal saal ka sabse chhota din, phir kadaake ki thand January mein kyun?",
+   "show": "Chhota din, *thand* baad mein?",
+   "style": "why does",
+   "score": 8
+  },
+  {
+   "say": "21 दिसंबर को सबसे कम धूप, फिर भी ठंड जनवरी में क्यों?",
+   "say_roman": "21 December ko sabse kam dhoop, phir bhi thand January mein kyun?",
+   "show": "*21 Dec* vs January",
+   "style": "a striking number",
+   "score": 10
+  },
+  {
+   "say": "सबसे छोटा दिन ही सबसे ठंडा होता है? बिल्कुल नहीं।",
+   "say_roman": "Sabse chhota din hi sabse thanda hota hai? Bilkul nahi.",
+   "show": "Sabse chhota = *sabse thanda*?",
+   "style": "myth vs fact",
+   "score": 8
+  },
+  {
+   "say": "कल सिर्फ़ 10 घंटे 19 मिनट का दिन, फिर भी असली ठंड बाकी है।",
+   "say_roman": "Kal sirf 10 ghante 19 minute ka din, phir bhi asli thand baaki hai.",
+   "show": "Sirf *10 ghante* din",
+   "style": "a striking number",
+   "score": 7
+  },
+  {
+   "say": "अगर सबसे कम धूप दिसंबर में, तो कंबल जनवरी में क्यों?",
+   "say_roman": "Agar sabse kam dhoop December mein, to kambal January mein kyun?",
+   "show": "Kambal *January* mein?",
+   "style": "what if",
+   "score": 8
+  },
+  {
+   "say": "हर साल जनवरी की सुबहें सबसे ठंडी, पर दिन तो बढ़ने लगते हैं। क्यों?",
+   "say_roman": "Har saal January ki subahein sabse thandi, par din to badhne lagte hain. Kyun?",
+   "show": "Din bade, *thand* zyada?",
+   "style": "everyone sees",
+   "score": 8
+  },
+  {
+   "say": "धरती गैस बंद करने के बाद वाला तवा कैसे बनती है?",
+   "say_roman": "Dharti gas band karne ke baad wala tawa kaise banti hai?",
+   "show": "Dharti ek *tawa*?",
+   "style": "how is it done",
+   "score": 8
+  },
+  {
+   "say": "कल की लंबी रात के बाद भी, ठंड एक महीना और क्यों बढ़ती है?",
+   "say_roman": "Kal ki lambi raat ke baad bhi, thand ek mahina aur kyun badhti hai?",
+   "show": "Thand *1 mahina* aur",
+   "style": "why does",
+   "score": 10
+  },
+  {
+   "say": "सबसे कम धूप वाला दिन कल है, पर सबसे ठंडी सुबह कब?",
+   "say_roman": "Sabse kam dhoop wala din kal hai, par sabse thandi subah kab?",
+   "show": "Sabse thandi *subah* kab?",
+   "style": "why does",
+   "score": 8
+  },
+  {
+   "say": "समंदर में छुपी गर्मी, जनवरी तक हमें कैसे बचाती है?",
+   "say_roman": "Samandar mein chhupi garmi, January tak humein kaise bachaati hai?",
+   "show": "Samandar ki *chhupi garmi*",
+   "style": "how is it done",
+   "score": 8
+  }
+ ],
+ "scenes": [
+  {
+   "three": "export default function build({THREE, kit, params, H}) {\n  // One winter world, many shots: a north Indian town diorama, a cut-away slab of land and sea,\n  // two glass blocks (water vs air) and a kitchen stove with a tawa. Each shot shows one set.\n  const shot = params.shot || 'hook';\n  const DUR = params.duration || 4;\n  const T0 = params.start || 0;\n  const TOWN = ['hook', 'lowsun', 'frost', 'month', 'ask'].includes(shot);\n  const SLAB = ['stored', 'absorb', 'release', 'cooling'].includes(shot);\n  const GLASS = shot === 'water';\n  const KITCHEN = shot === 'tawa';\n  const SUMMER = shot === 'absorb';\n  const PXS = (H || 960) / 960;\n  const C = c => new THREE.Color(c);\n  const V = (x, y, z) => new THREE.Vector3(x, y, z);\n\n  const SKY = SUMMER ? ['#4fa8ea', '#fff3d6'] : KITCHEN ? ['#bfe0e6', '#fbfaf6'] : GLASS ? ['#7fb4e4', '#eef5fb'] : ['#a9cbe8', '#f1f5f9'];\n  const FOG = {hook: 0.0042, lowsun: 0.0036, frost: 0.006, month: 0.0048, ask: 0.0045, stored: 0.0012, absorb: 0.0008,\n               release: 0.0016, cooling: 0.002, water: 0.0006, tawa: 0.0006}[shot] ?? 0.003;\n  const {scene, camera, key} = kit.world({sky: 'day', top: SKY[0], bottom: SKY[1], fogDensity: FOG,\n                                          fov: TOWN ? 34 : 32, shadowSize: TOWN ? 60 : 26});\n  kit.seed(2112);\n  let hemi = null;\n  scene.traverse(o => { if (o.isHemisphereLight) hemi = o; });\n  hemi.color.set(0xeef4fb); hemi.groundColor.set(SUMMER ? 0xe6dcc0 : 0xd8e0e8);\n  hemi.intensity = shot === 'lowsun' ? 1.05 : TOWN ? 1.45 : 1.6;\n  key.color.set(SUMMER ? 0xfff0d0 : 0xfff1dc); key.intensity = SUMMER ? 2.9 : shot === 'lowsun' ? 3.8 : TOWN ? 2.6 : 2.3;\n\n  const GT = kit.halo(0xffffff, 1, 1).material.map;   // soft round glow texture from the kit\n  const soft = (color, sx, sy, op, o = {}) => {\n    const s = new THREE.Sprite(new THREE.SpriteMaterial({map: GT, color, transparent: true, opacity: op, depthWrite: false,\n      fog: o.fog ?? true, blending: o.add ? THREE.AdditiveBlending : THREE.NormalBlending}));\n    s.scale.set(sx, sy, 1); return s;\n  };\n  const basic = (color, k = 1, op = 1, o = {}) => new THREE.MeshBasicMaterial({color: C(color).multiplyScalar(k),\n    transparent: op < 1 || !!o.transparent, opacity: op, depthWrite: o.depthWrite ?? op >= 1, fog: o.fog ?? true,\n    side: o.side ?? THREE.FrontSide, vertexColors: !!o.vc});\n  // frost glints: fixed pixel size so near ones never turn into big blobs\n  function sparkles(n, f, px, parent) {\n    const sets = [];\n    for (let k = 0; k < 3; k++) {\n      const pos = [];\n      for (let i = 0; i < n; i++) pos.push(...f());\n      const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));\n      const m = new THREE.PointsMaterial({map: GT, color: C(0xffffff).multiplyScalar(1.5), size: px * PXS, sizeAttenuation: false,\n        transparent: true, depthWrite: false, opacity: 0});\n      const pts = new THREE.Points(g, m); parent.add(pts); sets.push(pts);\n    }\n    return sets;\n  }\n  const twinkle = (sets, amt, T) => sets.forEach((s, k) => { s.material.opacity = amt * (0.25 + 0.75 * kit.pulse(T, 0.7 + 0.25 * k, k / 3)); });\n  // vertical gradient strip: rows [[y, alpha]], y = 0 at the top and negative downwards\n  function bandGeo(w, rows) {\n    const pos = [], cl = [], idx = [];\n    rows.forEach(([y, a], r) => {\n      pos.push(-w / 2, y, 0, w / 2, y, 0); cl.push(1, 1, 1, a, 1, 1, 1, a);\n      if (r) { const k = r * 2; idx.push(k - 2, k, k - 1, k - 1, k, k + 1); }\n    });\n    const g = new THREE.BufferGeometry();\n    g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));\n    g.setAttribute('color', new THREE.Float32BufferAttribute(cl, 4));\n    g.setIndex(idx); return g;\n  }\n  const glowStrip = (w, rows, color, k) => new THREE.Mesh(bandGeo(w, rows), basic(color, k, 1, {transparent: true, depthWrite: false, vc: true, side: THREE.DoubleSide, fog: false}));\n  // rising streams of soft sprites (warm wisps, steam): n streams x m puffs\n  function streams(parent, n, m, color, o) {\n    const list = [];\n    for (let j = 0; j < n; j++) {\n      const base = o.base(j);\n      for (let i = 0; i < m; i++) { const s = soft(color, 1, 1, 0, {fog: false}); s.userData = {b: base, ph: i / m + j * 0.137, sw: kit.rand(0, 6)}; parent.add(s); list.push(s); }\n    }\n    return (T, amt) => list.forEach(s => {\n      const d = s.userData, life = ((T * o.speed + d.ph) % 1 + 1) % 1, y = life * o.rise;\n      s.position.set(d.b[0] + o.sway * Math.sin(y * 0.9 + T * 1.3 + d.sw) * Math.min(1, life * 2), d.b[1] + y, d.b[2]);\n      s.scale.set(o.w0 + life * o.w1, o.h0 + life * o.h1, 1);\n      s.material.opacity = amt * o.op * Math.sin(Math.PI * Math.min(1, life * 1.1)) * (1 - 0.5 * life);\n    });\n  }\n\n  // ---------------------------------------------------------------- shared materials\n  const fieldBase = [0xf2c92a, 0x8cc46a, 0xaed67e, 0xcfa978];\n  const fieldMats = fieldBase.map(c => kit.mat(c, {rough: 0.95}));\n  const leafBase = [0x4f9a5e, 0x6db35e, 0x3f8f6a];\n  const leafMats = leafBase.map(c => kit.mat(c));\n  const trunkMat = kit.mat(0x8b6b4f);\n  const grassMat = kit.mat(0x9ccc72, {rough: 0.95});\n  const roofFrost = kit.mat(0xffffff, {opacity: 0.95, rough: 0.5});\n  const winMat = kit.mat(0x6f86a3, {emissive: 0xffa53d, ei: 0, rough: 0.3});\n  const doorMat = kit.mat(0x8a5634);\n  const tankMat = kit.mat(0x334155, {rough: 0.6});\n  const FROSTC = C(0xf3f7fb);\n  let outerMat = null;\n  function setFrost(f) {\n    fieldMats.forEach((m, i) => m.color.set(fieldBase[i]).lerp(FROSTC, 0.55 * f));\n    leafMats.forEach((m, i) => m.color.set(leafBase[i]).lerp(FROSTC, 0.4 * f));\n    grassMat.color.set(SUMMER ? 0x7cc957 : 0x9ccc72).lerp(FROSTC, 0.85 * f);\n    roofFrost.opacity = Math.min(1, f * 1.15); roofFrost.visible = f > 0.03;\n    if (outerMat) outerMat.color.set(0xcfdcc8).lerp(FROSTC, 0.35 + 0.45 * f);\n  }\n  const wins = [];\n  function house(w, d, h, color, fl) {\n    const g = new THREE.Group();\n    g.add(kit.at(kit.box(w, h, d, color), 0, h / 2, 0));\n    const rc = C(color).multiplyScalar(0.8);\n    g.add(kit.at(kit.box(w + 0.16, 0.34, d + 0.16, kit.mat(rc)), 0, h + 0.17, 0));\n    g.add(kit.at(kit.box(w - 0.26, 0.06, d - 0.26, roofFrost, {cast: false}), 0, h + 0.33, 0));\n    if (kit.rand() < 0.55) g.add(kit.at(kit.cyl(0.36, 0.36, 0.7, tankMat, 10), w * 0.22, h + 0.68, -d * 0.18));\n    if (kit.rand() < 0.35) g.add(kit.at(kit.box(1.3, 1.0, 1.3, kit.mat(rc)), -w * 0.22, h + 0.84, -d * 0.15));\n    for (let f = 0; f < fl; f++) {\n      const y = (f + 0.6) * h / fl;\n      for (const x of (w > 3.8 ? [-w * 0.24, w * 0.24] : [-w * 0.2, w * 0.2])) {\n        if (f === 0 && x < 0) continue;\n        const wm = kit.at(kit.box(0.62, 0.72, 0.06, winMat, {cast: false}), x, y, d / 2 + 0.03); g.add(wm); wins.push(wm);\n      }\n    }\n    g.add(kit.at(kit.box(0.72, 1.35, 0.06, doorMat, {cast: false}), -w * 0.24, 0.68, d / 2 + 0.03));\n    return g;\n  }\n  function rtree(s) {\n    const g = new THREE.Group(), m = leafMats[Math.floor(kit.rand(0, 2.999))];\n    g.add(kit.at(kit.cyl(0.14 * s, 0.22 * s, 1.8 * s, trunkMat, 6), 0, 0.9 * s, 0));\n    g.add(kit.at(kit.ball(1.15 * s, m, 0), 0, 2.3 * s, 0), kit.at(kit.ball(0.85 * s, m, 0), 0.65 * s, 2.75 * s, 0.25 * s),\n          kit.at(kit.ball(0.8 * s, m, 0), -0.55 * s, 2.85 * s, -0.2 * s));\n    return g;\n  }\n  const HCOL = [0xf3c58f, 0xeba79b, 0x9ccbe8, 0xf4dd85, 0xb4dcaa, 0xd6bdea, 0xfaf3e6, 0xf2b27a, 0xa9d8d0];\n\n  // ---------------------------------------------------------------- the pale sun\n  const sunG = new THREE.Group();\n  const sunCore = new THREE.Mesh(new THREE.SphereGeometry(1, 24, 16), basic(SUMMER ? 0xfff0b8 : 0xfff4dc, SUMMER ? 3.2 : 2.4, 1, {fog: false}));\n  const sunH1 = soft(SUMMER ? 0xffc85a : 0xffd2a0, 9, 9, SUMMER ? 0.8 : 0.65, {fog: false});\n  const sunH2 = soft(0xfff2d6, 3.4, 3.4, 0.9, {fog: false});\n  sunG.add(sunH1, sunH2, sunCore); scene.add(sunG);\n  const camYaw = () => { const f = new THREE.Vector3(); camera.getWorldDirection(f); return Math.atan2(f.x, -f.z) * 180 / Math.PI; };\n  // sun at an elevation above the camera's horizon, dAz degrees right of where the camera looks\n  const sunView = (el, dAz, D = 520) => {\n    const e = el * Math.PI / 180, a = (camYaw() + dAz) * Math.PI / 180, p = camera.position;\n    sunG.position.set(p.x + D * Math.sin(a) * Math.cos(e), p.y + D * Math.sin(e), p.z - D * Math.cos(a) * Math.cos(e));\n    return camYaw() + dAz;\n  };\n  const sunScreen = (x, y, D) => {\n    camera.updateMatrixWorld();\n    const v = new THREE.Vector3(x, y, 0.5).unproject(camera).sub(camera.position).normalize();\n    sunG.position.copy(camera.position).addScaledVector(v, D);\n  };\n  const setKey = (tx, ty, tz, el, az, D = 140) => {\n    const e = el * Math.PI / 180, a = az * Math.PI / 180;\n    key.target.position.set(tx, ty, tz);\n    key.position.set(tx + D * Math.sin(a) * Math.cos(e), ty + D * Math.sin(e), tz - D * Math.cos(a) * Math.cos(e));\n  };\n\n  const far = () => { const o = new THREE.Object3D(); o.position.set(0, -9999, 0); scene.add(o); return o; };\n  const anchors = {sun: TOWN ? sunCore : null, fog: null, ground: null, water: null, tawa: null};\n  const anim = [];   // per-frame functions (t, T)\n\n  // ================================================================ TOWN\n  if (TOWN) {\n    const town = new THREE.Group(); scene.add(town);\n    outerMat = kit.mat(0xe4ebf1, {rough: 1});\n    town.add(kit.ground({size: 2400, color: outerMat, y: -0.06}));\n    const PDX = -10, PDZ = 20;\n    const inTown = (x, z) => x > -33 && x < 26 && z > -45 && z < -2;\n    const nearPond = (x, z) => Math.hypot(x - PDX, z - PDZ) < 9.5;\n    const plots = (x0, x1, z0, z1, pw, pd) => {\n      for (let x = x0; x < x1 - 1; x += pw) for (let z = z0; z < z1 - 1; z += pd) {\n        const cx = x + pw / 2, cz = z + pd / 2;\n        if (inTown(cx, cz) || nearPond(cx, cz)) continue;\n        const r = kit.rand(), m = fieldMats[r < 0.36 ? 0 : r < 0.68 ? 1 : r < 0.88 ? 2 : 3];\n        town.add(kit.at(kit.box(pw - 0.8, 0.16, pd - 0.8, m, {cast: false}), cx, 0.08, cz));\n      }\n    };\n    plots(-66, 66, -2, 82, 11, 8.5);\n    plots(-66, -33, -46, -2, 11, 11); plots(26, 66, -46, -2, 10, 11);\n    plots(-96, 96, -178, -46, 16, 12);\n    town.add(kit.at(kit.box(60, 0.05, 44, kit.mat(0xe9dfcf, {rough: 1}), {cast: false}), -3.5, 0.03, -23.5));\n    const houses = [];\n    for (let gx = -27; gx <= 21; gx += 6.6) for (let gz = -39; gz <= -7; gz += 7.2) {\n      if (kit.rand() < 0.13) continue;\n      const fl = kit.rand() < 0.38 ? 2 : 1, w = kit.rand(3.4, 4.9), d = kit.rand(3.4, 4.8);\n      const hs = house(w, d, fl * kit.rand(2.6, 3.0), HCOL[Math.floor(kit.rand(0, HCOL.length - 0.001))], fl);\n      hs.position.set(gx + kit.rand(-0.7, 0.7), 0, gz + kit.rand(-0.7, 0.7)); hs.rotation.y = kit.rand(-0.06, 0.06);\n      hs.userData.h = hs.children[0].geometry.parameters.height;\n      town.add(hs); houses.push(hs);\n    }\n    // a small white temple with a saffron flag\n    const temple = new THREE.Group();\n    temple.add(kit.at(kit.box(3.2, 1.6, 3.2, 0xfbf7ef), 0, 0.8, 0), kit.at(kit.cone(1.9, 4.2, 0xf6e7cf, 4), 0, 3.7, 0, Math.PI / 4),\n               kit.at(kit.cyl(0.04, 0.04, 2.2, 0x6b4f3a, 4), 0, 6.6, 0));\n    const flag = kit.at(kit.box(1.1, 0.6, 0.04, kit.mat(0xff8a1f, {emissive: 0xff7a00, ei: 0.35})), 0.56, 7.3, 0);\n    temple.add(flag); temple.position.set(24.5, 0, -2.5); town.add(temple);\n    anim.push((t, T) => { flag.rotation.y = 0.25 * Math.sin(T * 5); flag.scale.x = 0.9 + 0.1 * Math.sin(T * 7); });\n    // trees around the town, the pond and the field edges\n    const treeAt = (x, z, s) => { const tr = rtree(s); tr.position.set(x, 0, z); tr.rotation.y = kit.rand(0, 6); town.add(tr); };\n    for (let z = -44; z <= -4; z += 5.5) { treeAt(-35 + kit.rand(-1, 1), z, kit.rand(1.1, 1.6)); treeAt(28.5 + kit.rand(-1, 1), z - 2, kit.rand(1.1, 1.6)); }\n    for (let x = -60; x <= 60; x += 7) if (Math.abs(x) > 2) treeAt(x + kit.rand(-1.5, 1.5), -48 + kit.rand(-1, 1), kit.rand(1.2, 1.8));\n    [[-18, 14, 1.4], [-16, 28, 1.6], [36, 30, 1.5], [30, 12, 1.4], [-40, 34, 1.7], [24, 52, 1.5], [-28, 8, 1.3]]\n      .forEach(([x, z, s]) => treeAt(x, z, s));\n    // pond with thin ice and a few cracks\n    town.add(kit.at(kit.cyl(6.0, 6.3, 0.14, 0xc2ab88, 28, {cast: false}), PDX, 0.07, PDZ));\n    town.add(kit.at(kit.cyl(5.3, 5.3, 0.16, kit.mat(0x2f9fb8, {rough: 0.2, metal: 0.15}), 28, {cast: false}), PDX, 0.1, PDZ));\n    const iceMat = kit.mat(0xeef8fd, {opacity: 0.6, rough: 0.12, metal: 0.2, emissive: 0xcdeefa, ei: 0.12});\n    town.add(kit.at(kit.cyl(5.25, 5.25, 0.04, iceMat, 28, {cast: false}), PDX, 0.2, PDZ));\n    const crackM = kit.mat(0xffffff, {opacity: 0, rough: 0.3});\n    for (let i = 0; i < 8; i++) { const a = kit.rand(0, 6.28), r = kit.rand(0.5, 3); town.add(kit.at(kit.box(kit.rand(1.2, 2.6), 0.03, 0.06, crackM, {cast: false}), PDX + r * Math.cos(a), 0.235, PDZ + r * Math.sin(a), kit.rand(0, 3.14))); }\n    for (let i = 0; i < 9; i++) { const a = kit.rand(0, 6.28), r = kit.rand(5.6, 6.3); town.add(kit.at(kit.cyl(0.04, 0.05, kit.rand(0.8, 1.6), 0x9fae6e, 4), PDX + r * Math.cos(a), 0.5, PDZ + r * Math.sin(a), 0, kit.rand(-0.2, 0.2))); }\n    // drifting mist banks, low over the fields\n    const mist = [];\n    for (let i = 0; i < 18; i++) {\n      const s = soft(0xffffff, kit.rand(28, 56), kit.rand(2.4, 4.6), 0);\n      s.userData = {x: kit.rand(-100, 100), y: kit.rand(0.7, 2.6), z: kit.rand(-170, 45), v: kit.rand(0.8, 2.0), o: kit.rand(0.22, 0.42)};\n      town.add(s); mist.push(s);\n    }\n    // the fog bank the 'fog' callout points at (frost shot), plus low banks around the pond\n    const fogA = soft(0xf8fbff, 18, 3.8, 0); town.add(fogA);\n    const fogBand = [0, 1, 2, 3, 4].map(() => { const s = soft(0xf4f8fc, kit.rand(14, 20), kit.rand(2.8, 3.6), 0); s.position.set(0, -500, 0); town.add(s); return s; });\n    anchors.fog = fogA;\n    const pmist = [];\n    for (let i = 0; i < 9; i++) { const s = soft(0xffffff, kit.rand(12, 22), kit.rand(2.2, 3.4), 0); s.userData = {x: kit.rand(-34, 16), y: kit.rand(0.6, 1.8), z: kit.rand(-2, 28), v: kit.rand(0.6, 1.3), o: kit.rand(0.35, 0.6)}; town.add(s); pmist.push(s); }\n    // frost sparkle over the fields\n    const spk = sparkles(900, () => [kit.rand(-45, 35), kit.rand(0.2, 0.4), kit.rand(-8, 60)], 3.2, town);\n    const spkFar = sparkles(600, () => [kit.rand(-90, 90), 0.3, kit.rand(-120, -8)], 2.4, town);\n    // chulha smoke from rooftops\n    const smoke = [];\n    [houses[4], houses[13], houses[22]].filter(Boolean).forEach((hs, j) => {\n      for (let i = 0; i < 6; i++) { const s = soft(0xcfd7df, 1.5, 1.5, 0); s.userData = {b: hs.position.clone().setY(hs.userData.h + 0.6), i, j}; town.add(s); smoke.push(s); }\n    });\n    // a few birds\n    const birds = [];\n    for (let i = 0; i < 6; i++) {\n      const b = new THREE.Group(), wing = s => { const p = new THREE.Group(); p.add(kit.at(kit.box(0.9, 0.06, 0.32, 0x475569, {cast: false}), s * 0.45, 0, 0)); b.add(p); return p; };\n      b.userData = {L: wing(-1), R: wing(1), dx: (i % 2 ? 1 : -1) * Math.ceil(i / 2) * 1.3, dy: -Math.ceil(i / 2) * 0.7 + kit.rand(-0.2, 0.2), ph: kit.rand(0, 6)};\n      town.add(b); birds.push(b);\n    }\n    const winHalos = [];\n    if (shot === 'ask') {\n      town.updateMatrixWorld(true);\n      wins.forEach(w => { const h = soft(0xffa940, 1.9, 1.9, 0); w.getWorldPosition(h.position); h.position.z += 0.25; town.add(h); winHalos.push(h); });\n    }\n\n    const FR = {hook: 0.5, lowsun: 0.4, frost: 0.85, month: 0.75, ask: 0.6}[shot];\n    const MI = {hook: 1.1, lowsun: 0.6, frost: 1.0, month: 1.2, ask: 0.9}[shot];\n    setFrost(FR);\n    sunG.scale.setScalar(11);\n    if (shot !== 'frost') fogA.position.set(0, -500, 0);\n    const flyBirds = (t, T, dist, up, x0, x1) => {\n      const fwd = new THREE.Vector3(); camera.getWorldDirection(fwd);\n      const right = fwd.clone().cross(V(0, 1, 0)).normalize(), upv = right.clone().cross(fwd).normalize();\n      const c = camera.position.clone().addScaledVector(fwd, dist).addScaledVector(upv, up).addScaledVector(right, kit.lerp(x0, x1, t / DUR));\n      birds.forEach(b => {\n        const d = b.userData, f = 0.55 * Math.sin(T * 10 + d.ph);\n        b.position.copy(c).addScaledVector(right, -d.dx * 0.9 * Math.sign(x0 - x1)).addScaledVector(upv, d.dy);\n        b.position.y += 0.15 * Math.sin(T * 3 + d.ph);\n        b.quaternion.copy(camera.quaternion);\n        d.L.rotation.z = -f; d.R.rotation.z = f;\n      });\n    };\n    const hideBirds = () => birds.forEach(b => { b.visible = false; });\n\n    anim.push((t, T) => {\n      const p = kit.prog(t, 0, DUR), ps = kit.smooth(p);\n      let az;\n      if (shot === 'hook') {\n        kit.shots(camera, [{t: 0, pos: [14, 12, 54], target: [-6, 6.6, -40]}, {t: DUR, pos: [8, 10.5, 42], target: [-6, 6.4, -40]}], t);\n        az = sunView(kit.lerp(0.6, 3.2, kit.easeOut(p)), -1);\n        setKey(-4, 0, -18, 15, az + 25);\n        twinkle(spk, 0.7, T); twinkle(spkFar, 0.5, T);\n        flyBirds(t, T, 60, 9, 6, -6);\n      } else if (shot === 'lowsun') {\n        kit.shots(camera, [{t: 0, pos: [-14, 15, 48], target: [-2, 7.4, -40]}, {t: DUR, pos: [-10, 14, 40], target: [-2, 6.8, -40]}], t);\n        az = sunView(kit.lerp(4.4, 1.0, ps), 2.5);\n        setKey(-4, 0, -18, 11, az - 32);\n        twinkle(spk, 0.5, T); twinkle(spkFar, 0.4, T); hideBirds();\n      } else if (shot === 'frost') {\n        kit.shots(camera, [{t: 0, pos: [3, 9.5, 46], target: [-8, 0.8, 5]}, {t: DUR, pos: [1.5, 8.6, 41], target: [-9, 0.8, 4]}], t);\n        az = sunView(2.5, -4);\n        setKey(-8, 0, 10, 16, az + 30);\n        iceMat.opacity = kit.lerp(0.25, 0.8, kit.smooth(kit.prog(t, 0.2, DUR - 0.4)));\n        crackM.opacity = 0.9 * kit.smooth(kit.prog(t, 1.2, DUR - 0.3)); crackM.visible = crackM.opacity > 0.02;\n        fogA.position.set(-9 + t * 0.9, 1.6, 12); fogA.material.opacity = 0.85 * kit.smooth(kit.prog(t, 0, 0.6));\n        fogBand.forEach((s, i) => { s.position.set(fogA.position.x + (i - 2) * 9 + 2 * Math.sin(T * 0.4 + i), 1.3 + 0.3 * (i % 2), 12 + (i % 3 - 1) * 2.5); s.material.opacity = 0.6 * kit.smooth(kit.prog(t, 0, 0.6)); });\n        twinkle(spk, 1.0, T); twinkle(spkFar, 0.6, T); hideBirds();\n      } else if (shot === 'month') {\n        kit.shots(camera, [{t: 0, pos: [-10, 7.5, 64], target: [-3, 6.4, -40]}, {t: DUR, pos: [-8, 13.5, 58], target: [-3, 7.2, -40]}], t);\n        az = sunView(kit.lerp(-1.2, 2.2, kit.easeOut(kit.prog(t, 0, DUR))), 2.5);\n        setKey(-4, 0, -18, 13, az + 25);\n        twinkle(spk, 0.9, T); twinkle(spkFar, 0.5, T);\n        flyBirds(t, T, 70, 10, -6, 6);\n      } else {   // ask\n        kit.shots(camera, [{t: 0, pos: [6, 10, 22], target: [-2, 3.2, -26]}, {t: DUR, pos: [12, 17, 62], target: [-3, 3, -28]}], t);\n        az = sunView(2.0, -3);\n        setKey(-4, 0, -18, 16, az + 25);\n        winMat.emissiveIntensity = 2.2;\n        winHalos.forEach((h, i) => { h.material.opacity = 0.5 + 0.15 * Math.sin(T * 2 + i); });\n        twinkle(spk, 0.6, T); twinkle(spkFar, 0.45, T);\n        flyBirds(t, T, 55, 8, 6, -6);\n      }\n      const camP = camera.position;\n      mist.forEach(s => {\n        const d = s.userData;\n        s.position.set(((d.x + T * d.v + 100) % 200 + 200) % 200 - 100, d.y, d.z);\n        s.material.opacity = d.o * MI * kit.smooth((s.position.distanceTo(camP) - 14) / 30);\n      });\n      pmist.forEach(s => {\n        const d = s.userData;\n        s.position.set(((d.x + T * d.v + 40) % 60 + 60) % 60 - 40, d.y, d.z);\n        s.material.opacity = (shot === 'frost' ? 1 : 0.5) * d.o * kit.smooth((s.position.distanceTo(camP) - 10) / 16);\n      });\n      smoke.forEach(s => {\n        const d = s.userData, life = ((T * 0.22 + d.i / 6 + d.j * 0.37) % 1);\n        s.position.set(d.b.x + life * 2.4, d.b.y + life * 6.5, d.b.z - life * 0.8);\n        s.scale.setScalar(0.9 + life * 2.6); s.material.opacity = 0.6 * Math.sin(Math.PI * life);\n      });\n    });\n  }\n\n  // ================================================================ SLAB: a cut-away block of village, beach and sea\n  if (SLAB) {\n    const SX = 600, ZF = 9, slab = new THREE.Group(); slab.position.set(SX, 0, 0); scene.add(slab);\n    const layer = (x0, x1, y0, y1, m) => { const b = kit.box(x1 - x0, y1 - y0, 2 * ZF, m); b.position.set((x0 + x1) / 2, (y0 + y1) / 2, 0); slab.add(b); return b; };\n    layer(-10, 10, -16, -10.5, 0xb9a48c);\n    layer(-10, 10, -10.5, -8, 0xd8b98f);\n    layer(-10, 4.2, -8, -5.4, 0xe3c595);\n    layer(-10, 4.2, -5.4, -2.6, 0xc4915e);\n    layer(-10, 4.2, -2.6, -0.4, 0x9c6b45);\n    layer(-10, 1.6, -0.4, 0, grassMat);\n    layer(1.6, 4.2, -0.4, -0.1, 0xf3dfae);\n    slab.add(kit.at(kit.box(21.4, 0.9, 19.4, 0xf8fafc), 0, -16.45, 0));\n    // pebbles on the cut face\n    for (let i = 0; i < 40; i++) {\n      const y = kit.rand(-15.5, -2.8), x = y < -8 ? kit.rand(-9.6, 9.6) : kit.rand(-9.6, 3.8);\n      slab.add(kit.at(kit.ball(kit.rand(0.1, 0.24), y < -8 ? 0xa18a74 : 0x8f6a4a, 0), x, y, ZF - 0.04, kit.rand(0, 3), kit.rand(0, 3)));\n    }\n    // the sea: a turquoise water column with a wavy surface\n    const waterM = kit.mat(0x1fb0c8, {opacity: 0.86, rough: 0.15, metal: 0.1, emissive: 0x0a6a7c, ei: 0.3});\n    const water = kit.box(5.8, 7.4, 2 * ZF, waterM, {cast: false}); water.position.set(7.1, -4.3, 0); slab.add(water);\n    const wg = new THREE.PlaneGeometry(5.8, 2 * ZF, 10, 20), wbase = wg.attributes.position.array.slice();\n    const waves = new THREE.Mesh(wg, kit.mat(0x4fcadb, {opacity: 0.92, rough: 0.1, metal: 0.2}));\n    waves.rotation.x = -Math.PI / 2; waves.position.set(7.1, -0.58, 0); slab.add(waves);\n    anim.push((t, T) => {\n      const pa = wg.attributes.position;\n      for (let i = 0; i < pa.count; i++) { const x = wbase[i * 3], y = wbase[i * 3 + 1]; pa.setZ(i, 0.07 * (Math.sin(x * 1.6 + T * 2.2) + Math.cos(y * 0.9 + T * 1.7))); }\n      pa.needsUpdate = true; wg.computeVertexNormals();\n    });\n    // a little fishing boat\n    const boat = new THREE.Group();\n    boat.add(kit.at(kit.extrude([[-1.1, 0.35], [1.1, 0.35], [0.75, -0.2], [-0.75, -0.2]], 0.8, 0xf97316), 0, 0, 0),\n             kit.at(kit.box(2.0, 0.08, 0.7, 0xfde68a), 0, 0.38, 0), kit.at(kit.cyl(0.04, 0.04, 1.7, 0x7c5a3c, 4), 0.1, 1.2, 0));\n    boat.add(kit.at(kit.extrude([[0, 0], [0.9, 0.15], [0, 1.25]], 0.03, 0xffffff), 0.16, 0.5, 0));\n    slab.add(boat);\n    anim.push((t, T) => { boat.position.set(7.4 + 0.25 * Math.sin(T * 0.4), -0.5 + 0.08 * Math.sin(T * 2.1), -2.5); boat.rotation.z = 0.08 * Math.sin(T * 1.9); boat.rotation.y = 0.5; });\n    // village on top\n    [[-8, -5.5, 1], [-4.4, -6.2, 2], [-1.1, -4.6, 1], [-7.6, -0.6, 1], [-3.9, -1.2, 1], [-6.6, 4.2, 2], [-1.6, 2.2, 1]].forEach(([x, z, fl], i) => {\n      const hs = house(kit.rand(3.4, 4.2), kit.rand(3.2, 4), fl * 2.7, HCOL[(i * 2) % HCOL.length], fl);\n      hs.scale.setScalar(0.62); hs.position.set(x, 0, z); hs.rotation.y = kit.rand(-0.1, 0.1); slab.add(hs);\n    });\n    [[-9.2, -8, 0.8], [0.6, -7.6, 0.9], [-9.1, 7.3, 0.85], [0.4, 6.6, 0.75], [-3.6, 7.6, 0.7]].forEach(([x, z, s]) => { const tr = rtree(s); tr.position.set(x, 0, z); slab.add(tr); });\n    slab.add(kit.at(kit.box(3.4, 0.12, 2.4, fieldMats[0], {cast: false}), -2.6, 0.06, 5.6));\n    if (SUMMER) {   // beach umbrella\n      slab.add(kit.at(kit.cyl(0.04, 0.04, 1.4, 0xffffff, 4), 2.9, 0.5, 3.4), kit.at(kit.cone(0.9, 0.45, 0xef4444, 8), 2.9, 1.25, 3.4));\n    }\n    // stored heat: two glowing bands deep in the cut face (land and sea), and a soaking glow from the surface\n    const band = glowStrip(20, [[-2.4, 0], [-3.6, 0.3], [-4.5, 0.95], [-5.4, 0.35], [-6.3, 0.4], [-7.4, 1], [-8.6, 0.5], [-11, 0.22], [-14.5, 0]], 0xff7417, 1.7);\n    band.position.set(0, 0, ZF + 0.04); slab.add(band);\n    const soakL = glowStrip(14.2, [[0, 1], [-0.3, 0.9], [-0.65, 0.45], [-1, 0]], 0xff7417, 1.7);\n    soakL.position.set(-2.9, -0.02, ZF + 0.05); slab.add(soakL);\n    const soakS = glowStrip(5.8, [[0, 0.9], [-0.3, 0.75], [-0.65, 0.35], [-1, 0]], 0xff9a3a, 1.5);\n    soakS.position.set(7.1, -0.6, ZF + 0.05); slab.add(soakS);\n    const gA = new THREE.Object3D(); gA.position.set(-3, -7.4, ZF + 0.1); slab.add(gA); anchors.ground = gA;\n    // heat motes drifting in the face\n    const motes = [];\n    for (let i = 0; i < 26; i++) { const s = soft(0xffa040, 0.7, 0.7, 0, {fog: false}); s.userData = {x: kit.rand(-9.4, 9.4), y: kit.rand(-11, -3.6), ph: kit.rand(0, 6)}; slab.add(s); motes.push(s); }\n    // warm wisps rising out of land and sea\n    const wisps = streams(slab, 9, 8, 0xff8424, {base: j => [-8.6 + j * 2.15 + kit.rand(-0.3, 0.3), j * 2.15 - 8.6 > 4.2 ? -0.5 : 0.2, kit.rand(-4, 6)],\n      speed: 0.28, rise: 10, sway: 0.8, w0: 1.2, w1: 2.0, h0: 1.8, h1: 2.4, op: 1.0});\n    // sunlight arrows coming down (absorb)\n    const arrows = [];\n    if (SUMMER) for (let i = 0; i < 8; i++) {\n      const g = new THREE.Group(), m = basic(0xff9d1a, 1.5, 1, {transparent: true});\n      g.add(kit.at(new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, 1.8, 6), m), 0, 0.9, 0), kit.at(new THREE.Mesh(new THREE.ConeGeometry(0.45, 0.8, 8), m), 0, -0.3, 0, 0, Math.PI));\n      g.userData = {x: -8.5 + i * 2.4 + kit.rand(-0.4, 0.4), z: kit.rand(-3, 5), ph: i / 8 * 0.97, m};\n      slab.add(g); arrows.push(g);\n    }\n    // cold mist around the slab\n    const smist = [];\n    for (let i = 0; i < 12; i++) { const s = soft(i % 3 ? 0xffffff : 0xdbeafe, kit.rand(10, 18), kit.rand(2.2, 3.6), 0); s.userData = {x: kit.rand(-16, 16), y: kit.rand(-1, 3), z: kit.rand(-10, 13), v: kit.rand(0.3, 0.8), o: kit.rand(0.35, 0.7)}; slab.add(s); smist.push(s); }\n    const spk = sparkles(220, () => [kit.rand(-9.8, 1.5), kit.rand(0.05, 0.2), kit.rand(-8.8, 8.8)], 2.6, slab);\n    const spkRoof = sparkles(70, () => [kit.rand(-9, 0), kit.rand(1.9, 3.8), kit.rand(-7, 5)], 2.4, slab);\n\n    anim.push((t, T) => {\n      const p = kit.prog(t, 0, DUR), ps = kit.smooth(p);\n      let bandA = 0, soak = 0, wisp = 0, frost = 0.6, mistA = 0, moteA = 0;\n      sunG.visible = false;\n      if (shot === 'stored') {\n        frost = 0.7; bandA = 0.88 + 0.12 * Math.sin(T * 3.2); moteA = 0.85; mistA = 0.2;\n        setKey(SX, 0, 0, 38, 165);\n        kit.shots(camera, [{t: 0, pos: [SX - 9, 15, 80], target: [SX - 1.2, -2.6, 0]}, {t: DUR, pos: [SX - 7.5, 13, 71], target: [SX - 1.4, -3.0, 0]}], t);\n      } else if (shot === 'absorb') {\n        frost = 0; soak = kit.smooth(kit.prog(t, 0.2, DUR - 0.3)); moteA = 0.3 * soak;\n        setKey(SX, 0, 0, 58, 160);\n        arrows.forEach(a => {\n          const d = a.userData, life = (T * 0.55 + d.ph) % 1;\n          a.position.set(d.x, kit.lerp(13, d.x > 4.2 ? 0.2 : 0.8, life), d.z);\n          d.m.opacity = Math.min(1, life * 5) * (1 - kit.smooth((life - 0.8) / 0.2)) * kit.smooth(kit.prog(t, 0, 0.4));\n        });\n        kit.shots(camera, [{t: 0, pos: [SX + 7, 13, 80], target: [SX + 0.4, -1.4, 0]}, {t: DUR, pos: [SX + 5, 12, 72], target: [SX + 0.4, -1.8, 0]}], t);\n        sunG.visible = true; sunG.scale.setScalar(3.6 + 0.12 * Math.sin(T * 3)); sunScreen(-0.3, 0.5, 150);\n      } else if (shot === 'release') {\n        frost = 0.55; bandA = kit.lerp(0.8, 0.55, ps); wisp = kit.smooth(kit.prog(t, 0, 0.6)); moteA = 0.5; mistA = 0.25;\n        setKey(SX, 0, 0, 40, 160);\n        kit.shots(camera, [{t: 0, pos: [SX + 2, 9, 60], target: [SX + 0.4, 1.4, 0]}, {t: DUR, pos: [SX + 3.5, 10.5, 55], target: [SX + 0.4, 2.4, 0]}], t);\n      } else {   // cooling\n        frost = kit.lerp(0.2, 1, kit.smooth(kit.prog(t, 0.2, DUR - 0.3)));\n        bandA = kit.lerp(0.95, 0.1, kit.smooth(kit.prog(t, 0.3, DUR - 0.2))); wisp = 0.7 * (1 - kit.smooth(kit.prog(t, 0, DUR * 0.8))); moteA = 0.6 * (1 - ps);\n        mistA = kit.lerp(0.1, 0.95, ps);\n        scene.fog.density = kit.lerp(0.002, 0.009, ps);\n        setKey(SX, 0, 0, 36, 160);\n        kit.shots(camera, [{t: 0, pos: [SX - 4, 17, 84], target: [SX - 0.6, -2.4, 0]}, {t: DUR, pos: [SX - 3, 14.5, 73], target: [SX - 0.8, -2.8, 0]}], t);\n      }\n      setFrost(frost);\n      band.material.opacity = bandA; band.visible = bandA > 0.01;\n      soakL.visible = soakS.visible = soak > 0.01;\n      soakL.scale.y = kit.lerp(0.6, 9, soak); soakS.scale.y = kit.lerp(0.6, 7.2, soak);\n      soakL.material.opacity = soakS.material.opacity = kit.lerp(0.35, 1, soak);\n      motes.forEach(s => { const d = s.userData; s.position.set(d.x + 0.3 * Math.sin(T * 0.8 + d.ph), d.y + 0.35 * Math.sin(T * 1.1 + d.ph), ZF + 0.12); s.material.opacity = moteA * (0.45 + 0.55 * kit.pulse(T, 1.6, d.ph)); });\n      wisps(T, wisp);\n      smist.forEach(s => { const d = s.userData; s.position.set(((d.x + T * d.v + 18) % 36 + 36) % 36 - 18, d.y, d.z); s.material.opacity = d.o * mistA; });\n      twinkle(spk, frost > 0.3 ? frost : 0, T); twinkle(spkRoof, frost > 0.5 ? frost * 0.8 : 0, T);\n    });\n  }\n\n  // ================================================================ GLASS: water vs air\n  if (GLASS) {\n    const GX = -600, gl = new THREE.Group(); gl.position.set(GX, 0, 0); scene.add(gl);\n    gl.add(kit.at(kit.box(15, 0.8, 9, 0xeef2f7), 0, -0.4, 0), kit.at(kit.box(15.1, 0.16, 9.1, 0x2fb6ad), 0, -0.84, 0));\n    gl.add(kit.at(kit.box(80, 0.1, 60, 0xd5e3ef, {cast: false}), 0, -1.2, -10));\n    const BW = 3.8, BH = 7;\n    const glassM = new THREE.MeshStandardMaterial({color: 0xe6f4ff, transparent: true, opacity: 0.12, roughness: 0.05, metalness: 0.1, depthWrite: false});\n    const edgeM = kit.mat(0xffffff, {rough: 0.3});\n    const frame = (w, h, d) => {\n      const g = new THREE.Group(), e = 0.11;\n      for (const sx of [-1, 1]) for (const sz of [-1, 1]) g.add(kit.at(kit.box(e, h, e, edgeM), sx * w / 2, h / 2, sz * d / 2));\n      for (const sy of [0, 1]) {\n        for (const sz of [-1, 1]) g.add(kit.at(kit.box(w + e, e, e, edgeM), 0, sy * h, sz * d / 2));\n        for (const sx of [-1, 1]) g.add(kit.at(kit.box(e, e, d, edgeM), sx * w / 2, sy * h, 0));\n      }\n      return g;\n    };\n    const blocks = [-2.8, 2.8].map((x, bi) => {\n      const g = new THREE.Group(); g.position.set(x, 0, 0); gl.add(g);\n      const shell = new THREE.Mesh(new THREE.BoxGeometry(BW, BH, BW), glassM); shell.position.y = BH / 2; shell.renderOrder = 3; g.add(shell);\n      g.add(frame(BW, BH, BW));\n      if (bi === 0) {\n        const wm = new THREE.MeshStandardMaterial({color: 0x14a9cf, transparent: true, opacity: 0.6, roughness: 0.1, depthWrite: false, emissive: 0x0a7ea0, emissiveIntensity: 0.35});\n        const w = new THREE.Mesh(new THREE.BoxGeometry(BW - 0.18, BH * 0.9, BW - 0.18), wm); w.position.y = BH * 0.45; w.renderOrder = 1; g.add(w);\n      }\n      const layers = [];\n      for (let k = 0; k < 4; k++) {\n        const m = basic(bi === 0 ? 0xff5a00 : 0xff8a3a, bi === 0 ? 1.35 : 1.0, 0.0, {transparent: true});\n        const L = new THREE.Mesh(new THREE.BoxGeometry(BW - 0.7, BH / 4 - 0.45, BW - 0.7), m); L.position.y = (k + 0.5) * BH / 4; L.renderOrder = 2; g.add(L); layers.push(L);\n      }\n      const halo = soft(0xff8a2a, 9, 11, 0, {fog: false}); halo.position.set(0, BH / 2, -0.5); halo.renderOrder = 0; g.add(halo);\n      return {g, layers, halo};\n    });\n    const wA = new THREE.Object3D(); wA.position.set(-2.8, BH * 0.62, BW / 2); gl.add(wA); anchors.water = wA;\n    const bubbles = [];\n    for (let i = 0; i < 14; i++) { const b = kit.ball(kit.rand(0.06, 0.13), kit.mat(0xffffff, {opacity: 0.85}), 1, {cast: false}); b.renderOrder = 2; b.userData = {x: kit.rand(-1.5, 1.5), z: kit.rand(-1.5, 1.5), ph: kit.rand(0, 1)}; blocks[0].g.add(b); bubbles.push(b); }\n    const specks = [];\n    for (let i = 0; i < 10; i++) { const s = soft(0xffb070, 0.35, 0.35, 0, {fog: false}); s.userData = {x: kit.rand(-1.5, 1.5), z: kit.rand(-1.5, 1.5), ph: kit.rand(0, 1)}; blocks[1].g.add(s); specks.push(s); }\n    anim.push((t, T) => {\n      setKey(GX, 0, 0, 48, 145);\n      blocks[0].layers.forEach((L, k) => { const on = kit.easeOut(kit.prog(t, 0.45 + k * 0.4, 0.8 + k * 0.4)); L.material.opacity = 0.97 * on * (0.94 + 0.08 * Math.sin(T * 4 + k)); L.scale.setScalar(0.85 + 0.15 * kit.backOut(kit.prog(t, 0.45 + k * 0.4, 0.85 + k * 0.4))); });\n      blocks[1].layers.forEach((L, k) => { const on = k === 0 ? kit.easeOut(kit.prog(t, 0.45, 0.8)) : 0; L.material.opacity = 0.6 * on; });\n      const full = kit.smooth(kit.prog(t, 0.5, 2.2));\n      blocks[0].halo.material.opacity = 0.5 * full; blocks[1].halo.material.opacity = 0.12 * kit.smooth(kit.prog(t, 0.5, 0.9));\n      blocks[1].halo.scale.set(5, 3, 1); blocks[1].halo.position.y = 1.2;\n      bubbles.forEach(b => { const d = b.userData, life = (T * 0.35 + d.ph) % 1; b.position.set(d.x + 0.1 * Math.sin(T * 3 + d.ph * 9), 0.3 + life * 5.8, d.z); });\n      specks.forEach(s => { const d = s.userData, life = (T * 0.2 + d.ph) % 1; s.position.set(d.x + 0.3 * Math.sin(T + d.ph * 9), 0.4 + life * 6, d.z); s.material.opacity = 0.5 * Math.sin(Math.PI * life); });\n      kit.orbit(camera, [GX, 6.4, 0], 42, 6, kit.lerp(14, -6, kit.smooth(kit.prog(t, 0, DUR))));\n    });\n  }\n\n  // ================================================================ KITCHEN: stove and tawa\n  if (KITCHEN) {\n    const KX = -1200, kt = new THREE.Group(); kt.position.set(KX, 0, 0); scene.add(kt);\n    kt.add(kit.at(kit.box(18, 0.45, 8, 0xe3e7ec), 0, -0.225, 0));\n    kt.add(kit.at(kit.box(17.6, 6, 7.4, 0xf4ecdd), 0, -3.45, -0.2));\n    for (const x of [-6.6, -2.2, 2.2, 6.6]) kt.add(kit.at(kit.box(0.08, 5.4, 0.05, 0xd8cdb8, {cast: false}), x, -3.5, 3.52), kit.at(kit.box(0.9, 0.14, 0.12, 0xb8a27c), x + 1.1, -1.2, 3.56));\n    const tc = document.createElement('canvas'); tc.width = tc.height = 128;\n    const g2 = tc.getContext('2d');\n    g2.fillStyle = '#ffffff'; g2.fillRect(0, 0, 128, 128);\n    for (let i = 0; i < 2; i++) for (let j = 0; j < 2; j++) { g2.fillStyle = (i + j) % 2 ? '#b9e2da' : '#d3efe9'; g2.fillRect(i * 64 + 3, j * 64 + 3, 58, 58); }\n    const tex = new THREE.CanvasTexture(tc); tex.colorSpace = THREE.SRGBColorSpace; tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.repeat.set(9, 7);\n    const wall = new THREE.Mesh(new THREE.PlaneGeometry(18, 14), new THREE.MeshStandardMaterial({map: tex, roughness: 0.55})); wall.position.set(0, 7, -4); wall.receiveShadow = true; kt.add(wall);\n    kt.add(kit.at(kit.box(6.5, 0.22, 1.3, 0xc8a47a), 3.6, 6.2, -3.35));\n    [0xef4444, 0xf59e0b, 0x22c55e, 0xf97316, 0x3b82f6].forEach((c, i) => {\n      kt.add(kit.at(kit.cyl(0.42, 0.42, 1.0, kit.mat(0xf8fafc, {opacity: 0.8, rough: 0.2}), 12), 1.2 + i * 1.2, 6.82, -3.3));\n      kt.add(kit.at(kit.cyl(0.45, 0.45, 0.22, c, 12), 1.2 + i * 1.2, 7.42, -3.3));\n    });\n    const steel = kit.mat(0xd3dae2, {metal: 0.55, rough: 0.35});\n    kt.add(kit.at(kit.box(8.4, 0.7, 4.2, steel), 0, 0.35, 0), kit.at(kit.box(8.2, 0.05, 4.0, 0x3a4350), 0, 0.72, 0));\n    const knobs = [-2.0, 2.0].map(x => { const k = kit.cyl(0.24, 0.26, 0.22, 0x1f2937, 14); k.rotation.x = Math.PI / 2; k.position.set(x, 0.36, 2.2); kt.add(k); k.add(kit.at(kit.box(0.06, 0.04, 0.2, 0xffffff, {cast: false}), 0, 0.12, 0.0)); return k; });\n    [-2.0, 2.0].forEach(bx => {\n      kt.add(kit.at(kit.cyl(0.95, 1.0, 0.1, 0x1f2937, 20), bx, 0.78, 0), kit.at(kit.cyl(0.58, 0.64, 0.22, 0xb68a4c, 16), bx, 0.92, 0));\n      kt.add(kit.at(kit.torus(1.5, 0.06, 0x111827), bx, 1.08, 0, 0, Math.PI / 2));\n      for (let i = 0; i < 4; i++) { const a = i * Math.PI / 2 + Math.PI / 4; kt.add(kit.at(kit.box(0.7, 0.12, 0.13, 0x111827), bx + 1.2 * Math.cos(a), 1.2, 1.2 * Math.sin(a), -a)); }\n    });\n    // a small pressure cooker on the other burner\n    const ck = new THREE.Group(); ck.position.set(2.0, 1.26, 0);\n    ck.add(kit.at(kit.cyl(1.15, 1.05, 1.6, kit.mat(0xe5e9ee, {metal: 0.6, rough: 0.3}), 20), 0, 0.8, 0), kit.at(kit.cyl(1.0, 1.1, 0.18, 0xcfd6dd, 20), 0, 1.68, 0),\n           kit.at(kit.box(2.4, 0.2, 0.3, 0x111827), 1.6, 1.72, 0), kit.at(kit.cyl(0.12, 0.16, 0.42, 0x111827, 8), 0, 1.95, 0));\n    kt.add(ck);\n    // blue flame ring under the tawa\n    const flames = new THREE.Group(); flames.position.set(-2.0, 0.98, 0); kt.add(flames);\n    const fm = basic(0x2f6bff, 2.4, 0.95), fm2 = basic(0xb4dcff, 2.0, 0.95);\n    const fgeo = new THREE.ConeGeometry(0.1, 0.62, 6).translate(0, 0.31, 0), fgeo2 = new THREE.ConeGeometry(0.06, 0.3, 6).translate(0, 0.15, 0);\n    const fl = [];\n    for (let i = 0; i < 18; i++) {\n      const a = i / 18 * Math.PI * 2, dir = V(Math.cos(a) * 1.3, 1, Math.sin(a) * 1.3).normalize();\n      for (const [geo, m] of [[fgeo, fm], [fgeo2, fm2]]) {\n        const f = new THREE.Mesh(geo, m); f.position.set(Math.cos(a) * 0.66, 0, Math.sin(a) * 0.66); f.quaternion.setFromUnitVectors(V(0, 1, 0), dir); flames.add(f); fl.push(f);\n      }\n    }\n    const blueGlow = soft(0x3f7fff, 4.6, 1.5, 0.85, {add: true, fog: false}); blueGlow.position.set(-2.0, 1.12, 0.4); kt.add(blueGlow);\n    const blueL = new THREE.PointLight(0x5a96ff, 10, 7, 2); blueL.position.set(-2.0, 1.1, 0.6); kt.add(blueL);\n    // the tawa: dark iron with a glowing red-orange centre\n    const tw = new THREE.Group(); tw.position.set(-2.0, 1.28, 0); kt.add(tw);\n    const R = 1.95;\n    const ironM = kit.mat(0x2e2e33, {metal: 0.35, rough: 0.5, emissive: 0xff3a10, ei: 0.4});\n    tw.add(kit.at(kit.cyl(R, R - 0.12, 0.16, ironM, 40), 0, 0.08, 0));\n    const tg = new THREE.RingGeometry(0.001, R - 0.05, 48, 10), tp = tg.attributes.position, tcol = [];\n    const hot = C(0xff7a1e), mid = C(0xe0300c), dark = C(0x2a2224);\n    for (let i = 0; i < tp.count; i++) {\n      const r = Math.hypot(tp.getX(i), tp.getY(i)) / R;\n      const c = mid.clone().lerp(hot, kit.smooth(1 - r / 0.42)).lerp(dark, kit.smooth((r - 0.45) / 0.4));\n      tcol.push(c.r, c.g, c.b);\n    }\n    tg.setAttribute('color', new THREE.Float32BufferAttribute(tcol, 3));\n    const topM = new THREE.MeshBasicMaterial({vertexColors: true, color: C(0xffffff).multiplyScalar(1.8)});\n    const ttop = new THREE.Mesh(tg, topM); ttop.rotation.x = -Math.PI / 2; ttop.position.y = 0.165; tw.add(ttop);\n    tw.add(kit.at(kit.box(1.5, 0.1, 0.34, 0x5a3b26), -(R + 0.62), 0.14, 0.35, -0.35));\n    const warmGlow = soft(0xff6a1a, 5.5, 2.4, 0.4, {fog: false}); warmGlow.position.set(-2.0, 1.9, 0); kt.add(warmGlow);\n    const warmL = new THREE.PointLight(0xff7a2a, 14, 9, 2); warmL.position.set(-2.0, 2.4, 0.5); kt.add(warmL);\n    const tA = new THREE.Object3D(); tA.position.set(-2.0, 1.45, 0.2); kt.add(tA); anchors.tawa = tA;\n    const steam = streams(kt, 4, 7, 0xffffff, {base: j => [-2.0 - 0.9 + j * 0.6, 1.5, kit.rand(-0.6, 0.6)], speed: 0.3, rise: 4.5, sway: 0.35, w0: 0.35, w1: 1.2, h0: 0.9, h1: 1.6, op: 0.6});\n    anim.push((t, T) => {\n      setKey(KX, 0, 0, 52, 205);\n      const off = kit.smooth(kit.prog(t, 0.45, 0.95)), on = 1 - off;\n      flames.visible = on > 0.01; flames.scale.set(1, Math.max(0.01, on), 1);\n      fl.forEach((f, i) => { f.scale.y = 0.85 + 0.25 * Math.sin(T * 31 + i * 1.7); });\n      blueGlow.material.opacity = 0.85 * on; blueL.intensity = 10 * on;\n      knobs[0].rotation.y = kit.lerp(-1.2, 0, kit.smooth(kit.prog(t, 0.3, 0.6)));\n      const heat = kit.lerp(1.0, 0.75, kit.smooth(kit.prog(t, 0.6, DUR)));\n      topM.color.setScalar(1.8 * heat + 0.08 * Math.sin(T * 2.5)); ironM.emissiveIntensity = 0.45 * heat;\n      warmGlow.material.opacity = 0.4 * heat; warmL.intensity = 14 * heat;\n      steam(T, 0.5 + 0.5 * off);\n      kit.shots(camera, [{t: 0, pos: [KX + 4.5, 3.6, 18], target: [KX - 1.4, 2.1, 0]}, {t: DUR, pos: [KX + 3.6, 7.6, 16], target: [KX - 1.6, 2.0, 0]}], t);\n    });\n  }\n\n  if (GLASS || KITCHEN) sunG.visible = false;\n  for (const k of Object.keys(anchors)) if (!anchors[k]) anchors[k] = far();\n\n  return {\n    scene, camera, anchors,\n    bloom: KITCHEN ? {strength: 0.5, radius: 0.5, threshold: 0.95} : {strength: 0.42, radius: 0.55, threshold: 1.0},\n    update(t) {\n      const T = t + T0;\n      winMat.emissiveIntensity = 0;\n      anim.forEach(f => f(t, T));\n    },\n  };\n}",
+   "params": {
+    "shot": "hook"
+   },
+   "show": "Chhota din, *thand* baad mein?",
+   "say": "कल साल का सबसे छोटा दिन, फिर कड़ाके की ठंड जनवरी में क्यों?",
+   "visual": "a 3D miniature diorama of a small north Indian town on a winter morning with a pale low sun rising over misty fields, rooftops and trees in soft fog, the camera slowly gliding",
+   "pace": "fast",
+   "big": "21 Dec",
+   "callouts": [
+    {
+     "anchor": "sun",
+     "title": "21 December",
+     "text": "saal ka sabse chhota din",
+     "at": 1.0,
+     "side": "down"
+    }
+   ],
+   "say_roman": "Kal saal ka sabse chhota din, phir kadaake ki thand January mein kyun?"
+  },
+  {
+   "same_as": 0,
+   "cut": true,
+   "params": {
+    "shot": "lowsun"
+   },
+   "show": "Sabse kam *dhoop*",
+   "say": "सोचिए, सबसे कम धूप तो दिसंबर में मिलती है।",
+   "visual": "a 3D miniature diorama of a pale winter sun hanging low over a small town, long shadows stretching across the rooftops, the sun slowly sliding toward the horizon",
+   "say_roman": "Sochiye, sabse kam dhoop to December mein milti hai."
+  },
+  {
+   "same_as": 0,
+   "cut": true,
+   "params": {
+    "shot": "frost"
+   },
+   "show": "Thandi subah *January* mein",
+   "say": "फिर भी सबसे ठंडी सुबहें, अक्सर जनवरी में आती हैं।",
+   "visual": "a 3D miniature diorama of frosty farm fields at dawn with thick fog drifting over them, frost sparkling on the grass and a thin layer of ice on a small pond",
+   "callouts": [
+    {
+     "anchor": "fog",
+     "title": "January",
+     "text": "sabse thandi subahein aksar tab",
+     "at": 1.6,
+     "side": "up"
+    }
+   ],
+   "say_roman": "Phir bhi sabse thandi subahein, aksar January mein aati hain."
+  },
+  {
+   "same_as": 0,
+   "cut": true,
+   "params": {
+    "shot": "stored"
+   },
+   "show": "Dharti ki *jama garmi*",
+   "say": "इसका राज़ है धरती में जमा गर्मी।",
+   "visual": "a 3D miniature diorama cut-away cross-section of the ground under a village, warm orange glowing layers of stored heat deep in the soil, the surface frosty above",
+   "callouts": [
+    {
+     "anchor": "ground",
+     "title": "Jama garmi",
+     "text": "zameen aur samandar mein",
+     "at": 1.0,
+     "side": "up"
+    }
+   ],
+   "say_roman": "Iska raaz hai dharti mein jama garmi."
+  },
+  {
+   "same_as": 0,
+   "cut": true,
+   "params": {
+    "shot": "absorb"
+   },
+   "show": "*Samandar* sokhta garmi",
+   "say": "गर्मियों में ज़मीन और समंदर, ढेर सारी गर्मी सोख लेते हैं।",
+   "visual": "a 3D miniature diorama of a bright summer sun beating down on a coastline, orange glowing heat soaking into the sand and the turquoise sea, shimmering air",
+   "say_roman": "Garmiyon mein zameen aur samandar, dher saari garmi sokh lete hain."
+  },
+  {
+   "same_as": 0,
+   "cut": true,
+   "params": {
+    "shot": "release"
+   },
+   "show": "*Dheere-dheere* nikalti",
+   "say": "सर्दी आने पर ये गर्मी, धीरे-धीरे बाहर निकलती है।",
+   "visual": "a 3D miniature diorama of a winter landscape where soft glowing orange wisps of warmth slowly rise from the ground and the sea into cold pale blue air",
+   "say_roman": "Sardi aane par ye garmi, dheere-dheere baahar nikalti hai."
+  },
+  {
+   "same_as": 0,
+   "cut": true,
+   "params": {
+    "shot": "water"
+   },
+   "show": "Paani: *4 guna* energy",
+   "say": "पानी को गर्म करने में, पत्थर से करीब 4 गुना एनर्जी लगती है।",
+   "visual": "a 3D miniature diorama of a deep glass block of water glowing warm orange beside an equal block of grey rock that glows only faintly, soft clean studio light",
+   "big": "4 guna",
+   "callouts": [
+    {
+     "anchor": "water",
+     "title": "Paani",
+     "text": "garmi der tak rakhta hai",
+     "at": 1.4,
+     "side": "up"
+    }
+   ],
+   "say_roman": "Paani ko garam karne mein, patthar se kareeb 4 guna energy lagti hai."
+  },
+  {
+   "same_as": 0,
+   "cut": true,
+   "params": {
+    "shot": "tawa"
+   },
+   "show": "Gas band, *tawa* garam",
+   "say": "जैसे गैस बंद करने पर भी, तवा तुरंत ठंडा नहीं होता।",
+   "visual": "a 3D miniature diorama of a kitchen stove with its blue flame just switched off and an iron tawa on top still glowing faintly red with heat, thin wisps rising",
+   "callouts": [
+    {
+     "anchor": "tawa",
+     "title": "Tawa",
+     "text": "aanch band, phir bhi garam",
+     "at": 1.6,
+     "side": "up"
+    }
+   ],
+   "say_roman": "Jaise gas band karne par bhi, tawa turant thanda nahi hota."
+  },
+  {
+   "same_as": 0,
+   "cut": true,
+   "params": {
+    "shot": "cooling"
+   },
+   "show": "January tak *thanda*",
+   "say": "यानी धरती का ये तवा, जनवरी तक धीरे-धीरे ठंडा होता है।",
+   "visual": "a 3D miniature diorama of a small town slowly turning frostier, fog thickening and frost spreading across rooftops and fields as the glow in the ground fades",
+   "pace": "slow",
+   "say_roman": "Yaani dharti ka ye tawa, January tak dheere-dheere thanda hota hai."
+  },
+  {
+   "same_as": 0,
+   "cut": true,
+   "params": {
+    "shot": "month"
+   },
+   "show": "*1 mahina* baad thand",
+   "say": "इसीलिए सबसे ठंडी सुबहें, करीब एक महीने बाद आती हैं।",
+   "visual": "a 3D miniature diorama of a misty dawn over a north Indian town with frost on the fields, a pale sun just lifting above the horizon, the camera slowly rising",
+   "say_roman": "Isiliye sabse thandi subahein, kareeb ek mahine baad aati hain."
+  },
+  {
+   "same_as": 0,
+   "cut": true,
+   "params": {
+    "shot": "ask"
+   },
+   "show": "Aapki *sabse thandi* subah?",
+   "say": "आपके शहर में इस सर्दी की सबसे ठंडी सुबह कब थी?",
+   "visual": "a wide 3D miniature diorama of a foggy winter morning over a small town with warm lights glowing in the windows, the camera slowly pulling back",
+   "say_roman": "Aapke shahar mein is sardi ki sabse thandi subah kab thi?"
+  }
+ ],
+ "caption": "Shortest day 21 December: phir sabse zyada thand January mein kyun? 🥶\nZameen aur samandar garmiyon mein sokhi garmi dheere-dheere chhodte hain, isliye sabse thandi subahein shortest day ke kareeb ek mahine baad aati hain.\n\nKal 21 December saal ka sabse chhota din hai: Delhi mein kareeb 10 ghante 19 minute ki dhoop. Par paani ko garam ya thanda hone mein patthar se kareeb 4 guna energy lagti hai, isliye dharti gas band karne ke baad wale tawe ki tarah dheere thandi hoti hai. Scientists ise seasonal lag kehte hain.\n\nAapke shahar mein is sardi ki sabse thandi subah kab thi?",
+ "hashtags": [
+  "#wintersolstice",
+  "#shortestday",
+  "#weatherscience",
+  "#sciencefacts",
+  "#jaanokyun"
+ ],
+ "sources": [
+  "https://www.businesstoday.in/latest/trends/photo/shortest-day-of-2026-sun-sets-at-420-pm-in-dibrugarh-and-605-pm-in-mumbai-on-dec-21-570315-2026-11-30",
+  "https://www.livescience.com/planet-earth/weather/why-isnt-the-darkest-time-of-the-year-also-the-coldest",
+  "https://thefederal.com/news/winter-solstice-made-december-21-shortest-day-of-the-year-for-indians"
+ ]
+}
