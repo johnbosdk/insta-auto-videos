@@ -1,0 +1,287 @@
+{
+ "id": "2026-12-20-03-starship-double-catch",
+ "post_at": "2026-12-20T19:30:00+05:30",
+ "lang": "hinglish",
+ "category": "tech",
+ "style": "3d",
+ "niche": "Ye kaise banta hai? (engineering marvels)",
+ "pronounce": {},
+ "label": "Jaano Kaise",
+ "title": "SpaceX ka tower poora rocket hawa mein kaise pakadta hai?",
+ "hook_options": [
+  {
+   "say": "स्पेसएक्स की नई उड़ान में, टावर पूरा रॉकेट पकड़ने की कोशिश करेगा। कैसे?",
+   "say_roman": "SpaceX ki nayi udaan mein, tower poora rocket pakadne ki koshish karega. Kaise?",
+   "show": "Poora rocket *catch*?",
+   "style": "how is it done",
+   "score": 8
+  },
+  {
+   "say": "70 मीटर से लंबा रॉकेट, और उसे पकड़ते हैं दो लोहे के हाथ। कैसे?",
+   "say_roman": "70 metre se lamba rocket, aur use pakadte hain do lohe ke haath. Kaise?",
+   "show": "Rocket ko *pakadna*?",
+   "style": "a striking number",
+   "score": 10
+  },
+  {
+   "say": "स्टारशिप की नई उड़ान में, टावर 70 मीटर का रॉकेट कैसे पकड़ेगा?",
+   "say_roman": "Starship ki nayi udaan mein, tower 70 metre ka rocket kaise pakdega?",
+   "show": "70 m rocket ka *catch*",
+   "style": "how is it done",
+   "score": 10
+  },
+  {
+   "say": "अगर रॉकेट में पैर ही न हों, तो वो उतरेगा कैसे?",
+   "say_roman": "Agar rocket mein pair hi na hon, to woh utrega kaise?",
+   "show": "Bina *legs* landing?",
+   "style": "what if",
+   "score": 8
+  },
+  {
+   "say": "1000 किलोमीटर प्रति घंटे से गिरता रॉकेट, टावर पकड़ कैसे लेता है?",
+   "say_roman": "1000 kilometre prati ghante se girta rocket, tower pakad kaise leta hai?",
+   "show": "*1000 km/h* se catch",
+   "style": "is it dangerous",
+   "score": 10
+  },
+  {
+   "say": "स्पेसएक्स अपना रॉकेट समंदर में क्यों नहीं गिराता?",
+   "say_roman": "SpaceX apna rocket samandar mein kyun nahi giraata?",
+   "show": "Samandar mein *kyun nahi*?",
+   "style": "why does",
+   "score": 8
+  },
+  {
+   "say": "रॉकेट सिर्फ़ एक बार उड़ते हैं? स्पेसएक्स का टावर कुछ और कहता है।",
+   "say_roman": "Rocket sirf ek baar udte hain? SpaceX ka tower kuch aur kehta hai.",
+   "show": "*Ek baar* hi udaan?",
+   "style": "myth vs fact",
+   "score": 7
+  },
+  {
+   "say": "रॉकेट लौटते सबने देखा, पर वो टावर पर टिकता कहाँ है?",
+   "say_roman": "Rocket laut-te sabne dekha, par woh tower par tikta kahan hai?",
+   "show": "Booster *kahan* tikta?",
+   "style": "everyone sees",
+   "score": 8
+  },
+  {
+   "say": "22 मंज़िला इमारत जितना रॉकेट, बिना पैरों के कैसे उतरता है?",
+   "say_roman": "22 manzila imaarat jitna rocket, bina pairon ke kaise utarta hai?",
+   "show": "Bina *pairon* ke landing",
+   "style": "a striking number",
+   "score": 10
+  },
+  {
+   "say": "स्टारशिप की उड़ान में, रॉकेट के दोनों हिस्से हवा में पकड़े जाएँगे?",
+   "say_roman": "Starship ki udaan mein, rocket ke dono hisse hawa mein pakde jaayenge?",
+   "show": "*Double* catch?",
+   "style": "what if",
+   "score": 10
+  }
+ ],
+ "scenes": [
+  {
+   "three": "export default function build({THREE, kit, params}) {\n  const shot = params.shot || 'hook';\n  const DUR = params.duration || 5, T0 = params.start || 0;\n  const GOLD = shot === 'ask', STUDIO = shot === 'momo';\n  const SKY = GOLD ? ['#7db6e6', '#ffdcae'] : STUDIO ? ['#8cc8ee', '#fff1e2'] : ['#6aaae6', '#e2eef8'];\n  const {scene, camera, key} = kit.world({sky: 'day', top: SKY[0], bottom: SKY[1], fogDensity: STUDIO ? 0.0028 : 0.0008, fov: 38});\n  kit.seed(11);\n  let hemi = null;\n  scene.traverse(o => { if (o.isHemisphereLight) hemi = o; });\n  hemi.color.set(GOLD ? 0xffe4c4 : 0xe4f0ff); hemi.groundColor.set(0xe2d4b8); hemi.intensity = 1.45;\n  key.color.set(GOLD ? 0xffc07a : 0xfff3e0); key.intensity = GOLD ? 3.1 : 2.8;\n  key.shadow.mapSize.set(2048, 2048); key.shadow.bias = -0.0004; key.shadow.normalBias = 0.05;\n  const sunAt = (x, y, z, size) => {\n    const o = GOLD ? [-230, 140, 170] : [170, 260, 150];\n    key.target.position.set(x, y, z); key.position.set(x + o[0], y + o[1], z + o[2]);\n    Object.assign(key.shadow.camera, {left: -size, right: size, top: size, bottom: -size, near: 1, far: 1100});\n    key.shadow.camera.updateProjectionMatrix();\n  };\n\n  // ------------------------------------------------ geometry helpers (merge many parts into one mesh)\n  const V = (x, y, z) => new THREE.Vector3(x, y, z);\n  const Mx = (x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0, sx = 1, sy = 1, sz = 1) =>\n    new THREE.Matrix4().compose(V(x, y, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(rx, ry, rz)), V(sx, sy, sz));\n  const BOX = new THREE.BoxGeometry(1, 1, 1);\n  const put = (list, geo, m, parent) => { const g = geo.index ? geo.toNonIndexed() : geo.clone(); g.applyMatrix4(parent ? parent.clone().multiply(m) : m); list.push(g); };\n  const bx = (list, w, h, d, x, y, z, rx, ry, rz, parent) => put(list, BOX, Mx(x, y, z, rx || 0, ry || 0, rz || 0, w, h, d), parent);\n  function merge(list, material, o) {\n    let n = 0; list.forEach(g => { n += g.attributes.position.count; });\n    const P = new Float32Array(n * 3), N = new Float32Array(n * 3); let k = 0;\n    list.forEach(g => { P.set(g.attributes.position.array, k * 3); N.set(g.attributes.normal.array, k * 3); k += g.attributes.position.count; g.dispose(); });\n    const geo = new THREE.BufferGeometry();\n    geo.setAttribute('position', new THREE.BufferAttribute(P, 3)); geo.setAttribute('normal', new THREE.BufferAttribute(N, 3));\n    return kit.mesh(geo, material, o);\n  }\n  const mt = (c, o) => kit.mat(c, o);\n  const M = {\n    steel: mt(0xe6ebf0, {flat: false, rough: 0.3, metal: 0.2}),\n    seam: mt(0xb3bcc6, {flat: false, rough: 0.45, metal: 0.2}),\n    soot: mt(0x8a8f96, {flat: false, rough: 0.6, metal: 0.2}),\n    dark: mt(0x3d4550, {rough: 0.55, metal: 0.25}),\n    tile: mt(0x2a3038, {flat: false, rough: 0.7}),\n    tower: mt(0x8693a2, {rough: 0.55, metal: 0.25}),\n    towerB: mt(0xb3bdc8, {rough: 0.6, metal: 0.1}),\n    arm: mt(0xff7a1a, {rough: 0.5}),\n    teal: mt(0x10b5ae, {rough: 0.5}),\n    nozzle: mt(0x6e625a, {rough: 0.4, metal: 0.5, side: THREE.DoubleSide}),\n    land: mt(0xaed68f, {rough: 1}),\n    pad: mt(0xf5f3ef, {rough: 0.95}),\n    sand: mt(0xf6e4ba, {rough: 1}),\n    white: mt(0xf6f7f9, {flat: false, rough: 0.55}),\n    wood: mt(0xdb9b52, {flat: false, rough: 0.55}),\n    momo: mt(0xfdf6e9, {flat: false, rough: 0.75}),\n  };\n\n  // ------------------------------------------------ the launch tower (\"Mechazilla\") with two chopstick arms\n  const AY = 100;                     // arm height\n  function makeTower() {\n    const H = 145, hw = 6, sec = H / 14, g = new THREE.Group(), L = [];\n    for (const sx of [-1, 1]) for (const sz of [-1, 1]) bx(L, 1.5, H, 1.5, sx * hw, H / 2, sz * hw);\n    const dg = Math.hypot(2 * hw, sec), an = Math.atan2(2 * hw, sec);\n    for (let i = 0; i < 14; i++) {\n      const ym = i * sec + sec / 2, y1 = (i + 1) * sec;\n      for (const s of [-1, 1]) {\n        bx(L, 2 * hw, 0.7, 0.7, 0, y1, s * hw); bx(L, 0.7, 0.7, 2 * hw, s * hw, y1, 0);\n        bx(L, 0.45, dg, 0.45, 0, ym, s * hw, 0, 0, an); bx(L, 0.45, dg, 0.45, 0, ym, s * hw, 0, 0, -an);\n        bx(L, 0.45, dg, 0.45, s * hw, ym, 0, an, 0, 0); bx(L, 0.45, dg, 0.45, s * hw, ym, 0, -an, 0, 0);\n      }\n    }\n    g.add(merge(L, M.tower));\n    const S = [];\n    bx(S, 18, 3, 18, 0, 1.5, 0); bx(S, 16, 1.6, 16, 0, H + 0.8, 0); bx(S, 6, 4.5, 6, -3, H + 3.8, -3);\n    bx(S, 3.6, H, 3.6, -hw - 1.6, H / 2, 0);\n    g.add(merge(S, M.towerB));\n    g.add(kit.at(kit.cyl(0.35, 0.7, 16, M.dark, 8), 3, H + 9.6, 3));\n    g.add(kit.at(kit.ball(0.9, kit.glowMat(0xff5040, 1.5), 1), 3, H + 18, 3));\n    // carriage\n    const C = [];\n    bx(C, 15.6, 9, 15.6, 0, AY - 0.5, 0); bx(C, 16.2, 1.2, 16.2, 0, AY + 4.4, 0); bx(C, 16.2, 1.2, 16.2, 0, AY - 5.4, 0);\n    g.add(merge(C, M.teal));\n    const mkArm = () => {\n      const A = [], len = 34, st = len / 8, dd = Math.hypot(st, 3.6), aa = Math.atan2(st, 3.6);\n      bx(A, len, 0.9, 1.7, len / 2, 1.8, 0); bx(A, len, 0.9, 1.7, len / 2, -1.8, 0);\n      for (let k = 0; k <= 8; k++) bx(A, 0.6, 3.6, 1.3, k * st, 0, 0);\n      for (let k = 0; k < 8; k++) bx(A, 0.42, dd, 0.9, (k + 0.5) * st, 0, 0, 0, 0, k % 2 ? aa : -aa);\n      const a = new THREE.Group(); a.add(merge(A, M.arm));\n      a.add(kit.at(kit.box(len - 6, 0.5, 1.5, M.dark), 3 + (len - 6) / 2, 2.5, 0));\n      a.add(kit.at(kit.cyl(1.3, 1.3, 5.4, M.dark, 12), 0, 0, 0));\n      return a;\n    };\n    const armA = mkArm(), armB = mkArm();\n    armA.position.set(hw + 1, AY, hw + 1); armB.position.set(hw + 1, AY, -hw - 1);\n    g.add(armA, armB);\n    const armAnchor = new THREE.Object3D(); armAnchor.position.set(19, 2.6, 0); armA.add(armAnchor);\n    const topAnchor = new THREE.Object3D(); topAnchor.position.set(0, 122, hw); g.add(topAnchor);\n    g.setOpen = v => { armA.rotation.y = -0.8 * v; armB.rotation.y = 0.8 * v; };\n    g.armAnchor = armAnchor; g.topAnchor = topAnchor;\n    g.setOpen(1);\n    return g;\n  }\n\n  // ------------------------------------------------ rocket flame\n  function makePlume(R, len, rings) {\n    const g = new THREE.Group();\n    const cm = new THREE.MeshBasicMaterial({color: new THREE.Color(3.6, 1.5, 0.12), transparent: true, opacity: 0.92, depthWrite: false});\n    const om = new THREE.MeshBasicMaterial({color: new THREE.Color(1.35, 0.17, 0.01), transparent: true, opacity: 0.85, depthWrite: false});\n    const jm = new THREE.MeshBasicMaterial({color: new THREE.Color(4.5, 2.6, 0.6), transparent: true, opacity: 0.95, depthWrite: false});\n    const cg = new THREE.CylinderGeometry(R * 0.88, R * 0.3, 1, 24, 1, true); cg.translate(0, -0.5, 0);\n    const og = new THREE.CylinderGeometry(R * 1.08, R * 0.1, 1, 24, 1, true); og.translate(0, -0.5, 0);\n    const core = new THREE.Mesh(cg, cm), outer = new THREE.Mesh(og, om);\n    const J = [], jg = new THREE.ConeGeometry(R * 0.11, 1, 8, 1, true); jg.rotateX(Math.PI); jg.translate(0, -0.5, 0);\n    rings.forEach(([n, r]) => { for (let k = 0; k < n; k++) { const a = k * 2 * Math.PI / n; put(J, jg, Mx(Math.cos(a) * r * R, 0, Math.sin(a) * r * R)); } });\n    const jets = merge(J, jm, {cast: false, receive: false});\n    const glow = kit.halo(0xff8a2a, R * 6, 0.35); glow.position.y = -R * 1.4;\n    const light = new THREE.PointLight(0xffa64d, 0, 260, 1.4); light.position.y = -8;\n    [core, outer].forEach(m => { m.castShadow = false; m.receiveShadow = false; });\n    g.add(outer, core, jets, glow, light);\n    g.set = (v, T) => {\n      g.visible = v > 0.01;\n      const f = 1 + 0.07 * Math.sin(T * 41) + 0.05 * Math.sin(T * 27 + 1), w = 0.8 + 0.25 * Math.min(1, v);\n      outer.scale.set(w * (1 + 0.03 * Math.sin(T * 33)), Math.max(0.01, len * v * f), w);\n      core.scale.set(w, Math.max(0.01, len * 0.42 * v * f), w);\n      jets.scale.set(1, Math.max(0.01, R * 1.6 * Math.min(1, v * 1.4) * f), 1);\n      om.opacity = 0.85 * Math.min(1, v * 1.6);\n      glow.material.opacity = 0.35 * Math.min(1, v); glow.scale.setScalar(R * 6 * (0.6 + 0.5 * v) * f);\n      light.intensity = 500 * v;\n    };\n    g.set(0, 0);\n    return g;\n  }\n  const nozzles = (list, R, rings, ng, y) => rings.forEach(([n, r, a0]) => { for (let k = 0; k < n; k++) { const a = (a0 || 0) + k * 2 * Math.PI / n; put(list, ng, Mx(Math.cos(a) * r * R, y, Math.sin(a) * r * R)); } });\n\n  // ------------------------------------------------ Super Heavy booster (origin = engine end)\n  const PINY = 64.4, BOT = AY + 2.75 - (PINY - 0.6);   // booster bottom height when resting on the arms\n  function makeBooster() {\n    const g = new THREE.Group(), R = 4.5;\n    g.add(kit.at(kit.mesh(new THREE.CylinderGeometry(R, R, 65.5, 40), M.steel), 0, 35.75, 0));\n    const S = [];\n    for (let y = 6.4; y < 68; y += 4.4) put(S, new THREE.CylinderGeometry(R + 0.05, R + 0.05, 0.16, 40, 1, true), Mx(0, y, 0));\n    for (const th of [0.55, 3.69]) bx(S, 0.8, 56, 1.1, Math.cos(th) * (R + 0.3), 36, -Math.sin(th) * (R + 0.3), 0, th, 0);\n    g.add(merge(S, M.seam));\n    g.add(kit.at(kit.mesh(new THREE.CylinderGeometry(R + 0.02, R + 0.02, 3, 40), M.soot), 0, 1.5, 0));\n    g.add(kit.at(kit.cyl(R - 0.15, R - 0.15, 0.3, M.dark, 32), 0, 0.85, 0));\n    const NZ = [];\n    nozzles(NZ, R, [[3, 0.14, 0.3], [10, 0.43, 0.1], [20, 0.83, 0]], new THREE.CylinderGeometry(0.26, 0.52, 1.5, 12, 1, true), 0.2);\n    g.add(merge(NZ, M.nozzle, {cast: false}));\n    // hot-stage ring + top\n    g.add(kit.at(kit.mesh(new THREE.CylinderGeometry(R, R, 2.6, 40), M.dark), 0, 69.8, 0));\n    const VS = [];\n    for (let k = 0; k < 18; k++) { const a = k * Math.PI / 9; bx(VS, 0.35, 1.8, 1.1, Math.cos(a) * (R + 0.02), 69.8, -Math.sin(a) * (R + 0.02), 0, a + Math.PI / 2, 0); }\n    g.add(merge(VS, M.towerB));\n    g.add(kit.at(kit.mesh(new THREE.CylinderGeometry(R - 0.3, R, 0.8, 40), M.seam), 0, 71.5, 0));\n    // four grid fins, each on its own hinge so they can steer\n    const fins = [];\n    for (let k = 0; k < 4; k++) {\n      const a = Math.PI / 4 + k * Math.PI / 2, F = [];\n      bx(F, 4.4, 0.7, 0.5, 2.6, 0, 2.5); bx(F, 4.4, 0.7, 0.5, 2.6, 0, -2.5); bx(F, 0.5, 0.7, 5.5, 4.8, 0, 0); bx(F, 0.5, 0.7, 5.5, 0.4, 0, 0);\n      for (let j = -1; j <= 1; j++) { bx(F, 4.4, 0.5, 0.18, 2.6, 0, j * 1.25); bx(F, 0.18, 0.5, 5, 2.6 + j * 1.1, 0, 0); }\n      bx(F, 1.4, 1.2, 1.8, -0.2, 0, 0);\n      const hinge = new THREE.Group(); hinge.add(merge(F, M.dark));\n      hinge.position.set(Math.cos(a) * R, 66.8, -Math.sin(a) * R); hinge.rotation.order = 'YXZ'; hinge.rotation.set(0, a, 0);\n      g.add(hinge); fins.push(hinge);\n    }\n    const pinA = kit.at(kit.box(2.2, 1.2, 3.0, M.teal), 0, PINY, R + 1.2), pinB = kit.at(kit.box(2.2, 1.2, 3.0, M.teal), 0, PINY, -R - 1.2);\n    g.add(pinA, pinB);\n    const plume = makePlume(R, 30, [[3, 0.14], [10, 0.43], [20, 0.83]]); plume.position.y = -0.4; g.add(plume);\n    const mid = new THREE.Object3D(); mid.position.set(0, 38, 0); g.add(mid);\n    const base = new THREE.Object3D(); base.position.set(0, -1.2, 0); g.add(base);\n    const base2 = new THREE.Object3D(); base2.position.set(0, -0.4, 0); g.add(base2);\n    Object.assign(g, {fins, pinA, plume, mid, base, base2});\n    return g;\n  }\n\n  // ------------------------------------------------ Starship upper stage\n  function makeShip() {\n    const g = new THREE.Group(), R = 4.5, H = 36, pts = [];\n    g.add(kit.at(kit.mesh(new THREE.CylinderGeometry(R, R, H, 40), M.steel), 0, H / 2, 0));\n    for (let i = 0; i <= 14; i++) { const u = i / 14; pts.push(new THREE.Vector2(Math.max(0.01, R * Math.pow(1 - u * u, 0.62)), u * 15)); }\n    const nose = kit.mesh(new THREE.LatheGeometry(pts, 40), M.steel); nose.position.y = H; g.add(nose);\n    const hs = kit.mesh(new THREE.CylinderGeometry(R + 0.06, R + 0.06, H, 40, 1, true, Math.PI, Math.PI), M.tile); hs.position.y = H / 2; g.add(hs);\n    const hn = kit.mesh(new THREE.LatheGeometry(pts.slice(0, 12).map(p => new THREE.Vector2(p.x + 0.06, p.y)), 40, Math.PI, Math.PI), M.tile); hn.position.y = H; g.add(hn);\n    const F = [];\n    for (const s of [-1, 1]) {\n      bx(F, 4.2, 12, 0.6, 0, 8, s * (R + 2.2), 0, 0, 0); bx(F, 3.2, 7, 0.5, 0, 44, s * (R + 1.2), 0.18 * s, 0, 0);\n    }\n    g.add(merge(F, M.tile));\n    for (const s of [-1, 1]) g.add(kit.at(kit.box(1.8, 1, 2.4, M.teal), 0, 40.5, s * (R + 1)));\n    const NZ = [];\n    nozzles(NZ, R, [[3, 0.25, 0.5], [3, 0.65, 0]], new THREE.CylinderGeometry(0.4, 0.85, 2, 12, 1, true), 0.2);\n    g.add(merge(NZ, M.nozzle, {cast: false}));\n    g.add(kit.at(kit.cyl(R - 0.1, R - 0.1, 0.3, M.dark, 32), 0, 1.0, 0));\n    const plume = makePlume(R * 0.85, 28, [[3, 0.3], [3, 0.75]]); plume.position.y = -0.6; g.add(plume);\n    const mid = new THREE.Object3D(); mid.position.set(0, 28, 0); g.add(mid);\n    Object.assign(g, {plume, mid});\n    return g;\n  }\n  const SHIP_BOT = AY + 2.75 - 40;\n\n  // ------------------------------------------------ old single-use rocket stage (pivot at its centre)\n  function makeOld() {\n    const g = new THREE.Group(), R = 2.4;\n    g.add(kit.cyl(R, R, 26, M.white, 24));\n    const B = [];\n    for (const y of [-9, 8.5]) put(B, new THREE.CylinderGeometry(R + 0.04, R + 0.04, 1.6, 24, 1, true), Mx(0, y, 0));\n    put(B, new THREE.CylinderGeometry(R, R * 0.92, 4, 24, 1, true), Mx(0, 15, 0));\n    g.add(merge(B, mt(0x2b3038, {flat: false, rough: 0.6, side: THREE.DoubleSide})));\n    g.add(kit.at(kit.mesh(new THREE.CylinderGeometry(R + 0.05, R + 0.05, 0.9, 24, 1, true), mt(0xff7a1a)), 0, 3, 0));\n    const N = [];\n    for (let k = 0; k < 5; k++) { const a = k * 2 * Math.PI / 5, r = k === 4 ? 0 : 1.3; put(N, new THREE.CylinderGeometry(0.35, 0.75, 2.2, 10, 1, true), Mx(k === 4 ? 0 : Math.cos(a) * r, -14, k === 4 ? 0 : Math.sin(a) * r)); }\n    g.add(merge(N, M.nozzle));\n    const F = [];\n    for (let k = 0; k < 4; k++) { const a = k * Math.PI / 2 + Math.PI / 4; bx(F, 2.6, 4, 0.3, Math.cos(a) * (R + 1.1), -11, -Math.sin(a) * (R + 1.1), 0, a, 0); }\n    g.add(merge(F, mt(0x2b3038)));\n    return g;\n  }\n\n  // ------------------------------------------------ the site: land, beach, sea, pad, mount, props\n  const COAST = -170;\n  const land = kit.at(kit.box(7000, 2, 3400, M.land, {cast: false}), 0, -1, COAST + 1700); scene.add(land);\n  const beach = kit.at(kit.box(7000, 1.2, 30, M.sand, {cast: false}), 0, -0.7, COAST - 6); scene.add(beach);\n  const seaM = mt(0x1fb3c8, {rough: 0.35, metal: 0.1}); seaM.polygonOffset = true; seaM.polygonOffsetFactor = 2; seaM.polygonOffsetUnits = 2;\n  const sea = new THREE.Mesh(new THREE.PlaneGeometry(9000, 9000), seaM); sea.rotation.x = -Math.PI / 2; sea.position.y = -1.2; sea.receiveShadow = true; scene.add(sea);\n\n  const BX = 24;\n  scene.add(kit.at(kit.cyl(78, 78, 0.3, M.pad, 56, {cast: false}), 8, 0.15, 0));\n  const ring = (r1, r2, c, x, z) => { const m = kit.mesh(new THREE.RingGeometry(r1, r2, 64), mt(c), {cast: false}); m.rotation.x = -Math.PI / 2; m.position.set(x, 0.34, z); return m; };\n  scene.add(ring(30, 32.5, 0xff7a1a, BX, 0), ring(46, 47.5, 0x10b5ae, BX, 0));\n  const OLM = [];\n  for (let k = 0; k < 6; k++) { const a = k * Math.PI / 3 + Math.PI / 6; bx(OLM, 2.6, 14, 2.6, BX + Math.cos(a) * 9.5, 7, Math.sin(a) * 9.5); }\n  put(OLM, new THREE.CylinderGeometry(11.5, 11.5, 2.4, 36), Mx(BX, 15.2, 0));\n  scene.add(merge(OLM, M.towerB));\n  scene.add(kit.at(kit.cyl(6.2, 6.2, 0.4, M.dark, 32), BX, 16.5, 0), kit.at(kit.cyl(9, 9, 0.6, M.dark, 32), BX, 0.5, 0));\n\n  const tower = makeTower(); scene.add(tower);\n  const booster = makeBooster(); booster.position.set(BX, BOT, 0); scene.add(booster);\n  const T2X = 105, T2Z = -105, SX = T2X, SZ = T2Z + BX;   // second tower, its arms point toward +z\n  const tower2 = makeTower(); tower2.position.set(T2X, 0, T2Z); tower2.rotation.y = -Math.PI / 2; scene.add(tower2);\n  scene.add(kit.at(kit.cyl(62, 62, 0.3, M.pad, 56, {cast: false}), T2X, 0.14, T2Z + 8));\n  scene.add(ring(22, 24, 0xff7a1a, SX, SZ));\n  const ship = makeShip(); ship.position.set(SX, SHIP_BOT + 60, SZ); ship.rotation.y = -Math.PI / 2 - 0.5; scene.add(ship);\n\n  // tank farm, hangars, bushes, clouds\n  const TK = [];\n  for (let i = 0; i < 4; i++) for (let j = 0; j < 2; j++) {\n    put(TK, new THREE.CylinderGeometry(4.2, 4.2, 22, 20), Mx(-70 - i * 11, 11, 40 + j * 11));\n    put(TK, new THREE.SphereGeometry(4.2, 20, 8, 0, Math.PI * 2, 0, Math.PI / 2), Mx(-70 - i * 11, 22, 40 + j * 11));\n  }\n  for (let i = 0; i < 3; i++) put(TK, new THREE.CylinderGeometry(3, 3, 26, 16), Mx(-80, 3.2, 72 + i * 7.5, 0, 0, Math.PI / 2));\n  scene.add(merge(TK, M.white));\n  const TB = [];\n  for (let i = 0; i < 4; i++) for (let j = 0; j < 2; j++) put(TB, new THREE.CylinderGeometry(4.25, 4.25, 1.4, 20, 1, true), Mx(-70 - i * 11, 15, 40 + j * 11));\n  scene.add(merge(TB, M.teal));\n  const HB = [];\n  bx(HB, 46, 72, 40, -190, 36, -70); bx(HB, 40, 52, 36, -245, 26, -70); bx(HB, 26, 12, 18, 45, 6, -70); bx(HB, 30, 14, 20, -40, 7, -95);\n  scene.add(merge(HB, M.white));\n  const HS = [];\n  bx(HS, 46.4, 5, 40.4, -190, 60, -70); bx(HS, 40.4, 4, 36.4, -245, 42, -70); bx(HS, 26.6, 1.6, 18.6, 45, 12.4, -70); bx(HS, 30.6, 1.6, 20.6, -40, 14.4, -95);\n  scene.add(merge(HS, M.teal));\n  scene.add(kit.at(kit.box(12, 0.12, 700, mt(0xc9ccd0), {cast: false}), -2, 0.08, 430));\n  const bushes = [[], [], []];\n  for (let i = 0; i < 260; i++) {\n    const x = kit.rand(-700, 700), z = kit.rand(COAST + 15, 700);\n    if (Math.hypot(x - 10, z) < 90 || Math.hypot(x - T2X, z - T2Z) < 75 || Math.abs(x + 2) < 12 || (x < -50 && x > -280 && z < 90 && z > -100)) continue;\n    const r = kit.rand(1.4, 3.4);\n    put(bushes[i % 3], new THREE.IcosahedronGeometry(r, 0), Mx(x, r * 0.55, z, kit.rand(0, 3), kit.rand(0, 3), 0, 1, 0.75, 1));\n  }\n  [0x5fbf5a, 0x3fa65a, 0x8acb5a].forEach((c, i) => scene.add(merge(bushes[i], mt(c), {receive: false})));\n  for (let i = 0; i < 12; i++) {\n    const c = kit.cloud({size: kit.rand(5, 9), opacity: 0.96}); c.castShadow = false;\n    c.position.set(kit.rand(-900, 900), kit.rand(260, 420), kit.rand(-1600, -500)); scene.add(c);\n  }\n  // landing legs lying unused on the pad (for the \"no legs\" shot)\n  const LG = [];\n  for (let i = 0; i < 4; i++) {\n    const P = Mx(44 + i * 5.2, 0.9, 46, 0, 0.35 + i * 0.05, 0);\n    bx(LG, 2, 1.2, 20, 0, 0, 0, 0, 0, 0, P); bx(LG, 0.8, 0.8, 11, 0, 0.5, -4, 0, 0, 0, P);\n    put(LG, new THREE.CylinderGeometry(1.8, 2.1, 0.6, 12), Mx(0, -0.3, 10.5), P);\n  }\n  const legsProp = merge(LG, M.dark); scene.add(legsProp);\n  const LS = [];\n  for (let i = 0; i < 4; i++) bx(LS, 2.05, 1.25, 2, 0, 0, -6, 0, 0, 0, Mx(44 + i * 5.2, 0.9, 46, 0, 0.35 + i * 0.05, 0));\n  scene.add(merge(LS, M.arm));\n\n  // ------------------------------------------------ open sea patch for the splash shot\n  const EX = 0, EZ = -900;\n  const wg = new THREE.PlaneGeometry(520, 520, 90, 90); wg.rotateX(-Math.PI / 2);\n  const wbase = wg.attributes.position.array.slice();\n  const waves = kit.mesh(wg, mt(0x1fb3c8, {rough: 0.3, metal: 0.1}), {cast: false});\n  waves.position.set(EX, -1.2, EZ); scene.add(waves);\n  const setWaves = (T, dt) => {\n    const p = wg.attributes.position;\n    for (let i = 0; i < p.count; i++) {\n      const x = wbase[i * 3], z = wbase[i * 3 + 2], r = Math.hypot(x, z), taper = kit.smooth(1 - r / 255);\n      let h = 1.6 + 0.45 * Math.sin(x * 0.16 + T * 1.5) * Math.cos(z * 0.13 - T * 1.1) + 0.25 * Math.sin((x + z) * 0.3 + T * 2.2);\n      if (dt > 0 && r < dt * 14) h += 0.85 * Math.exp(-dt * 0.6) * Math.exp(-r / 45) * Math.sin(r * 0.45 - dt * 6);\n      p.setY(i, Math.max(0, h * taper));\n    }\n    p.needsUpdate = true;\n  };\n  const oldStage = makeOld(); oldStage.position.set(EX, 60, EZ); scene.add(oldStage);\n  const foam = kit.mesh(new THREE.TorusGeometry(1, 0.18, 6, 48), mt(0xffffff, {opacity: 0.9}), {cast: false});\n  foam.rotation.x = Math.PI / 2; foam.position.set(EX, 0.6, EZ); foam.visible = false; scene.add(foam);\n\n  // ------------------------------------------------ the momo set (far away, studio look)\n  const MX = 2200, held = new THREE.Group(), set = new THREE.Group();\n  set.position.set(MX, 0, 0); scene.add(set);\n  const floor = kit.at(kit.cyl(900, 900, 0.4, mt(0xfbe7d3, {rough: 1}), 48, {cast: false}), 0, 0.2, 0); set.add(floor);\n  set.add(kit.at(kit.cyl(34, 34, 1.4, mt(0x7fd8cf), 48), 0, 1.1, 0));\n  set.add(kit.at(kit.mesh(new THREE.CylinderGeometry(7, 8.5, 12, 32), mt(0xff9e73, {flat: false})), -7, 7.8, 10));\n  set.add(kit.at(kit.mesh(new THREE.CylinderGeometry(9.5, 7.5, 1.0, 32), mt(0x12b3ad, {flat: false})), -7, 14.3, 10));\n  const mpts = [[0.01, 0], [3.4, 0.05], [4.6, 0.7], [5.0, 1.9], [4.75, 3.1], [3.9, 4.1], [2.5, 4.9], [1.1, 5.5], [0.45, 6.1], [0.01, 6.3]].map(p => new THREE.Vector2(p[0], p[1]));\n  const momo = kit.mesh(new THREE.LatheGeometry(mpts, 40), M.momo); held.add(momo);\n  const PL = [];\n  for (let k = 0; k < 14; k++) {\n    const a = k * 2 * Math.PI / 14, P = Mx(0, 0, 0, 0, a, 0);\n    put(PL, new THREE.SphereGeometry(1, 10, 6), Mx(2.65, 4.75, 0, 0, 0, 0.78, 0.42, 2.5, 0.42), P);\n  }\n  put(PL, new THREE.SphereGeometry(0.75, 10, 8), Mx(0, 6.25, 0));\n  held.add(merge(PL, M.momo));\n  const stickGeo = new THREE.CylinderGeometry(0.95, 0.42, 46, 10); stickGeo.translate(0, 23, 0);\n  const bandGeo = new THREE.CylinderGeometry(1.0, 0.98, 4, 10); bandGeo.translate(0, 40, 0);\n  for (const s of [-1, 1]) {\n    const st = new THREE.Group(); st.add(kit.mesh(stickGeo, M.wood), kit.mesh(bandGeo, M.teal));\n    const tip = V(-1.2, 2.9, s * 5.0), dir = V(-0.75, 0.6, s * 0.22).normalize();\n    st.position.copy(tip); st.quaternion.setFromUnitVectors(V(0, 1, 0), dir); held.add(st);\n  }\n  held.scale.setScalar(1.25); set.add(held);\n  const miniT = makeTower(); miniT.scale.setScalar(0.4); miniT.rotation.y = Math.PI; miniT.position.set(20, 1.8, -10); miniT.setOpen(0); set.add(miniT);\n  const miniB = makeBooster(); miniB.scale.setScalar(0.4); miniB.position.set(20 - 0.4 * BX, 1.8 + 0.4 * BOT, -10); set.add(miniB);\n\n  // ------------------------------------------------ dust / vapour / steam / spray puffs\n  const PUFF = new THREE.IcosahedronGeometry(1, 1), puffs = [];\n  for (let i = 0; i < 64; i++) { const m = kit.mesh(PUFF, mt(0xf4efe6, {rough: 1, opacity: 0.9}), {cast: false, receive: false}); m.visible = false; scene.add(m); puffs.push(m); }\n  const pf = (i, x, y, z, s, op, c) => { const m = puffs[i]; if (!m) return; m.visible = op > 0.02 && s > 0.05; m.position.set(x, y, z); m.scale.setScalar(s); m.material.opacity = Math.min(1, op); if (c) m.material.color.set(c); };\n  const R1 = [], R2 = [], R3 = [];\n  for (let i = 0; i < 64; i++) { R1.push(kit.rand()); R2.push(kit.rand()); R3.push(kit.rand()); }\n  const dust = (amount, T, cx, cz, n) => {\n    for (let i = 0; i < n; i++) {\n      const age = ((T * 0.45 + R1[i]) % 1), a = i * 2.39996 + age * 1.3;\n      const r = 12 + 55 * age, op = amount * 0.85 * Math.min(1, age * 5) * (1 - age);\n      pf(i, cx + Math.cos(a) * r, 2 + 7 * age + R2[i] * 3, cz + Math.sin(a) * r, 3 + 9 * age * (0.6 + R3[i] * 0.6), op, 0xfbf4e8);\n    }\n  };\n\n  // ------------------------------------------------ per-shot placement\n  const set3 = (o, x, y, z) => o.position.set(x, y, z);\n  if (shot === 'expendable') sunAt(EX, 0, EZ, 110);\n  else if (shot === 'momo') sunAt(MX, 0, 0, 70);\n  else if (shot === 'double' || shot === 'ask') sunAt(70, 0, -50, 230);\n  else sunAt(10, 0, 0, 140);\n  if (STUDIO) { land.visible = false; sea.visible = false; beach.visible = false; }\n  camera.fov = {return: 46, burn: 40, slow: 40, legs: 44, double: 40, ask: 40}[shot] || 38; camera.updateProjectionMatrix();\n  const anchors = {booster: booster.mid, tower: tower.topAnchor, engines: booster.base, arms: tower.armAnchor, pins: booster.pinA, base: booster.base2, ship: ship.mid};\n\n  return {\n    scene, camera, anchors,\n    bloom: {strength: 0.5, radius: 0.45, threshold: 1.2},\n    update(t) {\n      const T = t + T0, p = kit.clamp(t / DUR);\n      puffs.forEach(m => { m.visible = false; });\n      foam.visible = false;\n      booster.fins.forEach((f, k) => { f.rotation.x = 0; });\n      tower2.setOpen(1);\n\n      if (shot === 'hook') {\n        tower.setOpen(1);\n        const y = kit.lerp(86, 62, kit.easeOut(p * 0.95));\n        set3(booster, BX, y, 0); booster.plume.set(0.85, T);\n        dust(0.3, T, BX, 0, 26);\n        kit.look(camera, [kit.lerp(150, 140, p), kit.lerp(40, 84, kit.easeInOut(p)), kit.lerp(225, 210, p)], [14, y + 44, 0]);\n      } else if (shot === 'expendable') {\n        const tHit = DUR * 0.46, dt = t - tHit;\n        setWaves(T, dt);\n        if (dt < 0) {\n          const q = t / tHit;\n          set3(oldStage, EX - 16 * (1 - q), 46 - 45.4 * Math.pow(q, 1.6), EZ);\n          oldStage.rotation.set(0.35 * q, 0.4, 0.5 + 1.9 * q);\n        } else {\n          const s = kit.smooth(kit.prog(dt, 0, 1.4));\n          set3(oldStage, EX, kit.lerp(0.6, -0.9, s) + 0.35 * Math.sin(dt * 2.4) * s, EZ);\n          oldStage.rotation.set(0.35, 0.4, kit.lerp(2.4, Math.PI / 2 + 0.22, s));\n          for (let i = 0; i < 40; i++) {\n            const a = i * 2.39996, vh = 4 + R1[i] * 10, vv = 8 + R2[i] * 12, tt = dt * 1.25;\n            const y = 0.8 + vv * tt - 6.5 * tt * tt;\n            if (y > -0.5) pf(i, EX + Math.cos(a) * vh * tt, y, EZ + Math.sin(a) * vh * tt, (1.0 + R3[i] * 1.3) * (1 - 0.4 * Math.min(1, tt / 2)), 0.95 * (1 - kit.smooth(kit.prog(tt, 1.2, 2.2))), 0xffffff);\n          }\n          for (let k = 0; k < 10; k++) {\n            const up = Math.min(1, dt * 3), h = up * (2 + k * 2.6) * (1 - 0.5 * kit.smooth(kit.prog(dt, 0.8, 2.2)));\n            pf(40 + k, EX + Math.sin(k * 1.7) * 2.2, h, EZ + Math.cos(k * 1.3) * 2.2, (4 - k * 0.25) * (0.6 + 0.6 * up), 0.92 * (1 - kit.smooth(kit.prog(dt, 0.8, 2.0))), 0xffffff);\n          }\n          const fr = 3 + 22 * kit.easeOut(dt / 2.4);\n          foam.visible = true; foam.scale.set(fr, fr, fr * 0.35); foam.material.opacity = 0.9 * (1 - kit.smooth(kit.prog(dt, 0.6, 2.4)));\n        }\n        kit.shots(camera, [{t: 0, pos: [EX + 44, 16, EZ + 92], target: [EX - 6, 34, EZ]},\n                           {t: tHit, pos: [EX + 46, 11, EZ + 88], target: [EX - 2, 14, EZ]},\n                           {t: DUR, pos: [EX + 48, 10, EZ + 82], target: [EX, 9, EZ]}], t);\n      } else if (shot === 'return') {\n        tower.setOpen(1);\n        const q = kit.lerp(0, 1, 1 - Math.pow(1 - p, 1.3)), x = kit.lerp(-40, 6, q), y = kit.lerp(289, 174, q), z = kit.lerp(-270, -115, q);\n        set3(booster, x, y, z); booster.rotation.set(-0.1, 0, -0.06);\n        booster.fins.forEach((f, k) => { f.rotation.x = 0.35 * Math.sin(T * 2.6 + k * 1.7); });\n        booster.plume.set(0, T);\n        for (let i = 0; i < 18; i++) {\n          const age = ((T * 1.6 + R1[i]) % 1);\n          pf(i, x + (R2[i] - 0.5) * 8 - age * 4, y + 74 + age * 26, z + (R3[i] - 0.5) * 8 - age * 10, 1.4 + age * 3, 0.55 * (1 - age), 0xffffff);\n        }\n        kit.look(camera, [kit.lerp(170, 162, p), kit.lerp(80, 76, p), kit.lerp(260, 250, p)], [30, 150, -40]);\n      } else if (shot === 'burn') {\n        tower.setOpen(1);\n        const y = kit.lerp(200, 172, kit.easeOut(p));\n        set3(booster, BX, y, 0);\n        const ig = kit.prog(t, 0.35, 0.8), flash = Math.exp(-Math.pow((t - 0.8) * 3, 2));\n        booster.plume.set(kit.easeOut(ig) * (1 + 0.35 * flash), T);\n        if (ig > 0) for (let i = 0; i < 12; i++) {\n          const age = ((t - 0.35) * 0.7 + R1[i] * 0.6), a = R2[i] * 6.28;\n          if (age < 1) pf(i, BX + Math.cos(a) * (5 + age * 16), y - 6 - age * 22, Math.sin(a) * (5 + age * 16), 2 + age * 5, 0.75 * (1 - age), 0xfff1dc);\n        }\n        kit.look(camera, [kit.lerp(120, 114, p), kit.lerp(110, 104, p), kit.lerp(190, 182, p)], [20, kit.lerp(170, 162, p), 0]);\n      } else if (shot === 'slow') {\n        tower.setOpen(1);\n        const q = kit.easeOut(kit.prog(t, 0, DUR - 0.5)), y = kit.lerp(88, BOT + 3.2, q) + 0.25 * Math.sin(T * 3) * q;\n        set3(booster, BX, y, 0);\n        booster.plume.set(kit.lerp(1, 0.75, q), T);\n        dust(kit.lerp(0.35, 1, q), T, BX, 0, 46);\n        kit.look(camera, [kit.lerp(150, 140, p), kit.lerp(50, 46, p), kit.lerp(240, 226, p)], [16, kit.lerp(84, 76, p), 0]);\n      } else if (shot === 'catch') {\n        const close = kit.easeInOut(kit.prog(t, 0.15, 1.9));\n        tower.setOpen(1 - close);\n        const drop = kit.smooth(kit.prog(t, 1.95, 2.45)), bounce = t > 2.45 ? 0.35 * Math.exp(-(t - 2.45) * 3) * Math.sin((t - 2.45) * 11) : 0;\n        set3(booster, BX, BOT + 3.2 * (1 - drop) - bounce + 0.2 * Math.sin(T * 3) * (1 - drop), 0);\n        booster.plume.set(1 - kit.smooth(kit.prog(t, 2.0, 2.5)), T);\n        if (t > 2.3) for (let i = 0; i < 16; i++) {\n          const age = ((t - 2.3) * 0.5 + R1[i] * 0.8) % 1, a = R2[i] * 6.28;\n          pf(i, BX + Math.cos(a) * (5 + age * 10), AY + 4 + R3[i] * 8 + age * 6, Math.sin(a) * (5 + age * 10), 1.4 + age * 3, 0.6 * (1 - age) * Math.min(1, (t - 2.3) * 3), 0xffffff);\n        }\n        kit.look(camera, [kit.lerp(96, 90, p), kit.lerp(122, 118, p), kit.lerp(104, 96, p)], [22, 106, 0]);\n      } else if (shot === 'momo') {\n        const lift = kit.easeOut(kit.prog(t, 0.1, 2.0)), bob = 0.4 * Math.sin(T * 2.4) * lift;\n        held.position.set(-7, 14.8 + 6 * lift + bob, 10); held.rotation.set(0, 0.25, 0.05 * Math.sin(T * 1.7) * lift);\n        for (let i = 0; i < 14; i++) {\n          const age = ((T * 0.5 + R1[i]) % 1);\n          pf(i, MX - 7 + (R2[i] - 0.5) * 5 + Math.sin(age * 5 + i) * 1.2, held.position.y + 8 + age * 10, 10 + (R3[i] - 0.5) * 4, 0.6 + age * 1.6, 0.45 * Math.sin(age * Math.PI), 0xffffff);\n        }\n        kit.look(camera, [MX + 4, kit.lerp(40, 38, p), kit.lerp(120, 108, p)], [MX + 4, 28, 0]);\n      } else if (shot === 'legs') {\n        tower.setOpen(0); set3(booster, BX, BOT, 0); booster.plume.set(0, T);\n        for (let i = 0; i < 18; i++) {\n          const age = ((T * 0.35 + R1[i]) % 1), a = R2[i] * 6.28;\n          pf(i, BX + Math.cos(a) * (3 + age * 6) + age * 8, BOT - 1 - age * 9, Math.sin(a) * (3 + age * 6), 1 + age * 2.6, 0.5 * (1 - age) * Math.min(1, age * 6), 0xffffff);\n        }\n        const e = kit.easeInOut(p);\n        kit.look(camera, [kit.lerp(85, 72, e), kit.lerp(6, 5, e), kit.lerp(75, 85, e)], [kit.lerp(30, 28, e), 36, 5]);\n      } else if (shot === 'double') {\n        tower.setOpen(0); set3(booster, BX, BOT, 0); booster.plume.set(0, T);\n        const y = kit.lerp(SHIP_BOT + 72, SHIP_BOT + 30, kit.easeOut(p));\n        set3(ship, SX, y, SZ); ship.plume.set(0.9, T);\n        dust(0.25, T, SX, SZ, 16);\n        kit.look(camera, [kit.lerp(-60, -52, p), kit.lerp(90, 86, p), kit.lerp(300, 288, p)], [60, 104, -50]);\n      } else {   // ask\n        tower.setOpen(0); set3(booster, BX, BOT, 0); booster.plume.set(0, T);\n        set3(ship, SX, SHIP_BOT + 26 + 0.6 * Math.sin(T * 2.2), SZ); ship.plume.set(0.8, T);\n        dust(0.3, T, SX, SZ, 20);\n        const e = kit.easeInOut(p);\n        kit.look(camera, [kit.lerp(-90, -170, e), kit.lerp(100, 170, e), kit.lerp(320, 460, e)], [55, kit.lerp(92, 80, e), -50]);\n      }\n    },\n  };\n}",
+   "params": {
+    "shot": "hook"
+   },
+   "show": "70 m rocket ka *catch*",
+   "say": "स्टारशिप की नई उड़ान में, टावर 70 मीटर का रॉकेट कैसे पकड़ेगा?",
+   "say_roman": "Starship ki nayi udaan mein, tower 70 metre ka rocket kaise pakdega?",
+   "visual": "a 3D miniature diorama of a giant shiny steel rocket booster slowly descending on glowing engine flames beside a tall launch tower with two huge open mechanical arms, the camera slowly rising",
+   "pace": "fast",
+   "big": "70 m",
+   "callouts": [
+    {
+     "anchor": "booster",
+     "title": "Super Heavy",
+     "text": "70 m se lamba booster",
+     "at": 1.0,
+     "side": "right"
+    }
+   ]
+  },
+  {
+   "same_as": 0,
+   "cut": true,
+   "params": {
+    "shot": "expendable"
+   },
+   "show": "Ek udaan, *phir bekaar*",
+   "say": "पहले ज़्यादातर रॉकेट, एक उड़ान के बाद बेकार हो जाते थे।",
+   "say_roman": "Pehle zyaadatar rocket, ek udaan ke baad bekaar ho jaate the.",
+   "visual": "a 3D miniature diorama of a used white rocket stage tumbling down into a choppy turquoise sea and splashing, small waves rippling outward, bright daylight"
+  },
+  {
+   "same_as": 0,
+   "cut": true,
+   "params": {
+    "shot": "return"
+   },
+   "show": "Wapas *tower* par",
+   "say": "पर स्पेसएक्स अपना बूस्टर फेंकता नहीं, वापस टावर पर बुलाता है।",
+   "say_roman": "Par SpaceX apna booster phenkta nahi, wapas tower par bulaata hai.",
+   "visual": "a 3D miniature diorama of a steel rocket booster flying back down through a bright blue sky toward a tall launch tower on a flat coastal launch site, small fins steering at its top",
+   "callouts": [
+    {
+     "anchor": "tower",
+     "title": "Mechazilla",
+     "text": "launch tower",
+     "at": 1.6,
+     "side": "left"
+    }
+   ]
+  },
+  {
+   "same_as": 0,
+   "cut": true,
+   "params": {
+    "shot": "burn"
+   },
+   "show": "Engine *phir chalu*",
+   "say": "ज़मीन से करीब 1 किलोमीटर ऊपर, इंजन फिर जल उठते हैं।",
+   "say_roman": "Zameen se kareeb 1 kilometre upar, engine phir jal uthte hain.",
+   "visual": "a 3D miniature diorama of a steel rocket booster low above a launch pad as the ring of rocket engines at its base bursts into bright orange flame, glowing exhaust spreading below",
+   "big": "1 km",
+   "sfx": "fire/whoosh",
+   "callouts": [
+    {
+     "anchor": "engines",
+     "title": "Landing burn",
+     "text": "engine phir jale",
+     "at": 0.9,
+     "side": "down"
+    }
+   ]
+  },
+  {
+   "same_as": 0,
+   "cut": true,
+   "params": {
+    "shot": "slow"
+   },
+   "show": "Raftaar lagbhag *zero*",
+   "say": "1000 km/h से तेज़ रफ़्तार, लगभग शून्य हो जाती है।",
+   "say_roman": "1000 km/h se tez raftaar, lagbhag shunya ho jaati hai.",
+   "visual": "a 3D miniature diorama of a steel rocket booster hovering almost still on glowing flames right beside a tall launch tower, dust swirling gently across the pad below",
+   "big": "1000+ km/h"
+  },
+  {
+   "same_as": 0,
+   "cut": true,
+   "params": {
+    "shot": "catch"
+   },
+   "show": "*Chopsticks* band!",
+   "say": "आख़िरी सेकंडों में बाँहें बंद होती हैं, और बूस्टर टिक जाता है।",
+   "say_roman": "Aakhri secondon mein baahen band hoti hain, aur booster tik jaata hai.",
+   "visual": "a 3D miniature diorama of two giant mechanical arms on a launch tower closing around the top of a steel rocket booster and holding it in mid-air, engines shutting off, wisps of vapour drifting",
+   "pace": "slow",
+   "callouts": [
+    {
+     "anchor": "arms",
+     "title": "Chopsticks",
+     "text": "do mechanical baahen",
+     "at": 0.6,
+     "side": "left"
+    },
+    {
+     "anchor": "pins",
+     "title": "Catch pins",
+     "text": "booster yahin tikta hai",
+     "at": 2.4,
+     "side": "right"
+    }
+   ]
+  },
+  {
+   "same_as": 0,
+   "cut": true,
+   "params": {
+    "shot": "momo"
+   },
+   "show": "Jaise *chopstick* se momo",
+   "say": "बिल्कुल वैसे, जैसे चॉपस्टिक से कोई मोमो उठाता है।",
+   "say_roman": "Bilkul waise, jaise chopstick se koi momo uthaata hai.",
+   "visual": "a 3D miniature diorama of a giant steamed dumpling held between two huge wooden chopsticks next to a tiny launch tower holding a rocket booster the same way, playful bright studio light"
+  },
+  {
+   "same_as": 0,
+   "cut": true,
+   "params": {
+    "shot": "legs"
+   },
+   "show": "Legs nahi, *halka* rocket",
+   "say": "भारी लैंडिंग लेग्स नहीं लगते, तो रॉकेट हल्का रहता है।",
+   "say_roman": "Bhaari landing legs nahi lagte, to rocket halka rehta hai.",
+   "visual": "a 3D miniature diorama of the smooth engine end of a steel rocket booster with no landing legs, held high in a launch tower's arms, a set of heavy landing legs lying unused on the ground below",
+   "callouts": [
+    {
+     "anchor": "base",
+     "title": "No legs",
+     "text": "wazan bachta hai",
+     "at": 1.2,
+     "side": "right"
+    }
+   ]
+  },
+  {
+   "same_as": 0,
+   "cut": true,
+   "params": {
+    "shot": "return"
+   },
+   "show": "Udaan *aaj der raat*",
+   "say": "मौसम ठीक रहा, तो अगली उड़ान आज देर रात है।",
+   "say_roman": "Mausam theek raha, to agli udaan aaj der raat hai.",
+   "big": "2:30 AM",
+   "visual": "a 3D miniature diorama of a tall steel rocket standing on a coastal launch pad beside its launch tower in warm evening light, clouds drifting slowly overhead, the camera slowly circling"
+  },
+  {
+   "same_as": 0,
+   "cut": true,
+   "params": {
+    "shot": "double"
+   },
+   "show": "Is baar *double catch*",
+   "say": "इस बार बूस्टर के साथ, ऊपर वाला स्टारशिप भी पकड़ना है।",
+   "say_roman": "Is baar booster ke saath, upar wala Starship bhi pakadna hai.",
+   "visual": "a 3D miniature diorama of a coastal launch site with two tall launch towers, one holding a steel rocket booster in its arms while a sleek steel spaceship descends on flames toward the other",
+   "callouts": [
+    {
+     "anchor": "ship",
+     "title": "Starship",
+     "text": "upar wala hissa",
+     "at": 1.6,
+     "side": "left"
+    }
+   ]
+  },
+  {
+   "same_as": 0,
+   "cut": true,
+   "params": {
+    "shot": "ask"
+   },
+   "show": "Dono *pakde* jaayenge?",
+   "say": "आपका अंदाज़ा क्या है, दोनों पकड़े जाएँगे?",
+   "say_roman": "Aapka andaaza kya hai, dono pakde jaayenge?",
+   "visual": "a wide 3D miniature diorama of a coastal rocket launch site in golden afternoon light with a tall tower holding a steel booster in its arms, the camera slowly pulling back and rising"
+  }
+ ],
+ "caption": "SpaceX Starship double catch: launch tower rocket ko hawa mein kaise pakadta hai? 🚀\nSuper Heavy booster ke landing legs nahi hote; tower ki do 'chopstick' baahen use aakhri secondon mein pakad leti hain.\n\nZameen se kareeb 1 km upar booster ke 13 engine phir jalte hain aur 1000 km/h se zyaada ki raftaar lagbhag zero ho jaati hai. Legs na hone se rocket halka rehta hai. Pehla tower catch 13 October 2024 ko hua tha. Flight 16 ka launch window 20 December, 3 pm Texas time (21 December, 2:30 AM IST) par khulta hai, mausam ke hisaab se; plan hai booster ko launch ke kuch minute baad aur Starship ko lagbhag ek din baad tower par pakadna.\n\nAapka andaaza kya hai, dono pakde jaayenge?",
+ "hashtags": [
+  "#spacex",
+  "#starship",
+  "#rocketscience",
+  "#engineering",
+  "#jaanokaise"
+ ],
+ "sources": [
+  "https://starlust.org/is-starship-flight-16-launching-on-december-20-or-21-spacex-ceo-elon-musks-post-sparks-confusion/",
+  "https://www.rocketlaunch.live/launch/starship-flight-16",
+  "https://imeche.org/news/news-article/how-to-catch-a-rocket-the-engineering-behind-our-generation-s-man-on-the-moon-moment",
+  "https://en.wikipedia.org/wiki/SpaceX_Super_Heavy"
+ ]
+}
