@@ -1,0 +1,226 @@
+{
+ "id": "2026-12-20-01-aviation-biofuel",
+ "post_at": "2026-12-20T21:30:00+05:30",
+ "lang": "hinglish",
+ "category": "science",
+ "style": "3d",
+ "writer": "backup",
+ "pronounce": {},
+ "label": "Science",
+ "title": "Cooking Oil Powers Jet Engines",
+ "scenes": [
+  {
+   "show": "*98%* less carbon?",
+   "say": "रेस्टोरेंट का कचरा तेल हवाई जहाज़ का कार्बन 98% कैसे घटा रहा है?",
+   "say_roman": "Restaurant ka kachra tel hawai jahaz ka carbon 98% kaise ghata raha hai?",
+   "emoji": "✈️",
+   "three": "export default function build({THREE, kit, params}) {\n  const shot = params.shot || 'hook';\n  const accent = params.color || 0x38bdf8;\n  const {scene, camera} = kit.world({sky: 'studio'});\n  kit.seed(params.seed || 5);\n  scene.add(kit.at(kit.cyl(14, 15, 1.2, 0x1e293b, 48), 0, -0.6, 0));\n  const ring = kit.torus(15.2, 0.16, kit.glowMat(accent, 0.9)); ring.rotation.x = Math.PI / 2; ring.position.y = 0.06;\n  scene.add(ring);\n  const hero = new THREE.Group();\n  const core = kit.ball(3.0, kit.mat(accent, {emissive: accent, ei: 0.35, rough: 0.35, metal: 0.25}), 1);\n  const shell = new THREE.Mesh(new THREE.IcosahedronGeometry(4.5, 0),\n    new THREE.MeshBasicMaterial({color: accent, wireframe: true, transparent: true, opacity: 0.55}));\n  const orb1 = kit.torus(6.3, 0.09, kit.glowMat(0xfef3c7, 0.7));\n  const orb2 = kit.torus(7.3, 0.07, kit.glowMat(accent, 0.7));\n  hero.add(core, shell, orb1, orb2); hero.position.y = 7; scene.add(hero);\n  const sats = [];\n  for (let i = 0; i < 12; i++) {\n    const g = [kit.box(1, 1, 1, accent), kit.cone(0.7, 1.4, 0xfef3c7), kit.ball(0.6, 0xf472b6, 1)][i % 3];\n    scene.add(g);\n    sats.push({g, r: kit.rand(9, 14), h: kit.rand(2.5, 12), sp: kit.rand(0.2, 0.45) * (i % 2 ? 1 : -1), ph: kit.rand(0, 6.28)});\n  }\n  const lamps = [];\n  for (let i = 0; i < 8; i++) {\n    const a = i / 8 * Math.PI * 2, l = kit.glowLight(accent, {size: 0.5, intensity: 6, distance: 30});\n    l.position.set(Math.cos(a) * 15.2, 0.4, Math.sin(a) * 15.2); scene.add(l); lamps.push(l);\n  }\n  const pts = [];\n  for (let i = 0; i < 400; i++) pts.push(kit.rand(-40, 40), kit.rand(0, 30), kit.rand(-40, 40));\n  const pg = new THREE.BufferGeometry(); pg.setAttribute('position', new THREE.Float32BufferAttribute(pts, 3));\n  const dust = new THREE.Points(pg, new THREE.PointsMaterial({color: accent, size: 0.18, transparent: true, opacity: 0.7}));\n  scene.add(dust);\n  return {\n    scene, camera, bloom: {strength: 0.45, radius: 0.5, threshold: 0.85}, anchors: {hero},\n    update(t) {\n      const T = t + (params.start || 0);\n      hero.rotation.y = T * 0.4; shell.rotation.x = T * 0.3;\n      orb1.rotation.x = Math.PI / 2 + Math.sin(T * 0.7) * 0.4; orb2.rotation.set(1.0, T * 0.6, 0);\n      hero.position.y = 7 + Math.sin(T * 1.3) * 0.4;\n      dust.rotation.y = T * 0.03;\n      lamps.forEach((l, k) => l.setOn(0.5 + 0.5 * kit.pulse(T + k * 0.3, 2.4)));\n      sats.forEach(s => {\n        const a = s.ph + T * s.sp;\n        s.g.position.set(Math.cos(a) * s.r, s.h + Math.sin(T + s.ph) * 0.6, Math.sin(a) * s.r);\n        s.g.rotation.set(T, T * 0.7, 0);\n      });\n      if (shot === 'hook') kit.shots(camera, [{t: 0, pos: [0, 9, 34], target: [0, 7, 0]}, {t: 6, pos: [6, 8, 24], target: [0, 7, 0]}], t);\n      else if (shot === 'orbit') kit.orbit(camera, [0, 7, 0], 27, 4, T * 12);\n      else if (shot === 'close') kit.shots(camera, [{t: 0, pos: [4, 8, 14], target: [0, 7, 0]}, {t: 6, pos: [-4, 9, 13], target: [0, 7, 0]}], t);\n      else if (shot === 'top') kit.shots(camera, [{t: 0, pos: [0, 34, 10], target: [0, 4, 0]}, {t: 6, pos: [6, 30, 14], target: [0, 4, 0]}], t);\n      else if (shot === 'low') kit.shots(camera, [{t: 0, pos: [18, 1.5, 18], target: [0, 8, 0]}, {t: 6, pos: [12, 1.5, 22], target: [0, 9, 0]}], t);\n      else kit.shots(camera, [{t: 0, pos: [6, 8, 24], target: [0, 7, 0]}, {t: 6, pos: [0, 9, 34], target: [0, 7, 0]}], t);\n    },\n  };\n}",
+   "params": {
+    "shot": "hook",
+    "seed": 354,
+    "color": 3718648
+   },
+   "visual": "A commercial jet engine mounted under a massive wing idling powerfully on an airport tarmac at golden hour sunset."
+  },
+  {
+   "show": "Cuts *98%* Emissions",
+   "say": "अब यह सच है, क्योंकि इससे कार्बन उत्सर्जन 98% तक घट सकता है।",
+   "say_roman": "Ab yeh sach hai, kyunki isse carbon utsarjan 98% tak ghat sakta hai.",
+   "emoji": "🌱",
+   "same_as": 0,
+   "params": {
+    "shot": "orbit",
+    "seed": 354,
+    "color": 3718648
+   },
+   "cut": true,
+   "visual": "A large passenger airplane climbs smoothly through fluffy white clouds into a clear blue sky leaving faint vapor trails.",
+   "big": "98%"
+  },
+  {
+   "show": "From *Kitchen* Waste",
+   "say": "इसलिए रेस्टोरेंट का बचा कुकिंग ऑयल सीधे आधुनिक रिफाइनरी भेजा जाता है।",
+   "say_roman": "Isliye restaurant ka bacha cooking oil seedhe aadhunik refinery bheja jaata hai.",
+   "emoji": "🛢️",
+   "same_as": 0,
+   "params": {
+    "shot": "close",
+    "seed": 354,
+    "color": 3718648
+   },
+   "cut": true,
+   "visual": "Golden amber used cooking oil pours smoothly into an industrial metallic container inside a dimly lit commercial kitchen area."
+  },
+  {
+   "show": "Refining Into *Kerosene*",
+   "say": "वहाँ वैज्ञानिक इस कचरा तेल को प्रोसेस करके शुद्ध केरोसिन बनाते हैं।",
+   "say_roman": "Wahan vaigyanik is kachra tel ko process karke shuddh kerosene banate hain.",
+   "emoji": "🔬",
+   "same_as": 0,
+   "params": {
+    "shot": "top",
+    "seed": 354,
+    "color": 3718648
+   },
+   "cut": true,
+   "visual": "Glowing chemical liquid flows through complex transparent pipes and distillation columns inside an ultra modern industrial bio refinery."
+  },
+  {
+   "show": "The *Filter* Magic",
+   "say": "अब सोचिए, जैसे गंदे पानी को फिल्टर करके बिल्कुल शुद्ध बनाते हैं।",
+   "say_roman": "Ab sochiye, jaise gande paani ko filter karke bilkul shuddh banate hain.",
+   "emoji": "💧",
+   "same_as": 0,
+   "params": {
+    "shot": "low",
+    "seed": 354,
+    "color": 3718648
+   },
+   "cut": true,
+   "visual": "Murky liquid slowly clears as it passes through a multi layer vertical glass filtration column under bright laboratory lights."
+  },
+  {
+   "show": "Zero Engine *Modifications*",
+   "say": "यानी यह बायोफ्यूल बिना इंजन बदले सीधे ईंधन का काम करता है।",
+   "say_roman": "Yaani yeh biofuel bina engine badle seedhe indhan ka kaam karta hai.",
+   "emoji": "⚙️",
+   "same_as": 0,
+   "params": {
+    "shot": "orbit",
+    "seed": 354,
+    "color": 3718648
+   },
+   "cut": true,
+   "visual": "A sleek aircraft turbofan engine rotates smoothly with internal metallic turbine blades spinning steadily in slow motion."
+  },
+  {
+   "show": "The *50%* Rule",
+   "say": "नियमों के अनुसार इसे 50% तक असली जेट फ्यूल में मिलाते हैं।",
+   "say_roman": "Niyamon ke anusaar ise 50% tak asli jet fuel mein milate hain.",
+   "emoji": "🧪",
+   "same_as": 0,
+   "params": {
+    "shot": "close",
+    "seed": 354,
+    "color": 3718648
+   },
+   "cut": true,
+   "visual": "Clear aviation fuel mixes with golden bio fuel inside a massive illuminated steel storage tank at an industrial depot.",
+   "big": "50%"
+  },
+  {
+   "show": "Powering *Commercial* Flights",
+   "say": "इसी मिश्रण से बड़े कमर्शियल विमान आसमान में आसानी से उड़ते हैं।",
+   "say_roman": "Isi mishran se bade commercial viman aasman mein aasaani se udte hain.",
+   "emoji": "🛫",
+   "same_as": 0,
+   "params": {
+    "shot": "end",
+    "seed": 354,
+    "color": 3718648
+   },
+   "cut": true,
+   "visual": "A giant twin engine airliner soars gracefully above a thick blanket of clouds during bright daytime sunshine."
+  },
+  {
+   "show": "Waste Becomes *Energy*",
+   "say": "इस तरह कड़ाही का बचा तेल विमान का नया ईंधन बना।",
+   "say_roman": "Is tarah kadahi ka bacha tel viman ka naya indhan bana.",
+   "emoji": "✨",
+   "same_as": 0,
+   "params": {
+    "shot": "hook",
+    "seed": 354,
+    "color": 3718648
+   },
+   "cut": true,
+   "visual": "Thick golden cooking oil in a heavy iron pan transforms smoothly into shimmering clear jet kerosene under studio lighting."
+  },
+  {
+   "show": "Your Next *Flight*?",
+   "say": "क्या आप ऐसी बायोफ्यूल फ्लाइट में कभी बैठना चाहेंगे?",
+   "say_roman": "Kya aap aisi biofuel flight mein kabhi baithna chahenge?",
+   "emoji": "🌍",
+   "same_as": 0,
+   "params": {
+    "shot": "end",
+    "seed": 354,
+    "color": 3718648
+   },
+   "cut": true,
+   "visual": "An airliner wing glides effortlessly over mountain peaks bathed in the soft warm glow of early morning dawn."
+  }
+ ],
+ "caption": "Cooking Oil Powers Jet Engines\nSustainable aviation fuel made from waste cooking oil can reduce carbon emissions by up to 98%.\nक्या आप ऐसी बायोफ्यूल फ्लाइट में कभी बैठना चाहेंगे?",
+ "hashtags": [
+  "#SustainableAviation",
+  "#Biofuel",
+  "#AviationTech",
+  "#GreenEnergy"
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Aviation_biofuel"
+ ],
+ "hook_options": [
+  {
+   "say": "रेस्टोरेंट का कचरा तेल हवाई जहाज़ का कार्बन 98% कैसे घटा रहा है?",
+   "show": "*98%* less carbon?",
+   "score": 10,
+   "style": "a striking number"
+  },
+  {
+   "say": "कमर्शियल फ्लाइट्स अपने फ्यूल में 50% कुकिंग ऑइल क्यों मिला रही हैं?",
+   "show": "*50%* cooking oil mix?",
+   "score": 10,
+   "style": "why does ... ?"
+  },
+  {
+   "say": "हवाई जहाज़ में 50% तक रेस्टोरेंट का बचा तेल क्यों भरा जाता है?",
+   "show": "*50%* restaurant oil used?",
+   "score": 10,
+   "style": "a striking number"
+  },
+  {
+   "say": "कड़ाही का बचा हुआ तेल हवाई जहाज़ का जेट फ्यूल कैसे बन जाता है?",
+   "show": "Oil to *jet fuel*?",
+   "score": 8,
+   "style": "how is ... built / done?"
+  },
+  {
+   "say": "क्या बचा हुआ तेल जेट इंजन चला सकता है?",
+   "show": "Cooking Oil *Jet* Fuel?",
+   "score": 8,
+   "style": "first draft"
+  },
+  {
+   "say": "क्या होटल का बचा कचरा तेल सच में पैसेंजर प्लेन उड़ा सकता है?",
+   "show": "*Myth* or real fuel?",
+   "score": 8,
+   "style": "myth vs fact"
+  },
+  {
+   "say": "क्या जेट इंजन में कड़ाही का बचा हुआ तेल डालना खतरनाक नहीं है?",
+   "show": "Is waste oil *dangerous*?",
+   "score": 8,
+   "style": "is it dangerous if ...?"
+  },
+  {
+   "say": "एयरलाइंस अपने सबसे महंगे जेट इंजनों में कचरा कुकिंग ऑइल क्यों डालती हैं?",
+   "show": "Why airlines use *cooking oil*?",
+   "score": 8,
+   "style": "why does ... ?"
+  },
+  {
+   "say": "बिना इंजन बदले रेस्टोरेंट के कचरा तेल से कमर्शियल प्लेन कैसे उड़ते हैं?",
+   "show": "Flying on *filtered biofuel*?",
+   "score": 8,
+   "style": "how is ... built / done?"
+  },
+  {
+   "say": "क्या रेस्टोरेंट का बचा हुआ तेल सच में एक असली जेट इंजन चला सकता है?",
+   "show": "*Cooking oil* in jet engines?",
+   "score": 6,
+   "style": "what if ...?"
+  }
+ ]
+}
