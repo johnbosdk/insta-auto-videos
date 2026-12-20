@@ -1,0 +1,49 @@
+name: Reply to comments
+run-name: ${{ inputs.dry_run && 'Reply to comments (dry run)' || 'Reply to comments' }}
+
+on:
+  schedule:
+    - cron: "*/20 * * * *"   # every 20 minutes; only reels posted since config reply_comments_since
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Print the replies it would send; post nothing"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: replies
+  cancel-in-progress: false
+
+jobs:
+  reply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install tools
+        run: pip install -q requests cryptography
+      - name: Reply
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          GEMINI_WRITER_KEY: ${{ secrets.GEMINI_WRITER_KEY }}
+          PYTHONUNBUFFERED: "1"
+        run: python pipeline/comment_replies.py ${{ inputs.dry_run && '--dry-run' || '' }}
+      - name: Save state
+        if: success() && inputs.dry_run != true
+        run: |
+          git config user.name "insta-bot"
+          git config user.email "insta-bot@users.noreply.github.com"
+          git add state/replied.json state/comment_ideas.json state/ig_token* 2>/dev/null || true
+          if ! git diff --cached --quiet; then
+            git commit -q -m "comment replies"
+            for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done
+          fi

@@ -103,7 +103,7 @@ Zimbabwe मैच में…", "दिल्ली के कोहरे म
 **Part 1 / Part 2 (20 Dec 2026, to give viewers a reason to follow).** Each day, take the day's strongest
 trend topic that has enough in it for two reels and split it: Part 1 at 17:00, Part 2 at 21:30. Part 1 stops
 on an unanswered question (the hook's answer comes in Part 2) and its last scene says
-"Part 2 आज रात 9:30 बजे — follow कर लो, miss मत करना?" (it must still end with "?"). Part 2 opens with one
+"जवाब Part 2 में, आज रात 9:30 बजे। आपका अंदाज़ा क्या है?" (never say follow, like, share or comment: the closing follow line is added by the editor, and asking breaks the engagement-bait rule). Part 2 opens with one
 line recapping Part 1, then answers it and ends with the usual closing question. Both captions start with
 "Part 1/2" or "Part 2/2". Each part must still make sense to someone who sees only that part.
 

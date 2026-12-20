@@ -76,5 +76,6 @@
   "real_images": false,
   "ai_visuals": true,
   "render_lead_minutes": 70,
-  "visual_look": "diorama_bright"
+  "visual_look": "diorama_bright",
+  "reply_comments_since": "2026-12-20T14:00:00+05:30"
 }
