@@ -57,7 +57,9 @@ the most successful Indian explainer Reels), `hi` (Hindi with Devanagari caption
 
 **Times.** Start from `default_post_times_ist`. The user chose 4 reels a day from 19 Dec 2026 and asked for
 the times that reach the most people: 14:00, 17:00, 19:30 and 21:30 IST (morning reels got the fewest views).
-Never post before 12:00 IST. Count any reel already queued for today among the 4 and write only the remaining slots. Once `by_hour_ist` has 3 or more
+From 21 Dec 2026 the user's goal is 500 followers and 50,000 views by 31 Dec, so it is 6 reels a day, now that
+reels no longer need the GPU: 12:30, 14:30, 16:30, 18:30, 20:30 and 22:30 IST.
+Never post before 12:00 IST. Count any reel already queued for today among the 6 and write only the remaining slots. Once `by_hour_ist` has 3 or more
 videos per slot, move posts to the hours with the best average views. Keep posts at least 2 hours apart.
 
 **Learn from winners.** Look at the top 3 and bottom 3 videos of the last 14 days by
@@ -106,9 +108,9 @@ explain the science, tech or "how" behind it, naming the trend in the hook's fir
 Zimbabwe मैच में…", "दिल्ली के कोहरे में…"). The niches below are the angles; the trend is the reason to watch.
 
 **Part 1 / Part 2 (20 Dec 2026, to give viewers a reason to follow).** Each day, take the day's strongest
-trend topic that has enough in it for two reels and split it: Part 1 at 17:00, Part 2 at 21:30. Part 1 stops
+trend topic that has enough in it for two reels and split it: Part 1 at 16:30, Part 2 at 20:30. Part 1 stops
 on an unanswered question (the hook's answer comes in Part 2) and its last scene says
-"जवाब Part 2 में, आज रात 9:30 बजे। आपका अंदाज़ा क्या है?" (never say follow, like, share or comment: the closing follow line is added by the editor, and asking breaks the engagement-bait rule). Part 2 opens with one
+"जवाब Part 2 में, आज रात 8:30 बजे। आपका अंदाज़ा क्या है?" (never say follow, like, share or comment: the closing follow line is added by the editor, and asking breaks the engagement-bait rule). Part 2 opens with one
 line recapping Part 1, then answers it and ends with the usual closing question. Both captions start with
 "Part 1/2" or "Part 2/2". Each part must still make sense to someone who sees only that part.
 

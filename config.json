@@ -2,7 +2,7 @@
   "instagram_connected": true,
   "paused": false,
   "timezone_offset_minutes": 330,
-  "posts_per_day": 4,
+  "posts_per_day": 6,
   "max_posts_per_day": 10,
   "min_gap_minutes": 30,
   "stale_after_hours": 20,
@@ -15,32 +15,20 @@
   "ramp": [
     {
       "after_days": 0,
-      "posts_per_day": 4
-    },
-    {
-      "after_days": 14,
-      "posts_per_day": 5
-    },
-    {
-      "after_days": 21,
-      "posts_per_day": 7
-    },
-    {
-      "after_days": 28,
-      "posts_per_day": 10
+      "posts_per_day": 6
     }
   ],
   "default_post_times_ist": [
-    "14:00",
-    "17:00",
-    "19:30",
-    "21:30",
-    "20:00",
-    "11:30",
-    "22:00",
-    "12:45",
+    "12:30",
+    "14:30",
+    "16:30",
+    "18:30",
+    "20:30",
+    "22:30",
+    "13:30",
     "15:30",
-    "18:30"
+    "17:30",
+    "19:30"
   ],
   "handle": "its.ai.abhishek",
   "trial_reels": {
