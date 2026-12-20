@@ -100,6 +100,13 @@ matches, weather in the news (fog, cold wave, smog), viral tech or science news 
 explain the science, tech or "how" behind it, naming the trend in the hook's first words ("आज के India vs
 Zimbabwe मैच में…", "दिल्ली के कोहरे में…"). The niches below are the angles; the trend is the reason to watch.
 
+**Part 1 / Part 2 (20 Dec 2026, to give viewers a reason to follow).** Each day, take the day's strongest
+trend topic that has enough in it for two reels and split it: Part 1 at 17:00, Part 2 at 21:30. Part 1 stops
+on an unanswered question (the hook's answer comes in Part 2) and its last scene says
+"Part 2 आज रात 9:30 बजे — follow कर लो, miss मत करना?" (it must still end with "?"). Part 2 opens with one
+line recapping Part 1, then answers it and ends with the usual closing question. Both captions start with
+"Part 1/2" or "Part 2/2". Each part must still make sense to someone who sees only that part.
+
 **Niches (chosen 18 Dec 2026 from what works for this account and for big Hindi explainer accounts).**
 Every reel belongs to one of these twelve. Over a day's 4 reels use 4 different niches, rotating so each one
 comes up every day or two; the plane/train and engineering reels have done best so far.
