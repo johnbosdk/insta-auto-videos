@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-20T14:50:55.570153+00:00",
+  "updated_at": "2026-12-20T16:40:52.554138+00:00",
   "account": {
     "username": "its.ai.abhishek",
     "followers_count": 1,
-    "media_count": 21,
+    "media_count": 22,
     "account_type": "PROFESSIONAL"
   },
   "follower_countries": {},
@@ -16,12 +16,12 @@
   },
   "by_language": {
     "hinglish": {
-      "videos": 15,
-      "avg_views": 506.6,
-      "avg_reach": 446.0,
+      "videos": 16,
+      "avg_views": 489.6,
+      "avg_reach": 422.2,
       "avg_shares": 0.1,
-      "avg_saved": 0.3,
-      "avg_ig_reels_avg_watch_time": 13271.1
+      "avg_saved": 0.2,
+      "avg_ig_reels_avg_watch_time": 13166.3
     },
     "en": {
       "videos": 1,
@@ -33,21 +33,21 @@
     },
     "hi": {
       "videos": 5,
-      "avg_views": 418.0,
-      "avg_reach": 370.2,
+      "avg_views": 419.0,
+      "avg_reach": 371.0,
       "avg_shares": 0.0,
       "avg_saved": 0.8,
-      "avg_ig_reels_avg_watch_time": 14171.8
+      "avg_ig_reels_avg_watch_time": 14221.4
     }
   },
   "by_hour_ist": {
     "21": {
-      "videos": 3,
-      "avg_views": 650.3,
-      "avg_reach": 565.0,
+      "videos": 4,
+      "avg_views": 543.5,
+      "avg_reach": 432.0,
       "avg_shares": 0.0,
-      "avg_saved": 0.3,
-      "avg_ig_reels_avg_watch_time": 13493.3
+      "avg_saved": 0.2,
+      "avg_ig_reels_avg_watch_time": 13153.0
     },
     "22": {
       "videos": 1,
@@ -75,11 +75,11 @@
     },
     "14": {
       "videos": 5,
-      "avg_views": 613.8,
-      "avg_reach": 499.4,
+      "avg_views": 614.0,
+      "avg_reach": 499.6,
       "avg_shares": 0.0,
       "avg_saved": 0.2,
-      "avg_ig_reels_avg_watch_time": 10946.8
+      "avg_ig_reels_avg_watch_time": 10933.2
     },
     "20": {
       "videos": 2,
@@ -91,45 +91,45 @@
     },
     "17": {
       "videos": 3,
-      "avg_views": 124.0,
-      "avg_reach": 113.3,
+      "avg_views": 125.7,
+      "avg_reach": 114.7,
       "avg_shares": 0.0,
       "avg_saved": 0.0,
-      "avg_ig_reels_avg_watch_time": 11530.0
+      "avg_ig_reels_avg_watch_time": 11612.7
     },
     "19": {
       "videos": 2,
-      "avg_views": 143.0,
-      "avg_reach": 116.5,
+      "avg_views": 148.0,
+      "avg_reach": 132.5,
       "avg_shares": 0.0,
       "avg_saved": 1.0,
-      "avg_ig_reels_avg_watch_time": 9502.5
+      "avg_ig_reels_avg_watch_time": 9267.5
     }
   },
   "by_label": {
     "Jaano Kyun": {
-      "videos": 9,
-      "avg_views": 545.7,
-      "avg_reach": 457.9,
+      "videos": 10,
+      "avg_views": 513.4,
+      "avg_reach": 415.4,
       "avg_shares": 0.0,
       "avg_saved": 0.1,
-      "avg_ig_reels_avg_watch_time": 12695.4
+      "avg_ig_reels_avg_watch_time": 12639.1
     },
     "Jaano Kaise": {
       "videos": 3,
-      "avg_views": 511.0,
-      "avg_reach": 423.3,
+      "avg_views": 514.3,
+      "avg_reach": 434.0,
       "avg_shares": 0.0,
       "avg_saved": 1.0,
-      "avg_ig_reels_avg_watch_time": 16091.0
+      "avg_ig_reels_avg_watch_time": 15934.3
     },
     "Space": {
       "videos": 2,
-      "avg_views": 142.5,
-      "avg_reach": 124.0,
+      "avg_views": 145.0,
+      "avg_reach": 126.0,
       "avg_shares": 0.0,
       "avg_saved": 0.0,
-      "avg_ig_reels_avg_watch_time": 12800.5
+      "avg_ig_reels_avg_watch_time": 12924.5
     },
     "विज्ञान": {
       "videos": 3,
@@ -165,14 +165,33 @@
     },
     "Science": {
       "videos": 1,
-      "avg_views": 125.0,
-      "avg_reach": 104.0,
+      "avg_views": 126.0,
+      "avg_reach": 105.0,
       "avg_shares": 0.0,
       "avg_saved": 0.0,
-      "avg_ig_reels_avg_watch_time": 8377.0
+      "avg_ig_reels_avg_watch_time": 8309.0
     }
   },
   "videos": [
+    {
+      "id": "2026-12-20-04-sabse-chhota-din-thand",
+      "lang": "hinglish",
+      "label": "Jaano Kyun",
+      "title": "Kal saal ka sabse chhota din, phir sabse zyada thand January mein kyun?",
+      "posted_at_ist": "2026-12-20 21:30",
+      "hour_ist": 21,
+      "duration": 48.09,
+      "permalink": "https://www.instagram.com/reel/DhLRLKUzlpR/",
+      "views": 223,
+      "reach": 33,
+      "likes": 2,
+      "comments": 0,
+      "shares": 0,
+      "saved": 0,
+      "total_interactions": 2,
+      "ig_reels_avg_watch_time": 12132,
+      "ig_reels_video_view_total_time": 1358810
+    },
     {
       "id": "2026-12-20-03-starship-double-catch",
       "lang": "hinglish",
@@ -182,15 +201,15 @@
       "hour_ist": 19,
       "duration": 45.28,
       "permalink": "https://www.instagram.com/reel/DhLDJdiTxa9/",
-      "views": 107,
-      "reach": 78,
+      "views": 117,
+      "reach": 110,
       "likes": 0,
       "comments": 0,
       "shares": 0,
       "saved": 0,
       "total_interactions": 0,
-      "ig_reels_avg_watch_time": 10548,
-      "ig_reels_video_view_total_time": 812219
+      "ig_reels_avg_watch_time": 10078,
+      "ig_reels_video_view_total_time": 1108685
     },
     {
       "id": "2026-12-20-02-tidal-locking",
@@ -201,15 +220,15 @@
       "hour_ist": 17,
       "duration": 37.81,
       "permalink": "https://www.instagram.com/reel/DhKx89HqBtc/",
-      "views": 129,
-      "reach": 119,
+      "views": 134,
+      "reach": 123,
       "likes": 0,
       "comments": 0,
       "shares": 0,
       "saved": 0,
       "total_interactions": 0,
-      "ig_reels_avg_watch_time": 14798,
-      "ig_reels_video_view_total_time": 1746167
+      "ig_reels_avg_watch_time": 15046,
+      "ig_reels_video_view_total_time": 1835679
     },
     {
       "id": "2026-12-20-01-goose-bumps",
@@ -220,15 +239,15 @@
       "hour_ist": 14,
       "duration": 42.68,
       "permalink": "https://www.instagram.com/reel/DhKduqTMzNk/",
-      "views": 125,
-      "reach": 104,
+      "views": 126,
+      "reach": 105,
       "likes": 2,
       "comments": 0,
       "shares": 0,
       "saved": 0,
       "total_interactions": 2,
-      "ig_reels_avg_watch_time": 8377,
-      "ig_reels_video_view_total_time": 921571
+      "ig_reels_avg_watch_time": 8309,
+      "ig_reels_video_view_total_time": 922391
     },
     {
       "id": "2026-12-19-01-air-traffic-control-radar-beacon-system",
