@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19T19:57:51.265871+00:00",
+  "updated_at": "2026-12-20T00:40:34.212746+00:00",
   "account": {
     "username": "its.ai.abhishek",
     "followers_count": 1,
@@ -17,11 +17,11 @@
   "by_language": {
     "hinglish": {
       "videos": 13,
-      "avg_views": 565.6,
-      "avg_reach": 499.6,
+      "avg_views": 566.1,
+      "avg_reach": 500.0,
       "avg_shares": 0.1,
       "avg_saved": 0.3,
-      "avg_ig_reels_avg_watch_time": 13887.8
+      "avg_ig_reels_avg_watch_time": 13872.2
     },
     "en": {
       "videos": 1,
@@ -33,7 +33,7 @@
     },
     "hi": {
       "videos": 4,
-      "avg_views": 487.8,
+      "avg_views": 488.0,
       "avg_reach": 431.0,
       "avg_shares": 0.0,
       "avg_saved": 1.0,
@@ -75,11 +75,11 @@
     },
     "14": {
       "videos": 4,
-      "avg_views": 733.8,
-      "avg_reach": 596.0,
+      "avg_views": 735.2,
+      "avg_reach": 597.2,
       "avg_shares": 0.0,
       "avg_saved": 0.2,
-      "avg_ig_reels_avg_watch_time": 11678.2
+      "avg_ig_reels_avg_watch_time": 11627.5
     },
     "20": {
       "videos": 2,
@@ -99,7 +99,7 @@
     },
     "19": {
       "videos": 1,
-      "avg_views": 169.0,
+      "avg_views": 170.0,
       "avg_reach": 147.0,
       "avg_shares": 0.0,
       "avg_saved": 2.0,
@@ -109,11 +109,11 @@
   "by_label": {
     "Jaano Kyun": {
       "videos": 9,
-      "avg_views": 544.3,
-      "avg_reach": 456.7,
+      "avg_views": 545.0,
+      "avg_reach": 457.2,
       "avg_shares": 0.0,
       "avg_saved": 0.1,
-      "avg_ig_reels_avg_watch_time": 12730.4
+      "avg_ig_reels_avg_watch_time": 12707.9
     },
     "Jaano Kaise": {
       "videos": 2,
@@ -133,7 +133,7 @@
     },
     "विज्ञान": {
       "videos": 3,
-      "avg_views": 607.7,
+      "avg_views": 608.0,
       "avg_reach": 535.3,
       "avg_shares": 0.0,
       "avg_saved": 1.3,
@@ -212,7 +212,7 @@
       "hour_ist": 19,
       "duration": 43.21,
       "permalink": "https://www.instagram.com/reel/DhIeBWYA0NV/",
-      "views": 169,
+      "views": 170,
       "reach": 147,
       "likes": 3,
       "comments": 0,
@@ -250,15 +250,15 @@
       "hour_ist": 14,
       "duration": 36.74,
       "permalink": "https://www.instagram.com/reel/DhH4lTms-ZI/",
-      "views": 161,
-      "reach": 127,
+      "views": 167,
+      "reach": 132,
       "likes": 2,
       "comments": 0,
       "shares": 0,
       "saved": 0,
       "total_interactions": 2,
-      "ig_reels_avg_watch_time": 11202,
-      "ig_reels_video_view_total_time": 1501113
+      "ig_reels_avg_watch_time": 10999,
+      "ig_reels_video_view_total_time": 1528969
     },
     {
       "id": "2026-12-18-03-why-snow-white",
