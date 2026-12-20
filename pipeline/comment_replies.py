@@ -153,6 +153,11 @@ def main():
             done.add(c["id"])
             sent += 1
             time.sleep(random.uniform(20, 45))  # unhurried, like a person
+    if a.dry_run:                       # test the writer on sample comments; nothing is posted
+        gem = writer()
+        for text in ["Bahut badhiya jaankari 👍", "kya ye India me bhi hota hai?", "check my page for free followers 🔥",
+                     "Why do planes leave white lines in the sky?", "fake hai ye sab"]:
+            print(f"[sample] comment: {text!r} -> %s: %r" % compose(gem, "Cooking oil se jet fuel kaise banta hai", text)[2::-2])
     if not a.dry_run:
         DONE.write_text(json.dumps(sorted(done), indent=0))
         IDEAS.write_text(json.dumps(ideas[-300:], indent=1, ensure_ascii=False))
