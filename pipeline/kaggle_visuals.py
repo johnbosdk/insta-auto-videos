@@ -24,14 +24,6 @@ STYLE = ("photorealistic cinematic 3D render, dramatic lighting, Unreal Engine 5
 # 18 Dec 2026: RealVisXL V5.0 (SG161222, CreativeML Open RAIL++-M like SDXL, commercial use allowed) is much more
 # realistic and detailed than SDXL base, at the same speed.
 PICTURE_MODEL = "SG161222/RealVisXL_V5.0"
-# 20 Dec 2026 (weekly upgrade, on test first): Z-Image-Turbo (Tongyi-MAI, Apache-2.0, commercial use allowed) draws
-# what the line says far more faithfully than SDXL (SDXL drew "cables across the gorge" as waterfalls). 6B model,
-# 8 steps, no negative prompt. Weights: the official repo's text encoder/VAE + Comfy-Org's bf16 copy of the same
-# transformer (Apache-2.0, 12 GB instead of the official 25 GB float32 files). Runs in float16 on the T4 with the
-# same overflow clamp ComfyUI uses; if anything fails the kernel falls back to RealVisXL by itself.
-# Chosen per reel by "picture_model" in the script, else in config.json ("z-image"); default RealVisXL.
-ZIMAGE_BASE = "Tongyi-MAI/Z-Image-Turbo"
-ZIMAGE_FILE = ("Comfy-Org/Z-Image-Turbo", "split_files/diffusion_models/z_image_turbo_bf16.safetensors")
 NEGATIVE = ("text, letters, words, numbers, caption, watermark, logo, signature, people, person, face, hands, "
             "cartoon, flat illustration, low poly, sketch, blurry, lowres, deformed, ugly, oversaturated, "
             "worst quality, low quality, jpeg artifacts, noise")
@@ -124,110 +116,29 @@ th = threading.Thread(target=download)
 if MOTION:
     th.start()
 
-# 1. the pictures; on two GPUs they are made on the second one while clips use the first
-import gc
+# 1. the pictures (Stable Diffusion XL); on two GPUs they are made on the second one while clips use the first
+from diffusers import StableDiffusionXLPipeline, AutoencoderKL, DPMSolverMultistepScheduler
 dev_img = "cuda:1" if (NG > 1 and MOTION) else "cuda:0"
+vae = AutoencoderKL.from_pretrained("madebyollin/sdxl-vae-fp16-fix", torch_dtype=torch.float16)
+try:
+    sd = StableDiffusionXLPipeline.from_pretrained(PICTURE_MODEL, vae=vae, torch_dtype=torch.float16, variant="fp16",
+                                                   use_safetensors=True)
+    log["picture_model"] = PICTURE_MODEL
+except Exception as e:
+    err(f"picture model {PICTURE_MODEL}: {e!r}")
+    sd = StableDiffusionXLPipeline.from_pretrained("stabilityai/stable-diffusion-xl-base-1.0", vae=vae,
+                                                   torch_dtype=torch.float16, variant="fp16", use_safetensors=True)
+    log["picture_model"] = "stabilityai/stable-diffusion-xl-base-1.0"
+sd.scheduler = DPMSolverMultistepScheduler.from_config(sd.scheduler.config, use_karras_sigmas=True)
+sd = sd.to(dev_img)
+sd.set_progress_bar_config(disable=True)
 ready = {}
-# "evt" is set once the picture model sits on its GPU (or failed): only then does the video model's big text
-# encoder load into the same ~29 GB of RAM, so the two never load at once.
-pic = {"evt": threading.Event(), "pipe": None, "gen": None}
-def free_pictures():
-    pic["pipe"], pic["gen"] = None, None
-    gc.collect()
-    torch.cuda.empty_cache()
-def load_sdxl():
-    from diffusers import StableDiffusionXLPipeline, AutoencoderKL, DPMSolverMultistepScheduler
-    vae = AutoencoderKL.from_pretrained("madebyollin/sdxl-vae-fp16-fix", torch_dtype=torch.float16)
-    try:
-        sd = StableDiffusionXLPipeline.from_pretrained(PICTURE_MODEL, vae=vae, torch_dtype=torch.float16,
-                                                       variant="fp16", use_safetensors=True)
-        log["picture_model"] = PICTURE_MODEL
-    except Exception as e:
-        err(f"picture model {PICTURE_MODEL}: {e!r}")
-        sd = StableDiffusionXLPipeline.from_pretrained("stabilityai/stable-diffusion-xl-base-1.0", vae=vae,
-                                                       torch_dtype=torch.float16, variant="fp16", use_safetensors=True)
-        log["picture_model"] = "stabilityai/stable-diffusion-xl-base-1.0"
-    sd.scheduler = DPMSolverMultistepScheduler.from_config(sd.scheduler.config, use_karras_sigmas=True)
-    sd = sd.to(dev_img)
-    sd.set_progress_bar_config(disable=True)
-    pic["pipe"] = sd
-    def gen(j):
-        g = torch.Generator(dev_img).manual_seed(j["seed"])
-        return pic["pipe"](prompt=j["prompt"], negative_prompt=j.get("negative", NEGATIVE), width=W, height=H,
-                           num_inference_steps=STEPS, guidance_scale=6.0, generator=g).images[0]
-    pic["gen"] = gen
-def load_zimage():
-    from huggingface_hub import snapshot_download, hf_hub_download
-    from diffusers import ZImagePipeline, ZImageTransformer2DModel
-    from diffusers.models.transformers import transformer_z_image as zt
-    base = snapshot_download(ZIMAGE_BASE, allow_patterns=["model_index.json", "scheduler/*", "tokenizer/*",
-                                                          "text_encoder/*", "vae/*", "transformer/config.json"])
-    tfile = hf_hub_download(*ZIMAGE_FILE)
-    import shutil
-    note("picture model downloaded; free disk GB", round(shutil.disk_usage("/tmp").free / 1e9, 1))
-    zp = ZImagePipeline.from_pretrained(base, transformer=None, torch_dtype=torch.float16)
-    zp.text_encoder.to(dev_img)
-    with torch.no_grad():
-        embs, _ = zp.encode_prompt(prompt=[j["zprompt"] for j in jobs], device=dev_img,
-                                   do_classifier_free_guidance=False)
-    if not all(bool(torch.isfinite(e).all()) for e in embs):
-        raise RuntimeError("text encoder overflowed in float16")
-    sched, vae = zp.scheduler, zp.vae
-    del zp
-    gc.collect()
-    torch.cuda.empty_cache()
-    E = {j["name"]: e.to(dev_img, torch.float16) for j, e in zip(jobs, embs)}
-    tr = ZImageTransformer2DModel.from_single_file(tfile, config=base, subfolder="transformer",
-                                                   torch_dtype=torch.bfloat16)
-    tr = tr.to(dev_img, torch.float16)          # the T4 has no bfloat16; cast while moving, little RAM needed
-    # float16 overflows in this model without a clamp (the fix ComfyUI ships): inf/nan -> the float16 limit
-    def c16(x):
-        return torch.nan_to_num(x, nan=0.0, posinf=65504.0, neginf=-65504.0) if (
-            torch.is_tensor(x) and x.dtype == torch.float16) else x
-    g0 = zt.FeedForward._forward_silu_gating
-    zt.FeedForward._forward_silu_gating = lambda s, a, b: c16(g0(s, a, b))
-    for m in tr.modules():
-        if isinstance(m, zt.ZImageTransformerBlock):
-            m.attention.register_forward_hook(lambda mod, i, o: c16(o))
-            m.feed_forward.register_forward_hook(lambda mod, i, o: c16(o))
-    vae = vae.to(dev_img, torch.float32)        # float32 decode (no float16 VAE overflow), tiled to fit
-    vae.enable_tiling()
-    zpipe = ZImagePipeline(scheduler=sched, vae=vae, text_encoder=None, tokenizer=None, transformer=tr)
-    zpipe.set_progress_bar_config(disable=True)
-    pic["pipe"] = zpipe
-    log["picture_model"] = ZIMAGE_BASE
-    def gen(j):
-        g = torch.Generator(dev_img).manual_seed(j["seed"])
-        with torch.no_grad():
-            return pic["pipe"](prompt_embeds=[E[j["name"]]], width=W, height=H, num_inference_steps=9,
-                               guidance_scale=0.0, generator=g).images[0]
-    pic["gen"] = gen
-    note("picture model loaded", ZIMAGE_BASE)
-def load_pictures():
-    if ZIMAGE:
-        try:
-            return load_zimage()
-        except Exception as e:
-            err(f"z-image: {e!r}; using {PICTURE_MODEL}")
-            free_pictures()
-    load_sdxl()
 def pictures():
-    try:
-        load_pictures()
-    except Exception as e:
-        err(f"picture model: {e!r}")
-    finally:
-        pic["evt"].set()
     for j in jobs:
         try:
-            if pic["gen"] is None:
-                raise RuntimeError("no picture model")
-            img = pic["gen"](j)
-            if log.get("picture_model") == ZIMAGE_BASE and float(np.asarray(img).std()) < 4:
-                err(f"z-image: blank picture {j['name']}; using {PICTURE_MODEL} from here on")
-                free_pictures()
-                load_sdxl()
-                img = pic["gen"](j)
+            g = torch.Generator(dev_img).manual_seed(j["seed"])
+            img = sd(prompt=j["prompt"], negative_prompt=j.get("negative", NEGATIVE), width=W, height=H, num_inference_steps=STEPS,
+                     guidance_scale=6.0, generator=g).images[0]
             p = f"/kaggle/working/{j['name']}.png"
             img.save(p)
             ready[j["name"]] = p
@@ -240,14 +151,14 @@ pt = threading.Thread(target=pictures)
 pt.start()
 if not (NG > 1 and MOTION):
     pt.join()
-    free_pictures()
+    del sd
+    torch.cuda.empty_cache()
 
 # 2. the motion clips (LTX-Video 2B distilled, image to video)
 def clips():
     th.join()
     if not dl.get("base"):
         return
-    pic["evt"].wait(timeout=1500)
     from diffusers import LTXConditionPipeline, LTXVideoTransformer3DModel
     from diffusers.pipelines.ltx.pipeline_ltx_condition import LTXVideoCondition
     from transformers import T5EncoderModel, T5TokenizerFast
@@ -414,33 +325,15 @@ def look_of(script):
     return name if name in LOOKS else "cinematic"
 
 
-def zimage_on(script):
-    """True when this reel's pictures use Z-Image-Turbo ("picture_model": "z-image" in the script or config)."""
-    name = script.get("picture_model")
-    if not name:
-        try:
-            name = json.loads((Path(__file__).resolve().parent.parent / "config.json").read_text()).get("picture_model")
-        except (OSError, ValueError):
-            name = None
-    return name == "z-image"
-
-
-# Z-Image has no negative prompt, so what SDXL's negative prompt kept out is asked for in words instead.
-ZIMAGE_RULES = ("Any people are tiny miniature figures seen from a distance, no close-up faces. "
-                "No text, letters, numbers, labels, logos or maps anywhere in the image.")
-
-
 def jobs_for(script):
     """One picture per scene that describes its visual."""
     style, negative, motion = LOOKS[look_of(script)]
-    zstyle = style.replace("clean 3D infographic look", "clean 3D explainer look")
     out = []
     for i, sc in enumerate(script.get("scenes", [])):
         desc = (sc.get("visual") or "").strip()
         if desc:
             out.append({"name": f"scene{i:02d}", "scene": i, "seed": 1000 + i * 7,
                         "prompt": f"{desc}, {style}", "negative": negative,
-                        "zprompt": f"{desc.rstrip('.')}. {zstyle}. {ZIMAGE_RULES}",
                         "motion": f"{desc}. {MOVES[i % len(MOVES)]} {motion}"})
     return out
 
@@ -476,8 +369,7 @@ def make(script, out_dir, wait_min=45):
     if not jobs:
         return {}
     out_dir = Path(out_dir)
-    zimage = zimage_on(script)
-    key = json.dumps([jobs, MOTION, VW, VH, NF, UP_W, ZIMAGE_BASE if zimage else PICTURE_MODEL], sort_keys=True)
+    key = json.dumps([jobs, MOTION, VW, VH, NF, UP_W, PICTURE_MODEL], sort_keys=True)
     if (out_dir / "jobs.json").exists() and (out_dir / "jobs.json").read_text() == key:
         got = _collect(jobs, out_dir)
         if got:
@@ -493,7 +385,6 @@ def make(script, out_dir, wait_min=45):
     with tempfile.TemporaryDirectory() as d:
         code = (f"JOBS = {json.dumps(json.dumps(jobs))}\nNEGATIVE = {json.dumps(NEGATIVE)}\n"
                 f"W, H, STEPS = {WIDTH}, {HEIGHT}, {STEPS}\nMOTION = {MOTION}\nPICTURE_MODEL = {json.dumps(PICTURE_MODEL)}\n"
-                f"ZIMAGE = {zimage}\nZIMAGE_BASE = {json.dumps(ZIMAGE_BASE)}\nZIMAGE_FILE = {json.dumps(list(ZIMAGE_FILE))}\n"
                 f"VW, VH, NF, BUDGET = {VW}, {VH}, {NF}, {BUDGET_S}\nUP_W, UP_H = {UP_W}, {UP_H}\n" + KERNEL)
         Path(d, "run.py").write_text(code, encoding="utf-8")
         Path(d, "kernel-metadata.json").write_text(json.dumps({
@@ -529,8 +420,7 @@ def make(script, out_dir, wait_min=45):
     try:
         done = json.loads((out_dir / "done.json").read_text())
         print("ai visuals: kaggle report:", json.dumps({k: done.get(k) for k in
-              ("gpu", "picture_model", "video_model", "seconds", "pictures", "clips", "errors")},
-                                                         ensure_ascii=False)[:1500])
+              ("gpu", "video_model", "seconds", "pictures", "clips", "errors")}, ensure_ascii=False)[:1500])
     except (OSError, ValueError):
         pass
     got = _collect(jobs, out_dir)
