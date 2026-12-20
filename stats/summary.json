@@ -1,14 +1,14 @@
 {
-  "updated_at": "2026-12-20T16:40:52.554138+00:00",
+  "updated_at": "2026-12-20T20:18:16.007619+00:00",
   "account": {
     "username": "its.ai.abhishek",
-    "followers_count": 1,
+    "followers_count": 2,
     "media_count": 22,
     "account_type": "PROFESSIONAL"
   },
   "follower_countries": {},
   "publishing_quota": {
-    "quota_usage": 5,
+    "quota_usage": 4,
     "config": {
       "quota_total": 100,
       "quota_duration": 86400
@@ -17,11 +17,11 @@
   "by_language": {
     "hinglish": {
       "videos": 16,
-      "avg_views": 489.6,
-      "avg_reach": 422.2,
+      "avg_views": 551.2,
+      "avg_reach": 489.1,
       "avg_shares": 0.1,
-      "avg_saved": 0.2,
-      "avg_ig_reels_avg_watch_time": 13166.3
+      "avg_saved": 0.4,
+      "avg_ig_reels_avg_watch_time": 13252.8
     },
     "en": {
       "videos": 1,
@@ -33,21 +33,21 @@
     },
     "hi": {
       "videos": 5,
-      "avg_views": 419.0,
-      "avg_reach": 371.0,
+      "avg_views": 446.4,
+      "avg_reach": 392.8,
       "avg_shares": 0.0,
       "avg_saved": 0.8,
-      "avg_ig_reels_avg_watch_time": 14221.4
+      "avg_ig_reels_avg_watch_time": 15365.2
     }
   },
   "by_hour_ist": {
     "21": {
       "videos": 4,
-      "avg_views": 543.5,
-      "avg_reach": 432.0,
+      "avg_views": 789.5,
+      "avg_reach": 699.5,
       "avg_shares": 0.0,
-      "avg_saved": 0.2,
-      "avg_ig_reels_avg_watch_time": 13153.0
+      "avg_saved": 1.0,
+      "avg_ig_reels_avg_watch_time": 13454.0
     },
     "22": {
       "videos": 1,
@@ -91,45 +91,45 @@
     },
     "17": {
       "videos": 3,
-      "avg_views": 125.7,
-      "avg_reach": 114.7,
+      "avg_views": 171.3,
+      "avg_reach": 151.0,
       "avg_shares": 0.0,
       "avg_saved": 0.0,
-      "avg_ig_reels_avg_watch_time": 11612.7
+      "avg_ig_reels_avg_watch_time": 13519.0
     },
     "19": {
       "videos": 2,
-      "avg_views": 148.0,
+      "avg_views": 149.5,
       "avg_reach": 132.5,
       "avg_shares": 0.0,
       "avg_saved": 1.0,
-      "avg_ig_reels_avg_watch_time": 9267.5
+      "avg_ig_reels_avg_watch_time": 9357.5
     }
   },
   "by_label": {
     "Jaano Kyun": {
       "videos": 10,
-      "avg_views": 513.4,
-      "avg_reach": 415.4,
+      "avg_views": 611.8,
+      "avg_reach": 522.4,
       "avg_shares": 0.0,
-      "avg_saved": 0.1,
-      "avg_ig_reels_avg_watch_time": 12639.1
+      "avg_saved": 0.4,
+      "avg_ig_reels_avg_watch_time": 12759.5
     },
     "Jaano Kaise": {
       "videos": 3,
-      "avg_views": 514.3,
+      "avg_views": 515.3,
       "avg_reach": 434.0,
       "avg_shares": 0.0,
       "avg_saved": 1.0,
-      "avg_ig_reels_avg_watch_time": 15934.3
+      "avg_ig_reels_avg_watch_time": 15994.3
     },
     "Space": {
       "videos": 2,
-      "avg_views": 145.0,
-      "avg_reach": 126.0,
+      "avg_views": 213.5,
+      "avg_reach": 180.5,
       "avg_shares": 0.0,
       "avg_saved": 0.0,
-      "avg_ig_reels_avg_watch_time": 12924.5
+      "avg_ig_reels_avg_watch_time": 15784.0
     },
     "विज्ञान": {
       "videos": 3,
@@ -182,15 +182,15 @@
       "hour_ist": 21,
       "duration": 48.09,
       "permalink": "https://www.instagram.com/reel/DhLRLKUzlpR/",
-      "views": 223,
-      "reach": 33,
-      "likes": 2,
+      "views": 1207,
+      "reach": 1103,
+      "likes": 20,
       "comments": 0,
       "shares": 0,
-      "saved": 0,
-      "total_interactions": 2,
-      "ig_reels_avg_watch_time": 12132,
-      "ig_reels_video_view_total_time": 1358810
+      "saved": 3,
+      "total_interactions": 23,
+      "ig_reels_avg_watch_time": 13336,
+      "ig_reels_video_view_total_time": 14589650
     },
     {
       "id": "2026-12-20-03-starship-double-catch",
@@ -201,15 +201,15 @@
       "hour_ist": 19,
       "duration": 45.28,
       "permalink": "https://www.instagram.com/reel/DhLDJdiTxa9/",
-      "views": 117,
+      "views": 120,
       "reach": 110,
       "likes": 0,
       "comments": 0,
       "shares": 0,
       "saved": 0,
       "total_interactions": 0,
-      "ig_reels_avg_watch_time": 10078,
-      "ig_reels_video_view_total_time": 1108685
+      "ig_reels_avg_watch_time": 10258,
+      "ig_reels_video_view_total_time": 1159237
     },
     {
       "id": "2026-12-20-02-tidal-locking",
@@ -220,15 +220,15 @@
       "hour_ist": 17,
       "duration": 37.81,
       "permalink": "https://www.instagram.com/reel/DhKx89HqBtc/",
-      "views": 134,
-      "reach": 123,
-      "likes": 0,
+      "views": 271,
+      "reach": 232,
+      "likes": 3,
       "comments": 0,
       "shares": 0,
       "saved": 0,
-      "total_interactions": 0,
-      "ig_reels_avg_watch_time": 15046,
-      "ig_reels_video_view_total_time": 1835679
+      "total_interactions": 3,
+      "ig_reels_avg_watch_time": 20765,
+      "ig_reels_video_view_total_time": 4879829
     },
     {
       "id": "2026-12-20-01-goose-bumps",
