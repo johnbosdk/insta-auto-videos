@@ -1,0 +1,45 @@
+name: Daily report email
+run-name: ${{ inputs.preview_only && 'Daily report (preview, not sent)' || 'Daily report email' }}
+
+on:
+  schedule:
+    - cron: "10 3 * * *"   # 08:40 IST every morning
+  workflow_dispatch:
+    inputs:
+      preview_only:
+        description: "Build the report without sending it"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 600
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install tools
+        run: pip install -q requests cryptography boto3
+      - name: Build and send
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          REPORT_EMAIL: ${{ secrets.REPORT_EMAIL }}
+          PYTHONUNBUFFERED: "1"
+        run: python pipeline/daily_report.py ${{ inputs.preview_only && '--print' || '' }}
+      - name: Keep the report as a file
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: report
+          path: out/report.html
+          retention-days: 7
