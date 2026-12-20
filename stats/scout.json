@@ -1,94 +1,94 @@
 {
- "updated_at": "2026-12-19T04:30:46.442730+00:00",
+ "updated_at": "2026-12-20T02:17:02.463134+00:00",
  "note": "Candidates only. The weekly upgrade tests one before adopting it; licences marked 'other' or 'unknown' must be read first.",
  "github": [
   {
    "repo": "PopostAI/popost",
    "url": "https://github.com/PopostAI/popost",
-   "stars": 4996,
+   "stars": 6159,
    "created": "2026-11-19",
    "license": "noassertion",
    "query": "image-to-video",
    "about": "Remake viral videos and image posts with AI agents. Turn links from 10+ platforms, including TikTok, Instagram, and YouTube, into editable projects. 200+ templates and support for 20+ agents including",
    "commercial_ok": false,
-   "new": true
+   "new": false
   },
   {
    "repo": "maobao-ai/banana3-25d-parallax",
    "url": "https://github.com/maobao-ai/banana3-25d-parallax",
-   "stars": 1350,
+   "stars": 1363,
    "created": "2026-12-09",
    "license": "mit",
    "query": "image-to-video",
    "about": "Turn ONE flat image into a 60fps 2.5D parallax reel with Nano Banana 3 native RGBA layers, Original Pixel Grafting (SSIM-verified), 6.3x multiprocess renderer & 5 camera presets.",
    "commercial_ok": true,
-   "new": true
+   "new": false
   },
   {
    "repo": "lumtekvn/lumreels",
    "url": "https://github.com/lumtekvn/lumreels",
-   "stars": 929,
+   "stars": 953,
    "created": "2026-11-27",
    "license": "mit",
    "query": "text-to-video",
    "about": "Text to vertical video in 160+ styles: AI codes each scene (HTML/SVG/WebGL), renders a 9:16 MP4 with music and English/Vietnamese voice. Edit your own footage, auto b-roll, long video to reels. MCP, C",
    "commercial_ok": true,
-   "new": true
+   "new": false
   },
   {
    "repo": "Tencent-Hunyuan/MovieRoll",
    "url": "https://github.com/Tencent-Hunyuan/MovieRoll",
-   "stars": 866,
+   "stars": 884,
    "created": "2026-11-11",
    "license": "noassertion",
    "query": "text-to-video",
    "about": "MovieRoll: A Systematic Framework for Long-Form Video Generation with Single- and Multi-Event Control (T2V & I2V)",
    "commercial_ok": false,
-   "new": true
-  },
-  {
-   "repo": "threerocks/article2media",
-   "url": "https://github.com/threerocks/article2media",
-   "stars": 712,
-   "created": "2026-11-08",
-   "license": "mit",
-   "query": "text-to-video",
-   "about": "把一篇文章或一条视频（抖音、B 站、YouTube，先转逐字稿）一键做成小红书图文、杂志长图、公众号排版和 AI 配音口播短视频的开源 Claude Code / Codex Skill。21 套主题，自动验收，零 npm 依赖。",
-   "commercial_ok": true,
-   "new": true
+   "new": false
   },
   {
    "repo": "museaigen/awesome-muse-prompts",
    "url": "https://github.com/museaigen/awesome-muse-prompts",
-   "stars": 703,
+   "stars": 849,
    "created": "2026-12-11",
    "license": "mit",
    "query": "text-to-video",
    "about": "Curated Muse Image & Muse Video AI prompts with visual previews, sources, structured JSON dataset, and one-click online generation.",
    "commercial_ok": true,
-   "new": true
+   "new": false
   },
   {
-   "repo": "inclusionAI/CodeWorldModel",
-   "url": "https://github.com/inclusionAI/CodeWorldModel",
-   "stars": 549,
-   "created": "2026-11-11",
-   "license": "apache-2.0",
-   "query": "video generation model",
-   "about": "Towards Infinite Controllable Video Generation",
+   "repo": "threerocks/article2media",
+   "url": "https://github.com/threerocks/article2media",
+   "stars": 713,
+   "created": "2026-11-08",
+   "license": "mit",
+   "query": "text-to-video",
+   "about": "把一篇文章或一条视频（抖音、B 站、YouTube，先转逐字稿）一键做成小红书图文、杂志长图、公众号排版和 AI 配音口播短视频的开源 Claude Code / Codex Skill。21 套主题，自动验收，零 npm 依赖。",
    "commercial_ok": true,
-   "new": true
+   "new": false
   },
   {
    "repo": "aisite209-dev/ai-model",
    "url": "https://github.com/aisite209-dev/ai-model",
-   "stars": 515,
+   "stars": 643,
    "created": "2026-12-08",
    "license": "none",
    "query": "video generation model",
    "about": "Best Free AI Image And Realistic Video Generation. https://huggingface.co/ai-porns-generator.  https://undressher.ai/",
    "commercial_ok": false,
-   "new": true
+   "new": false
+  },
+  {
+   "repo": "inclusionAI/CodeWorldModel",
+   "url": "https://github.com/inclusionAI/CodeWorldModel",
+   "stars": 550,
+   "created": "2026-11-11",
+   "license": "apache-2.0",
+   "query": "video generation model",
+   "about": "Towards Infinite Controllable Video Generation",
+   "commercial_ok": true,
+   "new": false
   },
   {
    "repo": "fujc683/seedance-2-5-flash-free-tier",
@@ -99,7 +99,7 @@
    "query": "text-to-video",
    "about": "How many seconds of Seedance 2.5 Flash free credits buy.",
    "commercial_ok": false,
-   "new": true
+   "new": false
   },
   {
    "repo": "fujc683/seedance-2-5-flash-api-proxy",
@@ -110,7 +110,7 @@
    "query": "text-to-video",
    "about": "Seedance 2.5 Flash relay API: one key, Alipay payment, no VPN needed.",
    "commercial_ok": false,
-   "new": true
+   "new": false
   },
   {
    "repo": "fujc683/seedance-2-5-flash-alternatives",
@@ -121,7 +121,7 @@
    "query": "text-to-video",
    "about": "Seedance 2.5 Flash vs Seedance 2.0, Kling 4.0 Flash and Veo 3.",
    "commercial_ok": false,
-   "new": true
+   "new": false
   },
   {
    "repo": "fujc683/seedance-2-5-flash-reference-video",
@@ -132,7 +132,7 @@
    "query": "text-to-video",
    "about": "Control Seedance 2.5 Flash motion with a first frame or reference clip.",
    "commercial_ok": false,
-   "new": true
+   "new": false
   },
   {
    "repo": "vipeak/vipeak-ai-intro",
@@ -143,29 +143,73 @@
    "query": "image-to-video",
    "about": "Uncensored NSFW AI video generation API & generator for adults — Seedance Spicy (2.5 & 3.0 NSFW), Wan NSFW, HappyWan, MAGI 2.0, 18+ text-to-video / image-to-video, AI character & companion video, asyn",
    "commercial_ok": true,
-   "new": true
+   "new": false
   },
   {
    "repo": "ZSeven-W/craft-flow",
    "url": "https://github.com/ZSeven-W/craft-flow",
-   "stars": 398,
+   "stars": 410,
    "created": "2026-12-14",
    "license": "noassertion",
    "query": "image-to-video",
    "about": "AI-native creative studio for Google Antigravity. Use your Google Flow credits to generate images and videos without an API key or Chrome extension. Edit layers, SVG text and timelines locally. Lyria ",
    "commercial_ok": false,
-   "new": true
+   "new": false
   },
   {
    "repo": "LynnReal-AI/LynnReal",
    "url": "https://github.com/LynnReal-AI/LynnReal",
-   "stars": 392,
+   "stars": 404,
    "created": "2026-11-15",
    "license": "none",
    "query": "image-to-video",
    "about": "LynnReal: Interactive Content Creation & Spatial Intelligence through Multimodal Generation, 3D Scene Authoring, and Controllable World Models",
    "commercial_ok": false,
+   "new": false
+  },
+  {
+   "repo": "zhbozkurt/toon-boom-harmony-24-advanced",
+   "url": "https://github.com/zhbozkurt/toon-boom-harmony-24-advanced",
+   "stars": 398,
+   "created": "2026-12-15",
+   "license": "noassertion",
+   "query": "image-to-video",
+   "about": "Toon Boom Animation's Harmony 24 Advanced provides 2D rigging and frame-by-frame animation for studios, with deformation rigs and bitmap drawing tools, licensed for Windows workstations.",
+   "commercial_ok": false,
    "new": true
+  },
+  {
+   "repo": "zhi-studio/toon-boom-storyboard-pro-24",
+   "url": "https://github.com/zhi-studio/toon-boom-storyboard-pro-24",
+   "stars": 396,
+   "created": "2026-12-15",
+   "license": "noassertion",
+   "query": "image-to-video",
+   "about": "Toon Boom Storyboard Pro 24 is a storyboarding and previz tool for animation and film on Windows. Includes drawing tools, camera moves and animatics, audio tracks, and 3D scene staging.",
+   "commercial_ok": false,
+   "new": true
+  },
+  {
+   "repo": "xuem1ller/topaz-video-enhance-ai-4",
+   "url": "https://github.com/xuem1ller/topaz-video-enhance-ai-4",
+   "stars": 390,
+   "created": "2026-12-15",
+   "license": "noassertion",
+   "query": "video upscaling",
+   "about": "Topaz Video Enhance Ai 4; AI video upscaling and restoration for Windows desktop; source-aware resizing to 4K and 8K, deinterlacing, denoise and sharpening passes. Post-production and archival restora",
+   "commercial_ok": false,
+   "new": false
+  },
+  {
+   "repo": "MassLab-SII/WorldAAKit",
+   "url": "https://github.com/MassLab-SII/WorldAAKit",
+   "stars": 384,
+   "created": "2026-12-08",
+   "license": "apache-2.0",
+   "query": "video generation model",
+   "about": "WorldAA's unified evaluation toolkit for world models, spanning visual understanding, video generation, interactive world response, and robotic control.",
+   "commercial_ok": true,
+   "new": false
   },
   {
    "repo": "alexturkey/VideoTurko",
@@ -173,43 +217,21 @@
    "stars": 362,
    "created": "2026-11-19",
    "license": "mit",
-   "query": "image-to-video",
+   "query": "video diffusion",
    "about": "MiniMax H3 on a 4 GB GTX 1050 Ti: stable-diffusion.cpp memory patches, up to 209 frames (8.7 s) in one pass",
    "commercial_ok": true,
-   "new": true
+   "new": false
   },
   {
-   "repo": "MassLab-SII/WorldAAKit",
-   "url": "https://github.com/MassLab-SII/WorldAAKit",
-   "stars": 335,
-   "created": "2026-12-08",
-   "license": "apache-2.0",
-   "query": "video generation model",
-   "about": "WorldAA's unified evaluation toolkit for world models, spanning visual understanding, video generation, interactive world response, and robotic control.",
-   "commercial_ok": true,
-   "new": true
-  },
-  {
-   "repo": "synvia-corp/Open-Higgsfield",
-   "url": "https://github.com/synvia-corp/Open-Higgsfield",
-   "stars": 319,
-   "created": "2026-12-04",
-   "license": "mit",
-   "query": "image-to-video",
-   "about": "Free, open-source alternative to Higgsfield: AI image, video and audio studio with 240+ models (Seedance, Kling, Veo, FLUX, Wan, MiniMax), AI agent, Ads/Shorts studios, CLI + MCP. Self-host or run on ",
-   "commercial_ok": true,
-   "new": true
-  },
-  {
-   "repo": "xuem1ller/topaz-video-enhance-ai-4",
-   "url": "https://github.com/xuem1ller/topaz-video-enhance-ai-4",
-   "stars": 290,
-   "created": "2026-12-15",
-   "license": "noassertion",
-   "query": "video upscaling",
-   "about": "Topaz Video Enhance Ai 4; AI video upscaling and restoration for Windows desktop; source-aware resizing to 4K and 8K, deinterlacing, denoise and sharpening passes. Post-production and archival restora",
+   "repo": "pixelaigc/ComfyUI-MiniMax-H3-pi-H3-Workflow",
+   "url": "https://github.com/pixelaigc/ComfyUI-MiniMax-H3-pi-H3-Workflow",
+   "stars": 232,
+   "created": "2026-11-23",
+   "license": "none",
+   "query": "comfyui video workflow",
+   "about": "Accelerated MiniMax H3 FL2VA workflow for ComfyUI: first/last-frame video with synchronized audio, pi-H3 2/4-step adapters, Sol attention and DWD decoding. RTX 3060 12GB tested.",
    "commercial_ok": false,
-   "new": true
+   "new": false
   },
   {
    "repo": "tensorforger/ComfyUI-Steppe",
@@ -220,18 +242,7 @@
    "query": "video upscaling",
    "about": "Generative latent upscaler for ComfyUI: 2×/4× image and video upscaling and 2× frame rate in Wan 2.1 / Qwen-Image latent space. One step, decoded directly by the VAE, no second sampling pass.",
    "commercial_ok": true,
-   "new": true
-  },
-  {
-   "repo": "pixelaigc/ComfyUI-MiniMax-H3-pi-H3-Workflow",
-   "url": "https://github.com/pixelaigc/ComfyUI-MiniMax-H3-pi-H3-Workflow",
-   "stars": 229,
-   "created": "2026-11-23",
-   "license": "none",
-   "query": "comfyui video workflow",
-   "about": "Accelerated MiniMax H3 FL2VA workflow for ComfyUI: first/last-frame video with synchronized audio, pi-H3 2/4-step adapters, Sol attention and DWD decoding. RTX 3060 12GB tested.",
-   "commercial_ok": false,
-   "new": true
+   "new": false
   },
   {
    "repo": "mdkishere33/topaz-video-enhance-ai",
@@ -242,7 +253,7 @@
    "query": "video upscaling",
    "about": "Upscale soft clips, interpolate frames in Topaz Video Enhance AI — rebuild detail, smooth motion.",
    "commercial_ok": false,
-   "new": true
+   "new": false
   },
   {
    "repo": "solarlifesolarservices-web/topaz-video-ai-pipeline",
@@ -253,7 +264,7 @@
    "query": "video upscaling",
    "about": "Upscale and restore video, interpolate frames, and batch-process clips with Topaz Video AI Pipeline.",
    "commercial_ok": false,
-   "new": true
+   "new": false
   },
   {
    "repo": "GiSm088/movavi-converter",
@@ -264,7 +275,18 @@
    "query": "video upscaling",
    "about": "Convert video, audio, and images with device presets and upscale footage in Movavi Converter.",
    "commercial_ok": false,
-   "new": true
+   "new": false
+  },
+  {
+   "repo": "MieMieeeee/ComfyUI-Mie-Tela",
+   "url": "https://github.com/MieMieeeee/ComfyUI-Mie-Tela",
+   "stars": 197,
+   "created": "2026-12-05",
+   "license": "none",
+   "query": "video upscaling",
+   "about": "Generate MiniMax H3 images and video with audio in ComfyUI via Tela. Supports FL2VA, Ref2VA, acceleration LoRAs, and two-stage AV Latent upscaling.",
+   "commercial_ok": false,
+   "new": false
   },
   {
    "repo": "PrivateInverter/ComfyUI",
@@ -275,18 +297,7 @@
    "query": "video diffusion",
    "about": "Node-based GUI, API and backend for diffusion models. Build image, video and audio pipelines on a graph and run them 100% locally on Windows. Fast, modular, reproducible.",
    "commercial_ok": false,
-   "new": true
-  },
-  {
-   "repo": "MieMieeeee/ComfyUI-Mie-Tela",
-   "url": "https://github.com/MieMieeeee/ComfyUI-Mie-Tela",
-   "stars": 194,
-   "created": "2026-12-05",
-   "license": "none",
-   "query": "video upscaling",
-   "about": "Generate MiniMax H3 images and video with audio in ComfyUI via Tela. Supports FL2VA, Ref2VA, acceleration LoRAs, and two-stage AV Latent upscaling.",
-   "commercial_ok": false,
-   "new": true
+   "new": false
   },
   {
    "repo": "Seadev6725/redgiant-magic-bullet-looks-5",
@@ -297,40 +308,40 @@
    "query": "video diffusion",
    "about": "Redgiant Magic Bullet Looks 5; color grading plugin for the Windows desktop; film stock emulation, lens and diffusion effects, preset look browser. Editors and colorists.",
    "commercial_ok": false,
-   "new": true
+   "new": false
   },
   {
    "repo": "alinuo666/ComfyUI-Banzhang-All",
    "url": "https://github.com/alinuo666/ComfyUI-Banzhang-All",
-   "stars": 170,
+   "stars": 172,
    "created": "2026-11-12",
    "license": "gpl-3.0",
    "query": "video upscaling",
    "about": "ComfyUI nodes for MiniMax H3: seamless multi-segment continuation, audio-driven & multi-image one-click MV, 3-pass HD video on 6GB GPU, plus face swap, upscaling & frame interpolation. MiniMax H3 Comf",
    "commercial_ok": false,
-   "new": true
-  },
-  {
-   "repo": "Pixelailabs/ComfyUI-H3-FaceFix-PixelAILabs",
-   "url": "https://github.com/Pixelailabs/ComfyUI-H3-FaceFix-PixelAILabs",
-   "stars": 148,
-   "created": "2026-11-19",
-   "license": "mit",
-   "query": "comfyui video workflow",
-   "about": "Fix melted, blurry far faces in MiniMax H3 videos in ComfyUI. No re-render, original audio kept. Workflow + H3 Face Size Fade node by PixelAI Labs.",
-   "commercial_ok": true,
-   "new": true
+   "new": false
   },
   {
    "repo": "FHD81/media-enhancement",
    "url": "https://github.com/FHD81/media-enhancement",
-   "stars": 139,
+   "stars": 169,
    "created": "2026-11-09",
    "license": "none",
    "query": "video upscaling",
    "about": "Enhance video in MPC-HC on Windows with NVIDIA RTX. Upscale, reduce grain, sharpen details and generate frames. Player Setup can download the optional standalone converter from GitHub. Releases includ",
    "commercial_ok": false,
-   "new": true
+   "new": false
+  },
+  {
+   "repo": "Pixelailabs/ComfyUI-H3-FaceFix-PixelAILabs",
+   "url": "https://github.com/Pixelailabs/ComfyUI-H3-FaceFix-PixelAILabs",
+   "stars": 149,
+   "created": "2026-11-19",
+   "license": "mit",
+   "query": "comfyui video workflow",
+   "about": "Fix melted, blurry far faces in MiniMax H3 videos in ComfyUI. No re-render, original audio kept. Workflow + H3 Face Size Fade node by PixelAI Labs.",
+   "commercial_ok": true,
+   "new": false
   },
   {
    "repo": "phasyn/phasyn-studio",
@@ -341,29 +352,29 @@
    "query": "video diffusion",
    "about": "AI filmmaking on your own GPUs: a self-hosted studio that generates short videos with sound and still images.",
    "commercial_ok": true,
-   "new": true
+   "new": false
   },
   {
-   "repo": "danieljan-design/noxe-pixel-engine",
-   "url": "https://github.com/danieljan-design/noxe-pixel-engine",
-   "stars": 81,
-   "created": "2026-11-05",
-   "license": "mit",
-   "query": "3d diorama",
-   "about": "Real-time 3D dioramas rendered as pixel art in the browser, with time of day, weather, procedural sound and 60 fps MP4 export. three.js, no build step.",
-   "commercial_ok": true,
-   "new": true
+   "repo": "TaoLiveAIGC/TaoMate-RefVSR",
+   "url": "https://github.com/TaoLiveAIGC/TaoMate-RefVSR",
+   "stars": 77,
+   "created": "2026-12-04",
+   "license": "none",
+   "query": "video diffusion",
+   "about": "Keep the shot you like. Upscale 480p video to 2K in two steps with reference photos for lettering, logos and textures. Video super-resolution with MiniMax H3 Ref2VA, open weights and a ComfyUI workflo",
+   "commercial_ok": false,
+   "new": false
   },
   {
    "repo": "tgacquin/oot3d-sariaui",
    "url": "https://github.com/tgacquin/oot3d-sariaui",
-   "stars": 76,
+   "stars": 77,
    "created": "2026-11-16",
    "license": "gpl-2.0",
    "query": "frame interpolation",
    "about": "Single screen, frame interpolation, and integrated randomizer for OOT3D",
    "commercial_ok": false,
-   "new": true
+   "new": false
   },
   {
    "repo": "taruma/StageFlow",
@@ -374,18 +385,7 @@
    "query": "3d diorama",
    "about": "An Interactive 3D Blueprint Stage & Code-First Choreography Sketchbook",
    "commercial_ok": true,
-   "new": true
-  },
-  {
-   "repo": "TaoLiveAIGC/TaoMate-RefVSR",
-   "url": "https://github.com/TaoLiveAIGC/TaoMate-RefVSR",
-   "stars": 64,
-   "created": "2026-12-04",
-   "license": "none",
-   "query": "video diffusion",
-   "about": "Keep the shot you like. Upscale 480p video to 2K in two steps with reference photos for lettering, logos and textures. Video super-resolution with MiniMax H3 Ref2VA, open weights and a ComfyUI workflo",
-   "commercial_ok": false,
-   "new": true
+   "new": false
   },
   {
    "repo": "HorizonWind2004/i2v-transfer",
@@ -396,7 +396,7 @@
    "query": "video diffusion",
    "about": "Improving and Expanding Video Editing Capabilities Without Videos",
    "commercial_ok": true,
-   "new": true
+   "new": false
   },
   {
    "repo": "ZhouTimeMachine/JVT",
@@ -407,7 +407,7 @@
    "query": "video diffusion",
    "about": "JVT: Just Video Transformer makes pixel-space video diffusion simple",
    "commercial_ok": false,
-   "new": true
+   "new": false
   }
  ],
  "huggingface": [
@@ -415,32 +415,43 @@
    "model": "Lightricks/LTX-2.5",
    "url": "https://huggingface.co/Lightricks/LTX-2.5",
    "task": "image-to-video",
-   "likes": 16240,
-   "downloads": 3367235,
+   "likes": 16364,
+   "downloads": 3407951,
    "created": "2026-07-23",
    "license": "other",
    "commercial_ok": true,
-   "new": true
+   "new": false
   },
   {
    "model": "GensPI/Vidu-S3",
    "url": "https://huggingface.co/GensPI/Vidu-S3",
    "task": "image-to-video",
-   "likes": 854,
+   "likes": 826,
    "downloads": 0,
    "created": "2026-12-02",
    "license": "other",
    "commercial_ok": true,
-   "new": true
+   "new": false
   },
   {
    "model": "BobMcoy/MinimaxH3_Temporal_Upscaler4x",
    "url": "https://huggingface.co/BobMcoy/MinimaxH3_Temporal_Upscaler4x",
    "task": "image-to-video",
-   "likes": 56,
+   "likes": 57,
    "downloads": 0,
    "created": "2026-12-08",
    "license": "cc-by-nc-4.0",
+   "commercial_ok": false,
+   "new": false
+  },
+  {
+   "model": "DataifyResearch/Minimax-h3_Singularity_V3",
+   "url": "https://huggingface.co/DataifyResearch/Minimax-h3_Singularity_V3",
+   "task": "image-to-video",
+   "likes": 44,
+   "downloads": 0,
+   "created": "2026-12-19",
+   "license": "unknown",
    "commercial_ok": false,
    "new": true
   },
@@ -448,98 +459,87 @@
    "model": "OliviaRossi/Minimax-H3-Sulphur3-10Erosmax-SingularityV2-TriPrism-TurboFusion",
    "url": "https://huggingface.co/OliviaRossi/Minimax-H3-Sulphur3-10Erosmax-SingularityV2-TriPrism-TurboFusion",
    "task": "image-to-video",
-   "likes": 295,
+   "likes": 296,
    "downloads": 0,
    "created": "2026-11-24",
    "license": "other",
    "commercial_ok": true,
-   "new": true
+   "new": false
   },
   {
    "model": "CCP6/DopeRef",
    "url": "https://huggingface.co/CCP6/DopeRef",
    "task": "image-to-video",
-   "likes": 63,
-   "downloads": 30892,
+   "likes": 66,
+   "downloads": 33346,
    "created": "2026-12-10",
    "license": "other",
    "commercial_ok": true,
-   "new": true
+   "new": false
   },
   {
    "model": "kentskooking/MiniMax-H3-AnimateDiff-LoRAs",
    "url": "https://huggingface.co/kentskooking/MiniMax-H3-AnimateDiff-LoRAs",
    "task": "image-to-video",
    "likes": 41,
-   "downloads": 13204,
+   "downloads": 16056,
    "created": "2026-11-22",
    "license": "mit",
    "commercial_ok": true,
-   "new": true
+   "new": false
   },
   {
    "model": "SOLRICKS/Silent-Acting-MiniMax-H3",
    "url": "https://huggingface.co/SOLRICKS/Silent-Acting-MiniMax-H3",
    "task": "image-to-video",
-   "likes": 19,
-   "downloads": 134,
+   "likes": 20,
+   "downloads": 196,
    "created": "2026-12-16",
    "license": "other",
    "commercial_ok": true,
-   "new": true
+   "new": false
   },
   {
    "model": "Comfy-Org/Wan-2.2",
    "url": "https://huggingface.co/Comfy-Org/Wan-2.2",
    "task": "image-to-video",
-   "likes": 1108,
-   "downloads": 16694748,
+   "likes": 1109,
+   "downloads": 17183410,
    "created": "2025-07-27",
    "license": "apache-2.0",
    "commercial_ok": true,
-   "new": true
+   "new": false
   },
   {
    "model": "Pika-Labs/Pika-H3-Flex",
    "url": "https://huggingface.co/Pika-Labs/Pika-H3-Flex",
    "task": "image-to-video",
-   "likes": 645,
-   "downloads": 148468,
+   "likes": 647,
+   "downloads": 146670,
    "created": "2026-10-29",
    "license": "other",
    "commercial_ok": true,
-   "new": true
+   "new": false
   },
   {
    "model": "WarmBloodAban/Minimax-h3_Singularity",
    "url": "https://huggingface.co/WarmBloodAban/Minimax-h3_Singularity",
    "task": "image-to-video",
-   "likes": 1001,
-   "downloads": 1089110,
+   "likes": 1003,
+   "downloads": 1074847,
    "created": "2026-09-05",
    "license": "apache-2.0",
    "commercial_ok": true,
-   "new": true
+   "new": false
   },
   {
-   "model": "facebook/surround",
-   "url": "https://huggingface.co/facebook/surround",
+   "model": "Wan-AI/Wan2.2-I2V-A14B",
+   "url": "https://huggingface.co/Wan-AI/Wan2.2-I2V-A14B",
    "task": "image-to-video",
-   "likes": 17,
-   "downloads": 42,
-   "created": "2026-12-10",
-   "license": "other",
-   "commercial_ok": true,
-   "new": true
-  },
-  {
-   "model": "Alissonerdx/BFS-Best-Face-Swap-Video",
-   "url": "https://huggingface.co/Alissonerdx/BFS-Best-Face-Swap-Video",
-   "task": "image-to-video",
-   "likes": 523,
-   "downloads": 300,
-   "created": "2026-01-24",
-   "license": "other",
+   "likes": 1022,
+   "downloads": 9868,
+   "created": "2025-07-24",
+   "license": "apache-2.0",
    "commercial_ok": true,
    "new": true
   },
@@ -547,45 +547,78 @@
    "model": "Wan-AI/Wan2.2-TI2V-5B",
    "url": "https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B",
    "task": "text-to-video",
-   "likes": 1232,
-   "downloads": 21197,
+   "likes": 1239,
+   "downloads": 21538,
    "created": "2025-07-18",
    "license": "apache-2.0",
    "commercial_ok": true,
-   "new": true
+   "new": false
   },
   {
    "model": "Relic-Studios/DWD-UltraFrame",
    "url": "https://huggingface.co/Relic-Studios/DWD-UltraFrame",
    "task": "text-to-video",
-   "likes": 94,
+   "likes": 96,
    "downloads": 0,
    "created": "2026-12-06",
    "license": "agpl-3.0",
    "commercial_ok": false,
-   "new": true
+   "new": false
   },
   {
-   "model": "IFM/FastPAN2",
-   "url": "https://huggingface.co/IFM/FastPAN2",
+   "model": "Lightricks/LTX-2.5-Diffusers",
+   "url": "https://huggingface.co/Lightricks/LTX-2.5-Diffusers",
    "task": "text-to-video",
-   "likes": 23,
-   "downloads": 105,
-   "created": "2026-10-27",
+   "likes": 204,
+   "downloads": 50862,
+   "created": "2026-07-26",
+   "license": "other",
+   "commercial_ok": true,
+   "new": false
+  },
+  {
+   "model": "IHaBiS/MiniMax-H3-FITQ",
+   "url": "https://huggingface.co/IHaBiS/MiniMax-H3-FITQ",
+   "task": "text-to-video",
+   "likes": 8,
+   "downloads": 15955,
+   "created": "2026-12-12",
+   "license": "other",
+   "commercial_ok": true,
+   "new": false
+  },
+  {
+   "model": "Wan-AI/Wan2.1-T2V-1.3B",
+   "url": "https://huggingface.co/Wan-AI/Wan2.1-T2V-1.3B",
+   "task": "text-to-video",
+   "likes": 720,
+   "downloads": 107852,
+   "created": "2025-02-25",
    "license": "apache-2.0",
    "commercial_ok": true,
-   "new": true
+   "new": false
+  },
+  {
+   "model": "tencent/HunyuanVideo-1.5",
+   "url": "https://huggingface.co/tencent/HunyuanVideo-1.5",
+   "task": "text-to-video",
+   "likes": 680,
+   "downloads": 1918,
+   "created": "2025-11-18",
+   "license": "other",
+   "commercial_ok": true,
+   "new": false
   },
   {
    "model": "Roblox/mpeg-diffusion",
    "url": "https://huggingface.co/Roblox/mpeg-diffusion",
    "task": "text-to-video",
-   "likes": 30,
+   "likes": 31,
    "downloads": 0,
    "created": "2026-11-09",
    "license": "apache-2.0",
    "commercial_ok": true,
-   "new": true
+   "new": false
   },
   {
    "model": "Efficient-Large-Model/SANA-Video_2.5",
@@ -596,479 +629,446 @@
    "created": "2026-11-30",
    "license": "apache-2.0",
    "commercial_ok": true,
-   "new": true
-  },
-  {
-   "model": "Lightricks/LTX-2.5-Diffusers",
-   "url": "https://huggingface.co/Lightricks/LTX-2.5-Diffusers",
-   "task": "text-to-video",
-   "likes": 199,
-   "downloads": 51275,
-   "created": "2026-07-26",
-   "license": "other",
-   "commercial_ok": true,
-   "new": true
-  },
-  {
-   "model": "tencent/HunyuanVideo-1.5",
-   "url": "https://huggingface.co/tencent/HunyuanVideo-1.5",
-   "task": "text-to-video",
-   "likes": 680,
-   "downloads": 1911,
-   "created": "2025-11-18",
-   "license": "other",
-   "commercial_ok": true,
-   "new": true
-  },
-  {
-   "model": "Wan-AI/Wan2.1-T2V-1.3B",
-   "url": "https://huggingface.co/Wan-AI/Wan2.1-T2V-1.3B",
-   "task": "text-to-video",
-   "likes": 718,
-   "downloads": 105909,
-   "created": "2025-02-25",
-   "license": "apache-2.0",
-   "commercial_ok": true,
-   "new": true
+   "new": false
   },
   {
    "model": "SulphurAI/Sulphur-2-base",
    "url": "https://huggingface.co/SulphurAI/Sulphur-2-base",
    "task": "text-to-video",
-   "likes": 2240,
-   "downloads": 78158,
+   "likes": 2241,
+   "downloads": 81359,
    "created": "2026-05-03",
    "license": "unknown",
    "commercial_ok": false,
-   "new": true
+   "new": false
   },
   {
-   "model": "IHaBiS/MiniMax-H3-FITQ",
-   "url": "https://huggingface.co/IHaBiS/MiniMax-H3-FITQ",
+   "model": "Wan-AI/Wan2.2-T2V-A14B",
+   "url": "https://huggingface.co/Wan-AI/Wan2.2-T2V-A14B",
    "task": "text-to-video",
-   "likes": 6,
-   "downloads": 14003,
-   "created": "2026-12-12",
-   "license": "other",
-   "commercial_ok": true,
-   "new": true
-  },
-  {
-   "model": "larryvrh/MiniMax-H3-Turbo-Lora",
-   "url": "https://huggingface.co/larryvrh/MiniMax-H3-Turbo-Lora",
-   "task": "text-to-video",
-   "likes": 1255,
-   "downloads": 160145,
-   "created": "2026-08-05",
+   "likes": 672,
+   "downloads": 7757,
+   "created": "2025-07-24",
    "license": "apache-2.0",
    "commercial_ok": true,
    "new": true
   },
   {
-   "model": "apple/FastFrames-L",
-   "url": "https://huggingface.co/apple/FastFrames-L",
+   "model": "ZhengmingYu/DMAD",
+   "url": "https://huggingface.co/ZhengmingYu/DMAD",
    "task": "text-to-video",
-   "likes": 449,
-   "downloads": 0,
-   "created": "2026-11-16",
-   "license": "apple-amlr",
-   "commercial_ok": false,
+   "likes": 219,
+   "downloads": 70085,
+   "created": "2026-10-02",
+   "license": "other",
+   "commercial_ok": true,
    "new": true
+  },
+  {
+   "model": "IFM/FastPAN2",
+   "url": "https://huggingface.co/IFM/FastPAN2",
+   "task": "text-to-video",
+   "likes": 24,
+   "downloads": 113,
+   "created": "2026-10-27",
+   "license": "apache-2.0",
+   "commercial_ok": true,
+   "new": false
   },
   {
    "model": "chatrlabs/Qwen-Image-2.1-Uncensored-Omni-Quantized",
    "url": "https://huggingface.co/chatrlabs/Qwen-Image-2.1-Uncensored-Omni-Quantized",
    "task": "text-to-image",
-   "likes": 1980,
-   "downloads": 1629645,
+   "likes": 2006,
+   "downloads": 1669135,
    "created": "2026-11-03",
    "license": "other",
    "commercial_ok": true,
-   "new": true
-  },
-  {
-   "model": "0ppxnhximxr/snapref-v3",
-   "url": "https://huggingface.co/0ppxnhximxr/snapref-v3",
-   "task": "text-to-image",
-   "likes": 104,
-   "downloads": 14602,
-   "created": "2026-12-12",
-   "license": "other",
-   "commercial_ok": true,
-   "new": true
-  },
-  {
-   "model": "krea/Krea-2-Turbo",
-   "url": "https://huggingface.co/krea/Krea-2-Turbo",
-   "task": "text-to-image",
-   "likes": 2334,
-   "downloads": 87683,
-   "created": "2026-06-18",
-   "license": "other",
-   "commercial_ok": true,
-   "new": true
+   "new": false
   },
   {
    "model": "Qwen/Qwen-Image-2.1",
    "url": "https://huggingface.co/Qwen/Qwen-Image-2.1",
    "task": "text-to-image",
-   "likes": 3832,
-   "downloads": 340445,
+   "likes": 3841,
+   "downloads": 346624,
    "created": "2026-09-14",
    "license": "other",
    "commercial_ok": true,
-   "new": true
+   "new": false
   },
   {
-   "model": "MiniMaxAI/MiniMax-H3-Image",
-   "url": "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image",
+   "model": "krea/Krea-2-Turbo",
+   "url": "https://huggingface.co/krea/Krea-2-Turbo",
    "task": "text-to-image",
-   "likes": 1670,
-   "downloads": 935413,
-   "created": "2026-11-03",
+   "likes": 2338,
+   "downloads": 88244,
+   "created": "2026-06-18",
    "license": "other",
    "commercial_ok": true,
-   "new": true
+   "new": false
+  },
+  {
+   "model": "0ppxnhximxr/snapref-v3",
+   "url": "https://huggingface.co/0ppxnhximxr/snapref-v3",
+   "task": "text-to-image",
+   "likes": 106,
+   "downloads": 17262,
+   "created": "2026-12-12",
+   "license": "other",
+   "commercial_ok": true,
+   "new": false
   },
   {
    "model": "black-forest-labs/FLUX.1-schnell",
    "url": "https://huggingface.co/black-forest-labs/FLUX.1-schnell",
    "task": "text-to-image",
-   "likes": 7154,
-   "downloads": 283648,
+   "likes": 7162,
+   "downloads": 282616,
    "created": "2024-07-31",
    "license": "apache-2.0",
    "commercial_ok": true,
-   "new": true
-  },
-  {
-   "model": "Abiray/Ideogram-4.6-dev-GGUF",
-   "url": "https://huggingface.co/Abiray/Ideogram-4.6-dev-GGUF",
-   "task": "text-to-image",
-   "likes": 74,
-   "downloads": 71688,
-   "created": "2026-12-09",
-   "license": "other",
-   "commercial_ok": true,
-   "new": true
+   "new": false
   },
   {
    "model": "black-forest-labs/FLUX.1-dev",
    "url": "https://huggingface.co/black-forest-labs/FLUX.1-dev",
    "task": "text-to-image",
-   "likes": 16296,
-   "downloads": 291203,
+   "likes": 16309,
+   "downloads": 290796,
    "created": "2024-07-31",
    "license": "other",
    "commercial_ok": true,
-   "new": true
+   "new": false
   },
   {
-   "model": "Tongyi-MAI/Z-Image-Turbo",
-   "url": "https://huggingface.co/Tongyi-MAI/Z-Image-Turbo",
+   "model": "MiniMaxAI/MiniMax-H3-Image",
+   "url": "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image",
    "task": "text-to-image",
-   "likes": 5426,
-   "downloads": 842907,
-   "created": "2025-11-25",
-   "license": "apache-2.0",
+   "likes": 1675,
+   "downloads": 912197,
+   "created": "2026-11-03",
+   "license": "other",
    "commercial_ok": true,
-   "new": true
+   "new": false
   },
   {
    "model": "krea/Krea-2-Raw",
    "url": "https://huggingface.co/krea/Krea-2-Raw",
    "task": "text-to-image",
-   "likes": 1640,
-   "downloads": 96250,
+   "likes": 1647,
+   "downloads": 97761,
    "created": "2026-06-18",
    "license": "other",
    "commercial_ok": true,
-   "new": true
+   "new": false
   },
   {
    "model": "linoyts/Ideogram-4.6-dev-DMD2-2steps",
    "url": "https://huggingface.co/linoyts/Ideogram-4.6-dev-DMD2-2steps",
    "task": "text-to-image",
-   "likes": 25,
-   "downloads": 1597,
+   "likes": 26,
+   "downloads": 2533,
    "created": "2026-12-14",
    "license": "other",
    "commercial_ok": true,
-   "new": true
+   "new": false
+  },
+  {
+   "model": "Tongyi-MAI/Z-Image-Turbo",
+   "url": "https://huggingface.co/Tongyi-MAI/Z-Image-Turbo",
+   "task": "text-to-image",
+   "likes": 5431,
+   "downloads": 841878,
+   "created": "2025-11-25",
+   "license": "apache-2.0",
+   "commercial_ok": true,
+   "new": false
   },
   {
    "model": "abenzerps/Qwen-Image-2.1-Turbo-Quantized",
    "url": "https://huggingface.co/abenzerps/Qwen-Image-2.1-Turbo-Quantized",
    "task": "text-to-image",
-   "likes": 5717,
-   "downloads": 339904,
+   "likes": 5725,
+   "downloads": 339681,
    "created": "2026-09-20",
    "license": "other",
    "commercial_ok": true,
-   "new": true
+   "new": false
+  },
+  {
+   "model": "Abiray/Ideogram-4.6-dev-GGUF",
+   "url": "https://huggingface.co/Abiray/Ideogram-4.6-dev-GGUF",
+   "task": "text-to-image",
+   "likes": 75,
+   "downloads": 75554,
+   "created": "2026-12-09",
+   "license": "other",
+   "commercial_ok": true,
+   "new": false
   },
   {
    "model": "naklecha/caramel-2",
    "url": "https://huggingface.co/naklecha/caramel-2",
    "task": "text-to-speech",
-   "likes": 278,
-   "downloads": 3690,
+   "likes": 324,
+   "downloads": 4601,
    "created": "2026-12-16",
    "license": "apache-2.0",
    "commercial_ok": true,
-   "new": true
+   "new": false
   },
   {
    "model": "KingNish/Chotu-TTS-v0.3",
    "url": "https://huggingface.co/KingNish/Chotu-TTS-v0.3",
    "task": "text-to-speech",
-   "likes": 153,
-   "downloads": 630,
+   "likes": 187,
+   "downloads": 838,
    "created": "2026-11-26",
    "license": "apache-2.0",
    "commercial_ok": true,
-   "new": true
+   "new": false
   },
   {
    "model": "fishaudio/drama-3",
    "url": "https://huggingface.co/fishaudio/drama-3",
    "task": "text-to-speech",
-   "likes": 1419,
-   "downloads": 159590,
+   "likes": 1427,
+   "downloads": 163943,
    "created": "2026-10-01",
    "license": "other",
    "commercial_ok": true,
-   "new": true
+   "new": false
   },
   {
    "model": "hexgrad/Kokoro-82M",
    "url": "https://huggingface.co/hexgrad/Kokoro-82M",
    "task": "text-to-speech",
-   "likes": 7554,
-   "downloads": 13842753,
+   "likes": 7560,
+   "downloads": 13821354,
    "created": "2024-12-26",
    "license": "apache-2.0",
    "commercial_ok": true,
-   "new": true
+   "new": false
   },
   {
    "model": "gradium/phonon-4.5m-en-9voices",
    "url": "https://huggingface.co/gradium/phonon-4.5m-en-9voices",
    "task": "text-to-speech",
-   "likes": 39,
-   "downloads": 1907,
+   "likes": 41,
+   "downloads": 2390,
    "created": "2026-12-14",
    "license": "cc-by-nc-4.0",
    "commercial_ok": false,
-   "new": true
+   "new": false
   },
   {
    "model": "gradium/phonon-13.3m-en",
    "url": "https://huggingface.co/gradium/phonon-13.3m-en",
    "task": "text-to-speech",
-   "likes": 33,
-   "downloads": 1572,
+   "likes": 36,
+   "downloads": 2200,
    "created": "2026-12-14",
    "license": "cc-by-nc-4.0",
    "commercial_ok": false,
-   "new": true
+   "new": false
   },
   {
-   "model": "Aratako/Irodori-TTS-v5-Small",
-   "url": "https://huggingface.co/Aratako/Irodori-TTS-v5-Small",
+   "model": "openbmb/VoxCPM2",
+   "url": "https://huggingface.co/openbmb/VoxCPM2",
    "task": "text-to-speech",
-   "likes": 351,
-   "downloads": 0,
-   "created": "2026-12-07",
-   "license": "mit",
+   "likes": 1388,
+   "downloads": 1385105,
+   "created": "2026-04-03",
+   "license": "apache-2.0",
    "commercial_ok": true,
-   "new": true
+   "new": false
   },
   {
    "model": "SebastianBodza/Kartoffel-TinyVoca-v0.4",
    "url": "https://huggingface.co/SebastianBodza/Kartoffel-TinyVoca-v0.4",
    "task": "text-to-speech",
    "likes": 28,
-   "downloads": 182,
+   "downloads": 434,
    "created": "2026-12-17",
    "license": "cc-by-4.0",
    "commercial_ok": true,
-   "new": true
+   "new": false
   },
   {
-   "model": "ai4bharat/indic-parler-tts",
-   "url": "https://huggingface.co/ai4bharat/indic-parler-tts",
+   "model": "Aratako/Irodori-TTS-v5-Small",
+   "url": "https://huggingface.co/Aratako/Irodori-TTS-v5-Small",
    "task": "text-to-speech",
-   "likes": 821,
-   "downloads": 233143,
-   "created": "2024-10-28",
-   "license": "apache-2.0",
+   "likes": 350,
+   "downloads": 0,
+   "created": "2026-12-07",
+   "license": "mit",
    "commercial_ok": true,
-   "new": true
+   "new": false
   },
   {
-   "model": "openbmb/VoxCPM2",
-   "url": "https://huggingface.co/openbmb/VoxCPM2",
+   "model": "k2-fsa/OmniVoice",
+   "url": "https://huggingface.co/k2-fsa/OmniVoice",
    "task": "text-to-speech",
-   "likes": 1384,
-   "downloads": 1365131,
-   "created": "2026-04-03",
-   "license": "apache-2.0",
-   "commercial_ok": true,
+   "likes": 1831,
+   "downloads": 3288511,
+   "created": "2026-03-30",
+   "license": "unknown",
+   "commercial_ok": false,
    "new": true
   },
   {
    "model": "SebastianBodza/Kartoffel-TinyVoca",
    "url": "https://huggingface.co/SebastianBodza/Kartoffel-TinyVoca",
    "task": "text-to-speech",
-   "likes": 24,
-   "downloads": 293,
+   "likes": 25,
+   "downloads": 457,
    "created": "2026-12-16",
    "license": "cc-by-4.0",
    "commercial_ok": true,
-   "new": true
+   "new": false
   },
   {
-   "model": "gradium/phonon-40m-ar",
-   "url": "https://huggingface.co/gradium/phonon-40m-ar",
+   "model": "dena-ai/Irodori-TTS-v5-Small-PDD-4step",
+   "url": "https://huggingface.co/dena-ai/Irodori-TTS-v5-Small-PDD-4step",
    "task": "text-to-speech",
-   "likes": 33,
-   "downloads": 3155,
-   "created": "2026-12-09",
-   "license": "cc-by-nc-4.0",
-   "commercial_ok": false,
+   "likes": 25,
+   "downloads": 0,
+   "created": "2026-12-11",
+   "license": "mit",
+   "commercial_ok": true,
    "new": true
   },
   {
    "model": "ACE-Music/ACE-Music-V1-Flash",
    "url": "https://huggingface.co/ACE-Music/ACE-Music-V1-Flash",
    "task": "text-to-audio",
-   "likes": 1155,
-   "downloads": 9944,
+   "likes": 1226,
+   "downloads": 10868,
    "created": "2026-12-11",
    "license": "other",
    "commercial_ok": true,
-   "new": true
+   "new": false
   },
   {
    "model": "Comfy-Org/ACE-Music-V1-Flash",
    "url": "https://huggingface.co/Comfy-Org/ACE-Music-V1-Flash",
    "task": "text-to-audio",
-   "likes": 253,
-   "downloads": 111262,
+   "likes": 255,
+   "downloads": 127417,
    "created": "2026-12-10",
    "license": "other",
    "commercial_ok": true,
-   "new": true
+   "new": false
   },
   {
-   "model": "goldhub/YuE2-RS-FTW-4.6B",
-   "url": "https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B",
+   "model": "stabilityai/stable-audio-open-1.0",
+   "url": "https://huggingface.co/stabilityai/stable-audio-open-1.0",
    "task": "text-to-audio",
-   "likes": 419,
-   "downloads": 94934,
-   "created": "2026-11-26",
+   "likes": 2217,
+   "downloads": 21652,
+   "created": "2024-05-24",
+   "license": "other",
+   "commercial_ok": true,
+   "new": false
+  },
+  {
+   "model": "stabilityai/stable-audio-3-medium",
+   "url": "https://huggingface.co/stabilityai/stable-audio-3-medium",
+   "task": "text-to-audio",
+   "likes": 805,
+   "downloads": 99830,
+   "created": "2026-05-17",
+   "license": "other",
+   "commercial_ok": true,
+   "new": false
+  },
+  {
+   "model": "goldhub/YuE2-RS-FTW-4.6B_v2",
+   "url": "https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B_v2",
+   "task": "text-to-audio",
+   "likes": 22,
+   "downloads": 8130,
+   "created": "2026-12-13",
    "license": "cc-by-nc-sa-4.0",
    "commercial_ok": false,
-   "new": true
+   "new": false
+  },
+  {
+   "model": "HoppouAI/ACE-Music-v1-Flash-LM-HoppouAI-LoRA",
+   "url": "https://huggingface.co/HoppouAI/ACE-Music-v1-Flash-LM-HoppouAI-LoRA",
+   "task": "text-to-audio",
+   "likes": 21,
+   "downloads": 0,
+   "created": "2026-12-13",
+   "license": "other",
+   "commercial_ok": true,
+   "new": false
+  },
+  {
+   "model": "stabilityai/stable-audio-3-small-sfx",
+   "url": "https://huggingface.co/stabilityai/stable-audio-3-small-sfx",
+   "task": "text-to-audio",
+   "likes": 645,
+   "downloads": 66804,
+   "created": "2026-05-17",
+   "license": "other",
+   "commercial_ok": true,
+   "new": false
   },
   {
    "model": "audio-cpp/ACE-Music-V1-Flash-GGUF",
    "url": "https://huggingface.co/audio-cpp/ACE-Music-V1-Flash-GGUF",
    "task": "text-to-audio",
    "likes": 30,
-   "downloads": 74925,
+   "downloads": 93399,
    "created": "2026-12-11",
    "license": "other",
    "commercial_ok": true,
-   "new": true
+   "new": false
   },
   {
-   "model": "stabilityai/stable-audio-3-medium",
-   "url": "https://huggingface.co/stabilityai/stable-audio-3-medium",
+   "model": "goldhub/YuE2-RS-FTW-4.6B",
+   "url": "https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B",
    "task": "text-to-audio",
-   "likes": 799,
-   "downloads": 100963,
-   "created": "2026-05-17",
-   "license": "other",
-   "commercial_ok": true,
-   "new": true
-  },
-  {
-   "model": "stabilityai/stable-audio-open-1.0",
-   "url": "https://huggingface.co/stabilityai/stable-audio-open-1.0",
-   "task": "text-to-audio",
-   "likes": 2211,
-   "downloads": 21847,
-   "created": "2024-05-24",
-   "license": "other",
-   "commercial_ok": true,
-   "new": true
-  },
-  {
-   "model": "stabilityai/stable-audio-3-small-sfx",
-   "url": "https://huggingface.co/stabilityai/stable-audio-3-small-sfx",
-   "task": "text-to-audio",
-   "likes": 635,
-   "downloads": 67390,
-   "created": "2026-05-17",
-   "license": "other",
-   "commercial_ok": true,
-   "new": true
-  },
-  {
-   "model": "goldhub/YuE2-RS-FTW-4.6B_v2",
-   "url": "https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B_v2",
-   "task": "text-to-audio",
-   "likes": 20,
-   "downloads": 6491,
-   "created": "2026-12-13",
+   "likes": 409,
+   "downloads": 100683,
+   "created": "2026-11-26",
    "license": "cc-by-nc-sa-4.0",
    "commercial_ok": false,
-   "new": true
-  },
-  {
-   "model": "HoppouAI/ACE-Music-v1-Flash-LM-HoppouAI-LoRA",
-   "url": "https://huggingface.co/HoppouAI/ACE-Music-v1-Flash-LM-HoppouAI-LoRA",
-   "task": "text-to-audio",
-   "likes": 19,
-   "downloads": 0,
-   "created": "2026-12-13",
-   "license": "other",
-   "commercial_ok": true,
-   "new": true
+   "new": false
   },
   {
    "model": "MiniMaxAI/MiniMax-Music3",
    "url": "https://huggingface.co/MiniMaxAI/MiniMax-Music3",
    "task": "text-to-audio",
    "likes": 1573,
-   "downloads": 5888,
+   "downloads": 5945,
    "created": "2026-08-07",
    "license": "unknown",
    "commercial_ok": false,
-   "new": true
+   "new": false
   },
   {
    "model": "longyu1315/king-balance-preview",
    "url": "https://huggingface.co/longyu1315/king-balance-preview",
    "task": "text-to-audio",
    "likes": 11,
-   "downloads": 56,
+   "downloads": 91,
    "created": "2026-12-16",
    "license": "other",
    "commercial_ok": true,
-   "new": true
+   "new": false
   },
   {
-   "model": "m-a-p/YuE2-3B",
-   "url": "https://huggingface.co/m-a-p/YuE2-3B",
+   "model": "ACE-Music/Ace-Step1.5",
+   "url": "https://huggingface.co/ACE-Music/Ace-Step1.5",
    "task": "text-to-audio",
-   "likes": 1243,
-   "downloads": 18067,
-   "created": "2026-09-09",
-   "license": "cc-by-nc-4.0",
-   "commercial_ok": false,
+   "likes": 1030,
+   "downloads": 130807,
+   "created": "2026-01-23",
+   "license": "mit",
+   "commercial_ok": true,
    "new": true
   }
  ]
