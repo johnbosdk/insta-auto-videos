@@ -94,6 +94,10 @@ raaz", so every reel is science, space, tech and engineering, nature, wonders of
 "why/how" question. No sport, money, prices, food trivia or news; a trend about those may only be used for
 its science (why a cricket ball swings), never for the event itself.
 
+**22 Dec 2026 only:** the 21:30 Ramanujan 1729 reel (queue/2026-12-22-07-ramanujan-1729.json, National
+Mathematics Day) is fixed: don't move, replace or edit it. Its category is "everyday", so give the 18:30 and 20:30
+reels other categories. Write the usual 6 slots around it.
+
 **Don't replace a reel that is already made (21 Dec 2026).** Each made reel uses one of the day's limited GPU
 runs; on 20 Dec three made reels were replaced, the GPU cap ran out and the 21:30 reel came out in the old look.
 Replace a made reel (listed in state/rendered.json) only for a much stronger trend, at most one a day, and
