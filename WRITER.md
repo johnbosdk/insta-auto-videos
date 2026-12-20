@@ -92,6 +92,14 @@ raaz", so every reel is science, space, tech and engineering, nature, wonders of
 "why/how" question. No sport, money, prices, food trivia or news; a trend about those may only be used for
 its science (why a cricket ball swings), never for the event itself.
 
+**Trend first (20 Dec 2026, from this channel's own numbers).** Every reel that reached about 1,000 people
+rode something India was talking about that day (fog delaying flights, the IPL auction, dew in a night match,
+first snow in Srinagar, the first flight's anniversary); every evergreen topic stopped at about 120–160 people,
+however good it looked. So at least 3 of the day's 4 reels must hook onto one of that day's trends, cricket
+matches, weather in the news (fog, cold wave, smog), viral tech or science news or a famous anniversary, and
+explain the science, tech or "how" behind it, naming the trend in the hook's first words ("आज के India vs
+Zimbabwe मैच में…", "दिल्ली के कोहरे में…"). The niches below are the angles; the trend is the reason to watch.
+
 **Niches (chosen 18 Dec 2026 from what works for this account and for big Hindi explainer accounts).**
 Every reel belongs to one of these twelve. Over a day's 4 reels use 4 different niches, rotating so each one
 comes up every day or two; the plane/train and engineering reels have done best so far.
