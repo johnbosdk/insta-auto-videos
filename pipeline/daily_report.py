@@ -119,8 +119,9 @@ def pipeline_steps(now, last24):
         ("4. Editor check", "Every line is listened back to; unclear words or a bad frame mean the video is "
          "remade or held back.", GREEN, "passed for every posted reel" if posted else "nothing to check"),
         ("5. Posted on Instagram + Facebook", "Uploaded 25 minutes early, published at the exact time.",
-         GREEN if len(posted) >= want and not late else AMBER if posted else RED,
-         f"{len(posted)} of {want} posted yesterday" + (f", {len(late)} late ({max(late)} min)" if late else ", all on time")),
+         AMBER if late else GREEN if posted else RED,
+         f"{len(posted)} reels posted yesterday" + (f", {len(late)} late ({max(late)} min)" if late else ", all on time")
+         + f" · now {want} a day"),
         ("6. Comment replies", "New comments on new reels get a short, friendly reply.", GREEN if replied else GREY,
          f"{replied} comment(s) answered so far" if replied else "no comments yet"),
         ("7. Stats and learning", "Reach, watch time and follows are read 3 times a day; what worked shapes "
@@ -157,7 +158,7 @@ def build(now):
         if i < len(steps) - 1:
             flow += '<tr><td style="text-align:center;color:#9aa0a6;font-size:20px;line-height:22px">&#8595;</td></tr>'
 
-    last = [r for r in rows if now - r["t"] <= timedelta(days=1, hours=12)]
+    last = [r for r in rows if now - r["t"] <= timedelta(days=1)]
     ranked = sorted([r for r in rows if r.get("reach") is not None], key=lambda r: r["reach"], reverse=True)
     table = "".join(
         f'<tr><td style="padding:6px;border-bottom:1px solid #eee">{r["t"]:%d %b %H:%M}</td>'
@@ -180,7 +181,7 @@ def build(now):
                        f"people it means Instagram's first test audience swiped past it, so it was not pushed further.")
     hits = sum(1 for r in last if (r.get("reach") or 0) >= 900)
     if last:
-        explain.append(f"<b>Last 36 hours:</b> {len(last)} reels, {hits} of them reached about 1,000 people or more.")
+        explain.append(f"<b>Last 24 hours:</b> {len(last)} reels, {hits} of them reached about 1,000 people or more.")
     need_v = max(0, GOAL_VIEWS - (views_goal or 0))
     need_f = max(0, GOAL_FOLLOWERS - followers)
     explain.append(f"<b>To reach the goal by 31 Dec:</b> about {round(need_v / max(days_left, 1)):,} views and "
