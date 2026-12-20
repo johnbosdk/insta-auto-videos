@@ -265,5 +265,31 @@
     "https://thefederal.com/news/winter-solstice-made-december-21-shortest-day-of-the-year-for-indians"
   ],
   "attempts": 1,
-  "last_error": "POST https://rupload.facebook.com/ig-api-upload/v27.0/17934939426225640 -> 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}"
+  "media_id": "18041958380894036",
+  "permalink": "https://www.instagram.com/reel/DhLRLKUzlpR/",
+  "timestamp": "2026-12-20T16:00:04+0000",
+  "trial": false,
+  "facebook": {
+    "video_id": "2700302073717241",
+    "permalink": "https://www.facebook.com/reel/2700302073717241/"
+  },
+  "posted_at": "2026-12-20T16:00:44.317115+00:00",
+  "duration": 48.09,
+  "photo_credits": [],
+  "qa": {
+    "warnings": [
+      "scene 6: the text reader couldn't read the headline well (27%)"
+    ],
+    "info": {
+      "duration": 48.09,
+      "loudness_lufs": -14.1,
+      "music_below_voice_db": 26.9,
+      "listen_back_worst": 1.0,
+      "headline_read": [
+        1.0,
+        0.27
+      ]
+    }
+  },
+  "unclear_words": []
 }
