@@ -29,7 +29,8 @@ NEGATIVE = ("text, letters, words, numbers, caption, watermark, logo, signature,
             "worst quality, low quality, jpeg artifacts, noise")
 SLUG = os.environ.get("KAGGLE_SLUG", "insta-visuals")   # early renders and fallbacks use different kernels
 # Hard cap, whatever Kaggle charges (the user's Kaggle limit is $10 a day and $100 a month):
-MAX_RUNS_DAY, MAX_RUNS_MONTH, MAX_MIN_PER_RUN = 8, 220, 45   # 4 reels a day + tests + retries
+MAX_RUNS_DAY, MAX_RUNS_MONTH, MAX_MIN_PER_RUN = 12, 300, 45   # 4 reels a day + replacements + tests
+MAX_MIN_WEEK = 1500   # Kaggle gives about 30 GPU hours a week; stay under 25
 USAGE = Path(__file__).resolve().parent.parent / "state" / "kaggle_usage.json"
 
 
@@ -45,6 +46,9 @@ def _usage():
         u.update(day=day, runs_day=0)
     if u.get("month") != month:
         u.update(month=month, runs_month=0, minutes_month=0)
+    week = now.strftime("%G-W%V")
+    if u.get("week") != week:
+        u.update(week=week, minutes_week=0)
     return u
 
 
@@ -376,8 +380,10 @@ def make(script, out_dir, wait_min=45):
             print(f"ai visuals: reusing the {len(got)} pictures made earlier")
             return got
     u = _usage()
-    if u["runs_day"] >= MAX_RUNS_DAY or u["runs_month"] >= MAX_RUNS_MONTH:
-        print(f"ai visuals: cap reached ({u['runs_day']} runs today, {u['runs_month']} this month), using the 3D world")
+    if (u["runs_day"] >= MAX_RUNS_DAY or u["runs_month"] >= MAX_RUNS_MONTH
+            or u.get("minutes_week", 0) >= MAX_MIN_WEEK):
+        print(f"ai visuals: cap reached ({u['runs_day']} runs today, {u['runs_month']} this month, "
+              f"{u.get('minutes_week', 0)} min this week)")
         return {}
     wait_min = min(wait_min, MAX_MIN_PER_RUN)
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -410,6 +416,7 @@ def make(script, out_dir, wait_min=45):
     if not any(w in status.lower() for w in ("complete", "error", "cancel")):
         _kaggle("kernels", "cancel", ref)                           # never leave a GPU running past the cap
     u["minutes_month"] = round(u.get("minutes_month", 0) + (time.time() - t0) / 60, 1)
+    u["minutes_week"] = round(u.get("minutes_week", 0) + (time.time() - t0) / 60, 1)
     _save_usage(u)
     rc, msg = _kaggle("kernels", "output", ref, "-p", str(out_dir), timeout=600)
     if "complete" not in status.lower():

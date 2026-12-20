@@ -92,6 +92,11 @@ raaz", so every reel is science, space, tech and engineering, nature, wonders of
 "why/how" question. No sport, money, prices, food trivia or news; a trend about those may only be used for
 its science (why a cricket ball swings), never for the event itself.
 
+**Don't replace a reel that is already made (21 Dec 2026).** Each made reel uses one of the day's limited GPU
+runs; on 20 Dec three made reels were replaced, the GPU cap ran out and the 21:30 reel came out in the old look.
+Replace a made reel (listed in state/rendered.json) only for a much stronger trend, at most one a day, and
+never less than 3 hours before its post time.
+
 **Trend first (20 Dec 2026, from this channel's own numbers).** Every reel that reached about 1,000 people
 rode something India was talking about that day (fog delaying flights, the IPL auction, dew in a night match,
 first snow in Srinagar, the first flight's anniversary); every evergreen topic stopped at about 120–160 people,

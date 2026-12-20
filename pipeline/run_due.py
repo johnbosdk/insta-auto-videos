@@ -205,7 +205,11 @@ def prerender(cfg):
         print(f"make early: {p.name} has problems; it will be checked again at its post time")
         return
     print(f"make early: {s['id']} (posts {s['post_at']})")
-    meta, qa = render_checked(p, s)
+    try:
+        meta, qa = render_checked(p, s)
+    except RuntimeError as e:
+        print(f"make early: {e}; trying again on the next round")
+        return
     if not qa["ok"]:
         print(f"make early: the Editor rejected it ({qa['errors']}); it will be made again at its post time")
         return
@@ -262,7 +266,20 @@ def process(path, cfg, dry_run=False):
     if meta is not None:
         qa = meta.get("qa") or {"ok": False, "errors": ["no Editor Agent report"]}
     else:
-        meta, qa = render_checked(path, script)
+        try:
+            meta, qa = render_checked(path, script)
+        except RuntimeError as e:
+            if "AI visuals missing" not in str(e) or age < timedelta(minutes=45):
+                raise                                     # try again on the next round
+            # 21 Dec 2026: rather than post late or in the old look, keep the script for another day
+            backlog = ROOT / "backlog"
+            backlog.mkdir(exist_ok=True)
+            script.pop("post_at", None)
+            script["held_back"] = f"{now_utc().isoformat()}: {e}"
+            write_json(backlog / path.name, script)
+            path.unlink()
+            print(f"held back to backlog/: {e}")
+            return
     if dry_run:
         print(f"editor report: {json.dumps(qa, ensure_ascii=False)}")
         return

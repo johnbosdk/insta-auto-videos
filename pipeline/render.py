@@ -1442,6 +1442,11 @@ def render(script_path, out_dir, crf=18):
         import kaggle_visuals
         got = kaggle_visuals.make({"scenes": scenes, "look": script.get("look")}, Path(out_dir) / "ai")
         ai_used = len(got)
+        need = sum(1 for sc in scenes if sc.get("visual"))
+        if config.get("require_ai_visuals", True) and need and len(got) < max(1, need * 0.8):
+            # 21 Dec 2026: never post the old 3D-world look in place of the AI visuals (the owner rejected it);
+            # a reel with no visuals is not made, and the poster tries again on its next round.
+            raise RuntimeError(f"AI visuals missing ({len(got)} of {need} scenes); not making this reel in the old look")
         if got:
             world = next((sc.get("three") for sc in scenes if sc.get("three")), None)
             new = []
