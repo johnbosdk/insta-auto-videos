@@ -24,7 +24,7 @@
   {
    "emoji": "🧨",
    "show": "Purana tareeka: *patakha*",
-   "say": "पार्ट 1 में देखा, पुराना तरीका है पटरी पर बँधा पटाखा।",
+   "say": "पार्ट वन में देखा, पुराना तरीका है पटरी पर बँधा पटाखा।",
    "say_roman": "Part 1 mein dekha, purana tareeka hai patri par bandha patakha.",
    "visual": "A steel train wheel rolling over a small red disc strapped to the rail with an orange flash and sparks in the fog",
    "params": {
@@ -110,8 +110,8 @@
   {
    "emoji": "🐢",
    "show": "Speed *75 se neeche*",
-   "say": "इसीलिए घने कोहरे में स्पीड, 75 km/h से ऊपर नहीं जाती।",
-   "say_roman": "Isiliye ghane kohre mein speed, 75 km/h se upar nahi jaati.",
+   "say": "इसीलिए घने कोहरे में ट्रेन, 75 की स्पीड से ऊपर नहीं जाती।",
+   "say_roman": "Isiliye ghane kohre mein train, 75 ki speed se upar nahi jaati.",
    "visual": "A red train moving carefully through dense morning fog past a green signal, its headlights lighting the mist",
    "params": {
     "shot": "slow"
