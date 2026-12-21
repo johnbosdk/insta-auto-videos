@@ -1,0 +1,244 @@
+{
+  "id": "2026-12-21-06-dharti-ka-chhota-chaand",
+  "post_at": "2026-12-21T22:30:00+05:30",
+  "lang": "hinglish",
+  "category": "space",
+  "style": "3d",
+  "niche": "Brahmand ke raaz (space wonders)",
+  "pronounce": {},
+  "label": "Space",
+  "title": "Is saal 7 mahine dharti ke paas ek aur chhota chaand tha: mini-moon 2026 QQ8",
+  "scenes": [
+    {
+      "emoji": "🌙",
+      "show": "Dharti ke *2 chaand?*",
+      "say": "इस साल 7 महीने धरती के पास एक और चाँद था, दिखा क्यों नहीं?",
+      "say_roman": "Is saal 7 mahine dharti ke paas ek aur chaand tha, dikha kyun nahi?",
+      "visual": "Earth floating in dark space with the grey Moon behind it while a tiny glowing rock slowly circles the planet leaving a golden trail",
+      "params": {
+        "shot": "hook"
+      },
+      "pace": "fast",
+      "three": "export default function build({THREE, kit, params}) {\n  // The 2 metre rock that kept Earth company for seven months, told in space, on the ground and in a studio.\n  const shot = params.shot || 'hook', D = params.duration || 5;\n  const SPACE = ['hook', 'belt', 'catch', 'escape'].includes(shot), SIZE = shot === 'size', BALL = shot === 'ball', DOME = shot === 'dome', NIGHT = shot === 'super' || shot === 'ask';\n  const {scene, camera, key} = kit.world(SPACE ? {sky: 'space', top: '#02030c', bottom: '#141c4a', keyPos: [60, 26, 40], shadows: false, fov: 38, starCount: 1800}\n    : SIZE ? {sky: 'studio', top: '#0d1636', bottom: '#4b62a8', keyPos: [-12, 20, 16], shadowSize: 12, fov: 36}\n    : BALL ? {sky: 'dusk', top: '#2b3f96', bottom: '#ffb68a', stars: false, fogDensity: 0.004, keyPos: [-16, 26, 20], shadowSize: 18, fov: 36}\n    : {sky: 'night', top: '#050a24', bottom: shot === 'super' ? '#6a4a8a' : '#2a4590', fogDensity: 0.0032, keyPos: [-20, 40, 30], shadowSize: 40, fov: 38});\n  kit.seed(826);\n  let tick = () => {};\n  const rock = (r, c = 0x9a8f86) => {                                     // a lumpy boulder; the wobble depends on position, so seams stay closed\n    const g = new THREE.IcosahedronGeometry(r, 3), p = g.attributes.position, v = new THREE.Vector3();\n    for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i).normalize(); const k = 1 + 0.16 * Math.sin(v.x * 4.1 + 1) * Math.cos(v.y * 3.3) + 0.1 * Math.sin(v.z * 7.3 + v.x * 5.1) + 0.05 * Math.sin(v.y * 15) ; p.setXYZ(i, v.x * r * k * 1.15, v.y * r * k * 0.88, v.z * r * k); }\n    g.computeVertexNormals(); return kit.mesh(g, kit.mat(c, {rough: 0.95}));\n  };\n  const moonMesh = r => {\n    const m = kit.ball(r, kit.mat(0xcfd3dc, {rough: 1, emissive: 0x8d95a8, ei: 0.22}), 4);\n    for (let i = 0; i < 16; i++) { const a = i * 2.399, y = 1 - (i + 0.5) / 16 * 2, q = Math.sqrt(1 - y * y), n = new THREE.Vector3(Math.cos(a) * q, y, Math.sin(a) * q), cr = r * kit.rand(0.1, 0.24), d = kit.cyl(cr, cr, r * 0.02, 0xaab0bd, 18, {cast: false}); d.position.copy(n).multiplyScalar(r * 0.985); d.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), n); m.add(d); }\n    return m;\n  };\n  const trail = (n, c, s = 0.13) => { const a = Array.from({length: n}, (_, i) => { const b = kit.ball(s, new THREE.MeshBasicMaterial({color: c, transparent: true, opacity: 0.9}), 0, {cast: false}); scene.add(b); return b; }); return a; };\n\n  if (SPACE) {\n    scene.add(new THREE.HemisphereLight(0x8fa6ff, 0x0b1030, 0.55));\n    const back = []; for (let i = 0; i < 500; i++) back.push(kit.rand(-120, 120), kit.rand(-120, 120), kit.rand(-190, -110));\n    const bg = new THREE.BufferGeometry(); bg.setAttribute('position', new THREE.Float32BufferAttribute(back, 3)); scene.add(new THREE.Points(bg, new THREE.PointsMaterial({color: 0xdfe8ff, size: 2.6, sizeAttenuation: false, transparent: true, opacity: 0.8})));\n    const E = kit.planet({r: 5.6, detail: 5, color: 0x2a74dc, land: 0x46b468}); scene.add(E); E.visible = shot !== 'belt';\n    const M = moonMesh(1.9); scene.add(M); M.visible = shot !== 'belt';\n    const R = rock(0.85, 0xe0a469), RG = kit.halo(0xffc46b, 4, 0.55); scene.add(R, RG);\n    const tr = trail(90, 0xffc46b, 0.11);\n    const path = (u, o) => {                                                // u in turns; a wobbling loop around Earth\n      const a = u * 6.283, r = 8.4 + 0.7 * Math.sin(a * 0.9 + 0.7); return [Math.cos(a) * r, -Math.sin(a) * r * 0.42 + 0.8 * Math.sin(a * 0.5), Math.sin(a) * r * 0.9]; };\n    const sun = kit.sun({r: shot === 'belt' ? 2.6 : 5}); scene.add(sun); if (shot === 'belt') { sun.children[1].scale.setScalar(9); sun.children[1].material.opacity = 0.7; const pl = new THREE.PointLight(0xffe0a0, 900, 70, 1.6); scene.add(pl); } sun.visible = shot === 'belt' || shot === 'escape';\n    const belt = []; if (shot === 'belt') for (let i = 0; i < 90; i++) { const q = rock(kit.rand(0.3, 0.85), [0x9a8f86, 0xb08a6a, 0x7e7a86][i % 3]); q.userData = {r: 9 + (i % 9) * 1.55 + kit.rand(-0.5, 0.5), a: i * 2.4, y: kit.rand(-1, 1), v: kit.rand(0.8, 1.2)}; scene.add(q); belt.push(q); }\n    const orb = []; if (shot === 'belt') for (let i = 0; i < 3; i++) { const o = new THREE.Mesh(new THREE.TorusGeometry(10 + i * 5.4, 0.035, 6, 120), new THREE.MeshBasicMaterial({color: 0x7f9cff, transparent: true, opacity: 0.5})); o.rotation.x = Math.PI / 2; scene.add(o); orb.push(o); }\n    const wells = []; if (shot === 'catch') for (let i = 0; i < 3; i++) { const o = new THREE.Mesh(new THREE.TorusGeometry(1, 0.007, 6, 90), new THREE.MeshBasicMaterial({color: 0x7fd4ff, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending})); o.rotation.x = Math.PI / 2 - 0.42; scene.add(o); wells.push(o); }\n    tick = (t, T) => {\n      const p = kit.prog(t, 0, D); E.rotation.y = T * 0.12; let pos, back2 = 0.0075;\n      const ma = 0.6 + T * 0.05; M.position.set(Math.cos(ma) * 9 + 2, 15.5, -26);\n      if (shot === 'hook') { const f = u => path(0.08 + u * 0.12, 0); pos = f(t); tr.forEach((b, i) => { const q = f(t - i * 0.05); b.position.set(...q); b.material.opacity = 0.8 * (1 - i / 90); }); M.position.set(5.6, 13.5, -14); kit.look(camera, [-4 + t * 0.9, 7, 52 - t * 1.5], [0, 2.2, 0]); }\n      else if (shot === 'belt') { sun.position.set(0, 0, 0); belt.forEach(q => { const u = q.userData, a = u.a + T * 0.5 * u.v * Math.pow(12 / u.r, 1.5); q.position.set(Math.cos(a) * u.r, u.y, Math.sin(a) * u.r); q.rotation.set(T * u.v, T * 0.7, 0); }); R.visible = RG.visible = false; tr.forEach(b => { b.visible = false; }); pos = [0, 0, 0]; kit.look(camera, [6 - t * 1.2, 30, 62 - t * 1.6], [0, 1.5, 0]); }\n      else if (shot === 'catch') { const f = q => { const u = q / D; if (u < 0.42) { const k = u / 0.42, e = path(0.62, 0); return [kit.lerp(-11, e[0], k), kit.lerp(17, e[1], k) + 3 * Math.sin(Math.PI * k), kit.lerp(8, e[2], k)]; } return path(0.62 + (u - 0.42) * 1.5, 0); }; pos = f(t); tr.forEach((b, i) => { const z = t - i * 0.045; b.visible = z > 0; b.position.set(...f(Math.max(0, z))); b.material.opacity = 0.85 * (1 - i / 90); }); wells.forEach((o, i) => { const k = 1 - ((T * 0.45 + i / 3) % 1); o.scale.setScalar(6.4 + 9 * k); o.material.opacity = 0.5 * (1 - k); }); kit.look(camera, [3 - t * 0.6, 9, 56 - t * 0.8], [0, 2, 0]); }\n      else { sun.position.set(9, 27, -70); const f = q => { const u = q / D; if (u < 0.36) return path(0.2 + u * 0.9, 0); const k = (u - 0.36) / 0.64, s = path(0.2 + 0.36 * 0.9, 0), k2 = k * k * 0.75 + k * 0.25; return [kit.lerp(s[0], 8, k2), kit.lerp(s[1], 21, k2) + 1.5 * Math.sin(Math.PI * k), kit.lerp(s[2], -50, k2)]; }; pos = f(t); tr.forEach((b, i) => { b.position.set(...f(Math.max(0, t - i * 0.05))); b.material.opacity = 0.85 * (1 - i / 90); }); M.position.set(-6, 11.5, -10); kit.look(camera, [-5 + t * 0.9, 6, 56 + t * 0.4], [0, 7.4, 0]); }\n      R.position.set(...pos); R.rotation.set(T * 1.1, T * 0.7, 0); RG.position.set(...pos); RG.scale.setScalar(3.4 + 0.8 * kit.pulse(T, 0.9));\n    };\n  } else if (SIZE) {\n    scene.add(new THREE.HemisphereLight(0xdfe8ff, 0x2a3566, 0.7));\n    scene.add(kit.at(kit.cyl(7.4, 7.8, 0.6, 0x2d3f7c, 48), 0, -0.3, 0), kit.at(kit.torus(7.45, 0.09, kit.glowMat(0x7dd3fc, 0.35)), 0, 0.0, 0, 0, Math.PI / 2), kit.at(kit.box(120, 0.2, 120, 0x1a2654), 0, -0.75, 0));\n    const c = kit.car({color: 0xe2472f}); c.position.set(-1.7, 0, 0.4); c.rotation.y = 0.75; scene.add(c); c.lights.headL.setOn(0.35); c.lights.headR.setOn(0.35);\n    const R = rock(0.98, 0xb8916c); scene.add(R); const sh = kit.halo(0xffc46b, 4.4, 0.22); scene.add(sh);\n    const p = kit.person({shirt: 0x14b8a6, scale: 1.0}); p.position.set(3.9, 0, 0.3); p.rotation.y = Math.PI * 0.86; scene.add(p);\n    const st = []; for (let i = 0; i < 90; i++) { const s = kit.halo(0xdfe8ff, kit.rand(0.12, 0.35), 0.8); s.position.set(kit.rand(-14, 14), kit.rand(3, 18), kit.rand(-16, -9)); scene.add(s); }\n    tick = (t, T) => { const k = kit.backOut(kit.prog(t, 0.15, 1.0)); R.position.set(2.0, kit.lerp(9, 1.0, k), 1.2); R.rotation.y = T * 0.5; sh.position.set(2.0, R.position.y, 0.4); p.armL.rotation.x = 0.2 * Math.sin(T * 2); p.head.rotation.y = 0.4 + 0.1 * Math.sin(T); kit.look(camera, [Math.sin(-0.35 + t * 0.11) * 25, 7.4, Math.cos(-0.35 + t * 0.11) * 25], [0.5, 1.7, 0]); };\n  } else if (BALL) {\n    scene.add(kit.ground({size: 400, color: 0x5fa556})); for (let i = 0; i < 24; i++) scene.add(kit.at(kit.tree({h: kit.rand(4, 8)}), kit.rand(-24, 24), 0, kit.rand(-34, -9)));\n    const p = kit.person({shirt: 0x2563eb, pants: 0x1f2937, scale: 2.5}); p.position.set(1.1, 0, 0); p.rotation.y = Math.PI / 2 + 0.5; scene.add(p);\n    const fast = kit.ball(0.4, kit.mat(0xff4d3d, {emissive: 0xff4d3d, ei: 0.5}), 2), slow = kit.ball(0.4, kit.mat(0xffd34d, {emissive: 0xffd34d, ei: 0.4}), 2); scene.add(fast, slow);\n    const streak = Array.from({length: 16}, (_, i) => { const h = kit.halo(0xff7a5a, 1.1 - i * 0.05, 0.6 * (1 - i / 16)); scene.add(h); return h; });\n    const pop = kit.halo(0xfff0b0, 1, 0); scene.add(pop);\n    tick = (t, T) => {\n      const t1 = D * 0.1, fx = -12 + (t - t1) * 21; fast.position.set(fx, 6.4 + 0.02 * fx, 1.2); fast.visible = t > t1; streak.forEach((h, i) => { h.position.set(fx - i * 0.5, fast.position.y, 1.2); h.visible = fast.visible; });\n      const t2 = D * 0.42, k = kit.prog(t, t2, D * 0.86), hand = [-0.75, 3.25, 1.0]; slow.visible = t > t2 * 0.9; slow.position.set(kit.lerp(-7.5, hand[0], k), kit.lerp(3.4, hand[1], k) + 2.8 * Math.sin(Math.PI * k), kit.lerp(1.6, hand[2], k)); slow.rotation.z = -T * 2;\n      const up = kit.smooth(kit.prog(t, D * 0.05, D * 0.3)); p.armL.rotation.x = p.armR.rotation.x = kit.lerp(2.5, 1.45, kit.smooth(kit.prog(t, D * 0.36, D * 0.6))) * up; p.head.rotation.y = 0.3 * Math.sin(T); p.head.rotation.x = t < D * 0.4 ? 0.35 : 0.1;\n      const g = t - D * 0.86; pop.position.set(...hand); pop.scale.setScalar(2 + 4 * Math.max(0, g)); pop.material.opacity = g > 0 ? 0.8 * Math.exp(-3 * g) : 0;\n      kit.look(camera, [-1.4 + t * 0.2, 5, 21 - t * 0.4], [-0.5, 3.7, 0]);\n    };\n  } else if (DOME) {\n    scene.add(kit.ground({size: 500, color: 0x1c2d55})); const hill = kit.ball(26, 0x2f5a4c, 3); hill.scale.y = 0.34; hill.position.set(0, -2, -4); scene.add(hill);\n    for (let i = 0; i < 24; i++) { const a = i * 2.4, r = kit.rand(11, 21); scene.add(kit.at(kit.tree({h: kit.rand(3, 6), color: 0x2a6a52, color2: 0x35806a}), Math.cos(a) * r, 6.0 - r * 0.21, -4 + Math.sin(a) * r)); }\n    for (let i = 0; i < 6; i++) scene.add(kit.at(kit.mountain({r: 40, h: 34, color: 0x24346a}), -100 + i * 40, 12, -150));\n    const g = new THREE.Group(); g.position.set(0, 6.4, -3); scene.add(g); g.add(kit.at(kit.cyl(4.2, 4.4, 4, 0xe9edf5, 28), 0, 2, 0)); const dome = new THREE.Mesh(new THREE.SphereGeometry(4.3, 28, 14, 0, Math.PI * 2, 0, Math.PI / 2), kit.mat(0xf6f8fc)); dome.position.y = 4; g.add(dome);\n    const slit = kit.at(kit.box(1.5, 4.6, 0.5, new THREE.MeshBasicMaterial({color: 0x0a1026})), 1.6, 6.6, 2.55, 0.55, -0.62); g.add(slit); const tube = kit.cyl(0.55, 0.62, 5.2, 0x3b82f6, 18); tube.position.set(2.3, 7.6, 3.3); g.add(tube);\n    g.add(kit.at(kit.box(0.9, 1.6, 0.1, kit.glowMat(0xffd27a, 1.6)), 0, 0.9, 4.4)); const beamM = new THREE.MeshBasicMaterial({color: 0x9fe0ff, transparent: true, opacity: 0.22, blending: THREE.AdditiveBlending, depthWrite: false, fog: false}); const beam = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.5, 1, 16, 1, true), beamM); scene.add(beam);\n    const R = rock(0.9, 0xe0a469), rg = kit.halo(0xffc46b, 5, 0.8), ring = new THREE.Mesh(new THREE.TorusGeometry(2.3, 0.09, 8, 48), new THREE.MeshBasicMaterial({color: 0x37f0a0, fog: false})); scene.add(R, rg, ring); R.material.fog = false; rg.material.fog = false;\n    tick = (t, T) => {\n      const k = kit.smooth(kit.prog(t, 0.3, D * 0.55)), r = new THREE.Vector3(-7 + t * 0.7, 28.5 + 0.3 * Math.sin(T), -14), aim = new THREE.Vector3(kit.lerp(12, r.x, k), kit.lerp(24, r.y, k), r.z), o = g.position.clone().add(new THREE.Vector3(1.4, 7.2, 2.4)), d = aim.clone().sub(o), L = d.length(), q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.clone().normalize());\n      tube.quaternion.copy(q); tube.position.copy(o).sub(g.position).addScaledVector(d.clone().normalize(), 0.6); beam.position.copy(o).lerp(aim, 0.5); beam.scale.set(1, L, 1); beam.quaternion.copy(q); beamM.opacity = 0.14 + 0.16 * k;\n      R.position.copy(r); rg.position.copy(r); R.rotation.set(T, T * 0.6, 0); ring.position.copy(r); ring.lookAt(camera.position); ring.visible = k > 0.95; ring.scale.setScalar(1 + 0.12 * Math.sin(T * 6)); rg.material.opacity = 0.25 + 0.6 * k;\n      kit.look(camera, [-7 + t * 0.7, 9, 47 - t * 0.8], [0, 20.5, -4]);\n    };\n  } else {\n    scene.add(kit.ground({size: 700, color: 0x1a2750}));\n    const sup = shot === 'super', M = moonMesh(sup ? 21 : 6); scene.add(M); M.traverse(o => { if (o.material) { o.material = o.material.clone(); o.material.fog = false; o.material.emissiveIntensity = sup ? 0.62 : 0.5; if (o.material.emissive) o.material.emissive.set(sup ? 0xffe3b0 : 0xc8d2ea); } });\n    const mh = kit.halo(sup ? 0xffd79a : 0xbfd0ff, sup ? 120 : 34, 0.55); mh.material.fog = false; scene.add(mh);\n    for (let i = 0; i < 54; i++) { const h = kit.rand(4, sup ? 9.5 : 13), b = kit.building({w: kit.rand(5, 9), d: kit.rand(5, 9), h, lit: 0.45}); b.position.set(kit.rand(-60, 60), 0, kit.rand(-120, -40)); scene.add(b); }\n    const roof = new THREE.Group(); scene.add(roof); roof.add(kit.at(kit.box(16, 6, 9, 0x7b6a94), 0, 3, 0), kit.at(kit.box(16.4, 0.9, 0.4, 0x9a89b4), 0, 6.4, -4.4));\n    for (const s of [-1, 1]) roof.add(kit.at(kit.box(0.4, 0.9, 9, 0x9a89b4), s * 8, 6.4, 0)); roof.add(kit.at(kit.cyl(1.1, 1.1, 1.9, 0x1f2937, 18), 5.4, 7, -2.2));\n    const a = kit.person({shirt: 0xe11d74, scale: 1.7}), b = kit.person({shirt: 0xf59e0b, scale: 1.15}); a.position.set(-1.3, 6, -1.6); b.position.set(0.9, 6, -1.9); a.head.rotation.x = 0.42; b.head.rotation.x = 0.5; roof.add(a, b);\n    const l = kit.glowLight(0xffc46b, {size: 0.4, intensity: 10, distance: 12}); l.position.set(-5.5, 8.4, -3); roof.add(l);\n    const R = rock(0.8, 0xe0a469), rg = kit.halo(0xffc46b, 5, 0.9); R.material.fog = false; rg.material.fog = false; scene.add(R, rg); R.visible = rg.visible = !sup;\n    const tr = trail(40, 0xffc46b, 0.12); tr.forEach(q => { q.visible = !sup; q.material.fog = false; });\n    tick = (t, T) => {\n      b.armR.rotation.x = 2.3 + 0.12 * Math.sin(T * 3); a.armL.rotation.x = 0.1 * Math.sin(T * 1.4);\n      if (sup) { M.position.set(2, 20 + t * 2.6, -210); mh.position.set(2, 20 + t * 2.6, -214); kit.look(camera, [-2 + t * 0.5, 9.4, 24 - t * 0.4], [0.2, 11.6, -20]); }\n      else { M.position.set(-15, 62, -150); mh.position.set(-15, 62, -152); const f = q => { const u = q / D; return [-8 + 14 * u, 23 + 5 * Math.sin(Math.PI * (0.15 + 0.7 * u)), -34]; }; R.position.set(...f(t)); rg.position.set(...f(t)); R.rotation.set(T, T * 0.7, 0); tr.forEach((q, i) => { q.position.set(...f(t - i * 0.05)); q.material.opacity = 0.8 * (1 - i / 40); }); kit.look(camera, [-2 + t * 0.4, 9.2, 23 + t * 0.4], [0.2, 13.4, -20]); }\n    };\n  }\n  return {scene, camera, anchors: {}, bloom: {strength: 0.6, radius: 0.6, threshold: 0.84}, update(t) { tick(t, t + (params.start || 0)); }};\n}\n"
+    },
+    {
+      "emoji": "🪨",
+      "show": "Kaar se bhi *chhota*",
+      "say": "क्योंकि वो करीब 2 मीटर की चट्टान थी, आपकी कार से भी छोटी।",
+      "say_roman": "Kyunki vo kareeb 2 metre ki chattaan thi, aapki car se bhi chhoti.",
+      "visual": "A lumpy brown space rock about two metres wide landing softly beside a small red car on a glowing blue platform under stars",
+      "params": {
+        "shot": "size"
+      },
+      "big": "2 metre",
+      "same_as": 0,
+      "cut": true
+    },
+    {
+      "emoji": "☀️",
+      "show": "Sooraj ke *chakkar*",
+      "say": "ऐसी अनगिनत चट्टानें, सूरज के चक्कर लगाती रहती हैं।",
+      "say_roman": "Aisi anginat chattaanein, sooraj ke chakkar lagaati rehti hain.",
+      "visual": "Dozens of small rocky asteroids circling the glowing Sun in space, thin orbit lines around it, the camera slowly drifting",
+      "params": {
+        "shot": "belt"
+      },
+      "same_as": 0,
+      "cut": true
+    },
+    {
+      "emoji": "🧲",
+      "show": "Gravity ne *pakda*",
+      "say": "अप्रैल में एक चट्टान इतने पास आई, कि धरती की ग्रैविटी ने पकड़ लिया।",
+      "say_roman": "April mein ek chattaan itne paas aayi, ki dharti ki gravity ne pakad liya.",
+      "visual": "A small glowing asteroid drifting toward Earth and curving into a loop around it, soft blue rings contracting toward the planet",
+      "params": {
+        "shot": "catch"
+      },
+      "big": "April 2026",
+      "same_as": 0,
+      "cut": true
+    },
+    {
+      "emoji": "🥎",
+      "show": "Dheemi gend *haath mein*",
+      "say": "जैसे तेज़ गेंद निकल जाती है, पर धीमी गेंद हाथ में आ जाती है।",
+      "say_roman": "Jaise tez gend nikal jaati hai, par dheemi gend haath mein aa jaati hai.",
+      "visual": "A red ball flying fast across a green park at sunset with a bright streak, then a yellow ball floating gently down in a slow curve",
+      "params": {
+        "shot": "ball"
+      },
+      "same_as": 0,
+      "cut": true
+    },
+    {
+      "emoji": "🔭",
+      "show": "August mein *dikhi*",
+      "say": "और अगस्त में जाकर, वैज्ञानिकों को ये पहली बार दिखी।",
+      "say_roman": "Aur August mein jaakar, vaigyanikon ko ye pehli baar dikhi.",
+      "visual": "A white observatory dome on a dark hill at night, its telescope turning toward a tiny glowing rock among the stars",
+      "params": {
+        "shot": "dome"
+      },
+      "big": "2026 QQ8",
+      "same_as": 0,
+      "cut": true
+    },
+    {
+      "emoji": "👋",
+      "show": "7 December ko *alvida*",
+      "say": "पर पकड़ ढीली थी, और 7 दिसंबर को ये आज़ाद हो गई।",
+      "say_roman": "Par pakad dheeli thi, aur 7 December ko ye aazaad ho gayi.",
+      "visual": "A tiny glowing rock leaving its loop around Earth and drifting away toward the bright golden Sun, the Moon staying behind",
+      "params": {
+        "shot": "escape"
+      },
+      "big": "7 Dec",
+      "same_as": 0,
+      "cut": true
+    },
+    {
+      "emoji": "🌕",
+      "show": "24 Dec ka *bada chaand*",
+      "say": "अब बचा वही पुराना चाँद, जो 24 दिसंबर को साल का सबसे बड़ा दिखेगा।",
+      "say_roman": "Ab bacha vahi purana chaand, jo 24 December ko saal ka sabse bada dikhega.",
+      "visual": "A huge glowing full moon rising slowly behind a low city skyline at night, warm lights in the windows below",
+      "params": {
+        "shot": "super"
+      },
+      "big": "24 Dec",
+      "same_as": 0,
+      "cut": true
+    },
+    {
+      "emoji": "✨",
+      "show": "Aap kya *naam* rakhenge?",
+      "say": "अगर कल नया चाँद मिले, तो आप उसका नाम क्या रखेंगे?",
+      "say_roman": "Agar kal naya chaand mile, to aap uska naam kya rakhenge?",
+      "visual": "A starry night sky over city rooftops with the Moon shining and a tiny golden dot gliding slowly past it",
+      "params": {
+        "shot": "ask"
+      },
+      "same_as": 0,
+      "cut": true
+    }
+  ],
+  "caption": "Mini-moon 2026 QQ8: is saal kareeb 7 mahine dharti ke paas ek aur chhota chaand tha 🌙🪨\nYe kareeb 2 metre ki chattaan thi, jise dharti ki gravity ne April mein kuch waqt ke liye pakad liya tha. 7 December ko ye wapas sooraj ke raaste par nikal gayi.\n\nIse 'mini-moon' kehte hain, kyunki ye asli chaand ki tarah hamesha ke liye nahi rukti. Ise August mein Hungary ke Krisztián Sárneczky ne khoja, aur ye itni chhoti thi ki bina bade telescope ke dikh nahi sakti thi. 24 December ki subah 6:58 baje (IST) poora chaand hoga, 2026 ka sabse kareebi. (Animation scale par nahi hai.)\n\nAgar kal naya chaand mile, to aap uska naam kya rakhenge?",
+  "hashtags": [
+    "#minimoon",
+    "#spacefacts",
+    "#supermoon",
+    "#asteroid",
+    "#hinglish"
+  ],
+  "sources": [
+    "https://cosmicherald.com/article/earth-mini-moon-2026-qq8-departs-december-2026",
+    "https://www.dogonews.com/2026/12/14/earths-latest-mini-moon-leaves-before-the-holidays",
+    "https://earthsky.org/space/mini-moon-for-earth-2026-qq8/",
+    "https://space.com/earth-will-capture-second-moon-sept-2024",
+    "https://astroportsariska.com/supermoon-december-2026-india/"
+  ],
+  "hook_options": [
+    {
+      "say": "इस साल 7 महीने धरती के पास एक और चाँद था, दिखा क्यों नहीं?",
+      "show": "Dharti ke *2 chaand?*",
+      "style": "a striking number",
+      "score": 10,
+      "say_roman": "Is saal 7 mahine dharti ke paas ek aur chaand tha, dikha kyun nahi?"
+    },
+    {
+      "say": "अगर धरती के पास 2 चाँद हों, तो क्या होगा?",
+      "show": "2 chaand *hon to?*",
+      "style": "what if",
+      "score": 10,
+      "say_roman": "Agar dharti ke paas 2 chaand hon, to kya hoga?"
+    },
+    {
+      "say": "धरती ने एक चट्टान को पकड़कर, चाँद कैसे बना लिया?",
+      "show": "Chattaan bani *chaand?*",
+      "style": "how is it done",
+      "score": 8,
+      "say_roman": "Dharti ne ek chattaan ko pakadkar, chaand kaise bana liya?"
+    },
+    {
+      "say": "कार से छोटा चाँद, 7 महीने धरती के चक्कर लगाता रहा!",
+      "show": "Kaar se *chhota chaand?*",
+      "style": "a striking number",
+      "score": 10,
+      "say_roman": "Kaar se chhota chaand, 7 mahine dharti ke chakkar lagaata raha!"
+    },
+    {
+      "say": "धरती का सिर्फ़ एक चाँद है? इस साल 7 महीने ऐसा नहीं था।",
+      "show": "Sirf *ek* chaand?",
+      "style": "myth vs fact",
+      "score": 10,
+      "say_roman": "Dharti ka sirf ek chaand hai? Is saal 7 mahine aisa nahi tha."
+    },
+    {
+      "say": "धरती का नया चाँद, 7 दिसंबर को छोड़कर क्यों चला गया?",
+      "show": "Chaand *chala gaya?*",
+      "style": "why does",
+      "score": 10,
+      "say_roman": "Dharti ka naya chaand, 7 December ko chhodkar kyun chala gaya?"
+    },
+    {
+      "say": "आपके सिर के ऊपर दूसरा चाँद था, और किसी ने देखा नहीं। क्यों?",
+      "show": "Doosra chaand *kahan tha?*",
+      "style": "everyone sees",
+      "score": 8,
+      "say_roman": "Aapke sir ke upar doosra chaand tha, aur kisi ne dekha nahi. Kyun?"
+    },
+    {
+      "say": "धरती ने एक एस्टेरॉयड पकड़ लिया, क्या ये ख़तरनाक था?",
+      "show": "Asteroid *pakda?*",
+      "style": "is it dangerous",
+      "score": 8,
+      "say_roman": "Dharti ne ek asteroid pakad liya, kya ye khatarnak tha?"
+    },
+    {
+      "say": "2 मीटर का चाँद भी होता है? इस साल मिला था।",
+      "show": "2 metre ka *chaand?*",
+      "style": "a striking number",
+      "score": 10,
+      "say_roman": "2 metre ka chaand bhi hota hai? Is saal mila tha."
+    },
+    {
+      "say": "ग्रैविटी, उड़ती हुई चट्टान को कैसे पकड़ लेती है?",
+      "show": "Gravity ka *catch?*",
+      "style": "how is it done",
+      "score": 8,
+      "say_roman": "Gravity, udti hui chattaan ko kaise pakad leti hai?"
+    }
+  ],
+  "media_id": "18122176975825946",
+  "permalink": "https://www.instagram.com/reel/DhN8it4Fy5s/",
+  "timestamp": "2026-12-21T17:00:05+0000",
+  "trial": false,
+  "facebook": {
+    "video_id": "1084094671357506",
+    "permalink": "https://www.facebook.com/reel/1084094671357506/"
+  },
+  "posted_at": "2026-12-21T17:00:48.654051+00:00",
+  "duration": 42.73,
+  "photo_credits": [],
+  "qa": {
+    "warnings": [
+      "scene 3: the text reader couldn't read the headline well (0%)"
+    ],
+    "info": {
+      "duration": 42.73,
+      "loudness_lufs": -14.1,
+      "music_below_voice_db": 26.1,
+      "listen_back_worst": 1.0,
+      "headline_read": [
+        0.89,
+        0.7,
+        0,
+        0.63,
+        0.42,
+        0.86
+      ]
+    }
+  },
+  "unclear_words": []
+}
