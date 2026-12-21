@@ -1,0 +1,204 @@
+{
+ "id": "2026-12-21-02-jami-jheel-machhliyan",
+ "post_at": "2026-12-21T14:30:00+05:30",
+ "lang": "hi",
+ "category": "nature",
+ "style": "3d",
+ "niche": "Jaanwaron ki superpowers",
+ "pronounce": {},
+ "label": "विज्ञान",
+ "title": "कश्मीर में आज से चिल्लई कलां: जमी हुई झील में मछलियाँ ज़िंदा कैसे रहती हैं?",
+ "scenes": [
+  {
+   "emoji": "🐟",
+   "show": "जमी झील में *मछलियाँ?*",
+   "say": "कश्मीर में आज से चिल्लई कलां… जमी झील में मछलियाँ ज़िंदा कैसे रहती हैं?",
+   "visual": "Cut-away view of a frozen mountain lake, thick snow-covered ice on top and colourful fish swimming calmly in deep blue water below",
+   "params": {
+    "shot": "hook"
+   },
+   "pace": "fast",
+   "three": "export default function build({THREE, kit, params}) {\n  // A Kashmir lake in winter: a snowy valley with a shikara, and a cut-away of the same lake that shows\n  // the ice on top and the 4 degree water with fish below.\n  const shot = params.shot || 'hook', D = params.duration || 5;\n  const VALLEY = shot === 'valley' || shot === 'ask';\n  const {scene, camera, key} = kit.world(VALLEY\n    ? {sky: 'night', top: shot === 'ask' ? '#1a1f4a' : '#31508c', bottom: shot === 'ask' ? '#e79a7c' : '#b9cbe6', fogDensity: 0.0055, stars: shot === 'ask', keyPos: [-30, 40, 30], shadowSize: 50, fov: 36}\n    : {sky: 'night', top: '#1d3a74', bottom: '#8fb0dc', fogDensity: 0.0025, stars: false, keyPos: [-18, 40, 30], shadowSize: 30, fov: 36});\n  kit.seed(2112);\n  key.color.set(0xf3f6ff); key.intensity = shot === 'ask' ? 1.4 : 2.0;\n  scene.add(new THREE.HemisphereLight(0xdfe9ff, 0x4a5a86, 0.55));\n  const SNOW = kit.mat(0xf1f5fc, {rough: 0.95}), WOOD = 0x8a4f2a;\n  const far = VALLEY ? 0 : -40;\n  for (let i = 0; i < 9; i++) {\n    const r = kit.rand(48, 90), h = kit.rand(48, 86), x = -190 + i * 47 + kit.rand(-12, 12), z = kit.rand(-270, -200) + far;\n    scene.add(kit.at(kit.mountain({r, h, color: 0x62759c}), x, h / 2 - 3, z), kit.at(kit.cone(r * 0.52, h * 0.52, SNOW, 6), x, h * 0.74 - 2.6, z));\n  }\n  const flakes = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(0.09, 0), new THREE.MeshBasicMaterial({color: 0xffffff}), 420), fd = [], m4 = new THREE.Matrix4();\n  for (let i = 0; i < 420; i++) fd.push([kit.rand(-20, 20), kit.rand(0, 26), kit.rand(-26, 16), kit.rand(1.2, 2.4), kit.rand(0, 6.28)]);\n  scene.add(flakes);\n  const snow = (T, base) => { fd.forEach((f, i) => { const y = base + ((f[1] - T * f[3]) % 26 + 26) % 26; m4.makeTranslation(f[0] + 0.5 * Math.sin(T + f[4]), y, f[2]); flakes.setMatrixAt(i, m4); }); flakes.instanceMatrix.needsUpdate = true; };\n\n  const shikara = () => {\n    const g = new THREE.Group();\n    const hull = kit.extrude([[-5.2, 1.15], [-3.6, 0.25], [3.6, 0.25], [5.2, 1.15], [3.4, 0.95], [-3.4, 0.95]], 1.7, WOOD); g.add(hull);\n    for (const x of [-1.7, 1.7]) for (const z of [-0.7, 0.7]) g.add(kit.at(kit.cyl(0.07, 0.07, 1.9, 0xfde68a, 6), x, 1.75, z));\n    g.add(kit.at(kit.box(4.3, 0.22, 2.0, 0xe2404f), 0, 2.75, 0), kit.at(kit.box(3.4, 0.2, 1.4, 0xf59e0b), 0, 2.95, 0), kit.at(kit.box(2.6, 0.5, 1.2, 0xf472b6), 0, 1.1, 0));\n    g.add(kit.at(kit.box(4.4, 0.16, 2.1, SNOW), 0, 3.1, 0));\n    return g;\n  };\n  let tick = () => {};\n\n  if (VALLEY) {\n    scene.add(kit.at(kit.box(400, 0.4, 400, 0x3d6fa8), 0, -0.4, -60));\n    const water = kit.box(120, 0.1, 120, kit.mat(0x4f86bd, {rough: 0.25, metal: 0.2})); water.position.set(0, -0.12, -40); scene.add(water);\n    scene.add(kit.at(kit.box(400, 3, 60, SNOW), 0, 0.2, -122));\n    for (let i = 0; i < 46; i++) { const x = kit.rand(-60, 60); scene.add(kit.at(kit.tree({h: kit.rand(5, 10), color: 0x3a6b5c, color2: 0xeaf1fc}), x, 1.4, kit.rand(-128, -95))); }\n    for (let i = 0; i < 9; i++) {\n      const g = new THREE.Group(), w = kit.rand(7, 10);\n      g.add(kit.at(kit.box(w, 1, 4.4, 0x5b3a22), 0, 0.5, 0), kit.at(kit.box(w - 1, 3, 3.6, [0xb9743d, 0xa86233, 0xc98b4e][i % 3]), 0, 2.4, 0), kit.at(kit.box(w - 0.4, 0.5, 4.2, SNOW), 0, 4.1, 0));\n      for (let x = -w / 2 + 1.4; x < w / 2 - 1; x += 1.5) g.add(kit.at(kit.box(0.8, 1.1, 0.06, kit.glowMat(0xffc766, 1.5), {cast: false}), x, 2.5, 1.84));\n      g.position.set(-46 + i * 11.4, 0, -78 + (i % 2) * 4); scene.add(g);\n    }\n    const plates = [];\n    for (let i = 0; i < 80; i++) {\n      const r = kit.rand(1.6, 4.6), p = kit.cyl(r, r, 0.16, i % 3 ? 0xe8f3fd : 0xcfe6f8, 6 + i % 3, {cast: false});\n      const a = i * 2.4, d = 2 + Math.sqrt(i) * 4.4; p.position.set(Math.cos(a) * d * 0.62, 0.02 + (i % 5) * 0.012, -14 + Math.sin(a) * d); p.userData.k = i / 80; scene.add(p); plates.push(p);\n    }\n    const boat = shikara(); boat.scale.setScalar(1.25); boat.position.set(0, 0.1, -6); boat.rotation.y = 0.5; scene.add(boat);\n    const boat2 = shikara(); boat2.position.set(-9, 0.1, -34); boat2.rotation.y = -0.4; scene.add(boat2);\n    const lamp = kit.glowLight(0xffc05a, {size: 0.5, intensity: 9, distance: 14}); lamp.position.set(0, 2.9, -5.4); scene.add(lamp);\n    tick = (t, T) => {\n      snow(T, 0);\n      const p = shot === 'valley' ? kit.prog(t, 0.2, D * 0.9) : 1;\n      plates.forEach(q => { const s = kit.smooth(kit.prog(p, q.userData.k * 0.75, q.userData.k * 0.75 + 0.25)); q.visible = s > 0.01; q.scale.set(s, 1, s); });\n      boat.rotation.z = shot === 'valley' ? 0.02 * Math.sin(T * 1.5) * (1 - p) : 0;\n      if (shot === 'valley') kit.look(camera, [7 - t * 1.0, 13 - t * 0.4, 25 - t * 0.6], [0, 4.0, -16]);\n      else kit.look(camera, [-5 + t * 0.7, 7 + t * 0.9, 25 + t * 1.2], [0, 6.0, -16]);\n    };\n  } else {\n    // the cut-away lake: 20 wide, 13 deep, surface at y = 0\n    const wide = 21, deep = 14, th = 12;\n    const ICE = kit.mat(0xd8efff, {opacity: 0.92, rough: 0.2, emissive: 0x3b7fb5, ei: 0.25});\n    const wm = kit.mat(shot === 'whatif' ? 0x2b5fa0 : 0x1f6fc0, {opacity: 0.26, rough: 0.1, emissive: 0x0f3f86, ei: 0.7});\n    const water = kit.box(wide, deep, th, wm, {cast: false, receive: false}); water.position.y = -deep / 2; scene.add(water);\n    const g = new THREE.BufferGeometry();\n    g.setAttribute('position', new THREE.Float32BufferAttribute([-wide / 2, 0, 0, wide / 2, 0, 0, -wide / 2, -deep, 0, wide / 2, -deep, 0], 3));\n    g.setAttribute('color', new THREE.Float32BufferAttribute([0.25, 0.62, 0.92, 0.25, 0.62, 0.92, 0.02, 0.10, 0.34, 0.02, 0.10, 0.34], 3)); g.setIndex([0, 2, 1, 1, 2, 3]);\n    const back = new THREE.Mesh(g, new THREE.MeshBasicMaterial({vertexColors: true, fog: false})); back.position.z = -th / 2 - 0.05; scene.add(back);\n    for (const s of [-1, 1]) { scene.add(kit.at(kit.box(16, deep + 5, th + 6, 0x7a5a44), s * (wide / 2 + 8), -deep / 2 - 2.4, -3), kit.at(kit.box(16.3, 1.1, th + 6.3, SNOW), s * (wide / 2 + 8), 0.55, -3)); }\n    scene.add(kit.at(kit.box(wide + 32, 5, th + 6, 0x5e4433), 0, -deep - 2.5, -3));\n    scene.add(kit.at(kit.box(wide + 200, 1.2, 120, SNOW), 0, 0.0, -th / 2 - 60.2));\n    for (let i = 0; i < 26; i++) scene.add(kit.at(kit.tree({h: kit.rand(4, 8), color: 0x3a6b5c, color2: 0xeaf1fc}), kit.rand(-34, 34), 0.6, kit.rand(-50, -12)));\n    for (let i = 0; i < 16; i++) { const s = kit.ball(kit.rand(0.35, 1.1), [0x64748b, 0x556277, 0x7b8799][i % 3], 1); s.position.set(kit.rand(-9.5, 9.5), -deep + 0.2, kit.rand(-4, 5)); s.scale.y = 0.6; scene.add(s); }\n    const weeds = []; for (let i = 0; i < 22; i++) { const h = kit.rand(1.4, 3.6), w = kit.cone(0.16, h, i % 2 ? 0x2fa36b : 0x4cc287, 5); w.geometry.translate(0, h / 2, 0); w.position.set(kit.rand(-9.6, 9.6), -deep, kit.rand(-4, 5)); scene.add(w); weeds.push(w); }\n    const iceT = 1.5, ice = kit.box(wide + 0.05, iceT, th + 0.05, ICE); ice.position.y = -iceT / 2 + 0.05; scene.add(ice);\n    const top = kit.box(wide, 0.3, th, SNOW); top.position.y = 0.2; scene.add(top);\n    const iceGlow = kit.at(kit.box(wide, 0.14, 0.1, kit.glowMat(0xaee6ff, 1.6), {cast: false}), 0, -iceT + 0.05, th / 2 + 0.06); scene.add(iceGlow);\n    const boat = shikara(); boat.position.set(-3.5, 0.2, -1.5); boat.rotation.y = 0.25; scene.add(boat);\n\n    const fish = (c, c2, s) => {\n      const f = new THREE.Group(), b = kit.ball(1, c, 2); b.scale.set(1.25, 0.62, 0.36); f.add(b);\n      const belly = kit.ball(0.92, c2, 2); belly.scale.set(1.15, 0.42, 0.37); belly.position.y = -0.14; f.add(belly);\n      const tail = new THREE.Group(); tail.position.x = -1.1; tail.add(kit.at(kit.extrude([[0, 0], [-0.95, 0.68], [-0.68, 0], [-0.95, -0.68]], 0.08, c2), 0, 0, 0)); f.add(tail);\n      f.add(kit.at(kit.extrude([[-0.4, 0], [0.35, 0], [-0.25, 0.5]], 0.07, c2), 0, 0.5, 0));\n      for (const z of [-1, 1]) f.add(kit.at(kit.ball(0.13, 0xffffff, 1), 0.78, 0.13, z * 0.27), kit.at(kit.ball(0.075, 0x0b1020, 1), 0.86, 0.14, z * 0.33));\n      f.tail = tail; f.scale.setScalar(s); return f;\n    };\n    const fl = [[0xff8a3d, 0xffd08a, 1.25, -5.5, 3.2, 2.6], [0xf25f5c, 0xffc2b0, 1.05, -8.2, 4.0, 0.6], [0xffc83d, 0xfff0b0, 0.95, -10.2, 3.4, 3.2], [0x7dd3fc, 0xe0f7ff, 0.85, -7.0, 5.2, -1.5], [0xff9f5a, 0xffe0b8, 0.8, -11.4, 5.0, 1.4], [0xf9a8d4, 0xffe4f1, 0.75, -4.2, 5.6, -0.4]]\n      .map((a, i) => { const f = fish(a[0], a[1], a[2]); f.userData = {y: a[3], r: a[4], z: a[5], ph: i * 1.7, sp: 0.55 - i * 0.03}; scene.add(f); return f; });\n    const swim = (T, k, yMap) => fl.forEach(f => {\n      const u = f.userData, a = T * u.sp * k + u.ph, x = Math.sin(a) * u.r, dir = Math.cos(a) >= 0 ? 1 : -1;\n      f.position.set(x, yMap ? yMap(u, a) : u.y + 0.35 * Math.sin(a * 2.1), u.z); f.rotation.y = dir > 0 ? 0 : Math.PI; f.rotation.z = 0.06 * Math.sin(a * 2) * dir;\n      f.tail.rotation.y = 0.5 * Math.sin(T * 7 * k + u.ph);\n    });\n    // water parcels: dark warm-ish blue = 4 degrees (sinks), pale = colder (stays up)\n    const drops = [];\n    if (shot === 'sink' || shot === 'rise') for (let i = 0; i < 34; i++) {\n      const c = shot === 'sink' ? 0xffb347 : 0xc9f2ff, b = kit.ball(kit.rand(0.32, 0.55), kit.glowMat(c, shot === 'sink' ? 0.9 : 0.8), 1, {cast: false});\n      b.userData = {x: kit.rand(-8.6, 8.6), z: kit.rand(2, 5.4), ph: kit.rand(0, 1)}; scene.add(b); drops.push(b);\n    }\n    const warm = kit.at(kit.halo(0xffa53d, 26, 0), 0, -deep + 1.5, 4.5); scene.add(warm);\n    const quilt = new THREE.Group(), qc = [0xe2404f, 0xf59e0b, 0x2563eb, 0x16a34a, 0xdb2777, 0xfacc15];\n    if (shot === 'blanket') for (let x = 0; x < 7; x++) for (let z = 0; z < 4; z++) { const q = kit.box(2.82, 0.62, 2.82, qc[(x + z * 2) % 6]); q.position.set(-9 + x * 3, 0.65, -4.5 + z * 3); q.userData.d = x * 0.09 + z * 0.05; quilt.add(q); }\n    scene.add(quilt);\n    const wind = [];\n    if (shot === 'blanket') for (let i = 0; i < 6; i++) { const w = kit.cone(0.5, 1.3, kit.glowMat(0x9fe0ff, 1.4), 8, {cast: false}); w.rotation.x = Math.PI; w.userData.x = -8 + i * 3.2; scene.add(w); wind.push(w); }\n    const bottomIce = kit.box(wide + 0.1, 1, th + 0.1, ICE); bottomIce.visible = shot === 'whatif'; scene.add(bottomIce);\n    if (shot === 'whatif') { ice.visible = top.visible = iceGlow.visible = boat.visible = false; }\n\n    tick = (t, T) => {\n      const p = kit.prog(t, 0, D), e = kit.smooth(p);\n      snow(T, 1.2);\n      weeds.forEach((w, i) => { w.rotation.z = 0.14 * Math.sin(T * 1.2 + i); });\n      let cam = [Math.sin(t * 0.3) * 1.5, 4.5, 47], tg = [0, -3.6, 0];\n      if (shot === 'hook') { swim(T, 1.1); cam = [5 - t * 1.6, 5.5 - t * 0.9, 45 - t * 2.4]; tg = [0, -4.2, 0]; }\n      else if (shot === 'onlytop') { swim(T, 0.9); const g2 = kit.smooth(kit.prog(t, 0.2, D * 0.5)); ice.scale.y = 0.15 + 0.85 * g2; ice.position.y = -iceT * ice.scale.y / 2 + 0.05; iceGlow.position.y = -iceT * ice.scale.y + 0.05; ICE.emissiveIntensity = 0.25 + 0.45 * kit.pulse(t, 1.6); cam = [-3 + t * 0.8, 6, 36 - t * 0.9]; tg = [0, -3.2, 0]; }\n      else if (shot === 'sink') { swim(T, 0.6); warm.material.opacity = 0.55 * e; drops.forEach(b => { const k = Math.min(1, kit.prog(t, b.userData.ph * D * 0.5, b.userData.ph * D * 0.5 + D * 0.45)); const land = -deep + 0.6 + (b.userData.ph * 37 % 1) * 1.7; b.position.set(b.userData.x + 0.2 * Math.sin(T * 2 + b.userData.ph * 9), kit.lerp(-2.0, land, kit.easeIn(k) * 0.4 + k * 0.6), b.userData.z); b.visible = k > 0.01; }); }\n      else if (shot === 'rise') { swim(T, 0.5); warm.material.opacity = 0.4; const g2 = kit.smooth(kit.prog(t, D * 0.35, D * 0.95)); ice.scale.y = 0.2 + 0.8 * g2; ice.position.y = -iceT * ice.scale.y / 2 + 0.05; iceGlow.position.y = -iceT * ice.scale.y + 0.05; drops.forEach(b => { const k = kit.prog(t, b.userData.ph * D * 0.45, b.userData.ph * D * 0.45 + D * 0.4); b.position.set(b.userData.x, kit.lerp(-7.5, -iceT * ice.scale.y, kit.easeOut(k)), b.userData.z); b.visible = k > 0.01 && k < 0.99; }); cam = [2 - t * 0.6, 4.5, 40]; tg = [0, -3.0, 0]; }\n      else if (shot === 'blanket') { swim(T, 0.6); warm.material.opacity = 0.5; boat.visible = false; quilt.children.forEach(q => { const k = kit.backOut(kit.prog(t, 0.3 + q.userData.d, 0.9 + q.userData.d)); q.position.y = kit.lerp(12, 0.65, k); }); wind.forEach((w, i) => { const c = (T * 0.8 + i * 0.37) % 1; w.position.set(w.userData.x, kit.lerp(9.5, 2.4, c), 4); w.scale.setScalar(Math.sin(Math.PI * c) + 0.05); }); cam = [6 - t * 1.2, 13, 42]; tg = [0, -2.6, 0]; }\n      else if (shot === 'slow') { fl.forEach((f, i) => { const u = f.userData, a = T * 0.13 + u.ph; f.position.set([-3.4, 3.2, 0.2, -4.6, 4.8, 1.2][i], -deep + [4.6, 5.6, 2.4, 7.8, 2.6, 8.6][i] + 0.18 * Math.sin(a * 6), u.z); f.rotation.y = i % 2 ? Math.PI : 0; f.position.x += Math.sin(a) * 0.9; f.tail.rotation.y = 0.28 * Math.sin(T * 1.6 + i); }); warm.material.opacity = 0.35; cam = [1.5 - t * 0.5, -6.6, 27 - t * 0.7]; tg = [0, -8.4, 0]; }\n      else if (shot === 'whatif') { const g2 = kit.smooth(kit.prog(t, 0.2, D * 0.85)), h = 0.3 + 10.4 * g2; bottomIce.scale.y = h; bottomIce.position.y = -deep + h / 2; const lo = -deep + h + 0.9; swim(T, 1.6, (u, a) => Math.max(u.y, lo + 0.5 * (1 + Math.sin(a * 3 + u.ph)) * Math.max(0.2, (-0.6 - lo) * 0.8))); weeds.forEach(w => { w.visible = h < 3; }); cam = [-2 + t * 0.7, 4, 45]; }\n      else { swim(T, 0.7); cam = [-6 + t * 1.3, 8 + t * 0.4, 46 + t * 0.8]; tg = [0, -3.4, 0]; warm.material.opacity = 0.35; }\n      kit.look(camera, cam, tg);\n    };\n  }\n  return {scene, camera, anchors: {}, bloom: {strength: 0.4, radius: 0.5, threshold: 0.88},\n          update(t) { tick(t, t + (params.start || 0)); }};\n}\n"
+  },
+  {
+   "emoji": "❄️",
+   "show": "40 दिन की *कड़ी सर्दी*",
+   "say": "ये 40 दिन की कड़ी सर्दी है, जिसमें डल झील भी जम सकती है।",
+   "visual": "A snowy Himalayan lake with a wooden shikara boat and houseboats, plates of ice slowly spreading over the water as snow falls",
+   "params": {
+    "shot": "valley"
+   },
+   "big": "40 दिन",
+   "sfx": "wind/mountain",
+   "same_as": 0,
+   "cut": true
+  },
+  {
+   "emoji": "🧊",
+   "show": "बर्फ़ *सिर्फ़ ऊपर*",
+   "say": "पर बर्फ़ ऊपर ही जमती है, नीचे पानी ही रहता है।",
+   "visual": "Cut-away of a winter lake with a layer of ice growing thicker at the surface while clear blue water and fish stay below",
+   "params": {
+    "shot": "onlytop"
+   },
+   "same_as": 0,
+   "cut": true
+  },
+  {
+   "emoji": "⬇️",
+   "show": "4 डिग्री पानी *सबसे भारी*",
+   "say": "4 डिग्री का पानी सबसे भारी होता है, इसलिए नीचे बैठ जाता है।",
+   "visual": "Glowing orange droplets of heavier water sinking slowly through a deep blue lake and settling softly at the pebbled bottom",
+   "params": {
+    "shot": "sink"
+   },
+   "big": "4°C",
+   "same_as": 0,
+   "cut": true
+  },
+  {
+   "emoji": "⬆️",
+   "show": "ज़्यादा ठंडा पानी *हल्का*",
+   "say": "उससे ठंडा पानी हल्का होकर ऊपर रहता है, और जम जाता है।",
+   "visual": "Pale icy blue droplets rising through a lake and turning into a thick sheet of ice at the surface",
+   "params": {
+    "shot": "rise"
+   },
+   "same_as": 0,
+   "cut": true
+  },
+  {
+   "emoji": "🛏️",
+   "show": "बर्फ़ की *रज़ाई*",
+   "say": "फिर यही बर्फ़ रज़ाई बनकर, नीचे के पानी को ठंड से बचाती है।",
+   "visual": "A colourful patchwork quilt spreading over a frozen lake like a blanket while cold wind blows above and warm water glows below",
+   "params": {
+    "shot": "blanket"
+   },
+   "same_as": 0,
+   "cut": true
+  },
+  {
+   "emoji": "🐠",
+   "show": "मछलियाँ *सुस्त*",
+   "say": "मछलियाँ सुस्त पड़ जाती हैं, और बहुत कम एनर्जी ख़र्च करती हैं।",
+   "visual": "Several colourful fish hovering almost still near the bottom of a dim blue lake, fins moving very slowly between green water plants",
+   "params": {
+    "shot": "slow"
+   },
+   "same_as": 0,
+   "cut": true
+  },
+  {
+   "emoji": "🤯",
+   "show": "बर्फ़ *भारी* होती तो?",
+   "say": "बर्फ़ पानी से भारी होती, तो झील नीचे से जमने लगती।",
+   "visual": "Cut-away of a lake where solid ice grows upward from the bottom, pushing the fish into a narrow layer of water near the surface",
+   "params": {
+    "shot": "whatif"
+   },
+   "same_as": 0,
+   "cut": true
+  },
+  {
+   "emoji": "💙",
+   "show": "ऊपर बर्फ़, नीचे *ज़िंदगी*",
+   "say": "यानी ऊपर की बर्फ़ ही, नीचे की ज़िंदगी बचाती है।",
+   "visual": "Wide cut-away of a snowy valley lake, a boat resting on the ice above and lively fish swimming in the glowing blue water below",
+   "params": {
+    "shot": "end"
+   },
+   "pace": "slow",
+   "same_as": 0,
+   "cut": true
+  },
+  {
+   "emoji": "🏔️",
+   "show": "जमी झील *देखी है?*",
+   "say": "क्या आपने कभी जमी हुई झील देखी है?",
+   "visual": "A frozen Himalayan lake at dusk with a wooden boat, warm houseboat lights on the far shore and gentle snowfall, the camera slowly rising",
+   "params": {
+    "shot": "ask"
+   },
+   "same_as": 0,
+   "cut": true
+  }
+ ],
+ "caption": "चिल्लई कलां 2026: जमी हुई झील में मछलियाँ ज़िंदा कैसे रहती हैं? 🐟❄️\nपानी 4 डिग्री पर सबसे भारी होता है और नीचे बैठ जाता है, इसलिए झील ऊपर से जमती है और नीचे पानी बचा रहता है।\n\nआज 21 दिसंबर से कश्मीर की सबसे कड़ी सर्दी के 40 दिन शुरू हो रहे हैं। रविवार की रात श्रीनगर में पारा माइनस 2.5 डिग्री और गुलमर्ग में माइनस 5.8 डिग्री रहा। ऊपर जमी बर्फ़ रज़ाई की तरह नीचे के पानी की गर्मी रोकती है, और ठंडे पानी में मछलियों का शरीर धीमा चलने लगता है। ध्यान रखें, जमी झील पर चलना ख़तरनाक हो सकता है।\n\nक्या आपने कभी जमी हुई झील देखी है?",
+ "hashtags": [
+  "#chillaikalan",
+  "#dallake",
+  "#kashmirwinter",
+  "#sciencefacts",
+  "#hindifacts"
+ ],
+ "sources": [
+  "https://thekashmirimages.com/2026/12/21/chillai-kalan-to-begin-amid-rain-snowfall-forecast-across-kashmir/",
+  "https://www.tribuneindia.com/news/j-k/kashmir-braces-for-chillai-kalan-as-gulmarg-records-minus-5-8c-fresh-snow-forecast/",
+  "https://en.wikipedia.org/wiki/Chillai_Kalan",
+  "https://wtamu.edu/~cbaird/sq/2013/12/05/why-does-ice-form-on-the-top-of-a-lake/",
+  "https://www.ausableriver.org/blog/look-under-ice-winter-lake-ecology"
+ ],
+ "hook_options": [
+  {
+   "say": "कश्मीर में आज से चिल्लई कलां… जमी झील में मछलियाँ ज़िंदा कैसे रहती हैं?",
+   "show": "जमी झील में *मछलियाँ?*",
+   "style": "how is it done",
+   "score": 8
+  },
+  {
+   "say": "झील हमेशा ऊपर से ही क्यों जमती है, नीचे से क्यों नहीं?",
+   "show": "ऊपर से ही *क्यों?*",
+   "style": "why does",
+   "score": 8
+  },
+  {
+   "say": "अगर डल झील नीचे से जमने लगे, तो मछलियों का क्या होगा?",
+   "show": "झील *नीचे से* जमे तो?",
+   "style": "what if",
+   "score": 8
+  },
+  {
+   "say": "आज से कश्मीर में 40 दिन की कड़ी सर्दी, मछलियाँ कहाँ जाती हैं?",
+   "show": "40 दिन, मछलियाँ *कहाँ?*",
+   "style": "a striking number",
+   "score": 10
+  },
+  {
+   "say": "जमी झील की बर्फ़ के नीचे, क्या पानी भी जमा होता है?",
+   "show": "बर्फ़ के नीचे *क्या?*",
+   "style": "everyone sees",
+   "score": 8
+  },
+  {
+   "say": "आपको लगता है जमी झील पूरी जम जाती है? असल में नहीं।",
+   "show": "पूरी झील *जमती है?*",
+   "style": "myth vs fact",
+   "score": 8
+  },
+  {
+   "say": "पानी सबसे भारी कितने डिग्री पर होता है? 0 नहीं, 4 पर।",
+   "show": "0 नहीं, *4 डिग्री?*",
+   "style": "a striking number",
+   "score": 10
+  },
+  {
+   "say": "बर्फ़ पानी पर तैरती क्यों है, डूबती क्यों नहीं?",
+   "show": "बर्फ़ *डूबती* क्यों नहीं?",
+   "style": "why does",
+   "score": 8
+  },
+  {
+   "say": "झील पर बर्फ़ है, पर नीचे मछलियाँ आराम से कैसे घूम रही हैं?",
+   "show": "बर्फ़ के नीचे *ज़िंदगी?*",
+   "style": "everyone sees",
+   "score": 8
+  },
+  {
+   "say": "माइनस 5 डिग्री में, बिना रज़ाई के मछलियाँ कैसे बचती हैं?",
+   "show": "माइनस 5 में *मछलियाँ?*",
+   "style": "how is it done",
+   "score": 10
+  }
+ ]
+}

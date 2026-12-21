@@ -1,0 +1,204 @@
+{
+ "id": "2026-12-21-04-bhukamp-mein-jhoolti-imarat",
+ "post_at": "2026-12-21T18:30:00+05:30",
+ "lang": "hi",
+ "category": "science",
+ "style": "3d",
+ "niche": "Ye kaise banta hai? (engineering marvels)",
+ "pronounce": {},
+ "label": "विज्ञान",
+ "title": "जापान में 7.4 का भूकंप: वहाँ की ऊँची इमारतें गिरती क्यों नहीं?",
+ "scenes": [
+  {
+   "emoji": "🏙️",
+   "show": "7.4 का भूकंप, *फिर भी खड़ी?*",
+   "say": "जापान में 7.4 का भूकंप आया, पर ऊँची इमारतें गिरती क्यों नहीं?",
+   "visual": "A night city with three tall glowing skyscrapers swaying gently from side to side while the street shakes, cars and lamps below",
+   "params": {
+    "shot": "hook"
+   },
+   "pace": "fast",
+   "three": "export default function build({THREE, kit, params}) {\n  // Earthquake engineering: a night city of towers that sway, a tower on rubber feet, and roof pendulums.\n  const shot = params.shot || 'hook', D = params.duration || 5;\n  const CITY = ['hook', 'end'].includes(shot), SEA = shot === 'sea', FEET = ['push', 'feet', 'isolate'].includes(shot), ROOF = ['roof', 'counter'].includes(shot), SWING = shot === 'swing', ROOM = shot === 'ask';\n  const {scene, camera, key} = kit.world(CITY ? {sky: 'night', top: shot === 'end' ? '#1d1a4a' : '#0a1230', bottom: shot === 'end' ? '#f0876a' : '#43528f', fogDensity: 0.0045, keyPos: [-26, 50, 36], shadowSize: 46, fov: 38}\n    : SEA ? {sky: 'night', top: '#0a1536', bottom: '#33549a', fogDensity: 0.0028, keyPos: [-30, 60, 20], shadowSize: 60, fov: 38}\n    : FEET ? {sky: 'studio', top: '#122046', bottom: '#5b76b8', keyPos: [-16, 30, 26], shadowSize: 22, fov: 36}\n    : ROOF ? {sky: 'night', top: '#0a1230', bottom: '#4a5c9c', fogDensity: 0.0035, keyPos: [-20, 50, 34], shadowSize: 26, fov: 36}\n    : SWING ? {sky: 'dusk', top: '#2b3a86', bottom: '#ffb98a', fogDensity: 0.004, stars: false, keyPos: [-20, 34, 26], shadowSize: 24, fov: 36}\n    : {sky: 'studio', top: '#3b2c4e', bottom: '#8a5a4a', keyPos: [-6, 14, 12], shadowSize: 12, fov: 40});\n  kit.seed(74);\n  key.intensity = 2.0; scene.add(new THREE.HemisphereLight(0xdbe5ff, 0x333d63, 0.6));\n  let tick = () => {};\n\n  // a tower made of floor slabs, so it can bend: sway(a) moves each floor by a * (height)^1.5\n  const tower = (n, w, d, fh, c, lit = 0.6, rail = true) => {\n    const g = new THREE.Group(), fl = [], cm = kit.mat(c), wm = [kit.glowMat(0xffc56a, 0.5), kit.mat(0x32426a, {rough: 0.3}), kit.glowMat(0x9fd0ff, 0.35)];\n    const nx = Math.max(2, Math.round(w / 1.15)), nz = Math.max(2, Math.round(d / 1.15));\n    for (let i = 0; i < n; i++) {\n      const f = new THREE.Group(); f.position.y = i * fh; f.add(kit.at(kit.box(w, fh * 0.98, d, cm), 0, fh / 2, 0));\n      for (let k = 0; k < nx; k++) f.add(kit.at(kit.box(w / nx * 0.62, fh * 0.5, 0.05, kit.rand() < lit ? wm[kit.rand() < 0.8 ? 0 : 2] : wm[1], {cast: false}), -w / 2 + (k + 0.5) * w / nx, fh * 0.52, d / 2 + 0.03));\n      for (let k = 0; k < nz; k++) for (const s of [-1, 1]) f.add(kit.at(kit.box(0.05, fh * 0.5, d / nz * 0.62, kit.rand() < lit ? wm[0] : wm[1], {cast: false}), s * (w / 2 + 0.03), fh * 0.52, -d / 2 + (k + 0.5) * d / nz));\n      g.add(f); fl.push(f);\n    }\n    const roof = new THREE.Group(); roof.position.y = n * fh; roof.add(kit.at(kit.box(w + 0.4, 0.3, d + 0.4, 0xd5dcea), 0, 0.15, 0)); g.add(roof); g.roof = roof;\n    g.sway = a => { fl.forEach((f, i) => { f.position.x = a * Math.pow((i + 0.5) / n, 1.5); }); roof.position.x = a; };\n    return g;\n  };\n  const arrow = (c, l) => { const g = new THREE.Group(); g.add(kit.at(kit.box(l, 0.5, 0.5, kit.glowMat(c, 1.3), {cast: false}), 0, 0, 0), kit.at(kit.cone(0.75, 1.3, kit.glowMat(c, 1.3), 12, {cast: false}), l / 2 + 0.5, 0, 0, 0, 0, -Math.PI / 2), kit.at(kit.cone(0.75, 1.3, kit.glowMat(c, 1.3), 12, {cast: false}), -l / 2 - 0.5, 0, 0, 0, 0, Math.PI / 2)); return g; };\n\n  if (CITY) {\n    const G = new THREE.Group(); scene.add(G);\n    G.add(kit.ground({size: 700, color: 0x27335c}));\n    for (let i = 0; i < 50; i++) { const h = kit.rand(8, 26), b = kit.building({w: kit.rand(5, 9), d: kit.rand(5, 9), h, lit: 0.5}); b.position.set(kit.rand(-60, 60), 0, kit.rand(-120, -34)); G.add(b); }\n    const T1 = tower(26, 7.4, 7, 1.35, 0x5b7fd6), T2 = tower(18, 6.4, 6.4, 1.35, 0xd97a5a), T3 = tower(21, 6.2, 6.2, 1.35, 0x4fae9a);\n    T1.position.set(0.4, 0, -10); T2.position.set(-9.6, 0, -4); T3.position.set(10, 0, -5); G.add(T1, T2, T3);\n    for (const [q, h] of [[T1, 1.2], [T2, 1], [T3, 1]]) { const l = kit.glowLight(0xff2a2a, {size: 0.7, cast: false}); l.position.y = 1.2; q.roof.add(l); q.l = l; }\n    G.add(kit.at(kit.road({w: 7, length: 160}), 0, 0, 14, Math.PI / 2));\n    const cars = [0xe11d48, 0xf59e0b, 0x22c55e, 0x38bdf8].map((c, i) => { const k = kit.car({color: c}); k.position.set(-14 + i * 9, 0, i % 2 ? 12.4 : 15.6); k.rotation.y = i % 2 ? Math.PI / 2 : -Math.PI / 2; G.add(k); return k; });\n    for (let i = 0; i < 10; i++) { const x = -22.5 + i * 5; G.add(kit.at(kit.cyl(0.09, 0.09, 4.4, 0x94a3b8, 6), x, 2.2, 9.4)); const l = kit.glowLight(0xffc46b, {size: 0.42, cast: false}); l.position.set(x, 4.5, 9.4); G.add(l); }\n    const mo = kit.moon({r: 7, pos: [60, 150, -420]}); scene.add(mo);\n    const dust = Array.from({length: 14}, () => { const h = kit.halo(0xcbb8a6, 5, 0); h.material.blending = THREE.NormalBlending; h.position.set(kit.rand(-16, 16), 0.6, kit.rand(-2, 10)); scene.add(h); return h; });\n    tick = (t, T) => {\n      const q = shot === 'hook', a = q ? 1 : 0.55, w = q ? 5.2 : 2.2;\n      G.position.x = q ? 0.32 * Math.sin(t * 23) * (0.6 + 0.4 * Math.sin(t * 3)) : 0; G.position.y = q ? 0.1 * Math.sin(t * 31) : 0;\n      T1.sway(a * 2.5 * Math.sin(T * w)); T2.sway(a * 1.6 * Math.sin(T * w * 1.25 + 1)); T3.sway(a * 1.9 * Math.sin(T * w * 1.12 + 2));\n      [T1, T2, T3].forEach((k, i) => k.l.setOn(kit.pulse(T, 1.4, i * 0.3)));\n      dust.forEach((h, i) => { h.material.opacity = q ? 0.22 * kit.pulse(t, 1.1, i * 0.21) : 0; h.scale.setScalar(4 + 2 * kit.pulse(t, 2, i * 0.3)); });\n      if (q) kit.look(camera, [-6 + t * 0.9, 9, 61 - t * 1.6], [0, 15.6, -8]); else kit.look(camera, [8 - t * 1.0, 10 + t * 0.5, 50 + t * 0.6], [0, 16.4, -8]);\n    };\n  } else if (SEA) {\n    scene.add(kit.ocean({size: 420, color: 0x1a5aa6, waves: 0.28}));\n    const land = kit.extrude([[-60, -40], [60, -40], [60, 8], [34, 3], [16, 9], [-6, 2], [-24, 8], [-60, 1]], 4, 0x4f9a62); land.rotation.x = -Math.PI / 2; land.position.set(0, 0, 2); scene.add(land);\n    const beach = kit.extrude([[-60, -40], [60, -40], [60, 9.4], [34, 4.4], [16, 10.6], [-6, 3.4], [-24, 9.4], [-60, 2.4]], 1.6, 0xe4cf9c); beach.rotation.x = -Math.PI / 2; beach.position.set(0, 0.2, 2); scene.add(beach);\n    const L = new THREE.Group(); L.position.y = 2; scene.add(L);\n    for (let i = 0; i < 34; i++) { const x = kit.rand(-20, 20), z = kit.rand(2, 26); L.add(i % 3 ? kit.at(kit.house({w: 2.6, d: 2.4, h: 2, color: [0xf6d8a8, 0xf2a08c, 0xbfe0ea][i % 3], roof: 0x9b3a3a}), x, 0, z, kit.rand(-0.4, 0.4)) : kit.at(kit.tree({h: 4}), x, 0, z)); }\n    for (let i = 0; i < 5; i++) L.add(kit.at(kit.mountain({r: 9, h: 12, color: 0x6e86b0}), -26 + i * 13, 5, 34));\n    const E = [2, 0.6, -46], q = kit.halo(0xff5a2a, 12, 0.9); q.position.set(...E); scene.add(q);\n    const deep = kit.ball(1.6, kit.glowMat(0xff6a2a, 2.6), 2); deep.position.set(...E); scene.add(deep);\n    const rs = Array.from({length: 6}, () => { const r = new THREE.Mesh(new THREE.TorusGeometry(1, 0.016, 8, 90), new THREE.MeshBasicMaterial({color: 0xffb27a, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false})); r.rotation.x = Math.PI / 2; r.position.set(E[0], 1.4, E[2]); scene.add(r); return r; });\n    tick = (t, T) => {\n      rs.forEach((r, i) => { const k = (t * 0.42 + i / 6) % 1; r.scale.setScalar(3 + 62 * k); r.material.opacity = 0.95 * (1 - k); });\n      q.scale.setScalar(11 + 4 * kit.pulse(T, 0.8)); L.position.x = 0.16 * Math.sin(t * 27) * kit.prog(t, 0.8, 1.6);\n      kit.look(camera, [-10 + t * 1.2, 40, 44 - t * 1.4], [0, 0, -25]);\n    };\n  } else if (FEET) {\n    const G = new THREE.Group(); scene.add(G);\n    G.add(kit.at(kit.box(60, 6, 34, 0x8a6a4e), 0, -3.4, 0), kit.at(kit.box(60.2, 0.5, 34.2, 0x5e8f57), 0, -0.2, 0), kit.at(kit.box(60.1, 0.7, 34.1, 0x6e523c), 0, -4, 0));\n    for (let i = 0; i < 14; i++) G.add(kit.at(kit.ball(kit.rand(0.3, 0.8), 0xa58a70, 0), kit.rand(-12, 12), kit.rand(-5.6, -1.4), 17.05));\n    for (let i = 0; i < 10; i++) G.add(kit.at(kit.tree({h: kit.rand(3, 5)}), (i % 2 ? 1 : -1) * kit.rand(9, 16), 0, kit.rand(-12, 3)));\n    const iso = shot !== 'push', B = tower(iso ? 9 : 11, 9.4, 7.6, 1.55, iso ? 0x5b7fd6 : 0xd97a5a), base = iso ? 3.4 : 0; scene.add(B); B.position.y = base;\n    const feet = []; if (iso) {\n      G.add(kit.at(kit.box(13, 0.5, 10, 0xaab3c2), 0, 0.2, 0));\n      const slab = kit.box(10.8, 0.6, 8.8, 0xd5dcea); B.add(kit.at(slab, 0, -0.3, 0));\n      for (const x of [-3.9, 0, 3.9]) for (const z of [-3, 3.1]) { const f = []; for (let i = 0; i < 9; i++) { const r = kit.cyl(i % 2 ? 1.12 : 1.0, i % 2 ? 1.12 : 1.0, 0.265, i % 2 ? kit.mat(0xc7cfdb, {metal: 0.5, rough: 0.35}) : kit.mat(0x23252e, {rough: 0.95}), 26); r.position.set(x, 0.58 + i * 0.268, z); scene.add(r); f.push(r); } feet.push([x, f]); }\n    }\n    const ar = arrow(0xff6a3d, 6.5); ar.position.set(0, -2.0, 18.2); scene.add(ar);\n    const ar2 = arrow(0x37f0a0, 1.6); ar2.position.set(0, 13.2, 6.2); ar2.visible = shot === 'isolate'; scene.add(ar2);\n    tick = (t, T) => {\n      const on = shot === 'feet' ? 0 : kit.prog(t, 0.15, 0.6), gx = on * 1.25 * Math.sin(t * 9.5); G.position.x = gx; ar.position.x = gx * 1.5; ar.visible = shot !== 'feet';\n      const bx = iso ? on * 0.32 * Math.sin(t * 2.6) : gx; B.position.x = bx; B.sway(iso ? on * 0.22 * Math.sin(t * 2.6) : on * -2.3 * Math.sin(t * 9.5 - 0.7)); ar2.position.x = bx;\n      feet.forEach(([x, f]) => f.forEach((r, i) => { const k = kit.smooth(i / 8); r.position.x = x + kit.lerp(gx, bx, k); }));\n      if (shot === 'push') kit.look(camera, [-8 + t * 0.8, 9, 50], [0, 3.6, 0]);\n      else if (shot === 'feet') kit.shots(camera, [{t: 0, pos: [-10, 9, 42], target: [0, 6, 0]}, {t: D * 0.75, pos: [-6, 3.4, 23], target: [-0.4, 2.7, 2]}], t);\n      else kit.look(camera, [7 - t * 0.6, 7.5, 45 - t * 0.8], [0, 3.0, 0]);\n    };\n  } else if (ROOF) {\n    scene.add(kit.ground({size: 700, color: 0x27335c}));\n    for (let i = 0; i < 60; i++) { const h = kit.rand(10, 34), b = kit.building({w: kit.rand(5, 9), d: kit.rand(5, 9), h, lit: 0.5}); b.position.set(kit.rand(-60, 60), 0, kit.rand(-120, -22)); scene.add(b); }\n    const n = 27, B = tower(n, 11, 9, 1.5, 0x5b7fd6, 0.6); scene.add(B); const H = n * 1.5, R = B.roof;\n    const pend = [], steel = 0xf2c14e;\n    R.add(kit.at(kit.box(10.8, 0.4, 8.8, 0x9aa7bf), 0, 0.5, 0));\n    for (const x of [-3.5, 0, 3.5]) for (const z of [-2.2, 2.2]) {\n      const f = new THREE.Group(); f.position.set(x, 0.6, z);\n      for (const sx of [-1.45, 1.45]) for (const sz of [-1.7, 1.7]) f.add(kit.at(kit.cyl(0.1, 0.1, 5.6, steel, 6), sx, 2.8, sz));\n      for (const sz of [-1.7, 1.7]) f.add(kit.at(kit.box(3.1, 0.2, 0.2, steel), 0, 5.6, sz)); for (const sx of [-1.45, 0, 1.45]) f.add(kit.at(kit.box(0.2, 0.2, 3.6, steel), sx, 5.6, 0));\n      const p = new THREE.Group(); p.position.y = 5.5; for (const sz of [-0.8, 0.8]) p.add(kit.at(kit.cyl(0.05, 0.05, 3.6, 0xe5e7eb, 6), 0, -1.8, sz)); p.add(kit.at(kit.box(1.9, 1.5, 2.5, kit.mat(0xe2472f, {emissive: 0xe2472f, ei: 0.22})), 0, -4.1, 0)); f.add(p); pend.push(p); R.add(f);\n    }\n    const aB = arrow(0x25f07a, 4.6), aP = arrow(0xff6a3d, 3.6); aB.children[2].visible = false; aP.children[2].visible = false; scene.add(aB, aP); aB.visible = aP.visible = shot === 'counter';\n    tick = (t, T) => {\n      const w = 2.5, a = shot === 'counter' ? 2.6 : 0.5, s = Math.sin(t * w); B.sway(a * s); pend.forEach(p => { p.rotation.z = (shot === 'counter' ? -0.42 : -0.16) * s; });\n      if (shot === 'counter') { const d = s >= 0 ? 1 : -1; aB.position.set(a * s, H - 6.4, 7.2); aB.rotation.z = d > 0 ? 0 : Math.PI; aP.position.set(a * s, H + 8.4, 3); aP.rotation.z = d > 0 ? Math.PI : 0; const v = 0.35 + 0.65 * Math.abs(s); aB.scale.setScalar(v); aP.scale.setScalar(v); }\n      if (shot === 'roof') kit.shots(camera, [{t: 0, pos: [-20, 22, 62], target: [0, 26, 0]}, {t: D * 0.6, pos: [-11, H + 9, 27], target: [0, H + 3.4, 0]}, {t: D, pos: [-7, H + 8.5, 28], target: [0, H + 3.8, 0]}], t);\n      else kit.look(camera, [-3 + t * 0.6, H + 3.5, 41], [0, H - 1.6, 0]);\n    };\n  } else if (SWING) {\n    scene.add(kit.ground({size: 400, color: 0x62a558}));\n    for (let i = 0; i < 26; i++) scene.add(kit.at(kit.tree({h: kit.rand(5, 9)}), kit.rand(-26, 26), 0, kit.rand(-40, -8)));\n    for (const z of [-2.6, 2.6]) for (const s of [-1, 1]) scene.add(kit.at(kit.cyl(0.13, 0.13, 9.4, 0xe2472f, 8), s * 1.7, 4.4, z, 0, 0, s * 0.37));\n    scene.add(kit.at(kit.cyl(0.14, 0.14, 5.8, 0xffd34d, 8), 0, 8.75, 0, 0, Math.PI / 2));\n    const P = new THREE.Group(); P.position.y = 8.7; for (const z of [-0.75, 0.75]) P.add(kit.at(kit.cyl(0.045, 0.045, 6.4, 0xe5e7eb, 6), 0, -3.2, z)); P.add(kit.at(kit.box(1.1, 0.16, 1.8, 0x8a4f2a), 0, -6.4, 0));\n    const kid = kit.person({shirt: 0xf59e0b, pants: 0x2563eb, scale: 1.35}); kid.rotation.y = -Math.PI / 2; kid.position.set(0, -7.0, 0); kid.armL.rotation.x = kid.armR.rotation.x = 2.5; P.add(kid); scene.add(P);\n    const man = kit.person({shirt: 0x7c3aed, scale: 2.1}); man.position.set(-5.2, 0, 0.2); man.rotation.y = -Math.PI / 2; scene.add(man);\n    const rope = kit.cyl(0.05, 0.05, 1, 0xfff3c4, 6); scene.add(rope);\n    tick = (t, T) => {\n      const A = 0.62 * Math.exp(-0.62 * t) , a = A * Math.cos(t * 3.4); P.rotation.z = a; const s = new THREE.Vector3(Math.sin(a) * 6.4, 8.7 - Math.cos(a) * 6.4, 0), h = new THREE.Vector3(-4.3, 2.6, 0.2), L = h.distanceTo(s);\n      rope.position.copy(h).lerp(s, 0.5); rope.scale.set(1, L, 1); rope.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), s.clone().sub(h).normalize());\n      man.armL.rotation.x = man.armR.rotation.x = 1.35; man.rotation.z = 0.12 + 0.16 * Math.max(0, Math.sin(t * 3.4)); \n      kit.look(camera, [3 - t * 0.5, 6.6, 27 - t * 0.5], [-1.5, 4.4, 0]);\n    };\n  } else {\n    scene.add(kit.at(kit.box(16, 0.3, 16, 0x9a6a48), 0, -0.15, 0), kit.at(kit.box(16, 14, 0.3, 0xd8a48a), 0, 7, -5), kit.at(kit.box(0.3, 14, 16, 0xc58f78), -6.4, 7, 0), kit.at(kit.box(0.3, 14, 16, 0xc58f78), 6.4, 7, 0));\n    const wx = kit.at(kit.box(4.2, 3.8, 0.1, new THREE.MeshBasicMaterial({color: 0x1b2c66})), 2.0, 5.6, -4.8); scene.add(wx, kit.at(kit.box(4.6, 0.25, 0.3, 0xf6ead8), 2.0, 7.6, -4.75), kit.at(kit.box(4.6, 0.25, 0.4, 0xf6ead8), 2.0, 3.6, -4.7), kit.at(kit.box(0.18, 3.8, 0.3, 0xf6ead8), 2.0, 5.6, -4.7));\n    for (let i = 0; i < 9; i++) { const s = kit.halo(0xffe7b0, 0.4, 0.9); s.position.set(kit.rand(0.2, 3.8), kit.rand(4.2, 7.2), -4.7); scene.add(s); }\n    scene.add(kit.at(kit.box(5.4, 0.3, 2.8, 0x7a4526), 0, 2.2, -1.6)); for (const x of [-2.4, 2.4]) for (const z of [-2.7, -0.5]) scene.add(kit.at(kit.cyl(0.13, 0.13, 2.2, 0x5b3219, 8), x, 1.1, z));\n    const gl = kit.cyl(0.42, 0.34, 1.2, kit.mat(0xbfe3ff, {opacity: 0.45, rough: 0.1}), 20), wa = kit.cyl(0.38, 0.33, 0.75, kit.mat(0x4aa3ff, {opacity: 0.85, emissive: 0x1f6fd0, ei: 0.5}), 20); gl.position.set(1.2, 2.95, -1.3); wa.position.set(1.2, 2.75, -1.3); scene.add(gl, wa);\n    scene.add(kit.at(kit.box(1.3, 0.22, 0.95, 0xe2472f), -1.3, 2.48, -1.4, 0.2), kit.at(kit.box(1.2, 0.2, 0.9, 0x2563eb), -1.25, 2.69, -1.4, -0.1));\n    const P = new THREE.Group(); P.position.set(0, 13.6, -1.4); P.add(kit.at(kit.cyl(0.05, 0.05, 6, 0x1f2937, 6), 0, -3, 0), kit.at(kit.cone(1.35, 1.2, 0xf59e0b, 20), 0, -6.3, 0)); const l = kit.glowLight(0xffd79a, {size: 0.7, intensity: 60, distance: 24}); l.position.y = -7; P.add(l); scene.add(P);\n    const fr = kit.at(kit.box(2.0, 1.6, 0.12, 0x5b3219), -2.9, 6.6, -4.75); fr.add(kit.at(kit.box(1.6, 1.2, 0.05, 0x7fc8a0), 0, 0, 0.08)); scene.add(fr);\n    tick = (t, T) => { const a = 0.3 * Math.sin(t * 2.9); P.rotation.z = a; P.rotation.x = 0.06 * Math.sin(t * 2.3); wa.rotation.z = -0.1 * Math.sin(t * 6); gl.rotation.z = 0.02 * Math.sin(t * 12); fr.rotation.z = 0.09 * Math.sin(t * 2.9 + 0.5); const s = 0.05 * Math.sin(t * 13); kit.look(camera, [0.8 - t * 0.2 + s, 5.6, 14.6 - t * 0.25], [0 + s, 5.0, -1.5]); };\n  }\n  return {scene, camera, anchors: {}, bloom: {strength: 0.5, radius: 0.55, threshold: 0.86}, update(t) { tick(t, t + (params.start || 0)); }};\n}\n"
+  },
+  {
+   "emoji": "🌊",
+   "show": "शुक्रवार रात, *समंदर के नीचे*",
+   "say": "शुक्रवार रात समंदर के नीचे से, ज़मीन ज़ोर से हिली।",
+   "visual": "Aerial view of a dark blue sea with glowing rings spreading out from one point toward a small coastal town with red roofs",
+   "params": {
+    "shot": "sea"
+   },
+   "big": "7.4",
+   "sfx": "rumble/quake",
+   "same_as": 0,
+   "cut": true
+  },
+  {
+   "emoji": "↔️",
+   "show": "झटका *ज़मीन को*",
+   "say": "भूकंप इमारत को नहीं, उसके नीचे की ज़मीन को हिलाता है।",
+   "visual": "Cut-away of brown soil sliding quickly left and right beneath a tall brick-red building that bends as its base moves",
+   "params": {
+    "shot": "push"
+   },
+   "same_as": 0,
+   "cut": true
+  },
+  {
+   "emoji": "🛞",
+   "show": "रबर के *मोटे पैर*",
+   "say": "इसलिए जापान की कई इमारतें, रबर के मोटे पैरों पर खड़ी हैं।",
+   "visual": "Close-up of thick round layered rubber and steel cylinders holding up the base of a large blue building, the camera moving closer",
+   "params": {
+    "shot": "feet"
+   },
+   "same_as": 0,
+   "cut": true
+  },
+  {
+   "emoji": "🏢",
+   "show": "ज़मीन हिली, *इमारत शांत*",
+   "say": "ज़मीन झटके खाती है, रबर मुड़ता है, और इमारत आराम से डोलती है।",
+   "visual": "The ground sliding quickly left and right while layered rubber pillars bend and the blue building above them stays almost still",
+   "params": {
+    "shot": "isolate"
+   },
+   "same_as": 0,
+   "cut": true
+  },
+  {
+   "emoji": "⚖️",
+   "show": "छत पर *300 टन*",
+   "say": "टोक्यो की 55 मंज़िला इमारत की छत पर, 300 टन के 6 पेंडुलम हैं।",
+   "visual": "The roof of a very tall tower at night with six huge red weights hanging inside yellow steel frames, the camera rising toward them",
+   "params": {
+    "shot": "roof"
+   },
+   "big": "300 टन",
+   "same_as": 0,
+   "cut": true
+  },
+  {
+   "emoji": "🔁",
+   "show": "इमारत दाएँ, *पेंडुलम बाएँ*",
+   "say": "इमारत दाएँ झुके, तो पेंडुलम बाएँ जाकर झूला धीमा कर देते हैं।",
+   "visual": "A tall tower leaning to one side while huge red weights on its roof swing slowly to the opposite side, city lights behind",
+   "params": {
+    "shot": "counter"
+   },
+   "same_as": 0,
+   "cut": true
+  },
+  {
+   "emoji": "🎠",
+   "show": "झूले जैसी *तरकीब*",
+   "say": "जैसे झूले को उल्टी तरफ़ खींचें, तो वो जल्दी रुक जाता है।",
+   "visual": "A red playground swing slowly coming to rest in a green park at sunset, a rope gently pulling it back, trees swaying behind",
+   "params": {
+    "shot": "swing"
+   },
+   "same_as": 0,
+   "cut": true
+  },
+  {
+   "emoji": "🌃",
+   "show": "मज़बूत वो, *जो झूल जाए*",
+   "say": "यानी मज़बूत इमारत वो है, जो अड़ने के बजाय झूल जाए।",
+   "visual": "Three tall glowing towers swaying very softly against a purple and orange dusk sky, the camera slowly pulling back",
+   "params": {
+    "shot": "end"
+   },
+   "pace": "slow",
+   "same_as": 0,
+   "cut": true
+  },
+  {
+   "emoji": "💡",
+   "show": "आपने *महसूस किया?*",
+   "say": "क्या आपने कभी भूकंप का झटका महसूस किया है?",
+   "visual": "A hanging orange lamp swinging in a cosy room at night, water trembling in a glass on a wooden table, a picture frame tilting",
+   "params": {
+    "shot": "ask"
+   },
+   "same_as": 0,
+   "cut": true
+  }
+ ],
+ "caption": "जापान में 7.4 का भूकंप: ऊँची इमारतें गिरने के बजाय झूलती क्यों हैं? 🏙️\nवहाँ कई इमारतें रबर और स्टील के मोटे पैरों पर बनी हैं, जो ज़मीन के झटके को ऊपर तक पहुँचने से काफ़ी हद तक रोक लेते हैं।\n\n18 दिसंबर की रात होक्काइदो के पास आए इस भूकंप से सुनामी का ख़तरा नहीं था। टोक्यो की 55 मंज़िला शिंजुकु मित्सुई बिल्डिंग की छत पर 300-300 टन के 6 पेंडुलम हैं, जिनसे उसका झूलना करीब 60 प्रतिशत तक घटने का अनुमान है। कोई भी इमारत पूरी तरह भूकंप-रोधी नहीं होती, पर सही डिज़ाइन नुक़सान बहुत घटा देता है।\n\nक्या आपने कभी भूकंप का झटका महसूस किया है?",
+ "hashtags": [
+  "#earthquake",
+  "#japan",
+  "#engineering",
+  "#sciencefacts",
+  "#hindifacts"
+ ],
+ "sources": [
+  "https://heyday.news/articles/hokkaido-quake-megaquake-advisory-seven-prefectures-174fd253",
+  "https://ca.news.yahoo.com/japans-weather-agency-raises-caution-172918140.html",
+  "https://phys.org/news/2013-08-japanese-companies-quake-damping-pendulums.html",
+  "https://en.wikipedia.org/wiki/Shinjuku_Mitsui_Building",
+  "https://gov-online.go.jp/eng/publicity/book/hlj/html/201701/201701_03_en.html"
+ ],
+ "hook_options": [
+  {
+   "say": "जापान में 7.4 का भूकंप आया, पर ऊँची इमारतें गिरती क्यों नहीं?",
+   "show": "7.4 का भूकंप, *फिर भी खड़ी?*",
+   "style": "why does",
+   "score": 10
+  },
+  {
+   "say": "इस इमारत की छत पर 300 टन के 6 पेंडुलम क्यों टँगे हैं?",
+   "show": "छत पर *300 टन?*",
+   "style": "a striking number",
+   "score": 10
+  },
+  {
+   "say": "55 मंज़िला इमारत, भूकंप में बिना गिरे कैसे झूलती है?",
+   "show": "55 मंज़िल *झूलती है?*",
+   "style": "how is it done",
+   "score": 10
+  },
+  {
+   "say": "जापान की इमारतें, रबर के पैरों पर क्यों खड़ी हैं?",
+   "show": "रबर के *पैर?*",
+   "style": "everyone sees",
+   "score": 8
+  },
+  {
+   "say": "मज़बूत इमारत वो नहीं जो हिले नहीं, फिर कौन सी है?",
+   "show": "मज़बूत यानी *झूलने वाली?*",
+   "style": "myth vs fact",
+   "score": 8
+  },
+  {
+   "say": "अगर आपकी इमारत 2 मीटर झूले, तो क्या वो सुरक्षित है?",
+   "show": "2 मीटर *झूले तो?*",
+   "style": "what if",
+   "score": 10
+  },
+  {
+   "say": "भूकंप में इमारत का झूलना ख़तरनाक है, या अच्छा?",
+   "show": "झूलना *अच्छा है?*",
+   "style": "is it dangerous",
+   "score": 8
+  },
+  {
+   "say": "भूकंप के झटके को इमारत तक पहुँचने से कैसे रोकते हैं?",
+   "show": "झटका *रुकता कैसे?*",
+   "style": "how is it done",
+   "score": 8
+  },
+  {
+   "say": "7.4 का भूकंप, और इमारत बस आराम से डोलती रही। कैसे?",
+   "show": "7.4, और *आराम से?*",
+   "style": "a striking number",
+   "score": 10
+  },
+  {
+   "say": "भूकंप में नीचे की ज़मीन हिलती है, तो इमारत क्यों झुकती है?",
+   "show": "इमारत *झुकती क्यों?*",
+   "style": "why does",
+   "score": 8
+  }
+ ]
+}

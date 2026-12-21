@@ -1,0 +1,223 @@
+{
+ "id": "2026-12-21-05-kohre-mein-train-part-2",
+ "post_at": "2026-12-21T20:30:00+05:30",
+ "lang": "hinglish",
+ "category": "tech",
+ "style": "3d",
+ "niche": "Phone aur gadgets ke andar",
+ "pronounce": {},
+ "label": "Jaano Kaise",
+ "title": "Part 2/2: Kohre mein train driver ko signal 500 metre pehle kaun batata hai?",
+ "scenes": [
+  {
+   "emoji": "📟",
+   "show": "Signal *kaun* batata hai?",
+   "say": "कोहरे में ट्रेन ड्राइवर को, सिग्नल आने से पहले कौन बता देता है?",
+   "say_roman": "Kohre mein train driver ko, signal aane se pehle kaun bata deta hai?",
+   "visual": "Inside a train cab looking through the windscreen into thick fog, a small orange box with a bright green screen glowing on the desk",
+   "params": {
+    "shot": "cab"
+   },
+   "pace": "fast",
+   "three": "export default function build({THREE, kit, params}) {\n  // One foggy railway line at dawn, used by Part 1 (signal lost in fog, the track detonator)\n  // and Part 2 (the Fog Pass box in the cab, satellites, 500 m warning, red or green).\n  const shot = params.shot || 'hook', D = params.duration || 5;\n  const CAB = ['cab', 'device', 'colour', 'eyes'].includes(shot), MACRO = shot === 'patakha' || shot === 'bang' || shot === 'recap';\n  const CLEAR = ['brake', 'gps', 'preload', 'warn'].includes(shot), PHONE = shot === 'phone', STN = shot === 'platform', YARD = shot === 'late';\n  const dens = {hook: 0.017, late: 0.011, fifty: 0.034, brake: 0.0016, toolate: 0.022, patakha: 0.03, bang: 0.03, recap: 0.03, man: 0.03, cab: 0.03, bye: 0.02,\n                device: 0.03, preload: 0.0012, gps: 0.0022, warn: 0.0022, phone: 0.001, colour: 0.013, eyes: 0.02, slow: 0.014, platform: 0.02}[shot] ?? 0.018;\n  const {scene, camera, key} = kit.world({sky: 'night', top: CLEAR || PHONE ? '#0c1838' : '#28344e', bottom: CLEAR || PHONE ? '#3d558f' : '#8492a9',\n    fogColor: CLEAR || PHONE ? '#3d558f' : '#76849c', fogDensity: dens, stars: CLEAR || PHONE, keyPos: [-24, 40, 24], shadowSize: MACRO ? 6 : 40, fov: 38});\n  kit.seed(77);\n  key.intensity = MACRO ? 2.2 : 1.5;\n  scene.add(new THREE.HemisphereLight(0xc9d6ee, 0x2a3348, 0.55));\n  let tick = () => {};\n  const LR = 0xff2a20, LG = 0x25f07a, LY = 0xffb020;\n\n  const signal = () => {\n    const g = new THREE.Group();\n    g.add(kit.at(kit.cyl(0.13, 0.16, 6.4, 0xd5dbe4, 8), 0, 3.2, 0), kit.at(kit.box(1.15, 3.2, 0.4, 0x11151d), 0, 7.4, 0), kit.at(kit.box(1.3, 0.12, 0.9, 0x11151d), 0, 9.05, 0.2));\n    const L = {}; [['green', LG, 8.35], ['yellow', LY, 7.4], ['red', LR, 6.45]].forEach(([n, c, y]) => { const l = kit.glowLight(c, {size: 0.62, intensity: 16, distance: 26, halo: 1.5}); l.position.set(0, y, 0.36); g.add(l); g.add(kit.at(kit.box(0.7, 0.07, 0.5, 0x11151d), 0, y + 0.36, 0.4)); L[n] = l; l.setOn(0); });\n    g.show = (n, v = 1) => { for (const k in L) L[k].setOn(k === n ? v : 0); };\n    g.show('red'); return g;\n  };\n  const coach = c => {\n    const g = new THREE.Group(); g.add(kit.at(kit.box(3.1, 2.7, 15, c), 0, 2.55, 0), kit.at(kit.box(3.2, 0.3, 15.1, 0xdfe7f2), 0, 4.0, 0), kit.at(kit.box(3.3, 0.6, 15, 0x232833), 0, 0.85, 0), kit.at(kit.box(3.14, 0.22, 15.02, 0xf2c14e), 0, 1.75, 0));\n    for (let z = -6; z <= 6; z += 1.7) for (const s of [-1, 1]) g.add(kit.at(kit.box(0.06, 0.8, 1.05, kit.glowMat(0xffe0a0, 1.2), {cast: false}), s * 1.56, 2.95, z));\n    return g;\n  };\n  const train = (n, c = 0xd9472b) => {\n    const g = new THREE.Group(), l = kit.locomotive({color: c, stripe: 0xffd08a}); g.add(l);\n    for (const s of [-1, 1]) { const m = kit.glowLight(0xfff1c8, {size: 0.34, cast: false}); m.position.set(s * 1.1, 1.5, -7.25); g.add(m); }\n    for (let i = 0; i < n; i++) { const k = coach([0x2f6fd0, 0x2b62ba][i % 2]); k.position.z = 15.3 + i * 15.5; g.add(k); }\n    g.position.y = 0.2; g.head = l.lights.head;\n    const cm = new THREE.MeshBasicMaterial({color: 0xfff3d0, vertexColors: true, transparent: true, opacity: 0.3, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, fog: false});\n    const cg = new THREE.ConeGeometry(4.2, 26, 26, 1, true), cp = cg.attributes.position, cc = []; for (let i = 0; i < cp.count; i++) { const v = cp.getY(i) > 0 ? 1 : 0; cc.push(v, v, v); } cg.setAttribute('color', new THREE.Float32BufferAttribute(cc, 3));\n    const b = new THREE.Mesh(cg, cm); b.rotation.x = Math.PI / 2; b.position.set(0, 2.0, -20); g.add(b); g.beam = b; return g;\n  };\n  const poles = (len, x = 5.4) => { const o = new THREE.Group(); for (let z = -len; z < 60; z += 24) { o.add(kit.at(kit.cyl(0.14, 0.18, 9, 0x8d98a8, 6), x, 4.5, z), kit.at(kit.box(x + 0.4, 0.12, 0.12, 0x8d98a8), x / 2, 8.4, z)); } o.add(kit.at(kit.box(0.05, 0.05, len + 60, 0x343c4a), 0, 7.7, -len / 2 + 30)); return o; };\n  const trees = (n, z0, z1, x0 = 10, x1 = 40) => { for (let i = 0; i < n; i++) scene.add(kit.at(kit.tree({h: kit.rand(5, 9), color: 0x2f6a4c, color2: 0x3b7a58}), (i % 2 ? 1 : -1) * kit.rand(x0, x1), 0, kit.rand(z0, z1))); };\n  const mist = []; const addMist = (n, w, y0, y1, z0, z1, s, op) => { for (let i = 0; i < n; i++) { const h = kit.halo(0xc4cede, s * kit.rand(0.7, 1.3), op); h.material.blending = THREE.NormalBlending; h.position.set(kit.rand(-w, w), kit.rand(y0, y1), kit.rand(z0, z1)); h.userData = {x: h.position.x, v: kit.rand(0.3, 1.1), w}; scene.add(h); mist.push(h); } };\n  const box = s => {                                                   // the Fog Pass box: small case, bright screen, stub antenna\n    const g = new THREE.Group(); g.add(kit.box(1.5, 1.05, 0.34, 0xf59e0b), kit.at(kit.box(1.26, 0.74, 0.04, new THREE.MeshBasicMaterial({color: 0x06281f})), 0, 0.07, 0.18), kit.at(kit.cyl(0.05, 0.05, 0.75, 0x111827, 8), 0.6, 0.85, 0));\n    g.add(kit.at(kit.box(1.08, 0.035, 0.02, kit.glowMat(0x37f0a0, 1.6)), 0, 0.02, 0.21));\n    const dots = [-0.36, 0.02, 0.4].map((x, i) => { const d = kit.at(kit.ball(0.075, kit.glowMat([0xff5a4a, 0xffd34d, 0x6cc8ff][i], 2.2), 1), x, 0.02, 0.23); g.add(d); return d; });\n    const me = kit.at(kit.cone(0.09, 0.2, kit.glowMat(0xffffff, 2.2), 4), -0.5, 0.17, 0.23, 0, 0, Math.PI); g.add(me);\n    for (let i = 0; i < 4; i++) g.add(kit.at(kit.box(0.16, 0.07, 0.04, 0x1f2937), -0.48 + i * 0.32, -0.42, 0.18));\n    g.scale.setScalar(s); g.me = me; g.dots = dots; return g;\n  };\n  const rings = (n, c) => Array.from({length: n}, () => { const r = new THREE.Mesh(new THREE.TorusGeometry(1, 0.035, 8, 48), new THREE.MeshBasicMaterial({color: c, transparent: true, opacity: 0, depthWrite: false, fog: false, blending: THREE.AdditiveBlending})); scene.add(r); return r; });\n  const ringTick = (rs, T, pos, r0, r1, on = 1, flat = false) => rs.forEach((r, i) => { const k = (T * 0.8 + i / rs.length) % 1; r.position.set(...pos); if (flat) r.rotation.x = Math.PI / 2; r.scale.setScalar(kit.lerp(r0, r1, k)); r.material.opacity = on * 0.85 * (1 - k); });\n\n  if (MACRO) {\n    scene.add(kit.at(kit.box(60, 0.4, 60, 0x3a4356), 0, -0.05, 0));\n    const st = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(0.12, 0), kit.mat(0x8a94a6), 1500), o = new THREE.Object3D(), cc = new THREE.Color();\n    for (let i = 0; i < 1500; i++) { o.position.set(kit.rand(-3.6, 3.6), 0.2 + kit.rand(0, 0.1), kit.rand(-9, 4)); o.rotation.set(kit.rand(0, 3), kit.rand(0, 3), 0); o.scale.setScalar(kit.rand(0.6, 1.5)); o.updateMatrix(); st.setMatrixAt(i, o.matrix); st.setColorAt(i, cc.setHSL(0.6, 0.08, kit.rand(0.3, 0.58))); }\n    st.castShadow = st.receiveShadow = true; scene.add(st);\n    for (let z = -9; z < 4; z += 0.75) scene.add(kit.at(kit.box(3.4, 0.2, 0.34, 0xa8b0bd), 0, 0.28, z));\n    for (const x of [-0.95, 0.95]) scene.add(kit.at(kit.box(0.16, 0.26, 16, kit.mat(0x8e6a55, {metal: 0.4, rough: 0.5})), x, 0.5, -3), kit.at(kit.box(0.2, 0.09, 16, kit.mat(0xe6edf5, {metal: 0.7, rough: 0.25})), x, 0.66, -3), kit.at(kit.box(0.44, 0.06, 16, kit.mat(0x8e6a55)), x, 0.4, -3));\n    const pk = new THREE.Group(); pk.position.set(0.95, 0.705, -1.0);\n    pk.add(kit.at(kit.cyl(0.19, 0.19, 0.11, kit.mat(0xe2322a, {emissive: 0xe2322a, ei: 0.25}), 24), 0, 0.055, 0), kit.at(kit.cyl(0.12, 0.12, 0.03, 0xffd34d, 20), 0, 0.12, 0));\n    for (const s of [-1, 1]) pk.add(kit.at(kit.box(0.2, 0.025, 0.1, 0xcfd6e0), s * 0.2, 0.0, 0, 0, 0, s * -0.5), kit.at(kit.box(0.025, 0.24, 0.1, 0xcfd6e0), s * 0.29, -0.16, 0));\n    scene.add(pk);\n    addMist(12, 5, 0.6, 3.6, -9, -4, 4.5, 0.16);\n    const wh = new THREE.Group(), w1 = kit.cyl(1.0, 1.0, 0.22, kit.mat(0x7f8b9c, {metal: 0.6, rough: 0.35}), 36), w2 = kit.cyl(1.12, 1.12, 0.07, kit.mat(0x5a6576, {metal: 0.6, rough: 0.35}), 36), hub = kit.cyl(0.32, 0.32, 0.36, 0x2b3342, 16);\n    for (const w of [w1, w2, hub]) w.rotation.z = Math.PI / 2; w2.position.x = -0.15; wh.add(w1, w2, hub);\n    for (let i = 0; i < 6; i++) wh.add(kit.at(kit.cyl(0.07, 0.07, 0.26, 0x2b3342, 8), 0, Math.sin(i * 1.047) * 0.62, Math.cos(i * 1.047) * 0.62, 0, 0, Math.PI / 2));\n    const spin = new THREE.Group(); spin.add(wh); const body = kit.at(kit.box(2.6, 1.6, 5.4, 0xd9472b), -1.0, 2.5, 1.6); const under = kit.at(kit.box(2.3, 0.5, 5.4, 0x232833), -1.0, 1.7, 1.6);\n    body.scale.z = under.scale.z = 3; body.position.z = under.position.z = 7;\n    const asm = new THREE.Group(); asm.add(spin, body, under); scene.add(asm);\n    const more = [2.7, 7.6, 10.3].map(z => { const s2 = spin.clone(); s2.position.z = z; asm.add(s2); return s2; });\n    const fl = kit.halo(0xffc05a, 1, 0), fl2 = kit.halo(0xffffff, 1, 0), pl = new THREE.PointLight(0xffa03a, 0, 14, 2); for (const q of [fl, fl2, pl]) { q.position.set(0.95, 0.95, -1.0); scene.add(q); }\n    const sp = Array.from({length: 34}, () => { const b = kit.ball(0.045, kit.glowMat(0xffd070, 3), 0, {cast: false}); b.userData = [kit.rand(-2.4, 2.4), kit.rand(1.2, 4.2), kit.rand(-2.2, 2.2)]; scene.add(b); return b; });\n    const smoke = Array.from({length: 9}, () => { const h = kit.halo(0xdde4ee, 1, 0); h.material.blending = THREE.NormalBlending; h.userData = [kit.rand(-0.7, 0.7), kit.rand(0.5, 1.6), kit.rand(-0.6, 0.6)]; scene.add(h); return h; });\n    tick = (t, T) => {\n      const hit = shot === 'patakha' ? 99 : shot === 'bang' ? 0.24 : D * 0.32, k = t - hit, z = shot === 'patakha' ? 30 : -1.0 - k * 3.4;\n      asm.position.set(0.95, 1.705, z); spin.rotation.x = z / 1.0; more.forEach(q => { q.rotation.x = z; }); pk.visible = k < 0;\n      const f = k >= 0 ? Math.exp(-k * 5) : 0; fl.material.opacity = f; fl.scale.setScalar(2 + 5 * (1 - f)); fl2.material.opacity = f; fl2.scale.setScalar(1 + 3 * f); pl.intensity = 90 * f;\n      sp.forEach(b => { b.visible = k >= 0 && k < 1.1; const [x, y, zz] = b.userData; b.position.set(0.95 + x * k, 0.8 + y * k - 4.6 * k * k, -1.0 + zz * k); });\n      smoke.forEach(h => { const [x, y, zz] = h.userData, a = kit.prog(k, 0, 2.8); h.material.opacity = k > 0 ? 0.2 * (1 - a) : 0; h.scale.setScalar(0.6 + 3 * a); h.position.set(0.95 + x * a * 2, 0.9 + y * a * 1.6, -1.0 + zz * a * 2); });\n      if (shot === 'patakha') kit.shots(camera, [{t: 0, pos: [3.2, 3.0, 4.4], target: [0.5, 0.7, -1.8]}, {t: D * 0.8, pos: [2.0, 1.75, 1.0], target: [0.88, 0.72, -1.15]}], t);\n      else { const s = k >= 0 ? 0.09 * Math.exp(-k * 4) : 0; kit.look(camera, [4.0 + s * Math.sin(t * 90), 1.9 + s * Math.cos(t * 77), 2.8 - t * 0.12], [0.6, 1.15, -1.3]); }\n    };\n  } else if (PHONE) {\n    scene.add(kit.ground({size: 300, color: 0x16244a}));\n    const ph = new THREE.Group(); ph.add(kit.box(6.6, 12.6, 0.7, 0x0b0f1a), kit.at(kit.box(6.1, 12.0, 0.06, new THREE.MeshBasicMaterial({color: 0xdfe9e2})), 0, 0, 0.36));\n    for (const [x, y, w, h] of [[-1.9, 3.8, 1.9, 3.6], [1.85, 4.3, 1.9, 2.6], [-1.9, -0.4, 1.9, 3.4], [1.85, -2.9, 1.9, 4.6], [-1.9, -4.6, 1.9, 2.4]]) ph.add(kit.at(kit.box(w, h, 0.05, new THREE.MeshBasicMaterial({color: [0xbfd9b8, 0xcfd6e2, 0xf0dfb8][Math.abs(Math.round(x + y)) % 3]})), x, y, 0.4));\n    const seg = [[0.0, -5.4], [0.0, 1.0], [2.9, 1.0]], RT = new THREE.MeshBasicMaterial({color: 0x2f7bff});\n    ph.add(kit.at(kit.box(0.62, 6.7, 0.08, RT), 0, -2.2, 0.46), kit.at(kit.box(3.2, 0.62, 0.08, RT), 1.35, 1.0, 0.46));\n    const arrow = new THREE.Group(); arrow.add(kit.extrude([[0, 0.75], [0.55, -0.55], [0, -0.25], [-0.55, -0.55]], 0.14, new THREE.MeshBasicMaterial({color: 0xff4d3d}))); arrow.position.z = 0.62; ph.add(arrow);\n    const turn = kit.extrude([[-0.3, -1.0], [0.3, -1.0], [0.3, 0.2], [1.0, 0.2], [1.0, -0.25], [1.9, 0.5], [1.0, 1.25], [1.0, 0.8], [-0.3, 0.8]], 0.3, kit.glowMat(0x22c55e, 0.9)); turn.position.set(-0.6, 4.3, 0.9); ph.add(turn);\n    ph.position.set(0, 7.4, 0); scene.add(ph);\n    for (let i = 0; i < 16; i++) { const l = kit.glowLight([0x7dd3fc, 0xfbbf24, 0xa78bfa][i % 3], {size: 0.7, cast: false}); l.position.set(kit.rand(-20, 20), kit.rand(1, 22), kit.rand(-40, -14)); scene.add(l); }\n    const rs = rings(4, 0x7dd3fc);\n    tick = (t, T) => {\n      const p = kit.easeInOut(kit.prog(t, 0.2, D * 0.92)), q = p * 9.0; if (q < 6.4) { arrow.position.x = 0; arrow.position.y = -5.4 + q; arrow.rotation.z = 0; } else { arrow.position.x = q - 6.4; arrow.position.y = 1.0; arrow.rotation.z = -Math.PI / 2; }\n      turn.scale.setScalar(1 + 0.12 * Math.sin(T * 6)); ph.rotation.y = 0.32 * Math.sin(t * 0.6) - 0.12; ringTick(rs, T, [0, 7.4, -1], 4, 12, 0.6);\n      kit.look(camera, [0, 9, 31 - t * 0.7], [0, 6.6, 0]);\n    };\n  } else if (CAB) {\n    // inside the cab, looking forward over the desk through the windscreen\n    scene.add(kit.ground({color: 0x3a4356})); scene.add(kit.at(kit.track({length: 200, ballast: false}), 0, 0, -100)); scene.add(kit.at(poles(150), 0, 0, 0));\n    trees(24, -120, -12, 8, 26);\n    const sg = signal(); scene.add(sg);\n    const cab = new THREE.Group(); scene.add(cab);\n    const wall = 0x2a3448;\n    cab.add(kit.at(kit.box(4.4, 1.0, 1.6, 0x3b4a66), 0, 2.3, -1.6), kit.at(kit.box(4.4, 0.1, 1.7, 0x51658a), 0, 2.83, -1.6), kit.at(kit.box(4.6, 2.0, 0.2, wall), 0, 1.9, -2.5), kit.at(kit.box(4.6, 1.3, 0.2, wall), 0, 6.2, -2.5));\n    for (const x of [-2.1, 2.1]) cab.add(kit.at(kit.box(0.34, 4, 0.24, wall), x, 4.4, -2.5), kit.at(kit.box(0.2, 5, 6, wall), x * 1.13, 4, 0));\n    cab.add(kit.at(kit.box(0.14, 3, 0.2, wall), 0, 4.4, -2.5));\n    const dev = box(shot === 'device' ? 1.0 : 0.62); dev.position.set(shot === 'device' ? 0.1 : 0.95, shot === 'device' ? 3.42 : 3.2, -1.5); cab.add(dev);\n    const dg = kit.halo(0xffc05a, 3.2, 0.35); dg.position.copy(dev.position); dg.position.z -= 0.3; cab.add(dg);\n    for (let i = 0; i < 5; i++) { const l = kit.at(kit.cyl(0.11, 0.11, 0.06, kit.glowMat([0x37f0a0, 0xffd34d, 0x6cc8ff, 0xff5a4a, 0x37f0a0][i], 1.4), 14), -1.6 + i * 0.36, 2.9, -1.3); cab.add(l); }\n    const lamp = new THREE.PointLight(0xffe2b8, 9, 9, 2); lamp.position.set(0.6, 5.3, 1.2); cab.add(lamp);\n    const man = kit.person({shirt: 0x2f6fd0, pants: 0x1e293b, scale: 1.62}); man.position.set(-0.68, 1.35, -0.1); man.armL.rotation.x = man.armR.rotation.x = 1.15; cab.add(man);\n    const q = kit.halo(0xffd34d, 5, 0); scene.add(q);\n    tick = (t, T) => {\n      const v = shot === 'device' ? 4 : 7, z = -t * v; cab.position.z = z; cab.position.y = 0.03 * Math.sin(T * 9);\n      const c0 = shot === 'device' ? 60 : shot === 'cab' ? 58 : shot === 'colour' ? 44 : 60; sg.position.set(3.1, 0, -c0 + (shot === 'colour' ? z : 0));\n      if (shot === 'colour') { sg.show(Math.floor(t / 0.62) % 2 ? 'green' : 'red'); } else sg.show('red');\n      dev.me.position.x = -0.5 + 0.7 * kit.prog(t, 0, D); dev.dots.forEach((d, i) => d.scale.setScalar(1 + 0.35 * kit.pulse(T, 0.9, i * 0.2)));\n      man.head.rotation.y = shot === 'colour' ? 0.12 * Math.sin(T * 1.2) - 0.15 : 0.08 * Math.sin(T); man.visible = shot !== 'device';\n      if (shot === 'device') kit.shots(camera, [{t: 0, pos: [0.9, 4.8, z + 4.4], target: [0, 3.7, z - 1.5]}, {t: D * 0.85, pos: [0.25, 3.95, z + 3.1], target: [0.08, 3.5, z - 1.5]}], t);\n      else if (shot === 'cab') { dg.material.opacity = 0.35 + 0.5 * kit.pulse(T, 1.1); kit.look(camera, [0.35, 4.7, z + 7.2 - t * 0.25], [0.12, 4.0, z - 3]); }\n      else kit.look(camera, [0.1, 4.7, z + 6.8 - t * 0.2], [0.35, 4.2, z - 4]);\n    };\n  } else if (YARD) {\n    scene.add(kit.ground({color: 0x333c4e}));\n    const ts = []; [-10.4, -5.2, 0, 5.2, 10.4].forEach((x, i) => { scene.add(kit.at(kit.track({length: 190, ballast: false}), x, 0, -60)); const tr = train(3, [0xd9472b, 0x2f8f5b, 0xe08a1e, 0x7a4bc2, 0x2b7bbb][i]); tr.position.x = x; tr.position.z = -13 - [7, 0, 10, 3, 13][i]; tr.rotation.y = Math.PI; tr.beam.visible = false; scene.add(tr); ts.push(tr); });\n    for (let i = 0; i < 5; i++) { const s = signal(); s.position.set(-7.8 + i * 5.2, 0, -2); s.scale.setScalar(0.8); scene.add(s); }\n    addMist(16, 18, 1, 9, -30, -4, 14, 0.12);\n    tick = (t, T) => { ts.forEach((q, i) => q.head.setOn(0.75 + 0.25 * kit.pulse(T, 2.2, i * 0.4))); kit.look(camera, [-7 + t * 1.5, 11 - t * 0.35, 25 - t * 0.7], [0, 3.6, -22]); };\n  } else if (STN) {\n    scene.add(kit.ground({color: 0x333c4e}));\n    scene.add(kit.at(kit.track({length: 200, ballast: false}), 3.4, 0, -70), kit.at(kit.box(9, 1.5, 180, 0x7b8597), -4.2, 0.75, -70), kit.at(kit.box(0.7, 0.06, 180, kit.glowMat(0xffd34d, 0.5)), -0.25, 1.54, -70));\n    for (let i = 0; i < 6; i++) { const z = -6 - i * 14; scene.add(kit.at(kit.cyl(0.16, 0.16, 6, 0x51658a, 8), -6.6, 4.5, z), kit.at(kit.box(8, 0.3, 11, 0x3c5a8f), -5, 7.6, z)); const l = kit.glowLight(0xffd79a, {size: 0.55, intensity: 12, distance: 16}); l.position.set(-4, 7, z); scene.add(l); }\n    const cs = [0xe11d74, 0x16a34a, 0xf59e0b, 0x2563eb, 0x7c3aed, 0xdc2626, 0x0ea5e9];\n    const ps = cs.map((c, i) => { const p = kit.person({shirt: c, scale: 1.3 - (i === 3 ? 0.45 : 0)}); p.position.set(-1.6 - (i % 3) * 1.5, 1.5, -1.5 - i * 2.3); p.rotation.y = -0.5 - (i % 2) * 0.5; p.add(kit.at(kit.torus(0.27, 0.1, [0xfef3c7, 0xef4444, 0x93c5fd][i % 3]), 0, 1.52, 0, 0, Math.PI / 2)); scene.add(p); scene.add(kit.at(kit.box(0.7, 0.95, 0.4, [0x9a3412, 0x1f2937, 0x0f766e][i % 3]), p.position.x + 0.75, 1.98, p.position.z + 0.3)); return p; });\n    const tr = train(4); scene.add(tr); tr.rotation.y = Math.PI; tr.position.x = 3.4;\n    addMist(12, 8, 2, 8, -40, -14, 12, 0.14);\n    tick = (t, T) => { ps.forEach((p, i) => { p.head.rotation.y = 0.35 * Math.sin(T * 0.9 + i); p.position.y = 1.5 + 0.03 * Math.abs(Math.sin(T * 2 + i)); }); tr.position.z = -84 + t * 5; kit.look(camera, [1.8 - t * 0.15, 4.7 + t * 0.1, 9.5 - t * 0.35], [-0.6, 3.5, -10]); };\n  } else {\n    // out on the line\n    scene.add(kit.ground({color: CLEAR ? 0x24365e : 0x39435a}));\n    scene.add(kit.at(kit.track({length: 340, ballast: !CLEAR && shot !== 'hook'}), 0, 0, -120)); if (!CLEAR) scene.add(poles(270));\n    trees(46, -230, 40);\n    const tr = train(shot === 'gps' || shot === 'preload' ? 3 : 5); scene.add(tr);\n    const sg = signal(); sg.position.set(3.6, 0, -40); scene.add(sg);\n    const man = kit.person({shirt: 0xf97316, pants: 0x1e293b, scale: 1.7}); man.visible = shot === 'man'; scene.add(man);\n    const lan = kit.glowLight(0xffb648, {size: 0.55, intensity: 26, distance: 16, halo: 1.3}); lan.visible = shot === 'man'; scene.add(lan);\n    const spot = new THREE.PointLight(0xffd9a0, 0, 34, 2); scene.add(spot);\n    const strip = [], gates = []; let sats = [], beams = [], rs = [];\n    if (shot === 'brake') for (let i = 0; i < 46; i++) { const b = kit.box(3.6, 0.1, 1.5, kit.glowMat(0xff4d3d, 1.1), {cast: false}); b.position.set(0, 0.95, -14 - i * 2.4); scene.add(b); strip.push(b); }\n    if (shot === 'warn') for (let i = 0; i < 24; i++) { const b = kit.box(2.6, 0.1, 1.0, kit.glowMat(0xffd34d, 1.2), {cast: false}); b.position.set(0, 0.95, -12 - i * 2.4); scene.add(b); strip.push(b); }\n    if (shot === 'warn') rs = rings(4, 0x7df0c0);\n    if (shot === 'preload') {\n      [[-24, 's'], [-52, 'g'], [-80, 's'], [-108, 't']].forEach(([z, k]) => {\n        const g = new THREE.Group(); g.position.set(0, 0, z);\n        if (k === 's') { const s = signal(); s.position.x = 3.8; s.scale.setScalar(1.25); s.show('yellow'); g.add(s); }\n        if (k === 'g') { g.add(kit.at(kit.box(30, 0.12, 5, 0x5b6474), 0, 0.5, 0)); for (const s of [-1, 1]) { g.add(kit.at(kit.box(0.5, 2.2, 0.5, 0xf8fafc), s * 4, 1.1, s * 3)); for (let i = 0; i < 6; i++) g.add(kit.at(kit.box(1.25, 0.26, 0.2, kit.mat(i % 2 ? 0xffffff : 0xe2322a, {emissive: i % 2 ? 0xffffff : 0xe2322a, ei: 0.4})), s * 4 - s * (0.7 + i * 1.25), 2.1, s * 3)); } }\n        if (k === 't') { g.add(kit.at(kit.box(6, 1.1, 22, 0x8792a6), -6, 0.55, 0), kit.at(kit.box(5, 4, 12, 0xf3d9a4), -8, 3, 0), kit.at(kit.box(7, 0.5, 14, 0xb9402f), -7.4, 5.2, 0)); for (let i = -4; i <= 4; i += 2) g.add(kit.at(kit.box(0.06, 1.2, 1.1, kit.glowMat(0xffd27a, 1.5)), -5.46, 3, i)); }\n        const ring = new THREE.Mesh(new THREE.TorusGeometry(6.4, 0.16, 8, 48), kit.glowMat(0x37f0a0, 1.8)); ring.rotation.x = Math.PI / 2; ring.position.y = 0.9; g.add(ring); g.ring = ring;\n        scene.add(g); gates.push(g);\n      }); sg.visible = false;\n    }\n    if (shot === 'gps') {\n      sats = [[-8, 24, -30], [9, 27, -36], [0.5, 33, -44]].map(([x, y, z]) => { const s = new THREE.Group(); s.add(kit.box(2.2, 2.6, 2.2, 0xf2c14e)); for (const d of [-1, 1]) s.add(kit.at(kit.box(4.6, 2.2, 0.16, kit.mat(0x2456c8, {emissive: 0x2456c8, ei: 0.5})), d * 3.6, 0, 0)); s.add(kit.at(kit.cone(0.9, 1.1, 0xe5e7eb, 14), 0, -1.7, 0)); s.position.set(x, y, z); scene.add(s); return s; });\n      beams = sats.map(() => { const m = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 1, 8), new THREE.MeshBasicMaterial({color: 0x7dd3fc, transparent: true, opacity: 0.6, blending: THREE.AdditiveBlending, depthWrite: false, fog: false})); scene.add(m); return m; }); sg.visible = false; rs = rings(3, 0x7dd3fc);\n    }\n    if (!CLEAR) addMist(16, 16, 1, 10, -46, -6, 13, 0.13);\n    tick = (t, T) => {\n      tr.head.setOn(0.9 + 0.1 * Math.sin(T * 9)); const p = kit.prog(t, 0, D);\n      if (shot === 'hook') { tr.rotation.y = Math.PI; const z = -72 + t * 9.5; tr.position.z = z; sg.position.set(-3.8, 0, -13); sg.rotation.y = 0; sg.show('red', 0.35 + 0.35 * kit.pulse(T, 1.3)); kit.look(camera, [5.2 - t * 0.5, 3.4 + t * 0.1, 13 - t * 0.4], [-0.4, 4.0, -22]); }\n      else if (shot === 'fifty') { tr.visible = false; sg.position.z = -150; const z = 24 - t * 11; spot.position.set(0, 3.4, z - 11); spot.intensity = 60; kit.look(camera, [0, 4.3, z], [0, 3.3, z - 20]); }\n      else if (shot === 'brake') { const z = 14 - 34 * kit.easeOut(p * 0.8); tr.position.z = z; const n = kit.prog(t, 0.2, D * 0.7); strip.forEach((b, i) => { b.visible = i / 46 <= n && b.position.z < z - 8; }); sg.position.set(3.6, 0, -126); sg.show('red'); sg.scale.setScalar(1.6); kit.look(camera, [-17 + t * 1.0, 42, 48 - t * 2], [0, 0, -44]); }\n      else if (shot === 'toolate') { tr.visible = false; const z = 26 - t * 13.5; sg.position.set(3.0, 0, -52); sg.show('red'); kit.look(camera, [0, 4.6, z], [1.0, 4.9, z - 20]); }\n      else if (shot === 'man') { tr.visible = false; sg.visible = false; const z = 4 - t * 1.5; man.position.set(-0.2, 0.75, z); const w = Math.sin(T * 5); man.armL.rotation.x = 0.5 * w; man.armR.rotation.x = 0.9; man.position.y = 0.75 + 0.06 * Math.abs(w); man.rotation.z = 0.03 * w; lan.position.set(0.55, 2.35, z - 0.95); kit.look(camera, [2.4, 3.7, z + 11 - t * 0.25], [0.1, 2.9, z - 4]); }\n      else if (shot === 'bye') { const z = -8 - t * 9; tr.position.z = z - 60; sg.position.set(3.8, 0, -10); sg.show(t > D * 0.45 ? 'red' : 'yellow'); kit.look(camera, [-3.6, 5.4 + t * 0.2, 15], [0.8, 4.3, -20]); }\n      else if (shot === 'slow') { tr.rotation.y = Math.PI; tr.position.z = -58 + t * 8.2; sg.position.set(-4, 0, -30); sg.show('green'); kit.look(camera, [9 - t * 0.5, 4.2, 14], [0.2, 3.6, -20]); }\n      else if (shot === 'preload') { tr.position.z = 6 - t * 1.6; gates.forEach((g, i) => { const a = kit.backOut(kit.prog(t, 0.3 + i * D * 0.17, 0.9 + i * D * 0.17)); g.scale.setScalar(Math.max(0.001, a)); g.ring.scale.setScalar(1 + 0.08 * Math.sin(T * 5 + i)); }); kit.look(camera, [-18 + t * 0.9, 40, 42 - t * 2], [0, 0, -46]); }\n      else if (shot === 'gps') { const z = -14 - t * 3; tr.position.z = z; sats.forEach((s, i) => { s.position.x += 0; s.rotation.y = 0.3 * Math.sin(T * 0.5 + i); const A = s.position, B = new THREE.Vector3(0, 4.6, z), L = A.distanceTo(B), m = beams[i]; m.position.copy(A).lerp(B, 0.5); m.scale.set(1, L, 1); m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), B.clone().sub(A).normalize()); m.material.opacity = 0.25 + 0.55 * kit.pulse(T, 0.9, i * 0.3); }); ringTick(rs, T, [0, 4.6, z], 1, 7, 0.9, true); kit.look(camera, [-12 + t * 0.8, 8, 40 - t * 1.5], [0, 10.5, -24]); }\n      else if (shot === 'warn') { tr.position.z = -2 - t * 1.6; sg.position.set(3.8, 0, -72); sg.scale.setScalar(1.7); sg.show('yellow'); strip.forEach((b, i) => { b.material.emissiveIntensity = 0.5 + 1.6 * kit.pulse(T, 1.2, -i * 0.05); b.visible = b.position.z < tr.position.z - 9; }); ringTick(rs, T, [0, 5.4, tr.position.z - 5], 1, 9, 1, true); kit.look(camera, [-13 + t * 0.6, 26, 40 - t * 1.4], [0.4, 3.0, -36]); }\n    };\n  }\n  return {scene, camera, anchors: {}, bloom: {strength: CLEAR || PHONE ? 0.55 : 0.6, radius: 0.6, threshold: 0.82},\n          update(t) { const T = t + (params.start || 0); mist.forEach(h => { const u = h.userData; h.position.x = ((u.x + u.w + T * u.v) % (2 * u.w)) - u.w; }); tick(t, T); }};\n}\n"
+  },
+  {
+   "emoji": "🧨",
+   "show": "Purana tareeka: *patakha*",
+   "say": "पार्ट 1 में देखा, पुराना तरीका है पटरी पर बँधा पटाखा।",
+   "say_roman": "Part 1 mein dekha, purana tareeka hai patri par bandha patakha.",
+   "visual": "A steel train wheel rolling over a small red disc strapped to the rail with an orange flash and sparks in the fog",
+   "params": {
+    "shot": "recap"
+   },
+   "same_as": 0,
+   "cut": true
+  },
+  {
+   "emoji": "📦",
+   "show": "Chhota dibba: *Fog Pass*",
+   "say": "अब इंजन में एक छोटा डिब्बा भी रहता है, फ़ॉग पास।",
+   "say_roman": "Ab engine mein ek chhota dibba bhi rehta hai, Fog Pass.",
+   "visual": "Close-up of a small orange device with a glowing green screen and a short antenna on a train desk, fog drifting outside the window",
+   "params": {
+    "shot": "device"
+   },
+   "big": "Fog Pass",
+   "same_as": 0,
+   "cut": true
+  },
+  {
+   "emoji": "🗺️",
+   "show": "Poora raasta *andar*",
+   "say": "इसमें पूरे रास्ते के सिग्नल और फाटक, पहले से भरे होते हैं।",
+   "say_roman": "Ismein poore raaste ke signal aur phaatak, pehle se bhare hote hain.",
+   "visual": "Aerial view of a railway line at night where signals, a level crossing gate and a station light up one after another with green rings",
+   "params": {
+    "shot": "preload"
+   },
+   "same_as": 0,
+   "cut": true
+  },
+  {
+   "emoji": "🛰️",
+   "show": "Satellite se *jagah*",
+   "say": "सैटेलाइट से इसे पता चलता है, कि ट्रेन अभी कहाँ है।",
+   "say_roman": "Satellite se ise pata chalta hai, ki train abhi kahan hai.",
+   "visual": "Three golden satellites with blue panels in a starry sky sending thin glowing beams down to a moving train on the ground",
+   "params": {
+    "shot": "gps"
+   },
+   "same_as": 0,
+   "cut": true
+  },
+  {
+   "emoji": "🔊",
+   "show": "500 metre pehle *awaaz*",
+   "say": "और सिग्नल से करीब 500 मीटर पहले, ये बोलकर बता देता है।",
+   "say_roman": "Aur signal se kareeb 500 metre pehle, ye bolkar bata deta hai.",
+   "visual": "A train on a night railway line with glowing sound rings spreading from its cab and a bright yellow path leading to a distant signal",
+   "params": {
+    "shot": "warn"
+   },
+   "big": "500 metre",
+   "same_as": 0,
+   "cut": true
+  },
+  {
+   "emoji": "📱",
+   "show": "Jaise phone ka *map*",
+   "say": "जैसे फ़ोन का मैप कहता है, आगे से दाएँ मुड़िए।",
+   "say_roman": "Jaise phone ka map kehta hai, aage se daayein mudiye.",
+   "visual": "A road at night with a glowing blue path that turns right at a junction, soft rings of light pulsing in the air",
+   "params": {
+    "shot": "phone"
+   },
+   "same_as": 0,
+   "cut": true
+  },
+  {
+   "emoji": "🚦",
+   "show": "Laal ya *hara?*",
+   "say": "पर सिग्नल लाल है या हरा, ये ड्राइवर को ख़ुद देखना पड़ता है।",
+   "say_roman": "Par signal laal hai ya hara, ye driver ko khud dekhna padta hai.",
+   "visual": "View from a train cab into fog with a railway signal ahead changing between glowing red and glowing green",
+   "params": {
+    "shot": "colour"
+   },
+   "same_as": 0,
+   "cut": true
+  },
+  {
+   "emoji": "🐢",
+   "show": "Speed *75 se neeche*",
+   "say": "इसीलिए घने कोहरे में स्पीड, 75 km/h से ऊपर नहीं जाती।",
+   "say_roman": "Isiliye ghane kohre mein speed, 75 km/h se upar nahi jaati.",
+   "visual": "A red train moving carefully through dense morning fog past a green signal, its headlights lighting the mist",
+   "params": {
+    "shot": "slow"
+   },
+   "big": "75 km/h",
+   "pace": "slow",
+   "same_as": 0,
+   "cut": true
+  },
+  {
+   "emoji": "⏱️",
+   "show": "Aapki train *kitni late?*",
+   "say": "कोहरे में आपकी ट्रेन, सबसे ज़्यादा कितने घंटे लेट हुई है?",
+   "say_roman": "Kohre mein aapki train, sabse zyada kitne ghante late hui hai?",
+   "visual": "A foggy railway platform with warm lamps and luggage waiting beside the track while the headlights of a train slowly appear in the distance",
+   "params": {
+    "shot": "platform"
+   },
+   "same_as": 0,
+   "cut": true
+  }
+ ],
+ "caption": "Part 2/2: Kohre mein train driver ko signal ki khabar kaun deta hai? Fog Pass device 📟🚆\nYe chhota GPS box raaste ke signal, phaatak aur doosre nishaan kareeb 500 metre pehle bolkar batata hai.\n\n31 May 2026 tak Indian Railways ke paas aise 33,624 device the. Ye signal ka rang nahi batata, isliye driver ko signal khud dekhna hota hai aur ghane kohre mein device ke saath bhi speed 75 km/h se upar nahi jaati. Isi wajah se trainein late hoti hain. Part 1 mein patri par bandhe patakhe ka raaz hai.\n\nKohre mein aapki train sabse zyada kitne ghante late hui hai?",
+ "hashtags": [
+  "#indianrailways",
+  "#fogpass",
+  "#gps",
+  "#railwayfacts",
+  "#jaanokaise"
+ ],
+ "sources": [
+  "https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=1992743",
+  "https://hellorail.in/gps-fog-safe-devices-indian-railways/",
+  "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU4136_oYO6bQ.pdf",
+  "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1881156&reg=3&lang=2"
+ ],
+ "hook_options": [
+  {
+   "say": "कोहरे में ट्रेन ड्राइवर को, सिग्नल आने से पहले कौन बता देता है?",
+   "show": "Signal *kaun* batata hai?",
+   "style": "how is it done",
+   "score": 8,
+   "say_roman": "Kohre mein train driver ko, signal aane se pehle kaun bata deta hai?"
+  },
+  {
+   "say": "ये छोटा डिब्बा, 500 मीटर पहले सिग्नल का पता कैसे लगाता है?",
+   "show": "500 metre *pehle kaise?*",
+   "style": "a striking number",
+   "score": 10,
+   "say_roman": "Ye chhota dibba, 500 metre pehle signal ka pata kaise lagata hai?"
+  },
+  {
+   "say": "कोहरे में ट्रेन के इंजन में, ये नारंगी डिब्बा क्यों रखा होता है?",
+   "show": "Engine mein *ye dibba?*",
+   "style": "everyone sees",
+   "score": 8,
+   "say_roman": "Kohre mein train ke engine mein, ye naarangi dibba kyun rakha hota hai?"
+  },
+  {
+   "say": "रेलवे के पास ऐसे 33 हज़ार डिब्बे हैं, पर ये करते क्या हैं?",
+   "show": "33 hazaar *dibbe?*",
+   "style": "a striking number",
+   "score": 10,
+   "say_roman": "Railway ke paas aise 33 hazaar dibbe hain, par ye karte kya hain?"
+  },
+  {
+   "say": "कोहरे में ट्रेन की स्पीड, 75 से ऊपर क्यों नहीं जाती?",
+   "show": "Speed *75* kyun?",
+   "style": "why does",
+   "score": 10,
+   "say_roman": "Kohre mein train ki speed, 75 se upar kyun nahi jaati?"
+  },
+  {
+   "say": "अगर ट्रेन को सिग्नल दिखे ही नहीं, तो उसे कौन बताएगा?",
+   "show": "Signal *na dikhe* to?",
+   "style": "what if",
+   "score": 8,
+   "say_roman": "Agar train ko signal dikhe hi nahi, to use kaun batayega?"
+  },
+  {
+   "say": "ये डिब्बा सिग्नल की दूरी बताता है, पर रंग क्यों नहीं?",
+   "show": "Doori haan, *rang nahi?*",
+   "style": "myth vs fact",
+   "score": 8,
+   "say_roman": "Ye dibba signal ki doori batata hai, par rang kyun nahi?"
+  },
+  {
+   "say": "सैटेलाइट, कोहरे में फँसी ट्रेन की मदद कैसे करते हैं?",
+   "show": "Satellite aur *kohra?*",
+   "style": "how is it done",
+   "score": 8,
+   "say_roman": "Satellite, kohre mein phansi train ki madad kaise karte hain?"
+  },
+  {
+   "say": "पटरी का पटाखा अब कम क्यों दिखता है? जवाब इस डिब्बे में है।",
+   "show": "Patakhe ki jagah *dibba?*",
+   "style": "everyone sees",
+   "score": 8,
+   "say_roman": "Patri ka patakha ab kam kyun dikhta hai? Jawaab is dibbe mein hai."
+  },
+  {
+   "say": "नई तकनीक के बाद भी, कोहरे में ट्रेन लेट क्यों होती है?",
+   "show": "Phir bhi *late* kyun?",
+   "style": "why does",
+   "score": 8,
+   "say_roman": "Nayi takneek ke baad bhi, kohre mein train late kyun hoti hai?"
+  }
+ ]
+}
