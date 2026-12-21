@@ -220,6 +220,6 @@
       "say_roman": "Nayi takneek ke baad bhi, kohre mein train late kyun hoti hai?"
     }
   ],
-  "attempts": 1,
-  "last_error": "POST https://rupload.facebook.com/ig-api-upload/v27.0/17935235010225640 -> 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}"
+  "attempts": 2,
+  "last_error": "POST https://rupload.facebook.com/ig-api-upload/v27.0/17935236600225640 -> 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}"
 }
