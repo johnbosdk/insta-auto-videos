@@ -334,6 +334,10 @@ talks to a friend.
   Leave `pace` out for normal speed.
 - Every sentence ends with `.`, `?`, `!` or `।` so the voice takes a natural breath.
 
+**Human sounds (22 Dec 2026, the reels are now voiced by Gemini).** Add at most TWO per reel, only where a
+person would really make them, inside `say` only (never in `say_roman`, `show` or the caption): `<laugh>`,
+`<sigh>` or `<gasp>`. For example `<laugh> नहीं नहीं, ऐसा नहीं है!`. No coughs, and no sounds in the hook.
+
 ### Hinglish scripts
 
 For `"lang": "hinglish"`, each scene needs:
