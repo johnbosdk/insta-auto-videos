@@ -4,6 +4,8 @@ import bpy  # must come before bmesh
 import bmesh
 from mathutils import Vector
 
+OUT = sys.argv[-1]
+
 def reset(samples=72):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     sc = bpy.context.scene
