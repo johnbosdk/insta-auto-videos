@@ -75,7 +75,7 @@ def camera(loc, look, lens, fstop=None):
 
 def light(kind, loc, power, color=(1, 1, 1), size=1.0, look=(0, 0, 0)):
     l = bpy.data.lights.new("l", kind); l.energy = power; l.color = color
-    if kind == "AREA": l.size = size
+    if kind == "AREA": l.size, l.shape = size, "DISK"
     if kind == "SUN": l.angle = 0.02
     o = bpy.data.objects.new("l", l); bpy.context.collection.objects.link(o)
     o.location = loc; o.rotation_euler = (Vector(look) - Vector(loc)).to_track_quat("-Z", "Y").to_euler()
@@ -106,7 +106,7 @@ def ball():
             up = Vector((0, 0, 1)) * (1 if off > 0 else -1)
             d = (tang * 0.8 + up * 0.75).normalized() * 0.033
             o = rod(thread, p * 1.012 - d, p * 1.012 + d, 0.0105); o.parent = root
-    root.rotation_euler = (math.radians(68), math.radians(-24), math.radians(12))
+    root.rotation_euler = (math.radians(-10), math.radians(76), math.radians(20))
     grass = mat("pitch", (0.02, 0.045, 0.008), (0.09, 0.11, 0.02), 14, 0.9, bump=0.8, bscale=40)
     bpy.ops.mesh.primitive_plane_add(size=60, location=(0, 0, -1.03)); put(bpy.context.object, grass)
     for _ in range(2600):
@@ -115,7 +115,7 @@ def ball():
     light("AREA", (-3, -2.5, 3), 190, (1.0, 0.95, 0.88), 2.0)
     light("AREA", (3.2, 1.8, 1.6), 260, (0.45, 0.65, 1.0), 1.2)
     light("AREA", (0.5, 3, 3.5), 200, (1.0, 0.8, 0.55), 1.0)
-    camera((0, -6.2, 1.25), (0, 0, -0.05), 75, 0.9)
+    camera((0, -9.6, 1.9), (0, 0, -0.02), 75, 0.7)
     render("1-cricket-ball")
 
 # ---------------------------------------------------------------- bridge pillar in a river
@@ -194,4 +194,3 @@ def bridge():
     render("2-bridge-pillar")
 
 ball()
-bridge()
