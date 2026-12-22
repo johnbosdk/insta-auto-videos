@@ -34,7 +34,7 @@ jobs:
                   "शौक़ से नहीं… इसी रगड़ से गेंद हवा में घूम जाती है!")
           os.makedirs("out", exist_ok=True)
           def mp3(src, name, extra=()):
-              subprocess.run(["ffmpeg","-v","error","-y",*extra,"-i",src,"-af","loudnorm=I=-14","-b:a","160k",f"out/{name}.mp3"], check=True)
+              subprocess.run(["ffmpeg","-v","error","-y",*extra,"-i",src,"-af","silenceremove=stop_periods=-1:stop_duration=0.5:stop_threshold=-40dB:stop_silence=0.45,loudnorm=I=-14","-b:a","160k",f"out/{name}.mp3"], check=True)
           voices = requests.get(f"https://{region}.tts.speech.microsoft.com/cognitiveservices/voices/list",
                                 headers={"Ocp-Apim-Subscription-Key": key}, timeout=60).json()
           hi = [v for v in voices if v["Locale"] == "hi-IN" and ("MAI" in v["ShortName"] or "Dragon" in v["ShortName"])]
@@ -60,11 +60,11 @@ jobs:
                     params={"pageSize": 200}, headers={"x-goog-api-key": gkey}, timeout=60).json()["models"] if "tts" in m["name"]]
           models.sort(key=lambda n: ("flash" in n, n), reverse=True)
           print("gemini tts models", models)
-          for voice, name in (("Puck", "3-gemini-energetic"), ("Charon", "4-gemini-storyteller")):
+          for voice, name in (("Puck", "3-gemini-puck"), ("Charon", "4-gemini-charon")):
               done = False
               for model in models * 2:
                   r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
-                      headers={"x-goog-api-key": gkey}, timeout=180, json={"contents":[{"parts":[{"text": ("[excited] " if voice == "Puck" else "[curious] ") + LINE}]}],
+                      headers={"x-goog-api-key": gkey}, timeout=180, json={"contents":[{"parts":[{"text": LINE}]}],
                       "generationConfig":{"responseModalities":["AUDIO"],"speechConfig":{"voiceConfig":{"prebuiltVoiceConfig":{"voiceName":voice}}}}})
                   if r.status_code == 200:
                       part = r.json()["candidates"][0]["content"]["parts"][0]["inlineData"]
