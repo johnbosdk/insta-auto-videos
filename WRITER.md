@@ -103,6 +103,13 @@ runs; on 20 Dec three made reels were replaced, the GPU cap ran out and the 21:3
 Replace a made reel (listed in state/rendered.json) only for a much stronger trend, at most one a day, and
 never less than 3 hours before its post time.
 
+**Half competitor-style (22 Dec 2026; this overrides the "at least 3 of the day's 4" count below).** Of the 6 daily
+reels, 3 follow a trend (rule below, Parts 1 and 2 included) and 3 follow what competitors' biggest reels share:
+a thing the viewer sees or uses every day, one "how is it built / why is it there / what if it failed" question,
+and a mechanism that can be SHOWN moving (bridge pillar in a river, plates on a power tower, petrol nozzle,
+brake-fail gravel bed). Address the viewer's own life in the hook. Show the object itself, large, in the first
+frame. No news peg needed. Pick your own topic and wording; never remake their reel.
+
 **Trend first (20 Dec 2026, from this channel's own numbers).** Every reel that reached about 1,000 people
 rode something India was talking about that day (fog delaying flights, the IPL auction, dew in a night match,
 first snow in Srinagar, the first flight's anniversary); every evergreen topic stopped at about 120–160 people,

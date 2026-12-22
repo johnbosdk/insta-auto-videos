@@ -310,10 +310,10 @@ Pick {want + 4} topics, in posting order, and say each one's niche. For each giv
 - TREND FIRST (20 Dec 2026, from this channel's own numbers): every reel that reached ~1,000 people rode
   something India was talking about that day (fog delaying flights, the IPL auction, dew in a night match,
   first snow in Srinagar, the first flight's anniversary); every evergreen topic stopped at ~120-160. So
-  at least 3 of the {want} topics must hook onto one of today's trends, cricket matches, weather in the news
+  about half of the {want} topics must hook onto one of today's trends, cricket matches, weather in the news
   (fog, cold wave, smog), viral tech or science news or a famous anniversary, and explain the science, tech
   or "how" behind it. The hook names the trend in its first words ("आज के India vs Zimbabwe मैच में…",
-  "दिल्ली के कोहरे में…"). Only when no trend fits, an evergreen topic.
+  "दिल्ली के कोहरे में…"). The other half: an everyday thing the viewer sees or uses, one 'how is it built / why is it there / what if it failed' question, with a mechanism that can be shown moving. Only when no trend fits, an evergreen topic.
 - Every topic belongs to one of these 12 niches; the {want} topics for today use different niches:
 1. Ye kaise banta hai? (engineering marvels): how huge things are built or work: bridges in deep rivers, tunnels, dams, giant girders, ships, rockets, skyscrapers.
 2. Roz dekhte ho, matlab pata hai? (everyday things decoded): things people see daily without knowing why: road markings, plates on power towers, train wire zigzag, petrol nozzle click, holes in things.
