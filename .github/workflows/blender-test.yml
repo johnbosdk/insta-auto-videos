@@ -1,0 +1,30 @@
+name: Blender test
+
+# Test only: renders two realistic stills. Posts nothing.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  stills:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: .github/workflows/blender-test.yml
+      - name: Install Blender
+        run: |
+          pip install -q "bpy==4.2.*" || pip install -q bpy
+          sudo apt-get install -y -q libxi6 libxxf86vm1 libxfixes3 libxrender1 libsm6 libxkbcommon0 || true
+      - name: Render
+        run: mkdir -p out && python blender/stills.py "$PWD/out"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: blender-stills
+          path: out/*.png
