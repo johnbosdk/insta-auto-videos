@@ -296,5 +296,7 @@
       "style": "myth vs fact",
       "score": 5
     }
-  ]
+  ],
+  "attempts": 1,
+  "last_error": "POST https://rupload.facebook.com/ig-api-upload/v27.0/17935487769225640 -> 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"{\\\"success\\\":false,\\\"error\\\":{\\\"message\\\":\\\"The ig container is not in the status to upload a video\\\"}}\"}}"
 }
