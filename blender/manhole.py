@@ -65,6 +65,7 @@ def rod(m, a, b, r):
     return o
 
 def camera(loc, look, lens, fstop=None):
+    loc = Vector(look) + (Vector(loc) - Vector(look)) * 1.15     # room for the reel's slight zoom
     cam = bpy.data.cameras.new("c"); cam.lens = lens
     o = bpy.data.objects.new("c", cam); bpy.context.collection.objects.link(o)
     o.location = loc; d = Vector(look) - Vector(loc)
@@ -257,16 +258,16 @@ def s5(M):
     def up(t):
         y = -2.2 + 3.8 * t
         c.location = (-1.75, y, R)
-        c.rotation_mode = "XYZ"
-        c.rotation_euler = (-y / R, math.radians(90), 0)
-        camera((-6.2, -2.6 + 1.6 * t, 2.1), (-1.0, y * 0.55, 0.65), 46, 2.0)
+        c.rotation_mode = "YXZ"                  # stand it up first, then spin about its axle
+        c.rotation_euler = (-y / R, math.radians(-90), 0)
+        camera((-6.2, -2.4 + 3.0 * t, 2.1), (-1.2, y * 0.9, 0.65), 46, 2.0)
     return up
 
 def s6(M):
     road(M, False); c = cover(M, False); c.location = (0, 0, -TH / 2 + 0.012)
     def up(t):
         k = smooth(0, 1, t)
-        camera((-1.2 - 1.2 * k, -4.0 - 4.5 * k, 2.2 + 3.0 * k), (0.5 * k, 0.8 * k, 0.2), 40)
+        camera((-1.2 - 0.8 * k, -4.0 - 3.0 * k, 2.2 + 2.2 * k), (0.5 * k, 0.8 * k, 0.2), 40)
     return up
 
 def main():
@@ -275,6 +276,7 @@ def main():
     sc = reset(20 if mode == "full" else 24)
     sc.render.resolution_x, sc.render.resolution_y = 720, 1280
     sc.render.use_persistent_data = True
+    sc.view_settings.exposure = 0.65
     sc.cycles.use_adaptive_sampling = True
     world()
     up = (s0, s1, s2, s3, s4, s5, s6)[i](mats())
