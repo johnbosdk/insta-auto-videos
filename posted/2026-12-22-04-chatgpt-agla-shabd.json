@@ -298,5 +298,53 @@
     }
   ],
   "attempts": 1,
-  "last_error": "POST https://rupload.facebook.com/ig-api-upload/v27.0/17935487769225640 -> 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"{\\\"success\\\":false,\\\"error\\\":{\\\"message\\\":\\\"The ig container is not in the status to upload a video\\\"}}\"}}"
+  "media_id": "18146018125722580",
+  "permalink": "https://www.instagram.com/reel/DhQHo8GBSrw/",
+  "timestamp": "2026-12-22T13:06:16+0000",
+  "trial": false,
+  "facebook": {
+    "video_id": "1117283491366584",
+    "permalink": "https://www.facebook.com/reel/1117283491366584/"
+  },
+  "posted_at": "2026-12-22T13:07:00.694777+00:00",
+  "duration": 52.67,
+  "photo_credits": [],
+  "qa": {
+    "warnings": [
+      "unclear words: दर ना दर",
+      "sound effects left out: they couldn't be quiet enough under this voice"
+    ],
+    "info": {
+      "duration": 52.67,
+      "loudness_lufs": -14.1,
+      "music_below_voice_db": 24.6,
+      "listen_back_worst": 0.89,
+      "headline_read": [
+        0.74
+      ]
+    }
+  },
+  "unclear_words": [
+    {
+      "scene": 1,
+      "words": [
+        "दर"
+      ],
+      "heard": "ध्यान दिया है, जवाब शब्द दर्शब्द आता है."
+    },
+    {
+      "scene": 3,
+      "words": [
+        "ना"
+      ],
+      "heard": "फोन का कीबोर्ड अगला शब्द सुझाता है न? ये उसका बड़ा रूक है."
+    },
+    {
+      "scene": 9,
+      "words": [
+        "दर"
+      ],
+      "heard": "यानि जवाब एक एक टोकन जोड़ कर इंट दरिंट बनता है।"
+    }
+  ]
 }
