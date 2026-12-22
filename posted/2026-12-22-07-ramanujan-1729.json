@@ -1,0 +1,210 @@
+{
+  "id": "2026-12-22-07-ramanujan-1729",
+  "post_at": "2026-12-22T21:30:00+05:30",
+  "lang": "hinglish",
+  "category": "everyday",
+  "style": "3d",
+  "niche": "Duniya ke raaz (ganit)",
+  "pronounce": {},
+  "label": "Ganit Diwas",
+  "title": "1729: Ramanujan ka jaadui taxi number",
+  "scenes": [
+    {
+      "emoji": "🚕",
+      "show": "Taxi number *1729*",
+      "say": "टैक्सी का नंबर था सत्रह सौ उनतीस, और एक भारतीय ने इसे जादुई बताया।",
+      "say_roman": "Taxi ka number tha 1729, aur ek Bharatiya ne ise jaadui bataya.",
+      "params": {
+        "shot": "hook"
+      },
+      "big": "1729",
+      "three": "export default function build({THREE, kit, params}) {\n  // One world, two sets: a 1918 London street at dusk with a yellow taxi and a nursing home, and a bright studio\n  // where 1729 is built from small blocks: 12x12x12 + 1 (teal + gold) and 9x9x9 + 10x10x10 (blue + orange).\n  const shot = params.shot || 'hook';\n  const DUR = params.duration || 4;\n  const ROAD = ['hook', 'hospital', 'boring', 'interesting'].includes(shot);\n  const {scene, camera} = kit.world({sky: ROAD ? 'dusk' : 'studio', fogDensity: ROAD ? 0.006 : 0.0015, fov: 34});\n  kit.seed(1729);\n  let move = () => {};\n\n  if (ROAD) {\n    scene.add(kit.ground({size: 600, color: 0x56604f}));\n    scene.add(kit.road({w: 9, length: 400}));\n    for (const s of [-1, 1]) for (let i = 0; i < 9; i++) {\n      const z = -150 + i * 34 + (s > 0 ? 14 : 0);\n      if (s > 0 && Math.abs(z + 4) < 16) continue;                 // leave room for the nursing home\n      scene.add(kit.at(kit.building({w: 10, h: kit.rand(14, 30), d: 10, lit: 0.55}), s * 16, 0, z));\n      scene.add(kit.at(kit.cyl(0.12, 0.12, 6, 0x30343c, 8), s * 5.6, 3, z + 8));\n      const lamp = kit.glowLight(0xffc26b, {size: 0.35, intensity: 2.2, distance: 22});\n      scene.add(kit.at(lamp, s * 5.2, 6.1, z + 8));\n    }\n    scene.add(kit.at(kit.house({w: 14, d: 9, h: 7, color: 0xe8dcc6, roof: 0x7a3b2e}), 13, 0, -4, -Math.PI / 2));\n    for (const z of [-8, -4, 0]) scene.add(kit.at(kit.box(0.05, 1.1, 1.4, kit.glowMat(0xffd27a, 1.5)), 8.45, 3.4, z));\n    const taxi = kit.car({color: 0xf2c21b});\n    taxi.add(kit.at(kit.box(1.94, 0.16, 4.24, 0x161616), 0, 0.98, 0));\n    const sign = kit.glowLight(0xfff3c0, {size: 0.28, intensity: 1.5, distance: 6});\n    taxi.add(kit.at(sign, 0, 1.95, 0.2));\n    scene.add(taxi);\n    const halo = kit.halo(0xffd34d, 1, 0); scene.add(halo);\n    move = (t, T) => {\n      sign.setOn(0.3 + 0.25 * kit.pulse(T, 1.2)); taxi.lights.headL.setOn(0.45); taxi.lights.headR.setOn(0.45);\n      if (shot === 'hook') {\n        const z = 30 - t * 9;\n        taxi.position.set(-2.2, 0, z);\n        kit.look(camera, [-7.5, 3.4, z - 17], [-2.2, 1.0, z]);\n      } else if (shot === 'hospital') {\n        const p = kit.easeOut(kit.prog(t, 0, DUR * 0.85));\n        taxi.position.set(kit.lerp(-2.2, 2.4, p), 0, kit.lerp(22, -4, p));\n        kit.look(camera, [-6, 6 - t * 0.3, 18 - t * 0.8], [4, 2.4, -4]);\n      } else if (shot === 'boring') {\n        taxi.position.set(2.4, 0, -4);\n        kit.orbit(camera, new THREE.Vector3(2.4, 1.2, -4), 11.5, 4.0, 148 + t * 8);\n      } else {\n        taxi.position.set(2.4, 0, -4);\n        const g = kit.easeOut(kit.prog(t, 0.3, 2.2));\n        halo.position.set(2.4, 3.6, -4); halo.scale.set(1 + 4 * g, 1 + 4 * g, 1); halo.material.opacity = 0.5 * g;\n        kit.look(camera, [-9, 4 + t * 1.2, 11 - t * 0.5], [2.4, 2.0 + t * 0.4, -4]);\n      }\n    };\n  } else {\n    scene.add(kit.ground({size: 400, color: 0xe9edf2}));\n    const unit = 0.5, step = 0.56;\n    const geo = new THREE.BoxGeometry(unit, unit, unit);\n    function block(n, color) {\n      const m = new THREE.InstancedMesh(geo, new THREE.MeshStandardMaterial({color, roughness: 0.5, metalness: 0.05}), n * n * n);\n      const d = new THREE.Object3D(); const off = (n - 1) * step / 2; let i = 0;\n      for (let y = 0; y < n; y++) for (let z = 0; z < n; z++) for (let x = 0; x < n; x++) {\n        d.position.set(x * step - off, y * step + unit / 2, z * step - off); d.updateMatrix(); m.setMatrixAt(i++, d.matrix);\n      }\n      m.castShadow = true; m.receiveShadow = true; m.userData.total = n * n * n;\n      return m;\n    }\n    const pairA = new THREE.Group(), pairB = new THREE.Group();\n    const a12 = block(12, 0x22b3a3), b9 = block(9, 0x4f7cff), b10 = block(10, 0xff8a3d);\n    const one = kit.box(unit, unit, unit, kit.glowMat(0xffc83d, 1.3));\n    const oneGlow = kit.halo(0xffc83d, 2.2, 0.8);\n    pairA.add(a12, one, oneGlow);\n    kit.at(one, 4.6, unit / 2, 2.6); oneGlow.position.set(4.6, 0.3, 2.6);\n    pairB.add(kit.at(b9, -3.2, 0, 0), kit.at(b10, 3.1, 0, 0));\n    const slab = (w, c) => kit.box(w, 0.4, 9, c);\n    pairA.add(kit.at(slab(13, 0xcfd8e3), 1, -0.19, 0.6)); pairB.add(kit.at(slab(14, 0xcfd8e3), 0, -0.19, 0));\n    scene.add(pairA, pairB);\n    const hA = kit.halo(0x7fe3d6, 9, 0), hB = kit.halo(0xffc38a, 10, 0); scene.add(hA, hB);\n    const both = ['twoways', 'smallest', 'mathday', 'ask'].includes(shot);\n    pairA.visible = shot !== 'cube910'; pairB.visible = shot === 'cube910' || both;\n    if (both) { pairA.position.set(-0.8, 0, -7); pairB.position.set(0, 0, 6); pairA.scale.setScalar(0.8); pairB.scale.setScalar(0.8); }\n    const sparks = [];\n    if (shot === 'mathday' || shot === 'ask') for (let i = 0; i < 40; i++) {\n      const s = kit.halo([0xffd34d, 0x7fe3d6, 0xff9f5a][i % 3], kit.rand(0.4, 0.9), 0.8);\n      s.position.set(kit.rand(-12, 12), kit.rand(0, 14), kit.rand(-14, 12)); s.userData.v = kit.rand(0.6, 1.4);\n      scene.add(s); sparks.push(s);\n    }\n    move = (t, T) => {\n      if (shot === 'cube12') {\n        const p = kit.smooth(kit.prog(t, 0.1, DUR * 0.62));\n        a12.count = Math.max(1, Math.round(a12.userData.total * p));\n        const d = kit.backOut(kit.prog(t, DUR * 0.68, DUR * 0.92));\n        one.visible = oneGlow.visible = t > DUR * 0.66;\n        one.position.y = kit.lerp(9, unit / 2, d); oneGlow.position.y = one.position.y;\n        kit.orbit(camera, new THREE.Vector3(1.2, 3.4, 0.6), 24, 11, 30 + t * 9);\n      } else if (shot === 'cube910') {\n        const p = kit.smooth(kit.prog(t, 0.1, DUR * 0.8));\n        b9.count = Math.max(1, Math.round(b9.userData.total * p));\n        b10.count = Math.max(1, Math.round(b10.userData.total * p));\n        kit.orbit(camera, new THREE.Vector3(0, 2.8, 0), 23, 9.5, -25 + t * 8);\n      } else if (both) {\n        hA.position.set(0, 3.4, -7); hB.position.set(0, 2.8, 6);\n        const glow = shot === 'twoways' ? 0 : 0.22 + 0.18 * kit.pulse(T, 1.6);\n        hA.material.opacity = glow; hB.material.opacity = glow;\n        for (const s of sparks) { s.position.y += 0.02 * s.userData.v; if (s.position.y > 15) s.position.y = 0; }\n        if (shot === 'ask') kit.look(camera, [0, 22 + t * 3, 44 + t * 5], [0, 2.2, -0.5]);\n        else if (shot === 'mathday') kit.orbit(camera, new THREE.Vector3(0, 2.2, -0.5), 44, 21, -18 + t * 8);\n        else kit.look(camera, [7 - t * 1.5, 21, 44], [0, 2.4, -0.5]);\n      } else {\n        kit.orbit(camera, new THREE.Vector3(1.2, 3.2, 0.6), 19, 9.5, 30 + t * 9);\n      }\n    };\n  }\n  return {scene, camera, anchors: {}, bloom: {strength: ROAD ? 0.4 : 0.25},\n          update(t) { move(t, t + (params.start || 0)); }};\n}\n"
+    },
+    {
+      "emoji": "🏥",
+      "show": "London, *1918*",
+      "say": "उन्नीस सौ अठारह में रामानुजन लंदन के अस्पताल में बीमार थे।",
+      "say_roman": "1918 mein Ramanujan London ke aspataal mein beemar the.",
+      "params": {
+        "shot": "hospital"
+      },
+      "big": "1918",
+      "same_as": 0,
+      "cut": true
+    },
+    {
+      "emoji": "😐",
+      "show": "Hardy: *boring* number",
+      "say": "दोस्त हार्डी मिलने आए और बोले, मेरी टैक्सी का नंबर बोरिंग था।",
+      "say_roman": "Dost Hardy milne aaye aur bole, meri taxi ka number boring tha.",
+      "params": {
+        "shot": "boring"
+      },
+      "same_as": 0,
+      "cut": true
+    },
+    {
+      "emoji": "💡",
+      "show": "Ramanujan: *nahi!*",
+      "say": "रामानुजन ने तुरंत कहा, नहीं, ये तो बहुत दिलचस्प नंबर है।",
+      "say_roman": "Ramanujan ne turant kaha, nahi, ye to bahut dilchasp number hai.",
+      "params": {
+        "shot": "interesting"
+      },
+      "same_as": 0,
+      "cut": true
+    },
+    {
+      "emoji": "🧊",
+      "show": "2 cubes, *2 tareeke*",
+      "say": "क्योंकि ये दो क्यूब जोड़कर, दो तरीकों से बनता है।",
+      "say_roman": "Kyunki ye do cube jodkar, do tareekon se banta hai.",
+      "params": {
+        "shot": "twoways"
+      },
+      "same_as": 0,
+      "cut": true
+    },
+    {
+      "emoji": "🟩",
+      "show": "12 × 12 × 12 *+ 1*",
+      "say": "बारह गुणा बारह गुणा बारह, यानी सत्रह सौ अट्ठाईस, उसमें एक जोड़िए।",
+      "say_roman": "12 guna 12 guna 12, yaani 1728, usmein ek jodiye.",
+      "params": {
+        "shot": "cube12"
+      },
+      "big": "1728 + 1",
+      "same_as": 0,
+      "cut": true
+    },
+    {
+      "emoji": "🟦",
+      "show": "9³ *+* 10³",
+      "say": "दूसरा तरीका, नौ का क्यूब सात सौ उनतीस, और दस का क्यूब एक हज़ार।",
+      "say_roman": "Doosra tareeka, 9 ka cube 729, aur 10 ka cube 1000.",
+      "params": {
+        "shot": "cube910"
+      },
+      "big": "729 + 1000",
+      "same_as": 0,
+      "cut": true
+    },
+    {
+      "emoji": "🏆",
+      "show": "Sabse *chhota* aisa number",
+      "say": "दोनों बार सत्रह सौ उनतीस, और ऐसा सबसे छोटा नंबर यही है।",
+      "say_roman": "Dono baar 1729, aur aisa sabse chhota number yahi hai.",
+      "params": {
+        "shot": "smallest"
+      },
+      "big": "1729",
+      "same_as": 0,
+      "cut": true
+    },
+    {
+      "emoji": "🎂",
+      "show": "Aaj *Ganit Diwas*",
+      "say": "इसीलिए ये हार्डी-रामानुजन नंबर है, और आज उनका जन्मदिन गणित दिवस है।",
+      "say_roman": "Isiliye ye Hardy-Ramanujan number hai, aur aaj unka janmdin Ganit Diwas hai.",
+      "params": {
+        "shot": "mathday"
+      },
+      "big": "22 Dec",
+      "same_as": 0,
+      "cut": true
+    },
+    {
+      "emoji": "🤔",
+      "show": "Agla aisa *number?*",
+      "say": "क्या आप बता सकते हैं, ऐसा अगला नंबर कौन सा है?",
+      "say_roman": "Kya aap bata sakte hain, aisa agla number kaun sa hai?",
+      "params": {
+        "shot": "ask"
+      },
+      "same_as": 0,
+      "cut": true
+    }
+  ],
+  "caption": "1729: Ramanujan ka jaadui taxi number 🚕🔢\n1729 = 1³ + 12³ = 9³ + 10³. Do cubes jodkar do alag tareekon se banne wala ye sabse chhota number hai.\n\nAaj 22 December, Srinivasa Ramanujan ka janmdin, National Mathematics Day.\nKya aap bata sakte hain, aisa agla number kaun sa hai?",
+  "hashtags": [
+    "#ramanujan",
+    "#nationalmathematicsday",
+    "#1729",
+    "#mathsfacts",
+    "#hindifacts"
+  ],
+  "sources": [
+    "https://en.wikipedia.org/wiki/1729_(number)",
+    "https://en.wikipedia.org/wiki/Srinivasa_Ramanujan",
+    "https://en.wikipedia.org/wiki/National_Mathematics_Day_(India)"
+  ],
+  "hook_options": [
+    {
+      "say": "टैक्सी का नंबर था सत्रह सौ उनतीस, और एक भारतीय ने इसे जादुई बताया।",
+      "say_roman": "Taxi ka number tha 1729, aur ek Bharatiya ne ise jaadui bataya.",
+      "show": "Taxi number *1729*",
+      "style": "a striking number",
+      "score": 10
+    },
+    {
+      "say": "एक बोरिंग टैक्सी नंबर, जिसने गणित की दुनिया हिला दी।",
+      "say_roman": "Ek boring taxi number, jisne ganit ki duniya hila di.",
+      "show": "*Boring* number?",
+      "style": "myth vs fact",
+      "score": 8
+    },
+    {
+      "say": "सत्रह सौ उनतीस में ऐसा क्या है जो किसी और नंबर में नहीं?",
+      "say_roman": "1729 mein aisa kya hai jo kisi aur number mein nahi?",
+      "show": "1729 *kyun khaas?*",
+      "style": "why does",
+      "score": 9
+    },
+    {
+      "say": "अस्पताल के बिस्तर पर रामानुजन ने एक नंबर का राज़ पल भर में खोल दिया।",
+      "say_roman": "Aspataal ke bistar par Ramanujan ne ek number ka raaz pal bhar mein khol diya.",
+      "show": "Pal bhar mein *raaz*",
+      "style": "how is it done",
+      "score": 8
+    },
+    {
+      "say": "आज गणित दिवस है, और इसकी वजह है एक टैक्सी का नंबर।",
+      "say_roman": "Aaj Ganit Diwas hai, aur iski wajah hai ek taxi ka number.",
+      "show": "Ganit Diwas *taxi*",
+      "style": "everyone sees",
+      "score": 7
+    }
+  ],
+  "media_id": "17921688189504899",
+  "permalink": "https://www.instagram.com/reel/DhQadslyAw0/",
+  "timestamp": "2026-12-22T16:00:05+0000",
+  "trial": false,
+  "facebook": {
+    "video_id": "1874593027078944",
+    "permalink": "https://www.facebook.com/reel/1874593027078944/"
+  },
+  "posted_at": "2026-12-22T16:00:47.366949+00:00",
+  "duration": 52.02,
+  "photo_credits": [],
+  "qa": {
+    "warnings": [
+      "scene 1: the text reader couldn't read the headline well (0%)",
+      "scene 5: the text reader couldn't read the headline well (25%)"
+    ],
+    "info": {
+      "duration": 52.02,
+      "loudness_lufs": -14.1,
+      "music_below_voice_db": 26.3,
+      "listen_back_worst": 1.0,
+      "headline_read": [
+        0.71,
+        0.0,
+        0.25,
+        0.48,
+        0.75,
+        1.0
+      ]
+    }
+  },
+  "unclear_words": []
+}
