@@ -157,36 +157,36 @@ def prepare_reel(token, ig_id, video_path, caption, thumb_offset_ms=0, trial=Fal
         fields["is_ai_generated"] = "true"
     if trial:
         fields["trial_params"] = json.dumps({"graduation_strategy": "SS_PERFORMANCE"})
-    c = None
-    for _ in range(3):
-        try:
-            c = post(f"{ig_id}/media", token, **fields)
-            break
-        except IGError as e:
-            msg = str(e)
-            if "trial_params" in fields:
-                log(f"trial reel refused, posting normally: {msg[:200]}")
-                fields.pop("trial_params")
-                trial = False
-            elif "is_ai_generated" in fields and "is_ai_generated" in msg:
-                log(f"warning: AI label parameter refused, add the label in the app: {msg[:200]}")
-                fields.pop("is_ai_generated")
-            else:
-                raise
-    if c is None:
+    def new_container():
+        nonlocal trial
+        for _ in range(3):
+            try:
+                return post(f"{ig_id}/media", token, **fields)
+            except IGError as e:
+                msg = str(e)
+                if "trial_params" in fields:
+                    log(f"trial reel refused, posting normally: {msg[:200]}")
+                    fields.pop("trial_params")
+                    trial = False
+                elif "is_ai_generated" in fields and "is_ai_generated" in msg:
+                    log(f"warning: AI label parameter refused, add the label in the app: {msg[:200]}")
+                    fields.pop("is_ai_generated")
+                else:
+                    raise
         raise IGError("could not create the media container")
-    cid, uri = c["id"], c.get("uri") or f"https://rupload.facebook.com/ig-api-upload/{VER}/{c['id']}"
-    log(f"container {cid}, uploading {size / 1e6:.1f} MB")
-    fallback = f"https://rupload.facebook.com/ig-api-upload/{VER}/{cid}"
-    tries = [uri, fallback, uri] if fallback != uri else [uri, uri, uri]
-    for n, u in enumerate(tries):   # Meta's upload host sometimes fails once ("ProcessingFailedError")
+
+    # 23 Dec 2026: a refused upload leaves its container unusable, so every retry gets a new one
+    for n in range(4):
+        c = new_container()
+        cid, uri = c["id"], c.get("uri") or f"https://rupload.facebook.com/ig-api-upload/{VER}/{c['id']}"
+        log(f"container {cid}, uploading {size / 1e6:.1f} MB")
         with open(video_path, "rb") as fh:
-            r = requests.post(u, data=fh, timeout=600, headers={
+            r = requests.post(uri, data=fh, timeout=600, headers={
                 "Authorization": f"OAuth {token}", "offset": "0", "file_size": str(size)})
-        if r.ok or n == len(tries) - 1:
+        if r.ok or n == 3:
             break
-        log(f"upload attempt {n + 1} refused ({r.status_code}: {r.text[:160]}), retrying")
-        time.sleep(10 * (n + 1))
+        log(f"upload attempt {n + 1} refused ({r.status_code}: {r.text[:160]}), retrying with a new container")
+        time.sleep(15 * (n + 1))
     _check(r)
     for _ in range(60):  # up to ~15 minutes of processing
         s = get(cid, token, fields="status_code,status")
