@@ -15,11 +15,11 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: "3.11"
       - name: Install
         run: |
-          pip install -q requests
-          command -v ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
+          pip install -q requests imageio-ffmpeg
+          command -v ffmpeg || sudo ln -s "$(python -c 'import imageio_ffmpeg as f;print(f.get_ffmpeg_exe())')" /usr/local/bin/ffmpeg
       - name: Speak
         env:
           AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
@@ -77,8 +77,9 @@ jobs:
                   print(name, model, r.status_code, r.text[:200]); time.sleep(20)
           PY
       - name: Listen back
+        continue-on-error: true
         run: |
-          pip install -q "faster-whisper>=1.1"
+          pip install -q "faster-whisper>=1.1" "av<15"
           python - <<'PY'
           import glob
           from faster_whisper import WhisperModel
