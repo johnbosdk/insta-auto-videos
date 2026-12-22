@@ -232,7 +232,7 @@ Hard rules:
 - Use ONLY facts from the FACTS text you are given. Never invent numbers, dates, names or claims.
 - The hook (scene 1) is 16 words or fewer and spoken in under 3 seconds: a surprising fact, a bold
   number or a question. No greetings, no "in this video".
-- Write a STORY a friend would tell, not slide headlines: hook (scene 1) -> why the viewer should care
+- Write a STORY a friend would tell, not slide headlines: hook (scene 1) -> start the answer at once
   (scene 2) -> the explanation step by step, cause then effect, each scene following from the last with
   linking words (because, so, now imagine, that means / क्योंकि, इसलिए, अब सोचिए, यानी) -> one everyday
   comparison for the hardest part -> the payoff that answers the hook -> one line to remember that leads
