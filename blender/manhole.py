@@ -1,6 +1,7 @@
 """Test reel: why manhole covers are often round. One scene per run:  python blender/manhole.py SCENE stills|full OUTDIR"""
 import math, random, sys
-import bmesh, bpy
+import bpy  # must come before bmesh
+import bmesh
 from mathutils import Vector
 
 def reset(samples=72):
