@@ -1,0 +1,201 @@
+{
+ "id": "2026-12-22-03-inversion-meteorology",
+ "post_at": "2026-12-22T16:30:00+05:30",
+ "lang": "hinglish",
+ "category": "nature",
+ "style": "3d",
+ "writer": "backup",
+ "pronounce": {},
+ "label": "Science",
+ "title": "Winter Smog Science",
+ "scenes": [
+  {
+   "show": "Trapped Winter *Smog*",
+   "say": "धूप निकलने के बाद भी ज़मीन पर धुआं क्यों फंसा रहता है?",
+   "say_roman": "Dhoop nikalne ke baad bhi zameen par dhuan kyun phansa rehta hai?",
+   "emoji": "🌫️",
+   "three": "export default function build({THREE, kit, params}) {\n  const shot = params.shot || 'hook';\n  const {scene, camera} = kit.world({sky: 'day', fogDensity: 0.0014});\n  kit.seed(params.seed || 21);\n  scene.add(kit.ground({color: 0x5f8f4e, bumpy: 2}));\n  const sea = kit.ocean({size: 600, color: 0x1e6fa8}); sea.position.set(0, 0.3, 320); scene.add(sea);\n  for (let i = 0; i < 9; i++) { const m = kit.mountain({r: kit.rand(50, 90), h: kit.rand(50, 110), color: 0x6b7f5e}); m.position.set(kit.rand(-300, 300), 0, kit.rand(-420, -220)); scene.add(m); }\n  const peak = kit.mountain({r: 60, h: 120, color: 0x7c8b6e}); peak.position.set(0, 0, -200); scene.add(peak);\n  const snow = kit.cone(16, 30, 0xf8fafc, 6); snow.position.set(0, 45.5, -200); scene.add(snow);\n  for (let i = 0; i < 160; i++) { const tr = kit.tree({h: kit.rand(4, 9)}); tr.position.set(kit.rand(-160, 160), 0, kit.rand(-170, 120)); if (Math.abs(tr.position.x) < 8 && tr.position.z > 40) continue; scene.add(tr); }\n  const clouds = [];\n  for (let i = 0; i < 16; i++) { const c = kit.cloud({size: kit.rand(2, 4)}); c.position.set(kit.rand(-200, 200), kit.rand(70, 110), kit.rand(-260, 100)); scene.add(c); clouds.push(c); }\n  const sunG = kit.sun({r: 10}); sunG.position.set(160, 170, -400); scene.add(sunG);\n  const birds = [];\n  for (let i = 0; i < 6; i++) { const b = kit.group(kit.at(kit.box(1.6, 0.1, 0.4, 0x111827), -0.7, 0, 0, 0, 0, 0.4), kit.at(kit.box(1.6, 0.1, 0.4, 0x111827), 0.7, 0, 0, 0, 0, -0.4)); scene.add(b); birds.push(b); }\n  return {\n    scene, camera, bloom: {strength: 0.4, radius: 0.5, threshold: 0.9}, anchors: {peak: snow, sea},\n    update(t) {\n      const T = t + (params.start || 0);\n      clouds.forEach((c, k) => { c.position.x += 0.02 * (k % 3 + 1); });\n      birds.forEach((b, k) => { b.position.set(-60 + ((T * 8 + k * 9) % 140), 60 + k * 2 + Math.sin(T * 2 + k) * 2, -40 - k * 6); b.children[0].rotation.z = 0.4 + Math.sin(T * 9 + k) * 0.4; b.children[1].rotation.z = -0.4 - Math.sin(T * 9 + k) * 0.4; });\n      if (shot === 'hook') kit.shots(camera, [{t: 0, pos: [0, 30, 160], target: [0, 40, -100]}, {t: 6, pos: [0, 40, 100], target: [0, 60, -200]}], t);\n      else if (shot === 'sea') kit.look(camera, [10 + t * 2, 6, 200], [0, 2, 400]);\n      else if (shot === 'forest') kit.shots(camera, [{t: 0, pos: [0, 3, 90], target: [0, 4, 20]}, {t: 6, pos: [0, 3.5, 60], target: [0, 6, -20]}], t);\n      else if (shot === 'peak') kit.orbit(camera, [0, 40, -200], 150, 25, -20 + t * 6);\n      else if (shot === 'sky') kit.look(camera, [0, 8, 60], [30, 90, -120]);\n      else kit.shots(camera, [{t: 0, pos: [0, 40, 100], target: [0, 60, -200]}, {t: 6, pos: [0, 30, 160], target: [0, 40, -100]}], t);\n    },\n  };\n}",
+   "params": {
+    "shot": "hook",
+    "seed": 358
+   },
+   "visual": "A dense layer of brownish smog hanging low over an urban valley during a foggy sunrise as morning mist slowly drifts."
+  },
+  {
+   "show": "Normal *Atmosphere* Layers",
+   "say": "आम तौर पर ज़मीन के पास की हवा गरम होती है और ऊपर ठंडी।",
+   "say_roman": "Aam taur par zameen ke paas ki hawa garam hoti hai aur upar thandi.",
+   "emoji": "🌡️",
+   "same_as": 0,
+   "params": {
+    "shot": "forest",
+    "seed": 358
+   },
+   "cut": true,
+   "visual": "Sunlight striking rolling green plains in the afternoon as clean warm air rises into clear blue skies above."
+  },
+  {
+   "show": "Rising *Warm* Air",
+   "say": "गरम हवा हल्की होकर ऊपर उठती है और प्रदूषण को उड़ा ले जाती है।",
+   "say_roman": "Garam hawa halki hokar upar uthti hai aur pradushan ko uda le jaati hai.",
+   "emoji": "💨",
+   "same_as": 0,
+   "params": {
+    "shot": "peak",
+    "seed": 358
+   },
+   "cut": true,
+   "visual": "Fluffy white cumulus clouds building upward in a sunny sky as invisible warm air thermals carry moisture higher."
+  },
+  {
+   "show": "Freezing *Winter* Night",
+   "say": "लेकिन सर्दियों की लंबी रातों में ज़मीन बहुत तेज़ी से ठंडी हो जाती है।",
+   "say_roman": "Lekin sardiyon ki lambi raaton mein zameen bahut tezi se thandi ho jaati hai.",
+   "emoji": "❄️",
+   "same_as": 0,
+   "params": {
+    "shot": "sea",
+    "seed": 358
+   },
+   "cut": true,
+   "visual": "Frost forming on dark open ground under a deep starry night sky as freezing cold air settles across the terrain."
+  },
+  {
+   "show": "Temperature *Inversion* Layer",
+   "say": "इसलिए ज़मीन के पास ठंडी हवा और उसके ऊपर गरम हवा आ जाती है।",
+   "say_roman": "Isliye zameen ke paas thandi hawa aur uske upar garam hawa aa jaati hai.",
+   "emoji": "🔄",
+   "same_as": 0,
+   "params": {
+    "shot": "sky",
+    "seed": 358
+   },
+   "cut": true,
+   "visual": "A sharp dividing line between a cold foggy layer on the ground and clear warm air hovering directly above it."
+  },
+  {
+   "show": "The Atmospheric *Cap*",
+   "say": "अब सोचिए, [short pause] जैसे किसी बर्तन पर ढक्कन रख दिया हो!",
+   "say_roman": "Ab sochiye, [short pause] jaise kisi bartan par dhakkan rakh diya ho!",
+   "emoji": "🛑",
+   "same_as": 0,
+   "params": {
+    "shot": "forest",
+    "seed": 358
+   },
+   "cut": true,
+   "visual": "Dense white vapor swirling against a solid glass dome ceiling, unable to escape into the open space above."
+  },
+  {
+   "show": "Smog *Trapped* Below",
+   "say": "यह गरम हवा एक ढक्कन बनकर सारा स्मॉग नीचे ही फंसा देती है।",
+   "say_roman": "Yeh garam hawa ek dhakkan bankar saara smog neeche hi phansa deti hai.",
+   "emoji": "😷",
+   "same_as": 0,
+   "params": {
+    "shot": "peak",
+    "seed": 358
+   },
+   "cut": true,
+   "visual": "Thick brownish haze trapped tightly beneath an invisible barrier across a wide river valley in the morning light."
+  },
+  {
+   "show": "*Temperature* Inversion Science",
+   "say": "इसी तापमान के उलटने को टेम्परेचर इन्वर्जन कहते हैं।",
+   "say_roman": "Isi taapmaan ke ulatne ko temperature inversion kehte hain.",
+   "emoji": "🌍",
+   "same_as": 0,
+   "params": {
+    "shot": "end",
+    "seed": 358
+   },
+   "cut": true,
+   "visual": "Golden sunlight gleaming along the razor-sharp flat boundary separating a dark blanket of low fog from the clear upper sky."
+  },
+  {
+   "show": "Your *City* View?",
+   "say": "क्या आपके शहर में भी सर्दियों की सुबह ऐसा धुंधला आसमान दिखता है?",
+   "say_roman": "Kya aapke shehar mein bhi sardiyon ki subah aisa dhundhla aasmaan dikhta hai?",
+   "emoji": "🏙️",
+   "same_as": 0,
+   "params": {
+    "shot": "end",
+    "seed": 358
+   },
+   "cut": true,
+   "visual": "Dawn mist drifting gently over empty city rooftops and roads as a pale orange sun slowly appears through haze."
+  }
+ ],
+ "caption": "Why Winter Smog Stays Trapped Near Ground\nTemperature inversion creates an atmospheric cap of warm air that blocks rising air and traps pollution.\nKya aapke shehar mein bhi sardiyon ki subah aisa dhundhla aasmaan dikhta hai?",
+ "hashtags": [
+  "#temperatureinversion",
+  "#wintersmog",
+  "#sciencereels",
+  "#weatherfacts"
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Inversion_(meteorology)"
+ ],
+ "hook_options": [
+  {
+   "say": "धूप निकलने के बाद भी ज़मीन पर धुआं क्यों फंसा रहता है?",
+   "show": "Trapped Winter *Smog*",
+   "score": 8,
+   "style": "first draft"
+  },
+  {
+   "say": "धूप निकलने के बाद भी सारा स्मॉग नीचे ही क्यों फंसा रहता है?",
+   "show": "Why *smog* stays trapped?",
+   "score": 8,
+   "style": "why does ... ?"
+  },
+  {
+   "say": "धूप निकलने से स्मॉग उड़ने के बजाय ज़मीन के पास कैसे अटक जाता है?",
+   "show": "How *smog gets trapped*",
+   "score": 8,
+   "style": "how is ... built / done?"
+  },
+  {
+   "say": "क्या होगा अगर ऊपर की गर्म हवा सारे प्रदूषण पर एक ढक्कन लगा दे?",
+   "show": "Warm air as a *lid*",
+   "score": 8,
+   "style": "what if ...?"
+  },
+  {
+   "say": "सर्दियों में प्रदूषण ऊपर आसमान में उड़ने के बजाय नीचे क्यों बैठता है?",
+   "show": "Why *pollution* sinks low?",
+   "score": 8,
+   "style": "why does ... ?"
+  },
+  {
+   "say": "धूप निकलने पर हवा साफ होने के बजाय और ज़हरीली क्यों महसूस होती है?",
+   "show": "Sunny yet *toxic mornings*",
+   "score": 8,
+   "style": "why does ... ?"
+  },
+  {
+   "say": "सर्दियों की सुबह शहर पर सिर्फ धुआं नहीं, हवा का एक ढक्कन होता है।",
+   "show": "City under an *air lid*",
+   "score": 5,
+   "style": "something everyone sees but nobody notices"
+  },
+  {
+   "say": "क्या आपने ध्यान दिया है, सर्दियों का धुआं आसमान में कभी गायब क्यों नहीं होता?",
+   "show": "Notice the *unfading smoke*?",
+   "score": 6,
+   "style": "something everyone sees but nobody notices"
+  },
+  {
+   "say": "अगर ज़मीन बहुत तेज़ी से ठंडी हो जाए, तो स्मॉग कैसे लॉक हो जाता है?",
+   "show": "How cold ground *locks smog*",
+   "score": 6,
+   "style": "how is ... built / done?"
+  },
+  {
+   "say": "स्मॉग सिर्फ प्रदूषण नहीं है, ये हवा का तापमान उल्टा होने का नतीजा है।",
+   "show": "Real cause of *smog*",
+   "score": 5,
+   "style": "myth vs fact"
+  }
+ ]
+}
