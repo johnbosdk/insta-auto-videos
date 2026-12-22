@@ -237,7 +237,7 @@ Hard rules:
   linking words (because, so, now imagine, that means / क्योंकि, इसलिए, अब सोचिए, यानी) -> one everyday
   comparison for the hardest part -> the payoff that answers the hook -> one line to remember that leads
   back into the hook.
-- 8 to 12 scenes, 80 to 115 spoken words in total (35-45 seconds, so people watch to the end). Each scene is ONE short COMPLETE spoken
+- 6 to 8 scenes, 55 to 75 spoken words in total (22-30 seconds; longer reels were abandoned before the answer). Start answering in scene 2, explain ONE mechanism only, and save the most surprising detail for the second-last scene. Each scene is ONE short COMPLETE spoken
   sentence with a verb (5 to 14 words, 2 to 4 seconds) about ONE thing that can be shown: whenever the words
   move to a new place, time of day or object, start a new scene, so the picture changes exactly when the
   words change. Never headline fragments or lists of noun phrases.

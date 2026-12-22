@@ -201,11 +201,20 @@ watching a *story* that makes sense line by line. They scroll away from a list o
    answerable in a few words, ending with ? ("आपके शहर में आज सूरज कितने बजे ढला?"). The caption's last line
    repeats it. The follow line is added automatically; never ask for likes, comments or shares.
 
-**Length:** 8–12 scenes, 80–115 spoken words (about 35–45 seconds): shorter reels get watched to the end,
-which is what makes Instagram show them to more people. Each scene is ONE short *complete*
-spoken sentence with a verb (5–14 words, 2–4 seconds) about ONE thing that can be shown. Whenever the words
-move to a new place, time of day or object, start a new scene: the picture changes exactly when the words
-change ("…सुबह जल्दी हुई" → a moving dawn shot; "दिल्ली में…" → Delhi).
+**Length (22 Dec 2026, from this channel's numbers):** 6–8 scenes, **55–75 spoken words** (about 22–30 seconds).
+Reels of 110–120 words were watched for only 10–18 seconds, so most viewers never reached the answer. This
+replaces every longer length or scene count mentioned elsewhere. Each scene is ONE short *complete* spoken
+sentence with a verb (5–12 words, 2–4 seconds) about ONE thing that can be shown. Whenever the words move to a
+new place, time of day or object, start a new scene.
+
+**Short and sharp (these override the 7-step outline above where they differ):**
+- Scene 1: a concrete Indian contrast or number people can feel today, 12 words or fewer, and the picture
+  shows that contrast at once (two cities, two clocks, big against small), already moving.
+- Scene 2: start the answer straight away. No "why should I care" setup line.
+- Scenes 3–5: one mechanism only. Cut every second fact, date and side story.
+- Scene 6: the most surprising detail, saved for late, so there is a reason to stay.
+- Then one line a viewer would want to send to a friend, leading back into the hook, and the short question.
+- The same theme (fog, cricket ball, snow) at most twice in 7 days, counting each Part as one.
 
 **Language:** everyday spoken Hindi or Hinglish, as people really talk (बोलचाल, not textbook Hindi).
 Speak to the viewer as "आप". Explain every technical word in plain words the first time, or replace it
