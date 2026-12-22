@@ -1,0 +1,46 @@
+name: Blender reel test
+
+# Test only: renders a realistic 3D reel (one job per scene) and builds it. Posts nothing.
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "stills (quick check) or full"
+        default: stills
+
+permissions:
+  contents: read
+
+jobs:
+  scene:
+    strategy:
+      fail-fast: false
+      max-parallel: 7
+      matrix:
+        i: [0, 1, 2, 3, 4, 5, 6]
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install Blender
+        run: |
+          pip install -q "bpy==4.2.*"
+          sudo apt-get install -y -q libxi6 libxxf86vm1 libxfixes3 libxrender1 libsm6 libxkbcommon0 || true
+          command -v ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
+      - name: Render
+        run: |
+          mkdir -p frames out
+          python blender/manhole.py ${{ matrix.i }} ${{ inputs.mode }} "$PWD/frames" | grep -v "^Fra:" | tail -20
+          if [ "${{ inputs.mode }}" = "full" ]; then
+            ffmpeg -v error -y -framerate 12 -i frames/s${{ matrix.i }}-%03d.png \
+              -vf "minterpolate=fps=30:mi_mode=mci:mc_mode=aobmc:vsbmc=1" -c:v libx264 -crf 16 -pix_fmt yuv420p out/s${{ matrix.i }}.mp4
+          else
+            cp frames/*.png out/
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: scene-${{ matrix.i }}
+          path: out/*
