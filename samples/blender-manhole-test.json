@@ -21,8 +21,8 @@
  "scenes": [
   {
    "show": "Dhakkan *gol* hi kyun?",
-   "say": "सड़क के ये ढक्कन अक्सर गोल ही क्यों होते हैं?",
-   "say_roman": "Sadak ke ye dhakkan aksar gol hi kyun hote hain?",
+   "say": "सड़क पर लगे ढक्कन, अक्सर गोल क्यों होते हैं?",
+   "say_roman": "Sadak par lage dhakkan, aksar gol kyun hote hain?",
    "video_query": "manhole cover",
    "video_file": "blender-clips/s0.mp4"
   },
@@ -35,8 +35,8 @@
   },
   {
    "show": "Konaa *lamba* hai",
-   "say": "क्योंकि एक कोने से दूसरे कोने की दूरी, साइड से लंबी होती है।",
-   "say_roman": "Kyunki ek kone se doosre kone ki doori, side se lambi hoti hai.",
+   "say": "क्योंकि चौकोर का तिरछा नाप, उसकी सीधी भुजा से लंबा होता है।",
+   "say_roman": "Kyunki chaukor ka tircha naap, uski seedhi bhuja se lamba hota hai.",
    "video_query": "manhole cover",
    "video_file": "blender-clips/s2.mp4"
   },
@@ -71,7 +71,7 @@
  ],
  "hook_options": [
   {
-   "say": "सड़क के ये ढक्कन अक्सर गोल ही क्यों होते हैं?",
+   "say": "सड़क पर लगे ढक्कन, अक्सर गोल क्यों होते हैं?",
    "show": "Dhakkan *gol* hi kyun?",
    "score": 8,
    "style": "why"
