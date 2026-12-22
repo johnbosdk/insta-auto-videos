@@ -1,0 +1,268 @@
+{
+ "id": "2026-12-22-02-ankur-trainer-propeller",
+ "post_at": "2026-12-22T14:30:00+05:30",
+ "lang": "hi",
+ "category": "transport",
+ "style": "3d",
+ "niche": "Plane aur train ke raaz",
+ "pronounce": {},
+ "label": "विज्ञान",
+ "title": "आज वायुसेना में अंकुर: फ़ाइटर पायलट पहले प्रोपेलर प्लेन पर क्यों सीखते हैं?",
+ "scenes": [
+  {
+   "emoji": "✈️",
+   "show": "जेट से पहले *प्रोपेलर?*",
+   "say": "वायुसेना में आज आया अंकुर… फ़ाइटर पायलट प्रोपेलर पर क्यों सीखते हैं?",
+   "visual": "A small white and orange propeller trainer aircraft waiting on a runway at sunrise, its four-blade propeller spinning in warm golden light, camera slowly pulling back",
+   "params": {
+    "shot": "hook"
+   },
+   "pace": "fast",
+   "three": "export default function build({THREE, kit, params}) {\n  // A dawn airfield with a small white-orange propeller trainer (four-blade prop), a grey delta fighter,\n  // a red-white jet trainer, a line of sky rings, a dusty driving ground with a highway, and a village.\n  const shot = params.shot || 'hook', D = params.duration || 4;\n  const {scene, camera, key} = kit.world({sky: 'dusk', top: shot === 'ask' ? '#5b86d6' : '#4c72c9', bottom: '#ffc796',\n    fogDensity: 0.0021, stars: false, keyPos: [-60, 50, -45], shadowSize: 45, fov: 38});\n  key.color.set(0xffe4c4); key.intensity = 2.3;\n  scene.add(new THREE.HemisphereLight(0xe3ecff, 0x7a6a52, 0.85));\n  kit.seed(2212);\n  const sunAt = (x, y, z) => { key.position.set(x - 60, y + 50, z - 45); key.target.position.set(x, y, z); key.target.updateMatrixWorld(); };\n  const WHITE = 0xf8fafc, ORANGE = 0xf97316, BLUE = 0x1d4ed8, DARK = 0x1f2937;\n  const GLASS = () => kit.mat(0x8fd8ff, {opacity: 0.8, rough: 0.1, metal: 0.3, emissive: 0x0c4a6e, ei: 0.35});\n\n  // ---------------------------------------------------------------- land\n  scene.add(kit.ground({color: 0x79a05e}));\n  const fieldC = [0x9acd62, 0xd9c45a, 0x6fae4f, 0xb7d77a, 0xe0b24c, 0x8cbf55];\n  for (let i = 0; i < 70; i++) {\n    const w = kit.rand(18, 40), d = kit.rand(18, 46);\n    scene.add(kit.at(kit.box(w, 0.06, d, fieldC[i % 6], {cast: false}), kit.rand(-500, -60), 0.03, kit.rand(-420, 220)));\n  }\n  for (let i = 0; i < 170; i++) {\n    const x = kit.rand(-520, 240), z = kit.rand(-480, 200);\n    if (Math.abs(x) < 34 || (x > 15 && x < 130 && z > 10 && z < 115) || (x > 260)) continue;\n    scene.add(kit.at(kit.tree({h: kit.rand(4, 9), color: 0x2f7d4f, color2: 0x4caf6a}), x, 0, z));\n  }\n  for (let i = 0; i < 26; i++) {\n    const a = i / 26 * Math.PI * 2, r = kit.rand(600, 680), h = kit.rand(26, 52);\n    scene.add(kit.at(kit.mountain({r: kit.rand(80, 140), h, color: 0x7f93c2}), Math.cos(a) * r, h / 2 - 2, Math.sin(a) * r - 80));\n  }\n  for (let i = 0; i < 22; i++) {\n    const c = kit.cloud({size: kit.rand(2.5, 4.5), color: 0xfff4ea, opacity: 0.95});\n    c.material.emissive.set(0xffe6d2); c.material.emissiveIntensity = 0.6;\n    c.position.set(kit.rand(-480, 300), kit.rand(70, 130), kit.rand(-480, 220)); scene.add(c);\n  }\n\n  // ---------------------------------------------------------------- airfield\n  scene.add(kit.at(kit.runway({length: 640, w: 22}), 0, 0, -160));\n  for (let x = -8.4; x <= 8.5; x += 2.4) scene.add(kit.at(kit.box(1.2, 0.07, 9, kit.glowMat(0xffffff, 0.5), {cast: false}), x, 0.05, 150));\n  scene.add(kit.at(kit.box(74, 0.05, 52, 0x8b93a1, {cast: false}), 56, 0.03, 45));\n  [[40, 0xe5e7eb, 0x60a5fa], [72, 0xfde68a, 0xf87171], [104, 0xe5e7eb, 0x34d399]].forEach(([x, wc, rc]) => {\n    scene.add(kit.at(kit.box(26, 9, 18, wc), x, 4.5, 98));\n    const arch = []; for (let k = 0; k <= 16; k++) { const a = Math.PI * k / 16; arch.push([13 * Math.cos(a), 4.6 * Math.sin(a)]); }\n    scene.add(kit.at(kit.extrude(arch, 18, rc), x, 9, 98));\n  });\n  scene.add(kit.at(kit.cyl(1.6, 2.2, 16, 0xf1f5f9, 10), -46, 8, 40));\n  scene.add(kit.at(kit.box(6, 3, 6, kit.mat(0x7dd3fc, {emissive: 0x38bdf8, ei: 0.6, rough: 0.2})), -46, 17.5, 40));\n  scene.add(kit.at(kit.box(6.8, 0.5, 6.8, 0x334155), -46, 19.3, 40));\n  const towerLight = kit.glowLight(0x4ade80, {size: 0.5, cast: false}); towerLight.position.set(-46, 20.1, 40); scene.add(towerLight);\n  const sock = new THREE.Group();\n  sock.add(kit.at(kit.cyl(0.1, 0.1, 6, 0xe5e7eb, 6), 0, 3, 0));\n  const sc = kit.cone(0.55, 2.8, ORANGE, 10); sc.rotation.z = Math.PI / 2; sc.position.set(1.5, 5.8, 0); sock.add(sc);\n  sock.position.set(-24, 0, 70); scene.add(sock);\n\n  // ---------------------------------------------------------------- the trainer (forward is -Z)\n  const trainer = () => {\n    const g = new THREE.Group();\n    const body = kit.cyl(0.8, 0.8, 4.2, WHITE, 16); body.rotation.x = Math.PI / 2; body.position.z = -1.2; g.add(body);\n    const cowl = kit.cyl(0.8, 0.62, 1.6, BLUE, 16); cowl.rotation.x = Math.PI / 2; cowl.position.z = -4.1; g.add(cowl);\n    const tail = kit.cyl(0.22, 0.8, 4.6, WHITE, 16); tail.rotation.x = Math.PI / 2; tail.position.z = 3.2; g.add(tail);\n    const spin = kit.cone(0.55, 1.0, ORANGE, 14); spin.rotation.x = -Math.PI / 2; spin.position.z = -5.4; g.add(spin);\n    for (const s of [-1, 1]) {\n      g.add(kit.at(kit.box(0.03, 0.2, 4.2, ORANGE, {cast: false}), s * 0.81, 0.05, -1.2));\n      const wg = new THREE.Group(); wg.rotation.z = s * 0.06; wg.position.set(0, -0.45, 0);\n      const w = kit.extrude([[0, 0], [s * 5.4, 0.35], [s * 5.4, 1.35], [0, 1.9]], 0.18, WHITE); w.rotation.x = Math.PI / 2; w.position.set(0, 0, -2.0); wg.add(w);\n      wg.add(kit.at(kit.box(0.16, 0.24, 1.0, ORANGE), s * 5.45, 0, -1.15));\n      const nav = kit.glowLight(s < 0 ? 0xff3030 : 0x30ff70, {size: 0.28, cast: false}); nav.position.set(s * 5.6, 0, -1.2); wg.add(nav);\n      g.add(wg);\n      const hs = kit.extrude([[0, 0], [s * 2.1, 0.3], [s * 2.1, 0.95], [0, 1.2]], 0.12, WHITE); hs.rotation.x = Math.PI / 2; hs.position.set(0, 0.15, 4.2); g.add(hs);\n    }\n    const fin = kit.extrude([[0, 0], [1.5, 1.9], [2.2, 1.9], [2.0, 0]], 0.14, ORANGE); fin.rotation.y = -Math.PI / 2; fin.position.set(0, 0.55, 3.5); g.add(fin);\n    const canopy = kit.ball(1, GLASS(), 2, {cast: false}); canopy.scale.set(0.62, 0.62, 2.0); canopy.position.set(0, 0.62, -1.3); g.add(canopy);\n    g.add(kit.at(kit.box(1.05, 0.08, 0.12, 0x334155), 0, 1.18, -1.3));\n    const gear = new THREE.Group();\n    [[0, -3.8], [-1.5, -0.9], [1.5, -0.9]].forEach(([x, z]) => {\n      gear.add(kit.at(kit.cyl(0.06, 0.06, 0.9, 0x9ca3af, 6), x, -1.0, z));\n      const wh = kit.cyl(0.3, 0.3, 0.2, 0x111827, 12); wh.rotation.z = Math.PI / 2; wh.position.set(x, -1.3, z); gear.add(wh);\n    });\n    g.add(gear);\n    const prop = new THREE.Group(); prop.position.z = -5.15;\n    for (let k = 0; k < 4; k++) {\n      const p = new THREE.Group(); p.rotation.z = k * Math.PI / 2;\n      p.add(kit.at(kit.box(0.28, 2.3, 0.07, DARK), 0, 1.25, 0), kit.at(kit.box(0.29, 0.28, 0.08, ORANGE), 0, 2.3, 0));\n      prop.add(p);\n    }\n    g.add(prop);\n    const disc = kit.cyl(2.5, 2.5, 0.02, kit.mat(0xffffff, {opacity: 0.14, rough: 0.3}), 40, {cast: false}); disc.rotation.x = Math.PI / 2; disc.position.z = -5.15; g.add(disc);\n    const hub = new THREE.Object3D(); hub.position.z = -5.6; g.add(hub);\n    g.prop = prop; g.disc = disc; g.gear = gear; g.canopy = canopy; g.hub = hub;\n    return g;\n  };\n  // ---------------------------------------------------------------- the fighter (forward is -Z)\n  const fighter = () => {\n    const g = new THREE.Group(), GREY = 0x8b97a8, DG = 0x475569;\n    const b = kit.cyl(0.75, 0.6, 9, GREY, 16); b.rotation.x = Math.PI / 2; g.add(b);\n    const nose = kit.cone(0.6, 3.2, GREY, 16); nose.rotation.x = -Math.PI / 2; nose.position.z = -6.1; g.add(nose);\n    const can = kit.ball(1, GLASS(), 2, {cast: false}); can.scale.set(0.45, 0.45, 1.4); can.position.set(0, 0.6, -3.2); g.add(can);\n    for (const s of [-1, 1]) { const w = kit.extrude([[0, 0], [s * 4.2, 4.6], [s * 4.2, 5.4], [0, 5.4]], 0.15, GREY); w.rotation.x = Math.PI / 2; w.position.set(0, -0.1, -1.5); g.add(w); }\n    const fin = kit.extrude([[0, 0], [2.4, 2.6], [3.2, 2.6], [3.4, 0]], 0.14, DG); fin.rotation.y = -Math.PI / 2; fin.position.set(0, 0.6, 1.0); g.add(fin);\n    g.add(kit.at(kit.cyl(0.55, 0.62, 0.6, 0x334155, 14), 0, 0, 4.8, 0, Math.PI / 2));\n    const flame = new THREE.Group();\n    const fc = kit.cone(0.48, 2.4, kit.glowMat(0xffa94d, 2.6), 14, {cast: false}); fc.rotation.x = Math.PI / 2; fc.position.z = 6.3; flame.add(fc);\n    const fl = kit.glowLight(0xff8a3d, {size: 0.55, intensity: 4, distance: 12, halo: 0.9}); fl.position.z = 5.4; flame.add(fl);\n    g.add(flame);\n    const vapor = new THREE.Mesh(new THREE.ConeGeometry(2.3, 4.2, 28, 1, true), kit.mat(0xffffff, {opacity: 0.3, emissive: 0xffffff, ei: 0.3, side: THREE.DoubleSide}));\n    vapor.rotation.x = -Math.PI / 2; vapor.position.z = -0.8; g.add(vapor);\n    const gear = new THREE.Group();\n    [[0, -4.5], [-1.4, 0.5], [1.4, 0.5]].forEach(([x, z]) => { gear.add(kit.at(kit.cyl(0.07, 0.07, 1.1, 0x9ca3af, 6), x, -1.0, z)); const wh = kit.cyl(0.32, 0.32, 0.22, 0x111827, 12); wh.rotation.z = Math.PI / 2; wh.position.set(x, -1.5, z); gear.add(wh); });\n    g.add(gear);\n    g.flame = flame; g.flameLight = fl; g.vapor = vapor; g.gear = gear; g.canopy = can;\n    return g;\n  };\n  const jetTrainer = () => {\n    const g = new THREE.Group(), RED = 0xdc2626;\n    const b = kit.cyl(0.62, 0.5, 7, WHITE, 16); b.rotation.x = Math.PI / 2; g.add(b);\n    const nose = kit.cone(0.5, 2.2, RED, 16); nose.rotation.x = -Math.PI / 2; nose.position.z = -4.6; g.add(nose);\n    const can = kit.ball(1, GLASS(), 2, {cast: false}); can.scale.set(0.42, 0.48, 1.7); can.position.set(0, 0.55, -2.0); g.add(can);\n    for (const s of [-1, 1]) {\n      const w = kit.extrude([[0, 0], [s * 4.2, 1.6], [s * 4.2, 2.5], [0, 3.0]], 0.14, WHITE); w.rotation.x = Math.PI / 2; w.position.set(0, -0.25, -0.8); g.add(w);\n      g.add(kit.at(kit.box(0.2, 0.22, 0.95, RED), s * 4.25, -0.25, 1.25));\n      const hs = kit.extrude([[0, 0], [s * 1.8, 0.6], [s * 1.8, 1.1], [0, 1.3]], 0.1, WHITE); hs.rotation.x = Math.PI / 2; hs.position.set(0, 0.1, 2.4); g.add(hs);\n    }\n    const fin = kit.extrude([[0, 0], [1.6, 1.9], [2.3, 1.9], [2.4, 0]], 0.12, RED); fin.rotation.y = -Math.PI / 2; fin.position.set(0, 0.45, 1.3); g.add(fin);\n    [[0, -3.2], [-1.2, 0.6], [1.2, 0.6]].forEach(([x, z]) => { g.add(kit.at(kit.cyl(0.06, 0.06, 0.9, 0x9ca3af, 6), x, -0.9, z)); const wh = kit.cyl(0.28, 0.28, 0.2, 0x111827, 12); wh.rotation.z = Math.PI / 2; wh.position.set(x, -1.3, z); g.add(wh); });\n    g.canopy = can; return g;\n  };\n\n  const tr = trainer(); scene.add(tr);\n  const fj = fighter(); scene.add(fj); fj.visible = false;\n  const spinProp = (T, rate) => { tr.prop.rotation.z = T * rate; tr.disc.material.opacity = 0.08 + Math.min(0.22, rate * 0.012); };\n\n  // ---------------------------------------------------------------- shot props\n  const RINGS = shot === 'mistake' || shot === 'time', ringY = 14;\n  const rings = [];\n  if (RINGS) {\n    for (let i = 0; i < 16; i++) { const r = kit.torus(3.2, 0.2, kit.glowMat(0x4ade80, 0.9), {cast: false}); r.position.set(0, ringY, 40 - 30 * i); scene.add(r); rings.push(r); }\n    const line = kit.cyl(0.07, 0.07, 480, kit.glowMat(0x86efac, 1.3), 6, {cast: false}); line.rotation.x = Math.PI / 2; line.position.set(0, ringY, -190); scene.add(line);\n  }\n  const N = 150, dots = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 1),\n    new THREE.MeshStandardMaterial({color: shot === 'mistake' ? 0xff4d4d : 0xffffff, emissive: shot === 'mistake' ? 0xff2020 : 0xfff3e0, emissiveIntensity: shot === 'mistake' ? 1.6 : 0.6, roughness: 0.6}), N);\n  dots.visible = false; scene.add(dots);\n  const m4 = new THREE.Matrix4(), q0 = new THREE.Quaternion(), v1 = new THREE.Vector3(), sc1 = new THREE.Vector3();\n  const placeDot = (i, x, y, z, s) => { m4.compose(v1.set(x, y, z), q0, sc1.set(s, s, s)); dots.setMatrixAt(i, m4); };\n\n  let car = null, fast = [], hwy = null;\n  if (shot === 'ground') {\n    scene.add(kit.at(kit.box(74, 0.08, 46, 0xd8ad72, {cast: false}), 300, 0.04, 2));\n    for (let i = 0; i < 7; i++) scene.add(kit.at(kit.cone(0.6, 1.5, ORANGE, 10), 276 + i * 8, 0.75, 0));\n    for (let i = 0; i < 40; i++) { const x = kit.rand(250, 360), z = kit.rand(-120, 60); if (Math.abs(z - 2) < 26 && Math.abs(x - 300) < 40) continue; if (Math.abs(z + 40) < 10) continue; scene.add(kit.at(kit.tree({h: kit.rand(4, 8), color: 0x2f7d4f, color2: 0x4caf6a}), x, 0, z)); }\n    const rd = kit.road({w: 14, length: 520}); rd.rotation.y = Math.PI / 2; rd.position.set(300, 0, -40); scene.add(rd);\n    car = kit.car({color: 0xef4444}); scene.add(car);\n    const cc = [0x2563eb, 0xfacc15, 0xffffff, 0x22c55e, 0xa855f7, 0xf97316];\n    for (let i = 0; i < 8; i++) { const c = kit.car({color: cc[i % 6]}); c.userData = {lane: i % 2 ? -36.5 : -43.5, dir: i % 2 ? -1 : 1, off: i * 41}; c.rotation.y = i % 2 ? Math.PI / 2 : -Math.PI / 2; scene.add(c); fast.push(c); }\n    hwy = new THREE.Object3D(); hwy.position.set(318, 1.5, -40); scene.add(hwy);\n  }\n  if (shot === 'ask') {\n    const hc = [[0xfde68a, 0xb91c1c], [0xbfdbfe, 0x9a3412], [0xfbcfe8, 0x7c2d12], [0xbbf7d0, 0x92400e], [0xfed7aa, 0x991b1b], [0xe9d5ff, 0x78350f]];\n    [[-434, 22], [-424, 8], [-410, 16], [-400, 2], [-442, 4], [-394, 26], [-418, -6]].forEach(([x, z], i) => scene.add(kit.at(kit.house({w: kit.rand(5, 7), d: 5, h: kit.rand(3.5, 5), color: hc[i % 6][0], roof: hc[i % 6][1]}), x, 0, z, kit.rand(-0.4, 0.4))));\n    const palm = (x, z, h, lean) => {\n      const g = new THREE.Group(); const tk = kit.cyl(0.22, 0.34, h, 0x8b5a2b, 7); tk.position.y = h / 2; g.add(tk);\n      for (let k = 0; k < 7; k++) { const lf = kit.box(0.7, 0.1, 4.6, 0x2f9e44); lf.geometry.translate(0, 0, 2.3); lf.position.y = h; lf.rotation.set(0.45, k * Math.PI * 2 / 7, 0, 'YXZ'); g.add(lf); }\n      g.position.set(x, 0, z); g.rotation.z = lean; scene.add(g);\n    };\n    palm(-427, 52, 10, 0.08); palm(-413, 50, 9, -0.1); palm(-433, 36, 11, 0.04); palm(-405, 34, 10, -0.06); palm(-418, 16, 12, 0.03);\n  }\n  let jt = null, pads = [];\n  if (shot === 'ladder') {\n    jt = jetTrainer(); jt.position.set(56, 1.5, 45); jt.rotation.y = Math.PI - 0.55; scene.add(jt);\n    pads = [32, 56, 80].map((x, i) => { const p = kit.cyl(7, 7, 0.08, kit.mat([0xf97316, 0xef4444, 0x3b82f6][i], {emissive: [0xf97316, 0xef4444, 0x3b82f6][i], ei: 0.1, rough: 0.6}), 32, {cast: false}); p.position.set(x, 0.07, 45); scene.add(p); return p; });\n  }\n  let sun = null;\n  if (shot === 'end' || shot === 'hook') { sun = kit.sun({r: 11}); if (shot === 'end') sun.position.set(-265, 74, 187); else sun.position.set(160, 62, 335); sun.traverse(o => { if (o.material) o.material.fog = false; }); scene.add(sun); }\n\n  const anchors = {};\n  if (shot === 'first' || shot === 'end') anchors.prop = tr.hub;\n  if (shot === 'slow' || shot === 'hook') anchors.ankur = tr.canopy;\n  if (shot === 'mistake') anchors.jet = fj.canopy;\n  if (shot === 'ladder') { anchors.jettr = jt.canopy; anchors.fighter = fj.canopy; }\n  if (shot === 'ground') { anchors.car = car; anchors.highway = hwy; }\n\n  const yawOf = (vx, vz) => Math.atan2(-vx, -vz);\n\n  return {scene, camera, anchors, bloom: {strength: 0.45, radius: 0.5, threshold: 0.86},\n    update(t) {\n      const T = t + (params.start || 0);\n      towerLight.setOn(kit.blink(T, 1.4, 0.5));\n      sock.rotation.y = 0.25 * Math.sin(T * 0.9);\n      tr.visible = true; fj.visible = false; tr.gear.visible = true; tr.rotation.set(0, 0, 0); tr.up.set(0, 1, 0);\n      fj.flame.visible = true; fj.vapor.visible = false; fj.gear.visible = false;\n\n      if (shot === 'hook') {\n        tr.position.set(0, 1.6, 120); spinProp(T, 9); sunAt(0, 0, 120);\n        const e = kit.easeInOut(kit.prog(t, 0, D));\n        kit.look(camera, [kit.lerp(-9.5, -21, e), kit.lerp(2.8, 7.4, e), kit.lerp(104, 92, e)], [kit.lerp(0, 1, e), kit.lerp(2.5, 3.2, e), kit.lerp(115.5, 119.5, e)]);\n      } else if (shot === 'first') {\n        const s = 6 * t + 5 * t * t, z = 120 - s, lift = kit.smooth(kit.prog(t, D * 0.45, D)), y = 1.6 + lift * lift * 9;\n        tr.position.set(0, y, z); tr.rotation.x = 0.16 * kit.smooth(kit.prog(t, D * 0.36, D * 0.62)); tr.gear.visible = y < 6; spinProp(T, 16);\n        sunAt(0, 0, z);\n        kit.look(camera, [-28, 4.5 + y * 0.6, z + 13], [0, y + 1.6, z - 2]);\n      } else if (shot === 'jet') {\n        tr.visible = false; fj.visible = true; fj.vapor.visible = true;\n        const z = 150 - 95 * t; fj.position.set(-20, 34, z); fj.rotation.set(0, 0, 0.06 * Math.sin(T * 2));\n        fj.vapor.material.opacity = 0.18 + 0.2 * kit.pulse(T, 0.5); fj.vapor.scale.setScalar(1 + 0.06 * Math.sin(T * 9));\n        sunAt(-20, 34, z);\n        kit.look(camera, [-38 + t * 1.5, 33, z + 22 + t * 5], [-20, 35.5, z - 3]);\n      } else if (shot === 'mistake') {\n        tr.visible = false; fj.visible = true;\n        const z = 60 - 85 * t, k = 0.000104, dOf = zz => Math.max(0, 60 - zz - 25), xOf = zz => k * dOf(zz) * dOf(zz);\n        const x = xOf(z), vx = 2 * k * dOf(z) * 85;\n        fj.position.set(x, ringY, z); fj.rotation.set(0, yawOf(vx, -85), -0.35 * Math.min(1, vx / 40));\n        fj.flameLight.setOn(0.35);\n        rings.forEach(r => { if (r.position.z > z - 45) { const miss = Math.abs(xOf(r.position.z)) > 2.6; r.material.color.set(miss ? 0xff3b3b : 0x4ade80); r.material.emissive.set(miss ? 0xff3b3b : 0x4ade80); } });\n        dots.visible = true; for (let i = 0; i < N; i++) { const zz = kit.lerp(60, z + 6, i / (N - 1)); placeDot(i, xOf(zz), ringY, zz, 0.16); } dots.instanceMatrix.needsUpdate = true;\n        sunAt(x, ringY, z);\n        kit.look(camera, [x * 0.6 + 3, 20, z + 25], [x * 0.85, 13.2, z - 20]);\n      } else if (shot === 'slow') {\n        const z = 60 - 11 * t; tr.position.set(-150, 26 + 0.4 * Math.sin(T * 1.3), z); tr.rotation.set(0.04, 0, 0.06 * Math.sin(T * 0.8)); tr.gear.visible = false; spinProp(T, 13);\n        sunAt(-150, 26, z);\n        kit.look(camera, [-171 + t * 1.2, 31, z - 20 + t * 0.8], [-150, 26.6, z - 1]);\n      } else if (shot === 'time') {\n        const z = 50 - 13 * t, p = kit.prog(t, 0, D * 0.85), x = 2.1 * Math.sin(Math.PI * p), vx = 2.1 * Math.PI * Math.cos(Math.PI * p) / (D * 0.85);\n        tr.position.set(x, ringY, z); tr.rotation.set(0, yawOf(p < 1 ? vx : 0, -13), -0.5 * (p < 1 ? vx : 0) / 3); tr.gear.visible = false; spinProp(T, 13);\n        dots.visible = true; for (let i = 0; i < N; i++) { const tt = t * i / (N - 1), pp = kit.prog(tt, 0, D * 0.85); placeDot(i, 2.1 * Math.sin(Math.PI * pp), ringY - 0.2, 50 - 13 * tt + 7, 0.22); } dots.instanceMatrix.needsUpdate = true;\n        sunAt(x, ringY, z);\n        kit.look(camera, [x * 0.5 + 8, 20.5, z + 29], [x * 0.6, 13.6, z - 12]);\n      } else if (shot === 'ground') {\n        tr.visible = false;\n        const cx = 268 + 4.8 * t, cz = 3.4 * Math.sin((cx - 272) / 8 * Math.PI), vz = 3.4 * Math.cos((cx - 272) / 8 * Math.PI) * Math.PI / 8 * 4.8;\n        car.position.set(cx, 0, cz); car.rotation.y = yawOf(4.8, vz);\n        fast.forEach(c => { const u = c.userData, span = 320; let x = ((u.off + T * 46) % span + span) % span; x = u.dir > 0 ? 140 + x : 460 - x; c.position.set(x, 0, u.lane); });\n        sunAt(300, 0, 0);\n        kit.look(camera, [cx + 4, 12.5, 27], [cx - 0.5, 0.5, -12]);\n      } else if (shot === 'aero') {\n        const C = [-120, 60, -60], R = 16, a = 2 * Math.PI * (0.92 * t / D) - 0.25;\n        const P = a2 => [C[0], C[1] - R * Math.cos(a2), C[2] - R * Math.sin(a2)];\n        const p = P(a), f = [0, Math.sin(a), -Math.cos(a)];\n        tr.position.set(p[0], p[1], p[2]); tr.gear.visible = false; tr.up.set(0, Math.cos(a), Math.sin(a));\n        tr.lookAt(p[0] - f[0], p[1] - f[1], p[2] - f[2]); spinProp(T, 13);\n        dots.visible = true; for (let i = 0; i < N; i++) { const q = P(kit.lerp(-0.25, a - 0.32, i / (N - 1))); placeDot(i, q[0], q[1], q[2], 0.55 + 0.35 * (1 - i / N)); } dots.instanceMatrix.needsUpdate = true;\n        sunAt(C[0], C[1], C[2]);\n        kit.look(camera, [C[0] + 84, C[1] + 1, C[2] + 6 - t * 1.2], [C[0], C[1] + 6, C[2]]);\n      } else if (shot === 'ladder') {\n        fj.visible = true; fj.flame.visible = false; fj.gear.visible = true;\n        tr.position.set(32, 1.6, 45); tr.rotation.set(0, Math.PI - 0.55, 0); spinProp(T, 8);\n        fj.position.set(80, 2.0, 45); fj.rotation.set(0, Math.PI - 0.55, 0);\n        const e = kit.easeInOut(kit.prog(t, 0.15, D - 0.25)), cx = kit.lerp(30, 80, e);\n        pads.forEach((pd, i) => { pd.material.emissiveIntensity = 0.08 + 0.55 * kit.smooth(1 - Math.abs(cx - [32, 56, 80][i]) / 16); });\n        sunAt(56, 0, 45);\n        kit.look(camera, [cx + 2, 7, 74], [cx, 2.2, 45]);\n      } else if (shot === 'end') {\n        const X = -150, z = -11 * t, y = 46 + 2.2 * t; tr.position.set(X, y, z); tr.rotation.set(0.17, 0, 0); tr.gear.visible = false; spinProp(T, 11);\n        const e = kit.easeInOut(kit.prog(t, 0, D));\n        sunAt(X, y, z);\n        kit.look(camera, [X + kit.lerp(3.4, 12, e), y + kit.lerp(0.7, 3.4, e), z + kit.lerp(-10, -28, e)], [X, y + kit.lerp(0.6, 2.4, e), z + kit.lerp(-5.4, 0, e)]);\n      } else {   // ask: the trainer crossing high over a village, seen from the ground\n        camera.fov = 55; camera.updateProjectionMatrix();\n        const x = -438 + 7 * t; tr.position.set(x, 40, -12); tr.rotation.set(0, -Math.PI / 2, 0.08 * Math.sin(T)); tr.gear.visible = false; spinProp(T, 13);\n        sunAt(-420, 0, 10);\n        kit.look(camera, [-420, 2, 70], [x * 0.8 - 420 * 0.2, 44, -12]);\n      }\n    }};\n}"
+  },
+  {
+   "emoji": "🛫",
+   "show": "पहला प्लेन *प्रोपेलर* वाला",
+   "say": "वायुसेना का हर पायलट पहले प्रोपेलर प्लेन ही उड़ाता है।",
+   "visual": "A small propeller trainer plane accelerating down a runway at dawn and lifting off into a pastel sky, trees and hangars sliding past",
+   "params": {
+    "shot": "first"
+   },
+   "callouts": [
+    {
+     "anchor": "prop",
+     "title": "प्रोपेलर",
+     "text": "इंजन इसे तेज़ी से घुमाता है",
+     "at": 0.8,
+     "side": "up"
+    }
+   ],
+   "same_as": 0,
+   "cut": true
+  },
+  {
+   "emoji": "🚀",
+   "show": "जेट: *आवाज़* से तेज़",
+   "say": "सोचिए… फ़ाइटर जेट आवाज़ से भी तेज़ उड़ते हैं।",
+   "visual": "A sleek grey delta-wing fighter jet streaking low over an airfield at dawn with a glowing afterburner and a white vapour cone around its body",
+   "params": {
+    "shot": "jet"
+   },
+   "sfx": "pass/jet",
+   "same_as": 0,
+   "cut": true
+  },
+  {
+   "emoji": "⚠️",
+   "show": "छोटी ग़लती, *बड़ा* फ़ासला",
+   "say": "उस रफ़्तार पर छोटी ग़लती पल भर में बड़ी बनती है।",
+   "visual": "A grey fighter jet racing past a line of glowing green rings in the sky, drifting off its path as a red trail stretches behind it",
+   "params": {
+    "shot": "mistake"
+   },
+   "callouts": [
+    {
+     "anchor": "jet",
+     "title": "रास्ते से भटका",
+     "text": "पल भर में बड़ा फ़ासला",
+     "at": 1.8,
+     "side": "up"
+    }
+   ],
+   "same_as": 0,
+   "cut": true
+  },
+  {
+   "emoji": "🐢",
+   "show": "अंकुर उड़ता है *धीरे* भी",
+   "say": "पर अंकुर [short pause] करीब 135 km/h जितना धीमा भी उड़ सकता है।",
+   "visual": "A small white propeller trainer flying gently and slowly over green and yellow farm fields at sunrise, the camera gliding alongside it",
+   "params": {
+    "shot": "slow"
+   },
+   "big": "135 km/h",
+   "pace": "slow",
+   "callouts": [
+    {
+     "anchor": "ankur",
+     "title": "अंकुर HTT-40",
+     "text": "HAL का बना देसी ट्रेनर",
+     "at": 0.5,
+     "side": "up"
+    }
+   ],
+   "same_as": 0,
+   "cut": true
+  },
+  {
+   "emoji": "🧠",
+   "show": "सुधारने का *वक़्त*",
+   "say": "इससे सोचने और ग़लती सुधारने का पूरा वक़्त मिलता है।",
+   "visual": "A small propeller trainer calmly flying through a line of glowing green rings in a soft morning sky, drifting slightly and gently returning to the centre",
+   "params": {
+    "shot": "time"
+   },
+   "same_as": 0,
+   "cut": true
+  },
+  {
+   "emoji": "🚗",
+   "show": "पहले *खाली मैदान*",
+   "say": "जैसे गाड़ी खाली मैदान में सीखते हैं, हाईवे पर नहीं।",
+   "visual": "A small red car weaving slowly between orange cones on an empty dusty ground while fast cars rush along a highway behind it at sunrise",
+   "params": {
+    "shot": "ground"
+   },
+   "callouts": [
+    {
+     "anchor": "car",
+     "title": "खाली मैदान",
+     "text": "पहले धीरे-धीरे सीखना",
+     "at": 0.6,
+     "side": "up"
+    }
+   ],
+   "same_as": 0,
+   "cut": true
+  },
+  {
+   "emoji": "🔄",
+   "show": "*कलाबाज़ी* भी यहीं",
+   "say": "इसी पर टेकऑफ़, लैंडिंग, कलाबाज़ी और गिरता प्लेन संभालना सीखते हैं।",
+   "visual": "A small white propeller trainer flying a full loop in a pastel morning sky above farm fields, leaving a curved white smoke trail behind it",
+   "params": {
+    "shot": "aero"
+   },
+   "same_as": 0,
+   "cut": true
+  },
+  {
+   "emoji": "🪜",
+   "show": "प्रोपेलर, जेट, फिर *फ़ाइटर*",
+   "say": "फिर बारी आती है जेट ट्रेनर की, फिर फ़ाइटर की।",
+   "visual": "A propeller trainer, a red and white jet trainer and a grey fighter jet parked in a row on an airfield apron at sunrise, each on a glowing pad",
+   "params": {
+    "shot": "ladder"
+   },
+   "callouts": [
+    {
+     "anchor": "jettr",
+     "title": "जेट ट्रेनर",
+     "text": "दूसरा कदम",
+     "at": 1.0,
+     "side": "up"
+    },
+    {
+     "anchor": "fighter",
+     "title": "फ़ाइटर",
+     "text": "आख़िरी मंज़िल",
+     "at": 2.4,
+     "side": "up"
+    }
+   ],
+   "same_as": 0,
+   "cut": true
+  },
+  {
+   "emoji": "🌅",
+   "show": "कहानी शुरू *प्रोपेलर* से",
+   "say": "<breath> यानी हर फ़ाइटर पायलट की कहानी, घूमते प्रोपेलर से शुरू होती है।",
+   "visual": "Close-up of the spinning four-blade propeller of a small trainer plane climbing toward a glowing rising sun, the camera slowly pulling back to reveal the plane",
+   "params": {
+    "shot": "end"
+   },
+   "pace": "slow",
+   "same_as": 0,
+   "cut": true
+  },
+  {
+   "emoji": "👀",
+   "show": "ऐसा प्लेन *देखा है?*",
+   "say": "क्या आपने कभी आगे पंखे वाला प्लेन देखा है?",
+   "visual": "A small propeller plane passing high over colourful village houses and palm trees in a golden morning sky, seen from the ground looking up",
+   "params": {
+    "shot": "ask"
+   },
+   "same_as": 0,
+   "cut": true
+  }
+ ],
+ "caption": "आज वायुसेना में अंकुर (HTT-40): फ़ाइटर पायलट पहले प्रोपेलर प्लेन पर क्यों सीखते हैं? ✈️\nधीमी रफ़्तार नए पायलट को सोचने और ग़लती सुधारने का वक़्त देती है, इसलिए पहले प्रोपेलर, फिर जेट ट्रेनर और फिर फ़ाइटर।\n\nआज 22 दिसंबर को वायुसेना ने तमिलनाडु के ताम्बरम में HAL का बना देसी बेसिक ट्रेनर HTT-40 'अंकुर' औपचारिक रूप से शामिल किया। इसमें टर्बोप्रॉप इंजन है, यानी एक छोटा टर्बाइन जो आगे लगा प्रोपेलर घुमाता है। ट्रेनी और इंस्ट्रक्टर की दो सीटें एक के पीछे एक हैं, स्क्रीन वाला ग्लास कॉकपिट है, और ऐसी इजेक्शन सीटें हैं जो ज़मीन पर खड़े प्लेन से भी काम करती हैं। फ्लैप खोलकर ये करीब 135 km/h तक धीमा उड़ सकता है।\n\nक्या आपने कभी आगे पंखे वाला प्लेन देखा है?",
+ "hashtags": [
+  "#htt40",
+  "#ankur",
+  "#indianairforce",
+  "#aviationfacts",
+  "#hindifacts"
+ ],
+ "sources": [
+  "https://ommcomnews.com/india-news/iaf-to-induct-indigenous-htt-40-basic-trainer-aircraft-ankur-at-tambaram-today/",
+  "https://idrw.org/iaf-htt-40-ankur-trainer-induction-december-22/",
+  "https://www.gktoday.in/first-htt-40-ankur-aircraft-set-to-join-iaf-flying-line/",
+  "https://www.airforce-technology.com/projects/hal-htt-40-trainer-aircraft/",
+  "https://www.tribuneindia.com/news/india/explainer-what-are-shortcomings-in-training-of-iaf-pilots-that-cag-flagged",
+  "https://flyawaysimulation.com/ask/answers/propeller-aircraft-vs-jets-beginners/"
+ ],
+ "hook_options": [
+  {
+   "say": "वायुसेना में आज आया अंकुर… फ़ाइटर पायलट प्रोपेलर पर क्यों सीखते हैं?",
+   "show": "जेट से पहले *प्रोपेलर?*",
+   "style": "why does",
+   "score": 8
+  },
+  {
+   "say": "फ़ाइटर जेट उड़ाने वाला हर पायलट, पहले पंखे वाला प्लेन क्यों उड़ाता है?",
+   "show": "पहले *पंखे* वाला प्लेन?",
+   "style": "everyone sees, nobody notices",
+   "score": 8
+  },
+  {
+   "say": "135 km/h जितना धीमा उड़ सकने वाला प्लेन, फ़ाइटर पायलट कैसे बनाता है?",
+   "show": "*135 km/h* वाला ट्रेनर",
+   "style": "a striking number",
+   "score": 10
+  },
+  {
+   "say": "अगर नया पायलट सीधे फ़ाइटर जेट पर सीखे, तो क्या होगा?",
+   "show": "सीधे *जेट* पर सीखें तो?",
+   "style": "what if",
+   "score": 8
+  },
+  {
+   "say": "आज वायुसेना में आया अंकुर, इसके आगे पंखा क्यों घूमता है?",
+   "show": "अंकुर का *पंखा* क्यों?",
+   "style": "why does",
+   "score": 8
+  },
+  {
+   "say": "जेट के ज़माने में वायुसेना का नया ट्रेनर प्रोपेलर वाला क्यों?",
+   "show": "नया ट्रेनर, *प्रोपेलर* वाला?",
+   "style": "myth vs fact",
+   "score": 8
+  },
+  {
+   "say": "क्या प्रोपेलर प्लेन पुराने ज़माने की चीज़ हैं? आज का अंकुर कुछ और कहता है।",
+   "show": "प्रोपेलर *पुराना?*",
+   "style": "myth vs fact",
+   "score": 5
+  },
+  {
+   "say": "आवाज़ से तेज़ जेट उड़ाने से पहले, पायलट धीमा प्लेन क्यों उड़ाते हैं?",
+   "show": "पहले *धीमा* प्लेन क्यों?",
+   "style": "why does",
+   "score": 8
+  },
+  {
+   "say": "फ़ाइटर पायलट की ट्रेनिंग कैसे होती है? पहला कदम आज वायुसेना में आया।",
+   "show": "पायलट का *पहला कदम*",
+   "style": "how is it done",
+   "score": 8
+  },
+  {
+   "say": "नया पायलट उड़ते-उड़ते ग़लती करे, तो उसे बचाता क्या है?",
+   "show": "ग़लती करे तो *क्या?*",
+   "style": "is it dangerous",
+   "score": 8
+  }
+ ]
+}

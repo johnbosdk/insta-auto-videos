@@ -1,0 +1,300 @@
+{
+  "id": "2026-12-22-04-chatgpt-agla-shabd",
+  "post_at": "2026-12-22T18:30:00+05:30",
+  "lang": "hinglish",
+  "category": "tech",
+  "style": "3d",
+  "niche": "Phone aur gadgets ke andar",
+  "pronounce": {
+    "चैटजीपीटी": "चैट जी पी टी"
+  },
+  "label": "Jaano Kaise",
+  "title": "ChatGPT jawab kaise likhta hai? Ek-ek token ka khel",
+  "scenes": [
+    {
+      "emoji": "📱",
+      "show": "Jawab *kaise* likhta hai?",
+      "say": "इंडिया अब चैटजीपीटी का नंबर 1 बाज़ार है… पर ये जवाब कैसे लिखता है?",
+      "say_roman": "India ab ChatGPT ka number 1 bazaar hai… par ye jawab kaise likhta hai?",
+      "visual": "A smartphone with a plain softly glowing face on a wooden desk, colourful glowing blocks rising out of it one by one, in a cosy low-poly 3D night room lit by a warm desk lamp and colourful fairy lights, soft violet tones",
+      "params": {
+        "shot": "hook"
+      },
+      "pace": "fast",
+      "three": "export default function build({THREE, kit, params}) {\n  // A cosy night desk: a phone whose answer rises as glowing blocks (tokens), one at a time,\n  // plus a giant glowing library for \"learned from a lot of text\".\n  const shot = params.shot || 'hook', D = params.duration || 5;\n  const LIB = shot === 'library';\n  const {scene, camera, key} = kit.world(LIB\n    ? {sky: 'night', top: '#1a1450', bottom: '#6a4bb8', fogDensity: 0.016, stars: false, keyPos: [8, 30, 20], shadowSize: 40, fov: 40}\n    : {sky: 'night', top: '#251c66', bottom: '#7a5cc4', fogDensity: 0.003, stars: false, keyPos: [-10, 24, 18], shadowSize: 18, fov: 36});\n  kit.seed(1830);\n  key.color.set(0xfff1e0); key.intensity = LIB ? 1.3 : 1.7;\n  scene.add(new THREE.HemisphereLight(0xeee4ff, 0x4a3a70, LIB ? 0.6 : 0.85));\n  const PAL = [0xff6b9a, 0xffc145, 0x5ce1e6, 0x8bd450, 0xb388ff, 0xff8f5a];\n  const anchors = {};\n  const mark = (x, y, z) => { const o = new THREE.Object3D(); o.position.set(x, y, z); scene.add(o); return o; };\n  let tick = () => {};\n\n  if (LIB) {\n    // ---------------------------------------------------------------- the library of text\n    scene.add(kit.at(kit.box(60, 1, 160, 0x7a4a2e), 0, -0.5, -50));\n    scene.add(kit.at(kit.box(3.2, 0.06, 150, kit.mat(0xe2404f, {rough: 0.9})), 0, 0.03, -50));\n    const N = 1500, bookGeo = new THREE.BoxGeometry(1, 1, 1);\n    const books = new THREE.InstancedMesh(bookGeo, new THREE.MeshStandardMaterial({roughness: 0.7, flatShading: true}), N);\n    const glowN = 420, glow = new THREE.InstancedMesh(bookGeo, new THREE.MeshBasicMaterial({}), glowN);\n    const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), s3 = new THREE.Vector3(), p3 = new THREE.Vector3(), c = new THREE.Color();\n    let bi = 0, gi = 0;\n    const BOOKC = [0xe2404f, 0xf59e0b, 0x2563eb, 0x16a34a, 0xdb2777, 0x7c3aed, 0x0ea5e9, 0xf97316];\n    const GLOWC = [0xffd166, 0x7dd3fc, 0xf9a8d4, 0xbef264, 0xc4b5fd];\n    for (const side of [-1, 1]) for (let u = 0; u < 9; u++) {\n      const z0 = 4 - u * 8.4, x = side * 6.4;\n      scene.add(kit.at(kit.box(1.4, 15, 7.6, 0x5b3520), x + side * 0.5, 7.5, z0));\n      for (let lv = 0; lv < 6; lv++) {\n        const y = 0.6 + lv * 2.35;\n        scene.add(kit.at(kit.box(1.6, 0.22, 7.8, 0x8a5a36, {cast: false}), x, y - 0.12, z0));\n        let zz = z0 - 3.6;\n        while (zz < z0 + 3.5) {\n          const w = kit.rand(0.22, 0.42), h = kit.rand(1.3, 2.0), dd = kit.rand(0.9, 1.25);\n          p3.set(x - side * (0.05 + (1.25 - dd) / 2), y + h / 2, zz + w / 2); q.identity(); s3.set(dd, h, w); m4.compose(p3, q, s3);\n          if (kit.rand() < 0.24 && gi < glowN) { glow.setMatrixAt(gi, m4); glow.setColorAt(gi, c.set(GLOWC[gi % 5])); gi++; }\n          else if (bi < N) { books.setMatrixAt(bi, m4); books.setColorAt(bi, c.set(BOOKC[(bi * 7 + lv) % 8])); bi++; }\n          zz += w + 0.03;\n        }\n      }\n    }\n    books.count = bi; glow.count = gi; books.castShadow = false; books.receiveShadow = true;\n    scene.add(books, glow);\n    // lamps hanging over the aisle\n    for (let i = 0; i < 7; i++) { const l = kit.glowLight(0xffc766, {size: 0.5, intensity: 14, distance: 22}); l.position.set(0, 15.5, 2 - i * 11); scene.add(l, kit.at(kit.cyl(0.03, 0.03, 4, 0x222222, 4), 0, 17.6, 2 - i * 11)); }\n    // the glowing core at the end of the aisle that takes in all the text\n    const core = kit.ball(2.2, kit.glowMat(0x9fe7ff, 1.6), 2, {cast: false}); core.position.set(0, 7, -78); scene.add(core);\n    const coreHalo = kit.at(kit.halo(0x7dd3fc, 26, 0.85), 0, 7, -78); scene.add(coreHalo);\n    // little glowing letters-of-light (plain specks) flowing from the shelves down the aisle\n    const P = 260, specks = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(0.09, 0), new THREE.MeshBasicMaterial({color: 0xfff3c4}), P), sd = [];\n    for (let i = 0; i < P; i++) sd.push([kit.rand() < 0.5 ? -1 : 1, kit.rand(1, 14), kit.rand(-70, 8), kit.rand(0, 1), kit.rand(0.12, 0.25)]);\n    scene.add(specks);\n    anchors.books = mark(-5.6, 6.4, -9);\n    tick = (t, T) => {\n      sd.forEach((d, i) => {\n        const k = (d[3] + T * d[4]) % 1;                              // 0 at the shelf, 1 at the aisle centre\n        const x = d[0] * 5.6 * (1 - kit.smooth(k)), z = d[2] - k * 10, y = kit.lerp(d[1], 7, k * 0.5);\n        m4.makeTranslation(x, y, z); specks.setMatrixAt(i, m4);\n      });\n      specks.instanceMatrix.needsUpdate = true;\n      core.scale.setScalar(1 + 0.08 * Math.sin(T * 3)); coreHalo.material.opacity = 0.7 + 0.2 * Math.sin(T * 3);\n      const e = kit.easeInOut(kit.prog(t, 0, D));\n      kit.look(camera, [kit.lerp(1.2, -0.6, e), kit.lerp(4.2, 6.2, e), kit.lerp(14, -8, e)], [0, 6.8, -60]);\n    };\n    return {scene, camera, anchors, bloom: {strength: 0.55, radius: 0.5, threshold: 0.82}, update(t) { tick(t, t + (params.start || 0)); }};\n  }\n\n  // ------------------------------------------------------------------ the room\n  scene.add(kit.at(kit.box(90, 1, 70, 0xa8714a), 0, -0.5, -10));\n  scene.add(kit.at(kit.box(18, 0.08, 12, kit.mat(0x2fb6a8, {rough: 1})), 0, 0.04, 2));\n  scene.add(kit.at(kit.box(90, 44, 1, 0x5a49b0), 0, 22, -12.5));\n  scene.add(kit.at(kit.box(90, 1.2, 1.6, 0xf1e4c8), 0, 0.6, -11.8));\n  // window with a moonlit city\n  scene.add(kit.at(kit.box(10.2, 8.2, 0.5, 0xf1e4c8), 8.5, 14, -12.0));\n  scene.add(kit.at(kit.box(9.2, 7.2, 0.3, kit.mat(0x22307e, {emissive: 0x1a2a80, ei: 0.9})), 8.5, 14, -11.8));\n  scene.add(kit.at(kit.box(0.3, 7.2, 0.4, 0xf1e4c8), 8.5, 14, -11.7), kit.at(kit.box(9.2, 0.3, 0.4, 0xf1e4c8), 8.5, 14, -11.7));\n  scene.add(kit.at(kit.ball(0.8, kit.glowMat(0xfff4d6, 1.1), 1, {cast: false}), 11.0, 16.3, -11.6), kit.at(kit.halo(0xfff1c4, 4.5, 0.6), 11.0, 16.3, -11.5));\n  for (let i = 0; i < 10; i++) { const h = kit.rand(1.2, 3.6), w = kit.rand(0.6, 1.0); scene.add(kit.at(kit.box(w, h, 0.1, 0x161a45, {cast: false}), 4.4 + i * 0.85, 10.4 + h / 2, -11.6));\n    for (let j = 0; j < 3; j++) if (kit.rand() < 0.6) scene.add(kit.at(kit.box(0.14, 0.14, 0.05, kit.glowMat(0xffd27a, 1.2), {cast: false}), 4.4 + i * 0.85 + kit.rand(-0.2, 0.2), 10.8 + kit.rand(0, h - 0.6), -11.52)); }\n  // wall shelf with books and a fairy-light string\n  scene.add(kit.at(kit.box(7, 0.3, 1.4, 0xd08a4f), -8, 13, -11.6));\n  for (let i = 0; i < 12; i++) { const h = kit.rand(1.0, 1.6); scene.add(kit.at(kit.box(0.42, h, 1.0, PAL[i % 6]), -10.9 + i * 0.5, 13.15 + h / 2, -11.6, 0, 0, i === 11 ? 0.35 : 0)); }\n  const bulbs = [];\n  for (let i = 0; i < 18; i++) { const x = -15 + i * 1.75, y = 19.5 - 1.2 * Math.sin(Math.PI * ((i % 6) / 6)); const b = kit.ball(0.16, kit.glowMat(PAL[i % 6], 2.2), 1, {cast: false}); b.position.set(x, y, -11.7); const h = kit.at(kit.halo(PAL[i % 6], 1.4, 0.7), x, y, -11.6); scene.add(b, h); bulbs.push([b, h, i]); }\n  // desk\n  const DY = 4.3;\n  scene.add(kit.at(kit.box(17, 0.6, 7.5, 0xd8924f), 0, DY - 0.3, 0.4));\n  for (const x of [-7.6, 7.6]) for (const z of [-2.6, 3.4]) scene.add(kit.at(kit.box(0.5, DY - 0.6, 0.5, 0xa8693a), x, (DY - 0.6) / 2, z));\n  // lamp\n  const lamp = new THREE.Group();\n  lamp.add(kit.at(kit.cyl(0.75, 0.95, 0.3, 0x2b2f6b, 16), 0, 0.15, 0), kit.at(kit.cyl(0.12, 0.12, 3.4, 0x2b2f6b, 8), 0, 1.9, 0));\n  const shade = kit.cone(1.25, 1.4, kit.mat(0xffb347, {emissive: 0xff9a2e, ei: 0.5}), 16); shade.position.y = 3.9; lamp.add(shade);\n  const bulb = kit.glowLight(0xffc766, {size: 0.45, intensity: 12, distance: 18}); bulb.position.y = 3.15; lamp.add(bulb);\n  lamp.position.set(-6.0, DY, -1.6); scene.add(lamp);\n  // plant, mug, book stack\n  scene.add(kit.at(kit.cyl(0.72, 0.55, 1.2, 0xe76f51, 12), 6.1, DY + 0.6, -1.6));\n  for (let i = 0; i < 7; i++) scene.add(kit.at(kit.ball(kit.rand(0.45, 0.75), [0x3fbf6f, 0x2f9e5a, 0x5ad38a][i % 3], 1), 6.1 + kit.rand(-0.7, 0.7), DY + 1.6 + kit.rand(0, 1.4), -1.6 + kit.rand(-0.5, 0.5)));\n  scene.add(kit.at(kit.cyl(0.45, 0.42, 0.95, 0x4cc9f0, 14), 4.4, DY + 0.48, 1.9), kit.at(kit.torus(0.27, 0.08, 0x4cc9f0), 4.92, DY + 0.5, 1.9));\n  for (let i = 0; i < 3; i++) scene.add(kit.at(kit.box(2.2 - i * 0.2, 0.34, 1.5, [0xdb2777, 0xf59e0b, 0x2563eb][i]), -3.6, DY + 0.17 + i * 0.34, 1.6, 0.12 * (i - 1)));\n\n  // phone on a little stand, screen facing the camera (plain shapes only, no text)\n  const phone = new THREE.Group(), tilt = new THREE.Group();\n  phone.add(kit.at(kit.box(2.4, 0.3, 1.2, 0x30365f), 0, 0.15, 0.2));\n  tilt.add(kit.box(2.0, 3.9, 0.22, 0x1d2036));\n  const scr = kit.box(1.8, 3.62, 0.04, kit.mat(0x2b4a9a, {emissive: 0x2f62c8, ei: 0.55, rough: 0.3}), {cast: false}); scr.position.z = 0.12; tilt.add(scr);\n  const bubbles = new THREE.Group();\n  [[-0.32, 1.15, 0.9, 0xcfe3ff], [0.3, 0.72, 0.85, 0xff9ec4], [-0.22, 0.2, 1.1, 0xcfe3ff], [0.36, -0.28, 0.7, 0xff9ec4]].forEach(([x, y, w, col]) => bubbles.add(kit.at(kit.box(w, 0.32, 0.03, kit.mat(col, {emissive: col, ei: 0.22}), {cast: false}), x, y, 0.15)));\n  tilt.add(bubbles);\n  const keys = new THREE.Group(), keyList = [];\n  for (let r = 0; r < 3; r++) for (let k = 0; k < 8; k++) { const kb = kit.box(0.16, 0.18, 0.04, kit.mat(0xffffff, {emissive: 0x9ad8ff, ei: 0.15}), {cast: false}); kb.position.set(-0.68 + k * 0.195 + (r === 1 ? 0.05 : 0), -1.05 - r * 0.25, 0.15); keys.add(kb); keyList.push(kb); }\n  const pills = [0, 1, 2].map(i => { const pm = kit.mat(0xffe08a, {emissive: 0xffc145, ei: 0.2}); const p = kit.box(0.5, 0.2, 0.05, pm, {cast: false}); p.position.set(-0.58 + i * 0.58, -0.66, 0.16); keys.add(p); return p; });\n  tilt.add(keys); keys.visible = shot === 'keyboard';\n  bubbles.visible = shot !== 'keyboard';\n  tilt.position.y = 2.25; tilt.rotation.x = -0.14; phone.add(tilt);\n  phone.position.set(0, DY, 0.5); scene.add(phone);\n  const screenGlow = kit.at(kit.halo(0x8fe3ff, 5, 0.15), 0, DY + 2.3, 0.9); scene.add(screenGlow);\n  const SRC = new THREE.Vector3(0, DY + 2.5, 0.9);\n\n  // the answer: rows of token blocks floating above the phone\n  const toks = [], TZ = 0.6;\n  for (let r = 0; r < 8; r++) {          // rows fill from the top line downwards, like text\n    const ws = []; let tot = 0;\n    while (true) { const w = [0.5, 0.75, 1.0, 1.25][Math.floor(kit.rand(0, 4))]; if (tot + w + 0.14 > 3.8 && ws.length > 2) break; ws.push(w); tot += w + 0.14; }\n    let x = -tot / 2 + 0.07;\n    for (const w of ws) { const c = PAL[toks.length % 6], mt = kit.mat(c, {emissive: c, ei: 0.5, rough: 0.35}); const m = kit.box(w, 0.42, 0.28, mt, {cast: false}); m.visible = false; scene.add(m); toks.push({m, mt, x: x + w / 2, y: DY + 4.6 + (7 - r) * 0.6, z: TZ, c}); x += w + 0.14; }\n  }\n  const NT = toks.length, K = Math.min(18, NT - 2), C = Math.min(26, NT - 1), BAD = Math.floor(NT * 0.55);\n  const halos = toks.map(o => { const h = kit.halo(o.c, 1.1, 0); scene.add(h); return h; });\n  const showN = n => toks.forEach((o, i) => { o.m.visible = i < n; o.m.position.set(o.x, o.y, o.z); o.m.scale.setScalar(1); o.m.rotation.set(0, 0, 0); o.mt.emissiveIntensity = 0.5; halos[i].material.opacity = 0; });\n  const fly = (i, tt, src) => {\n    const o = toks[i], h = halos[i], s = src || SRC;\n    if (!o) return 0;\n    if (tt <= 0) { o.m.visible = false; h.material.opacity = 0; return 0; }\n    const p = kit.prog(tt, 0, 0.5), e = kit.easeInOut(p);\n    o.m.visible = true;\n    o.m.position.set(kit.lerp(s.x, o.x, e), kit.lerp(s.y, o.y, e), kit.lerp(s.z, o.z, e) + 1.2 * Math.sin(Math.PI * e));\n    o.m.scale.setScalar(0.3 + 0.7 * kit.backOut(p));\n    const fl = Math.max(0, 1 - kit.prog(tt, 0.45, 1.2));\n    o.mt.emissiveIntensity = 0.5 + 0.9 * fl;\n    h.position.copy(o.m.position); h.material.opacity = 0.45 * fl;\n    return p;\n  };\n  const fairy = T => bulbs.forEach(([b, h, i]) => { const v = 0.55 + 0.45 * Math.sin(T * 2.2 + i * 1.3); b.material.emissiveIntensity = 0.6 + 2 * v; h.material.opacity = 0.25 + 0.5 * v; });\n\n  // a bar chart of candidate next tokens in front of the phone (pick / twist)\n  const cand = new THREE.Group(), cands = [];\n  const HTS = [0.9, 2.6, 1.5, 0.55, 1.15], CC = [0xb388ff, 0xffc145, 0x5ce1e6, 0xff8f5a, 0x8bd450];\n  if (shot === 'pick' || shot === 'twist') {\n    cand.add(kit.at(kit.box(5.2, 0.18, 1.3, kit.mat(0x2b2f6b, {emissive: 0x3b3f9a, ei: 0.4})), 0, DY + 0.09, 2.7));\n    HTS.forEach((h, i) => {\n      const bm = kit.mat(CC[i], {emissive: CC[i], ei: 0.35, opacity: 0.85});\n      const bar = kit.box(0.5, 1, 0.5, bm, {cast: false}); bar.geometry.translate(0, 0.5, 0);\n      const x = -2.0 + i * 1.0; bar.position.set(x, DY + 0.18, 2.7); cand.add(bar);\n      const tm = kit.mat(CC[i], {emissive: CC[i], ei: 0.55, rough: 0.35}); const blk = kit.box(0.85, 0.42, 0.28, tm, {cast: false}); blk.position.set(x, DY + 0.6, 2.7); cand.add(blk);\n      cands.push({bar, bm, blk, tm, h, x});\n    });\n    scene.add(cand);\n  }\n  const grow = k => cands.forEach((c, i) => { const hh = Math.max(0.05, c.h * k); c.bar.scale.y = hh; c.blk.position.y = DY + 0.18 + hh + 0.3; });\n\n  // extras\n  const hero = new THREE.Group(), heroA = kit.box(0.9, 0.9, 0.5, kit.mat(0xff6b9a, {emissive: 0xff6b9a, ei: 0.42, rough: 0.3}), {cast: false}), heroB = kit.box(0.7, 0.9, 0.5, kit.mat(0xffc145, {emissive: 0xffc145, ei: 0.42, rough: 0.3}), {cast: false});\n  heroA.position.x = -0.45; heroB.position.x = 0.35; hero.add(heroA, heroB); hero.visible = shot === 'token'; scene.add(hero);\n  const heroHalo = kit.halo(0xffb3c9, 3.2, 0); scene.add(heroHalo);\n  const big = kit.box(0.5, 0.2, 0.05, kit.mat(0xffc145, {emissive: 0xffa31a, ei: 0.4}), {cast: false}); big.visible = false; scene.add(big);\n  const glass = new THREE.Group();\n  glass.add(kit.torus(0.75, 0.1, kit.mat(0xffc145, {metal: 0.5, rough: 0.3})));\n  const lens = kit.cyl(0.72, 0.72, 0.05, kit.mat(0xd6f4ff, {opacity: 0.35, rough: 0.05, emissive: 0x9fe7ff, ei: 0.3}), 24, {cast: false}); lens.rotation.x = Math.PI / 2; glass.add(lens);\n  glass.add(kit.at(kit.cyl(0.11, 0.13, 1.4, 0x7a3b1d, 8), 0.75, -0.95, 0, 0, 0, 0.6));\n  glass.visible = shot === 'check'; scene.add(glass);\n  const motes = [];\n  if (shot === 'context') for (let i = 0; i < 40; i++) { const m = kit.ball(0.07, kit.glowMat(0xfff3c4, 2), 0, {cast: false}); scene.add(m); motes.push([m, i % toks.length, kit.rand(0, 1)]); }\n  const bricks = [];\n  if (shot === 'build') for (let r = 0; r < 7; r++) for (let k = 0; k < 5; k++) {\n    const c = PAL[(r * 5 + k) % 6], m = kit.box(0.92, 0.48, 0.5, kit.mat(c, {emissive: c, ei: 0.45, rough: 0.4}), {cast: false});\n    m.userData = {x: -2.2 + k * 0.98 + (r % 2 ? 0.49 : 0), y: DY + 0.26 + r * 0.5, i: r * 5 + k}; m.visible = false; scene.add(m); bricks.push(m);\n  }\n\n  tick = (t, T) => {\n    fairy(T);\n    bulb.setOn(0.9 + 0.1 * Math.sin(T * 1.3));\n    screenGlow.material.opacity = 0.14 + 0.05 * Math.sin(T * 2.4);\n    if (shot === 'hook') {\n      toks.forEach((o, i) => fly(i, t - 0.15 - i * 0.2));\n      const e = kit.easeOut(kit.prog(t, 0, D));\n      kit.look(camera, [kit.lerp(6, 2.5, e), kit.lerp(10.6, 9.9, e), kit.lerp(24, 19.5, e)], [0, 9.4, 0.4]);\n    } else if (shot === 'stream') {\n      showN(12);\n      for (let i = 12; i < NT; i++) fly(i, t - 0.1 - (i - 12) * 0.32);\n      const n = Math.min(NT - 1, 12 + Math.max(0, Math.floor((t - 0.1) / 0.32)));\n      anchors.next.position.copy(toks[n].m.position);\n      kit.look(camera, [kit.lerp(-1.5, 1.0, kit.prog(t, 0, D)), 9.9, 18.5], [0, 9.6, 0.4]);\n    } else if (shot === 'token') {\n      showN(12); toks.forEach(o => { o.mt.emissiveIntensity = 0.25; });\n      const p = kit.prog(t, 0.1, 0.9), sp = kit.smooth(kit.prog(t, D * 0.45, D * 0.75));\n      hero.position.set(kit.lerp(0, 1.05, kit.easeOut(p)), kit.lerp(DY + 2.5, DY + 3.4, kit.easeOut(p)) + 0.08 * Math.sin(T * 2), kit.lerp(0.9, 2.4, kit.easeOut(p)));\n      hero.scale.setScalar(0.2 + 0.8 * kit.backOut(p)); hero.rotation.y = -0.35 + 0.25 * Math.sin(T * 0.9);\n      heroA.position.x = -0.45 - 0.35 * sp; heroB.position.x = 0.35 + 0.35 * sp;\n      heroHalo.position.copy(hero.position); heroHalo.material.opacity = 0.22 + 0.08 * Math.sin(T * 3);\n      kit.look(camera, [kit.lerp(3.0, 3.6, kit.prog(t, 0, D)), DY + 4.4, kit.lerp(12.0, 10.8, kit.prog(t, 0, D))], [0.9, DY + 3.5, 1.5]);\n    } else if (shot === 'keyboard') {\n      showN(0);\n      const k = Math.floor(T * 5) % keyList.length;\n      keyList.forEach((kb, i) => { const on = i === (k * 7) % keyList.length; kb.position.z = on ? 0.12 : 0.15; kb.material.emissiveIntensity = on ? 0.6 : 0.12; });\n      const sel = Math.floor(t / 0.55) % 3;\n      pills.forEach((p, i) => { p.material.emissiveIntensity = i === sel ? 0.6 : 0.15; });\n      const up = kit.smooth(kit.prog(t, D * 0.55, D * 0.95));\n      const wp = new THREE.Vector3(); pills[1].getWorldPosition(wp);\n      big.visible = up > 0.01; big.position.set(wp.x, kit.lerp(wp.y, DY + 4.9, up), kit.lerp(wp.z, 1.2, up)); big.scale.setScalar(1 + 3.5 * up);\n      const e = kit.easeInOut(kit.prog(t, 0, D));\n      kit.look(camera, [kit.lerp(0.3, 0, e), kit.lerp(DY + 2.0, DY + 3.3, e), kit.lerp(6.4, 11.0, e)], [0, kit.lerp(DY + 1.5, DY + 3.5, e), 0.6]);\n    } else if (shot === 'pick') {\n      showN(K);\n      grow(kit.easeOut(kit.prog(t, 0.1, D * 0.45)));\n      const w = cands[1], go = kit.prog(t, D * 0.58, D * 0.95), tgt = toks[K];\n      cands.forEach((c, i) => { c.tm.emissiveIntensity = i === 1 ? 0.55 + 1.2 * kit.prog(t, D * 0.4, D * 0.55) : 0.4; c.bm.emissiveIntensity = i === 1 ? 0.8 : 0.3; });\n      if (go > 0) { const e = kit.easeInOut(go); w.blk.position.set(kit.lerp(w.x, tgt.x, e), kit.lerp(DY + 0.18 + w.h + 0.3, tgt.y, e), kit.lerp(2.7, tgt.z, e) + 1.2 * Math.sin(Math.PI * e)); }\n      anchors.best.position.copy(w.blk.position);\n      kit.look(camera, [kit.lerp(-1.2, 0.6, kit.prog(t, 0, D)), DY + 4.8, 17.5], [0, DY + 4.0, 1.4]);\n    } else if (shot === 'context') {\n      showN(C);\n      const wave = t * 9;\n      toks.forEach((o, i) => { if (i < C) { const k = Math.max(0, 1 - Math.abs(wave - i) / 3); o.mt.emissiveIntensity = 0.45 + 1.0 * k; halos[i].position.copy(o.m.position); halos[i].material.opacity = 0.4 * k; } });\n      const nx = toks[C]; nx.m.visible = true; nx.m.position.set(nx.x, nx.y, nx.z); nx.mt.emissiveIntensity = 0.4 + 0.9 * kit.pulse(T, 0.8);\n      motes.forEach(([m, i, ph]) => { const k = (ph + t * 0.6) % 1, a = toks[i % C].m.position; m.position.set(kit.lerp(a.x, nx.x, k), kit.lerp(a.y, nx.y, k) + 0.6 * Math.sin(Math.PI * k), kit.lerp(a.z, nx.z, k) + 0.8 * Math.sin(Math.PI * k)); });\n      kit.look(camera, [kit.lerp(-4.2, -1.8, kit.prog(t, 0, D)), DY + 4.0, 19], [0, DY + 5.4, 0.4]);\n    } else if (shot === 'twist') {\n      showN(K); grow(1);\n      const w = cands[1], ok = cands[2], fl = kit.prog(t, D * 0.2, D * 0.4);\n      w.tm.color.set(0xff3b3b); w.tm.emissive.set(0xff3b3b); w.tm.emissiveIntensity = 0.5 + 1.0 * fl * kit.blink(T, 0.5, 0.5);\n      w.blk.position.x = w.x + 0.06 * fl * Math.sin(T * 40);\n      ok.tm.color.set(0x34d399); ok.tm.emissive.set(0x34d399); ok.bm.color.set(0x34d399); ok.bm.emissive.set(0x34d399); ok.tm.emissiveIntensity = 0.45 + 0.45 * kit.pulse(T, 1.0) * fl;\n      anchors.likely.position.copy(w.blk.position);\n      kit.look(camera, [kit.lerp(4.4, 3.4, kit.prog(t, 0, D)), DY + 3.6, 12.5], [-0.3, DY + 2.4, 2.4]);\n    } else if (shot === 'check') {\n      showN(NT);\n      const bad = toks[BAD];\n      const p = kit.prog(t, 0.1, D * 0.55), done = kit.prog(t, D * 0.58, D * 0.72);\n      bad.mt.color.set(done > 0.5 ? 0x34d399 : 0xff3b3b); bad.mt.emissive.set(done > 0.5 ? 0x34d399 : 0xff3b3b); bad.mt.emissiveIntensity = 0.6 + 0.9 * (done > 0 && done < 1 ? 1 : kit.pulse(T, 0.7) * 0.5);\n      bad.m.scale.setScalar(1 + 0.35 * Math.sin(Math.PI * done));\n      const sx = kit.lerp(-1.7, bad.x, kit.easeInOut(p)), sy = kit.lerp(toks[1].y, bad.y, kit.easeInOut(p));\n      glass.position.set(sx + 0.2 * Math.sin(T * 1.7) * (1 - p), sy, 1.6); glass.rotation.z = 0.15 * Math.sin(T);\n      anchors.check.position.copy(glass.position);\n      kit.look(camera, [kit.lerp(1.2, 0.3, kit.prog(t, 0, D)), DY + 5.6, 15], [0, DY + 6.1, 0.6]);\n    } else if (shot === 'build') {\n      showN(0);\n      bricks.forEach(b => { const u = b.userData, k = kit.prog(t, 0.1 + u.i * 0.09, 0.45 + u.i * 0.09); b.visible = k > 0; b.position.set(u.x, kit.lerp(u.y + 3.5, u.y, kit.easeOut(k)), 2.6); b.scale.setScalar(0.4 + 0.6 * kit.backOut(k)); });\n      kit.orbit(camera, [0, DY + 2.0, 2.2], 14, DY + 4.6, kit.lerp(-28, 18, kit.prog(t, 0, D)));\n    } else {\n      showN(toks.length);\n      toks.forEach((o, i) => { o.m.position.y = o.y + 0.08 * Math.sin(T * 1.6 + i * 0.5); o.mt.emissiveIntensity = 0.45 + 0.35 * kit.pulse(T, 2.2, i * 0.13); });\n      const e = kit.easeInOut(kit.prog(t, 0, D));\n      kit.look(camera, [kit.lerp(-2, 2.5, e), kit.lerp(10, 12.5, e), kit.lerp(21, 25, e)], [0, 9.2, -0.5]);\n    }\n  };\n  if (shot === 'stream') anchors.next = mark(0, 0, 0);\n  if (shot === 'token') anchors.token = hero;\n  if (shot === 'keyboard') anchors.suggest = pills[1];\n  if (shot === 'pick') anchors.best = mark(0, 0, 0);\n  if (shot === 'context') anchors.chat = toks[2].m;\n  if (shot === 'twist') anchors.likely = mark(0, 0, 0);\n  if (shot === 'check') anchors.check = mark(0, 0, 0);\n  return {scene, camera, anchors, bloom: {strength: 0.5, radius: 0.5, threshold: 0.84},\n          update(t) { tick(t, t + (params.start || 0)); }};\n}"
+    },
+    {
+      "emoji": "🧱",
+      "show": "Shabd-dar-*shabd*",
+      "say": "ध्यान दिया है? जवाब शब्द-दर-शब्द आता है।",
+      "say_roman": "Dhyaan diya hai? Jawab shabd-dar-shabd aata hai.",
+      "visual": "Glowing coloured blocks popping out of a softly lit smartphone one after another and lining up in floating rows, in a cosy low-poly 3D night room lit by a warm desk lamp and colourful fairy lights, soft violet tones",
+      "params": {
+        "shot": "stream"
+      },
+      "same_as": 0,
+      "cut": true
+    },
+    {
+      "emoji": "🔹",
+      "show": "Har baar *ek token*",
+      "say": "क्योंकि ये हर बार अगला टुकड़ा लिखता है, जिसे टोकन कहते हैं।",
+      "say_roman": "Kyunki ye har baar agla tukda likhta hai, jise token kehte hain.",
+      "visual": "Close view of one big glowing pink and yellow block floating above a phone, slowly splitting into two pieces, in a cosy low-poly 3D night room lit by a warm desk lamp and colourful fairy lights, soft violet tones",
+      "params": {
+        "shot": "token"
+      },
+      "callouts": [
+        {
+          "anchor": "token",
+          "title": "Token",
+          "text": "poora shabd ya shabd ka hissa",
+          "at": 1.6,
+          "side": "up"
+        }
+      ],
+      "same_as": 0,
+      "cut": true
+    },
+    {
+      "emoji": "⌨️",
+      "show": "Keyboard ka *bada roop*",
+      "say": "फ़ोन का कीबोर्ड अगला शब्द सुझाता है ना? ये उसका बड़ा रूप है।",
+      "say_roman": "Phone ka keyboard agla shabd sujhata hai na? Ye uska bada roop hai.",
+      "visual": "Close-up of a smartphone keyboard made of small glowing plain keys, three golden suggestion pills lighting up, one rising and growing huge, in a cosy low-poly 3D night room lit by a warm desk lamp and colourful fairy lights, soft violet tones",
+      "params": {
+        "shot": "keyboard"
+      },
+      "callouts": [
+        {
+          "anchor": "suggest",
+          "title": "Agla shabd",
+          "text": "keyboard ka andaaza",
+          "at": 0.8,
+          "side": "up"
+        }
+      ],
+      "same_as": 0,
+      "cut": true
+    },
+    {
+      "emoji": "📚",
+      "show": "*Anginat* text se seekha",
+      "say": "इसने अनगिनत किताबों और वेबसाइट्स से पैटर्न सीखे हैं।",
+      "say_roman": "Isne anginat kitabon aur websites se pattern seekhe hain.",
+      "visual": "Camera gliding down the aisle of a giant library with towering colourful shelves, glowing sparks flowing from the books toward a bright blue orb, warm hanging lamps",
+      "params": {
+        "shot": "library"
+      },
+      "callouts": [
+        {
+          "anchor": "books",
+          "title": "Bahut saara text",
+          "text": "yahin se seekhe pattern",
+          "at": 1.0,
+          "side": "right"
+        }
+      ],
+      "same_as": 0,
+      "cut": true
+    },
+    {
+      "emoji": "📊",
+      "show": "Zyada *chance*, wahi token",
+      "say": "<breath> हर कदम पर कई टोकन होड़ में, ज़्यादा चांस वाला अक्सर जीतता है।",
+      "say_roman": "Har kadam par kai token hod mein, zyada chance wala aksar jeetta hai.",
+      "visual": "Five coloured blocks rising on glowing bars of different heights in front of a phone, the tallest one flying up to join floating rows of blocks, in a cosy low-poly 3D night room lit by a warm desk lamp and colourful fairy lights, soft violet tones",
+      "params": {
+        "shot": "pick"
+      },
+      "callouts": [
+        {
+          "anchor": "best",
+          "title": "Sabse zyada chance",
+          "text": "aksar yahi chuna jaata hai",
+          "at": 1.2,
+          "side": "up"
+        }
+      ],
+      "same_as": 0,
+      "cut": true
+    },
+    {
+      "emoji": "💬",
+      "show": "Poori *baatcheet* par nazar",
+      "say": "चुनने से पहले, ये आपकी पूरी बातचीत देखता है।",
+      "say_roman": "Chunne se pehle, ye aapki poori baatcheet dekhta hai.",
+      "visual": "Rows of floating glowing blocks lighting up one after another in a wave, tiny sparks flowing from all of them into one new block, in a cosy low-poly 3D night room lit by a warm desk lamp and colourful fairy lights, soft violet tones",
+      "params": {
+        "shot": "context"
+      },
+      "callouts": [
+        {
+          "anchor": "chat",
+          "title": "Poori baatcheet",
+          "text": "sirf aakhri shabd nahi",
+          "at": 0.9,
+          "side": "up"
+        }
+      ],
+      "same_as": 0,
+      "cut": true
+    },
+    {
+      "emoji": "⚠️",
+      "show": "Mumkin hai, *sahi nahi*",
+      "say": "पर यहीं पेच है… [short pause] सबसे मुमकिन शब्द, हमेशा सही नहीं होता।",
+      "say_roman": "Par yahin pech hai… sabse mumkin shabd, hamesha sahi nahi hota.",
+      "visual": "The tallest of five glowing bars holds a block that turns red and shakes, while a shorter bar's block glows calm green beside it, in a cosy low-poly 3D night room lit by a warm desk lamp and colourful fairy lights, soft violet tones",
+      "params": {
+        "shot": "twist"
+      },
+      "pace": "slow",
+      "sfx": "delete/drop",
+      "callouts": [
+        {
+          "anchor": "likely",
+          "title": "Mumkin, par galat",
+          "text": "isliye zaroori baat check karein",
+          "at": 1.4,
+          "side": "up"
+        }
+      ],
+      "same_as": 0,
+      "cut": true
+    },
+    {
+      "emoji": "🔍",
+      "show": "Zaroori baat *check* karein",
+      "say": "इसलिए ये भरोसे से भी ग़लत बोल सकता है, ज़रूरी बातें जाँचिए।",
+      "say_roman": "Isliye ye bharose se bhi galat bol sakta hai, zaroori baatein jaanchiye.",
+      "visual": "A golden magnifying glass gliding across floating rows of glowing blocks, stopping at a red block that turns green, in a cosy low-poly 3D night room lit by a warm desk lamp and colourful fairy lights, soft violet tones",
+      "params": {
+        "shot": "check"
+      },
+      "callouts": [
+        {
+          "anchor": "check",
+          "title": "Khud jaanchiye",
+          "text": "facts, dates, numbers",
+          "at": 1.0,
+          "side": "up"
+        }
+      ],
+      "same_as": 0,
+      "cut": true
+    },
+    {
+      "emoji": "🏗️",
+      "show": "*Eent-dar-eent* jawab",
+      "say": "यानी जवाब, एक-एक टोकन जोड़कर, ईंट-दर-ईंट बनता है।",
+      "say_roman": "Yaani jawab, ek-ek token jodkar, eent-dar-eent banta hai.",
+      "visual": "Colourful glowing bricks dropping one by one onto a wooden desk and stacking into a small wall in front of a phone, camera circling slowly, in a cosy low-poly 3D night room lit by a warm desk lamp and colourful fairy lights, soft violet tones",
+      "params": {
+        "shot": "build"
+      },
+      "same_as": 0,
+      "cut": true
+    },
+    {
+      "emoji": "🤔",
+      "show": "Aap kya *poochhte* hain?",
+      "say": "आप इससे सबसे ज़्यादा क्या पूछते हैं?",
+      "say_roman": "Aap isse sabse zyada kya poochhte hain?",
+      "visual": "Wide view of a cosy night room, a glowing phone on the desk with rows of colourful blocks gently floating above it, the camera slowly rising, in a cosy low-poly 3D night room lit by a warm desk lamp and colourful fairy lights, soft violet tones",
+      "params": {
+        "shot": "ask"
+      },
+      "same_as": 0,
+      "cut": true
+    }
+  ],
+  "caption": "ChatGPT jawab kaise likhta hai? Ek-ek token ka andaaza 📱🧱\nYe har baar agla token (poora shabd ya shabd ka hissa) chunta hai: seekhe hue patterns aur aapki poori baatcheet ke hisaab se jiska chance sabse zyada ho, aksar wahi.\n\nOpenAI India ke MD Prabhjeet Singh ke mutabik, weekly users ke hisaab se India ab ChatGPT ka sabse bada bazaar hai, aur yahan users January 2026 se dugne ho gaye hain. Sabse mumkin shabd hamesha sahi nahi hota, isliye AI bharose se bhi galat bol sakta hai: zaroori facts, dates aur numbers khud jaanchiye.\n\nAap isse sabse zyada kya poochhte hain?",
+  "hashtags": [
+    "#chatgpt",
+    "#aiexplained",
+    "#techinhindi",
+    "#howaiworks",
+    "#hindifacts"
+  ],
+  "sources": [
+    "https://inc42.com/buzz/india-becomes-chatgpts-largest-market-globally-user-base-doubles-since-january/",
+    "https://businessconnectindia.in/india-biggest-chatgpt-market-2026/",
+    "https://www.newsbytesapp.com/news/business/india-leads-chatgpt-usage-weekly-users-doubled-since-january-2026/tldr",
+    "https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them",
+    "https://developers.google.com/machine-learning/crash-course/llm/transformers",
+    "https://cset.georgetown.edu/article/the-surprising-power-of-next-word-prediction-large-language-models-explained-part-1/"
+  ],
+  "hook_options": [
+    {
+      "say": "इंडिया अब चैटजीपीटी का नंबर 1 बाज़ार है… पर ये जवाब कैसे लिखता है?",
+      "say_roman": "India ab ChatGPT ka number 1 bazaar hai… par ye jawab kaise likhta hai?",
+      "show": "Jawab *kaise* likhta hai?",
+      "style": "how is it done",
+      "score": 10
+    },
+    {
+      "say": "चैटजीपीटी का जवाब शब्द-दर-शब्द क्यों आता है, एक साथ क्यों नहीं?",
+      "say_roman": "ChatGPT ka jawab shabd-dar-shabd kyun aata hai, ek saath kyun nahi?",
+      "show": "Shabd-dar-shabd *kyun?*",
+      "style": "why does",
+      "score": 8
+    },
+    {
+      "say": "जवाब स्क्रीन पर टाइप होता दिखता है ना? असल में अंदर क्या चल रहा है?",
+      "say_roman": "Jawab screen par type hota dikhta hai na? Asal mein andar kya chal raha hai?",
+      "show": "Andar *kya* chal raha hai?",
+      "style": "something everyone sees but nobody notices",
+      "score": 6
+    },
+    {
+      "say": "आपके फ़ोन का कीबोर्ड और चैटजीपीटी, असल में एक ही खेल खेलते हैं?",
+      "say_roman": "Aapke phone ka keyboard aur ChatGPT, asal mein ek hi khel khelte hain?",
+      "show": "Keyboard aur *ChatGPT?*",
+      "style": "myth vs fact",
+      "score": 8
+    },
+    {
+      "say": "हर हफ़्ते 10 करोड़ से ज़्यादा भारतीय चैटजीपीटी से पूछते हैं, जवाब बनता कैसे है?",
+      "say_roman": "Har hafte 10 crore se zyada Bharatiya ChatGPT se poochhte hain, jawab banta kaise hai?",
+      "show": "10 crore+ *har hafte*",
+      "style": "a striking number",
+      "score": 8
+    },
+    {
+      "say": "अगर चैटजीपीटी अगला शब्द ग़लत चुन ले, तो क्या होगा?",
+      "say_roman": "Agar ChatGPT agla shabd galat chun le, to kya hoga?",
+      "show": "Agla shabd *galat* ho to?",
+      "style": "what if",
+      "score": 8
+    },
+    {
+      "say": "क्या चैटजीपीटी पूरे भरोसे से भी ग़लत बोल सकता है?",
+      "say_roman": "Kya ChatGPT poore bharose se bhi galat bol sakta hai?",
+      "show": "Bharose se *galat?*",
+      "style": "is it dangerous if",
+      "score": 8
+    },
+    {
+      "say": "चैटजीपीटी हर टुकड़े से पहले एक अंदाज़ा लगाता है, पर कैसे?",
+      "say_roman": "ChatGPT har tukde se pehle ek andaaza lagata hai, par kaise?",
+      "show": "Har tukda ek *andaaza*",
+      "style": "how is it done",
+      "score": 8
+    },
+    {
+      "say": "इंडिया नंबर 1 पर है, पर चैटजीपीटी के जवाब आते कहाँ से हैं?",
+      "say_roman": "India number 1 par hai, par ChatGPT ke jawab aate kahan se hain?",
+      "show": "Jawab *kahan* se?",
+      "style": "a striking number",
+      "score": 10
+    },
+    {
+      "say": "चैटजीपीटी पूरा जवाब एक बार में नहीं, एक-एक टुकड़े में लिखता है।",
+      "say_roman": "ChatGPT poora jawab ek baar mein nahi, ek-ek tukde mein likhta hai.",
+      "show": "*Ek-ek* tukda",
+      "style": "myth vs fact",
+      "score": 5
+    }
+  ]
+}

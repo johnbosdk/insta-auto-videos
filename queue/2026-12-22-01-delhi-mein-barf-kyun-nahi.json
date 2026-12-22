@@ -1,0 +1,283 @@
+{
+  "id": "2026-12-22-01-delhi-mein-barf-kyun-nahi",
+  "post_at": "2026-12-22T12:30:00+05:30",
+  "lang": "hinglish",
+  "category": "nature",
+  "style": "3d",
+  "niche": "Mausam ka science",
+  "pronounce": {},
+  "label": "Jaano Kyun",
+  "title": "Manali mein aaj bhaari barfbaari, par thithurti Delhi mein barf kyun nahi?",
+  "scenes": [
+    {
+      "emoji": "❄️",
+      "show": "Delhi mein *barf* kyun nahi?",
+      "pace": "fast",
+      "sfx": "wind/mountain",
+      "say": "मनाली में आज भारी बर्फ़बारी… पर ठिठुरती दिल्ली में क्यों नहीं?",
+      "say_roman": "Manali mein aaj bhaari barfbaari… par thithurti Delhi mein kyun nahi?",
+      "visual": "A Himalayan hill town covered in fresh falling snow beside a foggy flat plains city at the foot of the mountains, soft blue winter light, camera slowly pushing in",
+      "callouts": [
+        {
+          "anchor": "manali",
+          "title": "Manali",
+          "text": "aaj bhaari barfbaari",
+          "at": 0.6,
+          "side": "up"
+        },
+        {
+          "anchor": "delhi",
+          "title": "Delhi",
+          "text": "thand hai, barf nahi",
+          "at": 1.4,
+          "side": "up"
+        }
+      ],
+      "params": {
+        "shot": "hook"
+      },
+      "three": "export default function build({THREE, kit, params}) {\n  // A cut-away slice of North India in winter: a snowy Himalayan hill town (Manali) on the left, the flat plains\n  // city (Delhi) on the right, one cloud layer above both, and the 0 degree line between them. Flakes stay snow\n  // all the way down onto the mountain town; over the plains they cross the 0 degree line and turn into rain.\n  const shot = params.shot || 'hook', D = params.duration || 4;\n  const IC = shot === 'icecream', NIGHT = shot === 'clear', ASK = shot === 'ask';\n  const {scene, camera, key} = kit.world(IC\n    ? {sky: 'day', top: '#2f8fff', bottom: '#ffe1a0', fogDensity: 0.003, stars: false, keyPos: [25, 45, 30], shadowSize: 40, fov: 38}\n    : NIGHT ? {sky: 'night', top: '#050a24', bottom: '#253c84', fogDensity: 0.0015, stars: true, keyPos: [-25, 40, 30], shadowSize: 50, fov: 36}\n    : {sky: 'night', top: ASK ? '#1c2152' : (shot === 'path' ? '#0f2456' : '#1d3a74'), bottom: ASK ? '#f0a07e' : (shot === 'path' ? '#4f78b8' : '#a9c8ec'), fogDensity: 0.0016, stars: false, keyPos: [-25, 45, 35], shadowSize: 50, fov: 36});\n  kit.seed(2212);\n  key.color.set(IC ? 0xfff0d0 : 0xf3f6ff); key.intensity = NIGHT ? 0.8 : (IC ? 2.4 : 1.7);\n  scene.add(new THREE.HemisphereLight(0xdfe9ff, 0x4a5a86, NIGHT ? 0.25 : 0.3));\n  const FL = 10;                                    // the 0 degree line\n  const SNOW = kit.mat(0xdfe8f4, {rough: 0.95});\n  const BANDS = ['melt', 'lapse', 'end', 'path'].includes(shot);\n  const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), v = new THREE.Vector3(), s3 = new THREE.Vector3();\n  const anchors = {};\n  const mark = (name, x, y, z) => { const o = new THREE.Object3D(); o.position.set(x, y, z); scene.add(o); anchors[name] = o; return o; };\n  let tick = () => {};\n\n  if (IC) {\n    // the everyday comparison: an ice cream carried down a sunny street melts before it gets home\n    const X = 300;\n    scene.add(kit.at(kit.box(140, 1, 240, 0xf2d49b), X, -0.5, -40));\n    scene.add(kit.at(kit.box(7, 0.06, 240, 0x5b6170, {cast: false}), X, 0.03, -40));\n    for (let z = -150; z < 70; z += 5) scene.add(kit.at(kit.box(0.3, 0.07, 2.2, kit.glowMat(0xfff4d6, 0.5), {cast: false}), X, 0.05, z));\n    const hc = [0xff7a59, 0x4cc9a6, 0xffc94a, 0x7aa7ff, 0xf472b6, 0xa3e635];\n    for (let i = 0; i < 24; i++) for (const sd of [-1, 1]) {\n      const h = kit.rand(3, 6), w = kit.rand(4, 6);\n      scene.add(kit.at(kit.house({w, d: 4, h, color: hc[(i * 2 + (sd > 0 ? 1 : 0)) % 6], roof: 0x9b2c2c, lit: false}), X + sd * 8.5, 0, 40 - i * 7));\n    }\n    const sun = kit.sun({r: 5}); sun.position.set(X + 16, 34, -90); scene.add(sun);\n    const shimmer = []; for (let i = 0; i < 10; i++) { const h = kit.halo(0xffa53d, 6, 0.0); h.position.set(X + kit.rand(-3, 3), 0.6, kit.rand(-40, 10)); scene.add(h); shimmer.push(h); }\n    const ice = new THREE.Group();\n    const coneM = kit.cone(0.95, 2.8, 0xd99a4e, 12); coneM.rotation.x = Math.PI; coneM.position.y = -1.4; ice.add(coneM);\n    const scoop = kit.ball(1.05, 0xff8fb8, 2); scoop.position.y = 0.35; ice.add(scoop);\n    const scoop2 = kit.ball(0.85, 0xfff0b8, 2); scoop2.position.y = 1.35; ice.add(scoop2);\n    scene.add(ice);\n    const drips = []; for (let i = 0; i < 10; i++) { const d = kit.ball(0.16, 0xff8fb8, 1, {cast: false}); d.userData.ph = i / 10; scene.add(d); drips.push(d); }\n    const puddle = kit.cyl(0.1, 0.1, 0.05, 0xff8fb8, 16, {cast: false}); scene.add(puddle);\n    anchors.icecream = ice;\n    tick = (t, T) => {\n      const z = 14 - t * 3.0;\n      const melt = kit.clamp((t - 0.4) / Math.max(1.5, D - 0.8));\n      ice.position.set(X + 0.6 * Math.sin(T * 1.4), 3.3 + 0.18 * Math.sin(T * 3), z); ice.rotation.z = 0.06 * Math.sin(T * 1.4);\n      scoop2.scale.setScalar(Math.max(0.05, 1 - melt * 1.05)); scoop2.position.y = 1.35 - melt * 0.9;\n      scoop.scale.set(1 + melt * 0.25, 1 - melt * 0.55, 1 + melt * 0.25);\n      drips.forEach(d => { const c = (T * 0.9 + d.userData.ph) % 1; d.visible = melt > 0.08; d.position.set(ice.position.x + Math.sin(d.userData.ph * 20) * 0.7, kit.lerp(2.6, 0.1, c * c), ice.position.z + Math.cos(d.userData.ph * 20) * 0.4 + c * 1.5); });\n      puddle.scale.set(1 + melt * 14, 1, 1 + melt * 14); puddle.position.set(X, 0.04, z + 1.5);\n      shimmer.forEach((h, i) => { h.material.opacity = 0.25 * (0.5 + 0.5 * Math.sin(T * 3 + i)); h.position.y = 0.6 + ((T * 0.8 + i * 0.3) % 2); });\n      kit.look(camera, [X + 5.5, 5.2, z + 11], [X, 2.6, z - 1]);\n    };\n  } else {\n    // ground and the plains\n    scene.add(kit.at(kit.box(400, 1, 200, NIGHT ? 0x4f6f86 : 0x8cbf5f), 0, -0.5, -40));\n    // mountain profile (x, height) of the cut-away slice\n    const PROF = [[-21, 0], [-18, 5], [-16, 10], [-14.6, 13.5], [-10.4, 13.5], [-7.5, 19.5], [-4.8, 15], [-2.2, 8], [0.6, 0]];\n    const hAt = x => { for (let i = 0; i < PROF.length - 1; i++) { const a = PROF[i], b = PROF[i + 1]; if (x >= a[0] && x <= b[0]) return kit.lerp(a[1], b[1], (x - a[0]) / (b[0] - a[0])); } return 0; };\n    const clipAbove = (pts, y0) => { const out = []; for (let i = 0; i < pts.length; i++) { const a = pts[i], b = pts[(i + 1) % pts.length], ai = a[1] >= y0, bi = b[1] >= y0; if (ai) out.push(a); if (ai !== bi) { const k = (y0 - a[1]) / (b[1] - a[1]); out.push([a[0] + k * (b[0] - a[0]), y0]); } } return out; };\n    const mtn = kit.extrude(PROF, 12, 0x5f8f6a); mtn.material = [kit.mat(0x8a6a52), kit.mat(0x5f9e5a)]; scene.add(mtn);\n    // a thin snow blanket along the top surface above the snow line (front face shows only a thin white strip)\n    const SL = FL + 0.6, edge = [];\n    for (let i = 0; i < PROF.length - 1; i++) { const a = PROF[i], b = PROF[i + 1]; if (a[1] >= SL) edge.push(a); if ((a[1] >= SL) !== (b[1] >= SL)) { const k = (SL - a[1]) / (b[1] - a[1]); edge.push([a[0] + k * (b[0] - a[0]), SL]); } }\n    const capPts = edge.map(p => [p[0], p[1] + 0.18]).concat(edge.slice().reverse().map(p => [p[0], p[1] - 0.7]));\n    const cap = kit.extrude(capPts, 12.2, SNOW); scene.add(cap);\n    void clipAbove;\n    // far mountains behind\n    for (let i = 0; i < 8; i++) {\n      const r = kit.rand(14, 24), h = kit.rand(16, 28), x = -60 + i * 17, z = kit.rand(-90, -70);\n      scene.add(kit.at(kit.mountain({r, h, color: 0x6d82ad}), x, h / 2, z), kit.at(kit.cone(r * 0.45, h * 0.45, SNOW, 6), x, h * 0.775, z));\n    }\n    // pines on the slopes, snowy above the 0 degree line\n    for (let i = 0; i < 26; i++) {\n      const x = kit.rand(-19.5, -0.5), y = hAt(x);\n      if (x > -14.6 && x < -10.4) continue;\n      const sn = y > FL;\n      scene.add(kit.at(kit.tree({h: kit.rand(1.2, 2.0), color: 0x2f6b4f, color2: sn ? 0xf3f7fd : 0x3d9a62}), x, y - 0.1, kit.rand(-4.5, 5.2)));\n    }\n    // Manali: little houses on the shelf at height 13.5\n    const roofs = [];\n    const HC = [0xd97745, 0xf2c14e, 0x5aa9e6, 0xe85d75, 0x9b7bd4, 0x4cc9a6];\n    for (let i = 0; i < 9; i++) {\n      const x = -14.1 + (i % 3) * 1.45, z = -3.2 + Math.floor(i / 3) * 3.2 + (i % 2) * 0.4;\n      const hs = kit.house({w: 1.05, d: 1.05, h: 0.85, color: HC[i % 6], roof: [0x9b2c2c, 0x2563eb, 0x7c3aed][i % 3]});\n      hs.position.set(x, 13.5, z); scene.add(hs);\n      const r = kit.cone(0.86, 0.62, SNOW, 4); r.rotation.y = Math.PI / 4; r.position.set(x, 13.5 + 0.85 + 0.42, z); scene.add(r); roofs.push(r);\n    }\n    const lamp = kit.glowLight(0xffc766, {size: 0.35, intensity: 6, distance: 8}); lamp.position.set(-12.6, 14.6, 4.6); scene.add(lamp);\n    mark('manali', -12.6, 15.2, 2);\n    // Delhi: a low, colourful plains city with a sandstone arch\n    const CC = [0xf4c27a, 0xe88a6a, 0xf2e2c4, 0xc9a0dc, 0x9fd3c7, 0xf7a072];\n    const wins = [];\n    for (let i = 0; i < 22; i++) {\n      const x = 2.6 + (i % 6) * 2.25 + kit.rand(-0.3, 0.3), z = -4.6 + Math.floor(i / 6) * 3 + kit.rand(-0.4, 0.4), h = kit.rand(1.4, 4.4), w = kit.rand(1.3, 1.9);\n      const b = kit.box(w, h, w, CC[i % 6]); b.position.set(x, h / 2, z); scene.add(b);\n      for (let y = 0.7; y < h - 0.4; y += 0.9) { const wn = kit.box(w * 0.7, 0.32, 0.05, kit.glowMat(0xffd98a, NIGHT ? 1.8 : 0.25), {cast: false}); wn.position.set(x, y, z + w / 2 + 0.03); scene.add(wn); wins.push(wn); }\n    }\n    const SAND = 0xd99a5e;\n    const arch = kit.group(kit.at(kit.box(0.9, 3.4, 0.9, SAND), -1.3, 1.7, 0), kit.at(kit.box(0.9, 3.4, 0.9, SAND), 1.3, 1.7, 0),\n      kit.at(kit.box(3.6, 0.9, 1.1, SAND), 0, 3.8, 0), kit.at(kit.box(2.6, 0.5, 0.9, 0xe7b37a), 0, 4.5, 0), kit.at(kit.box(1.4, 0.4, 0.7, 0xe7b37a), 0, 4.95, 0));\n    arch.position.set(9.5, 0, 5.2); scene.add(arch);\n    for (let i = 0; i < 14; i++) scene.add(kit.at(kit.tree({h: kit.rand(1.0, 1.6), color: 0x2f7d4f, color2: 0x4cb46e}), kit.rand(1.5, 17), 0, kit.rand(3.5, 7.5)));\n    mark('delhi', 9.5, 5.4, 5.2);\n    // fog banks over Delhi\n    const fogs = [];\n    for (let i = 0; i < 7; i++) { const f = kit.box(kit.rand(6, 10), kit.rand(0.8, 1.5), kit.rand(3, 5), kit.mat(0xffffff, {opacity: ASK ? 0.28 : 0.22}), {cast: false, receive: false}); f.position.set(3 + i * 2.2, kit.rand(0.6, 1.6), kit.rand(-3, 6)); f.userData.x = f.position.x; scene.add(f); fogs.push(f); }\n    // the cloud layer\n    const clouds = new THREE.Group();\n    for (let i = 0; i < 12; i++) { const c = kit.cloud({size: kit.rand(1.7, 2.3), opacity: 0.97}); c.position.set(-19 + i * 3.3 + kit.rand(-0.6, 0.6), 24.5 + kit.rand(-0.6, 1.2), kit.rand(-3, 3)); clouds.add(c); }\n    for (let i = 0; i < 8; i++) { const c = kit.cloud({size: kit.rand(1.4, 1.9), color: 0xd3dcec, opacity: 0.95}); c.position.set(-17 + i * 4.6, 23.2, kit.rand(2, 5)); clouds.add(c); }\n    scene.add(clouds); clouds.visible = !NIGHT;\n    mark('cloud', 2, 22.6, 6);\n    // temperature bands behind the slice: warm orange at the bottom, pale at 0 degrees, blue up high\n    const bg = new THREE.PlaneGeometry(160, 36, 1, 36); const cols = [], pos = bg.attributes.position;\n    const stops = [[-2, [1.0, 0.45, 0.12]], [FL - 2, [1.0, 0.72, 0.35]], [FL, [0.75, 0.95, 1.0]], [FL + 3, [0.35, 0.62, 1.0]], [34, [0.12, 0.25, 0.75]]];\n    for (let i = 0; i < pos.count; i++) { const y = pos.getY(i) + 16; let c = stops[0][1]; for (let k = 0; k < stops.length - 1; k++) { const a = stops[k], b = stops[k + 1]; if (y >= a[0] && y <= b[0]) { const p = (y - a[0]) / (b[0] - a[0]); c = a[1].map((x, j) => x + (b[1][j] - x) * p); } else if (y > b[0]) c = b[1]; } cols.push(...c); }\n    bg.setAttribute('color', new THREE.Float32BufferAttribute(cols, 3));\n    const bandM = new THREE.MeshBasicMaterial({vertexColors: true, transparent: true, opacity: 0, fog: false, depthWrite: false});\n    const band = new THREE.Mesh(bg, bandM); band.position.set(0, 16, -9); scene.add(band);\n    const line = kit.box(44, 0.14, 0.14, kit.glowMat(0x6ff7ff, 2.2), {cast: false}); line.position.set(-1, FL, 6.4); scene.add(line);\n    const sheet = kit.box(44, 0.04, 13, kit.mat(0x9ff3ff, {opacity: 0.16, emissive: 0x56d9ff, ei: 0.6}), {cast: false, receive: false}); sheet.position.set(-1, FL, 0); scene.add(sheet);\n    line.visible = sheet.visible = BANDS;\n    mark('line', 9.5, FL + 0.3, 6.4);\n    // a little \"thermometer\" bead that climbs the slope in the lapse shot\n    const bead = kit.glowLight(0xffa53d, {size: 0.7, intensity: 8, distance: 8}); scene.add(bead); bead.visible = shot === 'lapse';\n    anchors.bead = bead;\n    // ice crystals growing at the cloud base\n    const crystals = [];\n    if (shot === 'cloud') for (let i = 0; i < 26; i++) {\n      const c = new THREE.Group(), cm = kit.glowMat(0xdff6ff, 0.7);\n      for (let a = 0; a < 3; a++) c.add(kit.at(kit.box(0.95, 0.09, 0.05, cm, {cast: false}), 0, 0, 0, 0, 0, a * Math.PI / 3));\n      for (let a = 0; a < 6; a++) for (const d of [0.25, 0.38]) { const ang = a * Math.PI / 3; const br = kit.box(0.24, 0.06, 0.04, cm, {cast: false}); br.position.set(Math.cos(ang) * d, Math.sin(ang) * d, 0); br.rotation.z = ang + Math.PI / 4; c.add(br); const br2 = br.clone(); br2.rotation.z = ang - Math.PI / 4; c.add(br2); }\n      c.userData = {x: kit.rand(-6.5, 6.5), y: kit.rand(18.5, 23), z: kit.rand(5.5, 8.5), ph: kit.rand(0, 0.6), sp: kit.rand(-1.2, 1.2), sc: kit.rand(0.8, 1.5)};\n      scene.add(c); crystals.push(c);\n    }\n    // one big flake that we follow down in the path shot\n    const big = new THREE.Group();\n    { const cm = kit.mat(0xeaf8ff, {emissive: 0x9fd8ff, ei: 0.35, rough: 0.4}); for (let a = 0; a < 3; a++) big.add(kit.at(kit.box(1.6, 0.14, 0.07, cm, {cast: false}), 0, 0, 0, 0, 0, a * Math.PI / 3));\n      for (let a = 0; a < 6; a++) for (const d of [0.4, 0.62]) { const ang = a * Math.PI / 3; for (const sgn of [-1, 1]) { const br = kit.box(0.4, 0.09, 0.06, cm, {cast: false}); br.position.set(Math.cos(ang) * d, Math.sin(ang) * d, 0); br.rotation.z = ang + sgn * Math.PI / 4; big.add(br); } } }\n    scene.add(big); big.visible = shot === 'path';\n    anchors.flake = big;\n    // falling snow: mountain column stays snow, plains column turns into rain at the 0 degree line\n    const N = 340;\n    const flakes = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(0.13, 0), new THREE.MeshBasicMaterial({color: 0xffffff}), N * 2);\n    const drops = new THREE.InstancedMesh(new THREE.SphereGeometry(0.085, 6, 4), new THREE.MeshBasicMaterial({color: 0x1f6bff}), N);\n    scene.add(flakes, drops);\n    const pm = [], pp = [];\n    for (let i = 0; i < N; i++) pm.push([kit.rand(-20.5, -0.5), kit.rand(-5.5, 6.2), kit.rand(1.6, 2.6), kit.rand(0, 1), kit.rand(0, 6.28)]);\n    for (let i = 0; i < N; i++) pp.push([kit.rand(1.2, 17.5), kit.rand(-5.5, 6.2), kit.rand(2.0, 3.0), kit.rand(0, 1), kit.rand(0, 6.28)]);\n    const TOP = 23;\n    const precip = (T, on) => {\n      let k = 0;\n      pm.forEach(f => { const bot = hAt(f[0]), range = TOP - bot, y = TOP - ((T * f[2] + f[3] * range) % range); v.set(f[0] + 0.35 * Math.sin(T + f[4]), y, f[1]); s3.setScalar(on ? 1 : 0); m4.compose(v, q, s3); flakes.setMatrixAt(k++, m4); });\n      pp.forEach((f, i) => {\n        const range = TOP, y = TOP - ((T * f[2] + f[3] * range) % range);\n        const fs = on ? kit.clamp((y - FL) / 1.4) : 0, ds = on ? kit.clamp((FL - y) / 0.9) : 0;\n        v.set(f[0] + (y > FL ? 0.35 * Math.sin(T + f[4]) : 0), y, f[1]); s3.setScalar(fs); m4.compose(v, q, s3); flakes.setMatrixAt(k++, m4);\n        s3.set(ds, ds * 2.6, ds); m4.compose(v, q, s3); drops.setMatrixAt(i, m4);\n      });\n      flakes.instanceMatrix.needsUpdate = true; drops.instanceMatrix.needsUpdate = true;\n    };\n    // heat escaping on the clear night\n    const heat = [];\n    if (NIGHT) for (let i = 0; i < 16; i++) { const w = kit.cone(0.35, 0.9, kit.glowMat(0xff9a3d, 1.6), 8, {cast: false}); w.userData = {x: kit.rand(2, 17), z: kit.rand(-3, 6), ph: kit.rand(0, 1)}; scene.add(w); heat.push(w); }\n    if (NIGHT) { const mn = kit.moon({pos: [-60, 70, -160]}); scene.add(mn); }\n\n    tick = (t, T) => {\n      const e = kit.smooth(kit.prog(t, 0, D));\n      fogs.forEach((f, i) => { f.position.x = f.userData.x + Math.sin(T * 0.25 + i) * 1.5; f.visible = ['hook', 'city', 'ask', 'clear'].includes(shot); });\n      bandM.opacity = BANDS ? (shot === 'path' ? 0.0 : 0.42) * kit.smooth(kit.prog(t, 0, 0.8)) : 0;\n      line.material.emissiveIntensity = 1.6 + 1.2 * kit.pulse(T, 1.2);\n      precip(T, !NIGHT && shot !== 'cloud');\n      let cam = [0, 15, 90], tg = [0, 12, 0];\n      if (shot === 'hook') { cam = [-5 + t * 1.2, 16.5 - t * 0.2, 104 - t * 3.0]; tg = [-2, 11.8, 0]; }\n      else if (shot === 'city') { cam = [17 - t * 1.4, 4.5, 27 - t * 0.8]; tg = [7.5, 3.6, 0]; }\n      else if (shot === 'cloud') {\n        crystals.forEach(c => { const u = c.userData, g = kit.backOut(kit.prog(t, u.ph * D, u.ph * D + 1.4)); c.scale.setScalar(Math.max(0.001, g * u.sc)); c.position.set(u.x, u.y - kit.prog(t, u.ph * D + 1.2, D + 2) * 2.2, u.z); c.rotation.z = T * u.sp; c.rotation.y = 0.5 * Math.sin(T + u.x); });\n        cam = [0.5 - t * 0.4, 20.4, 26 - t * 1.0]; tg = [0, 21.2, 0];\n      }\n      else if (shot === 'path') {\n        const y = kit.lerp(22, FL + 1.2, kit.easeInOut(kit.prog(t, 0, D)));\n        big.position.set(9 + 0.6 * Math.sin(T * 1.3), y, 7); big.rotation.z = T * 0.8; big.rotation.y = 0.4 * Math.sin(T * 1.1);\n        cam = [12.5, y + 1.5, 19]; tg = [8.5, y - 1.2, 4];\n      }\n      else if (shot === 'melt') { cam = [14 - t * 0.8, 9.5, 34 - t * 1.2]; tg = [9, 8.0, 0]; }\n      else if (shot === 'lapse') {\n        const p = kit.easeInOut(kit.prog(t, 0.2, D - 0.2)), x = kit.lerp(0.4, -7.5, p), y = hAt(x) + 0.9;\n        bead.position.set(x, y, 6.6);\n        const c = new THREE.Color(0xffa53d).lerp(new THREE.Color(0x5fc8ff), kit.clamp(y / 19));\n        bead.children[0].material.color.copy(c); bead.children[0].material.emissive.copy(c); bead.children[1].material.color.copy(c);\n        cam = [7 - t * 0.4, 8 + y * 0.5, 64 - t * 1.2]; tg = [-4.5, 7 + y * 0.45, 0];\n      }\n      else if (shot === 'manali') {\n        roofs.forEach((r, i) => { const g = kit.smooth(kit.prog(t, 0.2 + i * 0.12, 1.4 + i * 0.12)); r.scale.set(1, Math.max(0.01, g), 1); });\n        lamp.setOn(0.7 + 0.3 * kit.pulse(T, 2));\n        cam = [-4.5 - t * 0.7, 19.5, 24 - t * 0.8]; tg = [-12.4, 14.2, 0];\n      }\n      else if (shot === 'clear') {\n        heat.forEach(w => { const u = w.userData, c = (T * 0.35 + u.ph) % 1; w.position.set(u.x, kit.lerp(1, 26, c), u.z); w.scale.setScalar(Math.sin(Math.PI * c) + 0.05); });\n        cam = [15 - t * 1.0, 6, 40 - t * 1.4]; tg = [8.5, 9, 0];\n      }\n      else if (shot === 'end') { cam = [-1 + t * 0.5, 15.5, 90 + t * 2.4]; tg = [-2, 11.8, 0]; }\n      else if (shot === 'ask') { cam = [16 - t * 0.6, 3 + t * 0.6, 30 + t * 0.4]; tg = [7.5, 4.5, 0]; }\n      if (shot !== 'manali') roofs.forEach(r => r.scale.set(1, 1, 1));\n      kit.look(camera, cam, tg);\n      void e;\n    };\n  }\n  return {scene, camera, anchors, bloom: {strength: 0.4, radius: 0.5, threshold: 0.88},\n          update(t) { tick(t, t + (params.start || 0)); }};\n}\n"
+    },
+    {
+      "emoji": "🌫️",
+      "show": "Thand hai, par *baarish*",
+      "say": "दिल्ली में भी ठंड है, पर गिरती है बारिश।",
+      "say_roman": "Delhi mein bhi thand hai, par girti hai baarish.",
+      "visual": "A misty plains city at a winter dawn, low sandstone buildings and an old stone arch in thick fog, light drizzle falling, camera gliding slowly along the street",
+      "params": {
+        "shot": "city"
+      },
+      "same_as": 0,
+      "cut": true
+    },
+    {
+      "emoji": "☁️",
+      "show": "Barf banti hai *badal* mein",
+      "big": "0°C",
+      "say": "बर्फ़ बादलों में बनती है, शून्य से नीचे की ठंड में।",
+      "say_roman": "Barf baadalon mein banti hai, shoonya se neeche ki thand mein.",
+      "visual": "Inside a cold grey winter cloud, tiny six-armed ice crystals glittering and slowly growing as they drift, soft light filtering through, camera floating forward",
+      "params": {
+        "shot": "cloud"
+      },
+      "same_as": 0,
+      "cut": true
+    },
+    {
+      "emoji": "🛤️",
+      "show": "Raasta bhi *thanda* chahiye",
+      "say": "पर ज़मीन तक आने के लिए, रास्ता भी ठंडा चाहिए।",
+      "say_roman": "Par zameen tak aane ke liye, raasta bhi thanda chahiye.",
+      "visual": "A single large snowflake slowly spinning as it falls out of a cloud base through hazy blue air towards a distant city far below, camera following it down",
+      "callouts": [
+        {
+          "anchor": "flake",
+          "title": "Barf ka phool",
+          "text": "neeche ka safar shuru",
+          "at": 0.8,
+          "side": "left"
+        }
+      ],
+      "params": {
+        "shot": "path"
+      },
+      "same_as": 0,
+      "cut": true
+    },
+    {
+      "emoji": "🍦",
+      "show": "Jaise dhoop mein *ice cream*",
+      "say": "जैसे धूप वाली गली में आइसक्रीम… घर पहुँचते-पहुँचते पिघल जाती है।",
+      "say_roman": "Jaise dhoop waali gali mein ice cream… ghar pahunchte-pahunchte pighal jaati hai.",
+      "visual": "A pink ice cream cone floating down a sunny colourful street, the scoop slowly melting and dripping onto the warm road, heat shimmering, camera tracking alongside",
+      "params": {
+        "shot": "icecream"
+      },
+      "same_as": 0,
+      "cut": true
+    },
+    {
+      "emoji": "💧",
+      "show": "Neeche *garam* hawa = baarish",
+      "sfx": "rain/leaves",
+      "say": "दिल्ली में नीचे की गर्म हवा, बर्फ़ को बूँद बनाती है।",
+      "say_roman": "Delhi mein neeche ki garam hawa, barf ko boond banati hai.",
+      "visual": "Snowflakes falling from a cloud over a flat plains city and turning into raindrops as they drop through warmer air near the ground, camera slowly drifting",
+      "callouts": [
+        {
+          "anchor": "line",
+          "title": "0°C line",
+          "text": "iske neeche barf pighalti hai",
+          "at": 0.7,
+          "side": "up"
+        }
+      ],
+      "params": {
+        "shot": "melt"
+      },
+      "same_as": 0,
+      "cut": true
+    },
+    {
+      "emoji": "⛰️",
+      "show": "Har 1 km = *6.5°C* thanda",
+      "big": "6.5°C / km",
+      "say": "पर हर 1 किलोमीटर ऊपर, हवा करीब 6.5 डिग्री ठंडी होती है।",
+      "say_roman": "Par har 1 kilometre upar, hawa kareeb 6.5 degree thandi hoti hai.",
+      "visual": "A glowing orange light climbing a green Himalayan slope from the plains towards a snowy peak, turning icy blue as it rises, camera rising with it",
+      "params": {
+        "shot": "lapse"
+      },
+      "same_as": 0,
+      "cut": true
+    },
+    {
+      "emoji": "🏔️",
+      "show": "Manali: *2 km* oopar",
+      "big": "2 km",
+      "pace": "slow",
+      "say": "मनाली करीब 2 किलोमीटर ऊपर है… [short pause] वहाँ गिरती बर्फ़ पिघलती नहीं।",
+      "say_roman": "Manali kareeb 2 kilometre upar hai… wahan girti barf pighalti nahi.",
+      "visual": "Colourful wooden houses on a Himalayan mountain shelf as snow falls and settles on their sloping roofs, a warm lamp glowing, camera slowly circling",
+      "callouts": [
+        {
+          "anchor": "manali",
+          "title": "Manali",
+          "text": "lagbhag 2,050 m oonchai",
+          "at": 0.8,
+          "side": "up"
+        }
+      ],
+      "params": {
+        "shot": "manali"
+      },
+      "same_as": 0,
+      "cut": true
+    },
+    {
+      "emoji": "🌌",
+      "show": "Sabse thandi raat, *badal nahi*",
+      "say": "<breath> और दिल्ली की सबसे ठंडी रातों में, अक्सर बादल नहीं होते।",
+      "say_roman": "Aur Delhi ki sabse thandi raaton mein, aksar baadal nahi hote.",
+      "visual": "A clear starry winter night over a quiet plains city with frost on the ground, warmth rising and escaping into the open sky, camera slowly tilting up",
+      "params": {
+        "shot": "clear"
+      },
+      "same_as": 0,
+      "cut": true
+    },
+    {
+      "emoji": "💡",
+      "show": "Thand + badal + *thanda raasta*",
+      "say": "यानी बर्फ़ को सिर्फ़ ठंड नहीं, बादल और ठंडा रास्ता चाहिए।",
+      "say_roman": "Yaani barf ko sirf thand nahi, baadal aur thanda raasta chahiye.",
+      "visual": "Wide view of snow falling on a Himalayan hill town while rain falls on the plains city below, under one long winter cloud, camera slowly pulling back",
+      "params": {
+        "shot": "end"
+      },
+      "same_as": 0,
+      "cut": true
+    },
+    {
+      "emoji": "🌡️",
+      "show": "Aaj *kitni thand* hai?",
+      "say": "आपके शहर में आज कितनी ठंड है?",
+      "say_roman": "Aapke shehar mein aaj kitni thand hai?",
+      "visual": "A foggy plains city at a pink winter dawn with soft mist drifting between low buildings and trees, camera gently rising",
+      "params": {
+        "shot": "ask"
+      },
+      "same_as": 0,
+      "cut": true
+    }
+  ],
+  "caption": "Manali mein barfbaari, Delhi mein barf kyun nahi? ❄️ Snowfall ka science\nBarf badalon mein banti hai, par zameen tak tabhi pahunchti hai jab neeche tak ki hawa bhi thandi ho.\n\nIMD ke mutabik aaj 22 December ko Manali, Lahaul-Spiti aur Kashmir Valley mein bhaari barfbaari ka alert hai, jabki Delhi-NCR cold wave aur kohre mein hai. Oonchai par har 1 km mein hawa lagbhag 6.5°C thandi hoti hai, isliye lagbhag 2,050 m oonche Manali tak girti barf pighalti nahi. Delhi mein neeche ki garam hawa barf ko boondon mein badal deti hai, aur sabse thandi raatein aksar bina badal ki hoti hain, kyunki badal zameen ki garmi rok lete hain.\n\nAapke shehar mein aaj kitni thand hai?",
+  "hashtags": [
+    "#manalisnowfall",
+    "#delhicoldwave",
+    "#snowfall",
+    "#weatherscience",
+    "#hindifacts"
+  ],
+  "sources": [
+    "https://news24online.com/photos/india/weather-today-december-22-2026-heavy-snowfall-in-himachal-kashmir-as-chillai-kalan-arrives-dense-fog-cold-wave-in-delhi-ncr-up-check-full-imd-forecast-964984",
+    "https://www.theweek.in/news/india/2026/12/20/imd-weather-forecast-snowfall-in-kashmir-dense-fog-in-delhi-ncr-and-up-ahead-of-christmas.html",
+    "https://www.weather.gov/source/zhu/ZHU_Training_Page/winter_stuff/winter_wx/winter_wx.html",
+    "https://scied.ucar.edu/webweather/change-atmosphere-altitude",
+    "https://courses.ems.psu.edu/meteo3/node/1972",
+    "https://inshorts.com/en/news/why-can-it-never-snow-in-delhi--1735098777140",
+    "https://en.wikivoyage.org/wiki/Manali"
+  ],
+  "hook_options": [
+    {
+      "say": "मनाली में आज भारी बर्फ़बारी… पर ठिठुरती दिल्ली में क्यों नहीं?",
+      "say_roman": "Manali mein aaj bhaari barfbaari… par thithurti Delhi mein kyun nahi?",
+      "show": "Delhi mein *barf* kyun nahi?",
+      "score": 8,
+      "style": "why does"
+    },
+    {
+      "say": "दिल्ली में इतनी ठंड, फिर भी आसमान से बर्फ़ क्यों नहीं गिरती?",
+      "say_roman": "Delhi mein itni thand, phir bhi aasmaan se barf kyun nahi girti?",
+      "show": "Itni thand, *barf* kyun nahi?",
+      "score": 8,
+      "style": "why does"
+    },
+    {
+      "say": "अगर दिल्ली 2 किलोमीटर ऊँचाई पर होती, तो क्या यहाँ बर्फ़ गिरती?",
+      "say_roman": "Agar Delhi 2 kilometre oonchai par hoti, to kya yahan barf girti?",
+      "show": "Delhi *2 km* oopar hoti to?",
+      "score": 10,
+      "style": "what if"
+    },
+    {
+      "say": "हर 1 किलोमीटर ऊपर हवा 6.5 डिग्री ठंडी, इसी से मनाली में बर्फ़ है।",
+      "say_roman": "Har 1 kilometre upar hawa 6.5 degree thandi, isi se Manali mein barf hai.",
+      "show": "Har km pe *6.5°C* thanda",
+      "score": 7,
+      "style": "a striking number"
+    },
+    {
+      "say": "बादलों में बर्फ़ बनती है, फिर दिल्ली की ज़मीन तक क्यों नहीं पहुँचती?",
+      "say_roman": "Baadalon mein barf banti hai, phir Delhi ki zameen tak kyun nahi pahunchti?",
+      "show": "Barf *raaste mein* gayab?",
+      "score": 8,
+      "style": "why does"
+    },
+    {
+      "say": "बर्फ़ बादल में बनती है, तो दिल्ली तक आते-आते कहाँ गायब हो जाती है?",
+      "say_roman": "Barf baadal mein banti hai, to Delhi tak aate-aate kahan gayab ho jaati hai?",
+      "show": "Barf *kahan* gayab hoti hai?",
+      "score": 8,
+      "style": "everyone sees"
+    },
+    {
+      "say": "मनाली और दिल्ली पर एक ही बादल, फिर एक जगह बर्फ़ और एक जगह बारिश क्यों?",
+      "say_roman": "Manali aur Delhi par ek hi baadal, phir ek jagah barf aur ek jagah baarish kyun?",
+      "show": "Ek badal, *do mausam*",
+      "score": 6,
+      "style": "why does"
+    },
+    {
+      "say": "सिर्फ़ ठंड से बर्फ़ नहीं गिरती, दिल्ली इसका सबूत है।",
+      "say_roman": "Sirf thand se barf nahi girti, Delhi iska saboot hai.",
+      "show": "Sirf thand *kaafi nahi*",
+      "score": 5,
+      "style": "myth vs fact"
+    },
+    {
+      "say": "मनाली में आज बर्फ़बारी, क्या दिल्ली में भी कभी बर्फ़ गिर सकती है?",
+      "say_roman": "Manali mein aaj barfbaari, kya Delhi mein bhi kabhi barf gir sakti hai?",
+      "show": "Delhi mein *barf* gir sakti hai?",
+      "score": 8,
+      "style": "is it possible"
+    },
+    {
+      "say": "दिल्ली की सबसे ठंडी रात में आसमान में बादल ही क्यों नहीं होते?",
+      "say_roman": "Delhi ki sabse thandi raat mein aasmaan mein baadal hi kyun nahi hote?",
+      "show": "Thandi raat, *badal gayab*",
+      "score": 8,
+      "style": "why does"
+    }
+  ]
+}

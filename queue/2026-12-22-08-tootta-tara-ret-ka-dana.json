@@ -1,0 +1,328 @@
+{
+  "id": "2026-12-22-08-tootta-tara-ret-ka-dana",
+  "post_at": "2026-12-22T22:30:00+05:30",
+  "lang": "hi",
+  "category": "space",
+  "style": "3d",
+  "niche": "Brahmand ke raaz",
+  "pronounce": {},
+  "label": "विज्ञान",
+  "title": "आज रात उर्सिड उल्का बौछार: रेत जितना कण टूटता तारा बनकर कैसे चमकता है?",
+  "scenes": [
+    {
+      "emoji": "🌠",
+      "show": "रेत का दाना, *100 km* ऊपर",
+      "say": "आज रात के उर्सिड टूटते तारे रेत जितने छोटे हैं, फिर चमकते कैसे?",
+      "visual": "A snowy Himalayan hill village at night under a bright moon and a starry sky, a brilliant shooting star streaking across, the camera slowly rising",
+      "params": {
+        "shot": "hook"
+      },
+      "pace": "fast",
+      "three": "export default function build({THREE, kit, params}) {\n  // Tonight's Ursids: a Himachal hill village under a moonlit sky with shooting stars, comet Tuttle and its\n  // dust trail in space, a dust grain diving into the air, a bicycle pump, and a side view of the sky layers.\n  const shot = params.shot || 'hook', D = params.duration || 4;\n  const SKY = ['hook', 'count', 'moon', 'ask'].includes(shot);\n  const SPACE = shot === 'comet' || shot === 'trail';\n  const CLOSE = ['speed', 'squeeze', 'glow'].includes(shot);\n  const O = SKY ? {sky: 'night', top: '#0d1c52', bottom: '#5577c4', fogDensity: 0.0014, stars: true, starCount: 2400, keyPos: [-60, 90, -100], fov: 40, shadowSize: 70}\n    : SPACE ? {sky: 'space', top: '#03050f', bottom: '#101c4a', stars: true, starCount: 2200, keyPos: [-90, -40, 60], fov: 38}\n    : CLOSE ? {sky: 'studio', top: '#0b1438', bottom: '#56307e', stars: true, starCount: 1000, keyPos: [-20, 30, 40], fov: 38}\n    : shot === 'race' ? {sky: 'night', top: '#14306e', bottom: '#6a8fd8', fogDensity: 0.001, stars: false, keyPos: [-40, 90, 40], fov: 38, shadowSize: 130}\n    : shot === 'pump' ? {sky: 'studio', top: '#1b2c66', bottom: '#5274bf', stars: false, keyPos: [-10, 18, 14], fov: 36, shadowSize: 14}\n    : {sky: 'space', top: '#02040f', bottom: '#0c1a44', stars: true, starCount: 1600, keyPos: [-30, 60, 40], fov: 38};\n  const {scene, camera, key} = kit.world(O);\n  kit.seed(2212);\n  const ADD = (c, o = 1) => new THREE.MeshBasicMaterial({color: c, transparent: true, opacity: o, blending: THREE.AdditiveBlending, depthWrite: false, fog: false});\n  const UP = new THREE.Vector3(0, 1, 0);\n  const V = (x, y, z) => new THREE.Vector3(x, y, z);\n  // a shooting star: bright head at the origin, tapering tail along local -Y, flying along +Y\n  const streak = (color = 0xd6ecff, len = 20, w = 0.45, hs = 1) => {\n    const g = new THREE.Group();\n    const geo = new THREE.ConeGeometry(w, len, 12, 1, true); geo.rotateX(Math.PI); geo.translate(0, -len / 2, 0);\n    const tm = ADD(color, 0.85), tail = new THREE.Mesh(geo, tm); g.add(tail);\n    const head = new THREE.Mesh(new THREE.IcosahedronGeometry(w * 0.9 * hs, 1), ADD(0xffffff, 1)); g.add(head);\n    const h = kit.halo(color, w * 9 * hs, 0.9); g.add(h);\n    g.tail = tail; g.head = head; g.h = h;\n    g.fade = v => { tm.opacity = 0.85 * v; head.material.opacity = v; h.material.opacity = 0.9 * v; g.visible = v > 0.01; };\n    g.aim = d => g.quaternion.setFromUnitVectors(UP, d.clone().normalize());\n    return g;\n  };\n  const sky = [];\n  const addSky = (p0, d, o = {}) => {\n    const s = streak(o.color ?? 0xd6ecff, o.len ?? 26, o.w ?? 0.55, o.hs ?? 1); s.aim(d); scene.add(s);\n    sky.push({s, p0: V(...p0), d: d.clone().normalize(), sp: o.sp ?? 60, t0: o.t0 ?? 0, life: o.life ?? 0.9, per: o.per ?? 99, dim: o.dim ?? 1});\n  };\n  const runSky = t => sky.forEach(m => {\n    const u = t - m.t0, uu = u < 0 ? -1 : u % m.per;\n    if (uu < 0 || uu > m.life) { m.s.fade(0); return; }\n    m.s.position.copy(m.p0).addScaledVector(m.d, m.sp * uu);\n    m.s.tail.scale.y = Math.min(1, 0.15 + uu / (m.life * 0.4));\n    m.s.fade(m.dim * kit.smooth(kit.prog(uu, 0, 0.08)) * (1 - kit.smooth(kit.prog(uu, m.life * 0.6, m.life))));\n  });\n  const anchors = {};\n  let tick = () => {};\n\n  if (SKY) {\n    scene.add(new THREE.HemisphereLight(0xbcd0ff, 0x30406a, 0.5));\n    scene.add(kit.ground({color: 0x3a6488}));\n    for (let i = 0; i < 11; i++) {\n      const r = kit.rand(40, 80), h = kit.rand(42, 78), x = -240 + i * 48 + kit.rand(-10, 10), z = kit.rand(-340, -270);\n      const mo = kit.at(kit.mountain({r, h, color: 0x5470a6}), x, h / 2 - 2, z), cp = kit.at(kit.cone(r * 0.47, h * 0.45, kit.mat(0xf1f6ff, {rough: 0.9}), 6), x, h * 0.78 - 2, z);\n      for (const m of [mo, cp]) { m.castShadow = false; m.receiveShadow = false; } scene.add(mo, cp);\n    }\n    // snowy village: houses with warm windows, pine trees, snow on the ground\n    const cols = [0xc98b4e, 0xb9743d, 0xe0b27a, 0xa86233, 0xd6a56a], roofs = [0x8a2f2f, 0x2f5f8a, 0x6b3a2a];\n    const hp = [[-14, -16], [-6, -24], [3, -18], [11, -26], [18, -15], [-20, -30], [7, -36], [-2, -12]];\n    hp.forEach((p, i) => {\n      const hs = kit.house({w: kit.rand(3.5, 5), d: 4, h: kit.rand(2.6, 3.6), color: cols[i % 5], roof: roofs[i % 3]});\n      hs.position.set(p[0], 0, p[1]); hs.rotation.y = kit.rand(-0.3, 0.3); scene.add(hs);\n    });\n    for (let i = 0; i < 40; i++) {\n      const x = kit.rand(-40, 40), z = kit.rand(-60, -8);\n      if (Math.abs(x) < 24 && z > -40) continue;\n      scene.add(kit.at(kit.tree({h: kit.rand(4, 8), color: 0x2f6b5a, color2: 0xe8f0fb}), x, 0, z));\n    }\n    for (let i = 0; i < 30; i++) scene.add(kit.at(kit.ball(kit.rand(0.6, 1.6), kit.mat(0xeef4ff, {rough: 1}), 1), kit.rand(-30, 30), 0, kit.rand(-40, 10)));\n    const lamp = kit.glowLight(0xffc066, {size: 0.5, intensity: 10, distance: 18}); lamp.position.set(0, 3.2, -8); scene.add(lamp);\n    const moon = kit.moon({r: shot === 'moon' ? 10 : 7, pos: [-48, 92, -230]}); scene.add(moon);\n    const glare = kit.halo(0xd6e4ff, shot === 'moon' ? 170 : 80, shot === 'moon' ? 0.42 : 0.14); glare.position.copy(moon.position); scene.add(glare);\n    anchors.moon = moon;\n    // the Little Dipper; the Ursids seem to come from near its bowl (Kochab)\n    const R = V(16, 68, -190);\n    const dip = [[-31, 9], [-23, 7], [-15, 3], [-8, -2], [0, 0], [3, -8], [-5, -10]];\n    const dipS = dip.map((p, i) => {\n      const b = i === 0 || i === 4;\n      const s = kit.glowLight(i === 4 ? 0xffd2a0 : 0xe8f0ff, {size: b ? 1.0 : 0.65, cast: false, halo: 0.9}); s.position.set(R.x + p[0], R.y + p[1], R.z); scene.add(s); return s;\n    });\n    const lm = ADD(0x9fbcff, 0.0);\n    [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 3]].forEach(([a, b]) => {\n      const A = dipS[a].position, B = dipS[b].position, L = A.distanceTo(B);\n      const bar = new THREE.Mesh(new THREE.BoxGeometry(0.18, L, 0.18), lm); bar.position.copy(A).add(B).multiplyScalar(0.5);\n      bar.quaternion.setFromUnitVectors(UP, B.clone().sub(A).normalize()); scene.add(bar);\n    });\n    dipS.forEach(s => { s.visible = shot === 'count' || shot === 'ask'; });\n    anchors.radiant = dipS[4];\n    if (shot === 'hook') {\n      addSky([22, 74, -160], V(-1, -0.45, 0.05), {sp: 40, t0: 0, life: 1.8, len: 42, w: 1.0, hs: 1.2});\n      addSky([16, 84, -170], V(-0.7, -1, 0), {sp: 42, t0: 2.0, life: 1.3, len: 32, w: 0.8});\n      addSky([-4, 82, -170], V(-0.9, -0.6, 0), {sp: 42, t0: 3.4, life: 1.2, len: 30, w: 0.8, dim: 0.9});\n      anchors.streak = sky[0].s;\n    } else if (shot === 'count') {\n      for (let i = 0; i < 7; i++) {\n        const a = -2.6 + i * 0.75 + kit.rand(-0.2, 0.2), dv = V(Math.cos(a), Math.sin(a), 0.05);\n        addSky([R.x + dv.x * 6, R.y + dv.y * 6, R.z], dv, {sp: 30, t0: 0.05 + i * (D / 7.5), life: 1.1, len: 20, w: 0.7});\n      }\n    } else if (shot === 'moon') {\n      addSky([30, 66, -170], V(-1, -0.5, 0), {sp: 50, t0: 0.3, life: 1.0, dim: 0.3});\n      addSky([-10, 110, -200], V(0.4, -1, 0), {sp: 45, t0: 1.8, life: 0.9, dim: 0.22});\n      addSky([20, 90, -180], V(-0.8, -0.8, 0), {sp: 45, t0: 3.0, life: 0.9, dim: 0.25});\n    } else {\n      addSky([24, 80, -170], V(-1, -0.5, 0), {sp: 40, t0: 0, life: 1.6, per: 2.4, len: 36, w: 0.9});\n      addSky([4, 92, -180], V(-0.4, -1, 0), {sp: 40, t0: 1.3, life: 1.2, per: 2.4, len: 28, w: 0.8});\n    }\n    tick = (t, T) => {\n      runSky(t);\n      lamp.setOn(0.85 + 0.15 * Math.sin(T * 7));\n      lm.opacity = shot === 'count' ? 0.32 * kit.smooth(kit.prog(t, 0.2, 1.2)) : shot === 'ask' ? 0.14 : 0;\n      if (shot === 'hook') kit.shots(camera, [{t: 0, pos: [8, 3, 40], target: [2, 34, -90]}, {t: D, pos: [3, 5, 30], target: [-2, 38, -90]}], t);\n      else if (shot === 'count') kit.look(camera, [2 - t * 0.4, 4, 30], [R.x - 12, R.y - 9 + t * 0.4, R.z]);\n      else if (shot === 'moon') { const p = kit.smooth(kit.prog(t, 0, D)); kit.look(camera, [4 - 6 * p, 4, 32], [kit.lerp(8, -40, p), kit.lerp(46, 70, p), -180]); }\n      else kit.shots(camera, [{t: 0, pos: [-8, 3, 48], target: [0, 26, -90]}, {t: D, pos: [-3, 11, 42], target: [2, 32, -90]}], t);\n    };\n  } else if (SPACE) {\n    const sun = kit.sun({r: 18}); sun.position.set(-320, -170, 60); scene.add(sun);\n    const away = V(0.86, 0.46, -0.22).normalize();\n    // comet Tuttle: a dark icy nucleus with a glowing head and a long tail of dust\n    const comet = new THREE.Group();\n    const nuc = kit.ball(2.6, kit.mat(0x8f877b, {rough: 1}), 1); nuc.scale.set(1.3, 0.9, 1); comet.add(nuc);\n    for (let i = 0; i < 9; i++) { const p = kit.ball(kit.rand(0.45, 0.9), kit.mat(0xeaf6ff, {rough: 0.5, emissive: 0x7cc4ff, ei: 0.35}), 0); p.position.set(kit.rand(-1, 1), kit.rand(-1, 1), kit.rand(-1, 1)).setLength(2.35); nuc.add(p); }\n    const coma = kit.halo(0x9fe6ff, 15, 0.7); comet.add(coma);\n    const tailGeo = new THREE.ConeGeometry(4.5, 90, 20, 1, true); tailGeo.rotateX(Math.PI); tailGeo.translate(0, -45, 0);\n    const tail = new THREE.Mesh(tailGeo, ADD(0x7fd8ff, 0.1)); tail.quaternion.setFromUnitVectors(UP, away.clone().negate()); comet.add(tail);\n    scene.add(comet);\n    const N = 900, pos = new Float32Array(N * 3), seeds = [];\n    for (let i = 0; i < N; i++) seeds.push([kit.rand(0, 1), kit.rand(-1, 1), kit.rand(-1, 1), kit.rand(0.6, 1.4)]);\n    const pg = new THREE.BufferGeometry(); pg.setAttribute('position', new THREE.BufferAttribute(pos, 3));\n    const pts = new THREE.Points(pg, new THREE.PointsMaterial({color: 0xffe0a8, size: 3.4, sizeAttenuation: false, transparent: true, opacity: 0.9, blending: THREE.AdditiveBlending, depthWrite: false}));\n    scene.add(pts);\n    const side = V(-away.y, away.x, 0).normalize(), deep = away.clone().cross(side).normalize();\n    let tick2 = () => {};\n    if (shot === 'comet') {\n      anchors.comet = nuc;\n      tick2 = (t, T) => {\n        for (let i = 0; i < N; i++) {\n          const s = seeds[i], u = (T * 0.09 * s[3] + s[0]) % 1, L = u * 70, spread = 0.6 + u * 9;\n          pos[i * 3] = away.x * L + side.x * s[1] * spread + deep.x * s[2] * spread * 0.6 + side.x * u * u * 14;\n          pos[i * 3 + 1] = away.y * L + side.y * s[1] * spread + deep.y * s[2] * spread * 0.6 + side.y * u * u * 14;\n          pos[i * 3 + 2] = away.z * L + side.z * s[1] * spread + deep.z * s[2] * spread * 0.6;\n        }\n        pg.attributes.position.needsUpdate = true;\n        nuc.rotation.y = T * 0.4; nuc.rotation.x = T * 0.15;\n        coma.material.opacity = 0.6 + 0.1 * Math.sin(T * 2);\n        kit.look(camera, [-5 + t * 0.6, -2 + t * 0.2, 42 - t * 0.8], [2.5, 4.5, 0]);\n      };\n    } else {\n      // the old dust trail along the comet's path, and the Earth crossing it\n      comet.scale.setScalar(0.35); comet.position.set(16, 34, -30);\n      const tc = kit.curve([[16, 34, -30], [8, 16, -14], [0, 0, -2], [-8, -16, 6], [-18, -36, 12]]);\n      const ep = kit.planet({r: 4.2, color: 0x2f6fd6, land: 0x4caf6a, glow: 0x7fc4ff}); scene.add(ep);\n      const orbitDots = []; for (let i = 0; i < 40; i++) { const d = kit.ball(0.12, ADD(0x9fc4ff, 0.5), 0); d.position.set(-30 + i * 1.5, -1.5 + (i - 20) * 0.02, 0); scene.add(d); orbitDots.push(d); }\n      const sparks = []; for (let i = 0; i < 10; i++) { const s = kit.halo(0xfff0c0, 0.8, 0); scene.add(s); sparks.push(s); }\n      anchors.earth = ep;\n      tick2 = (t, T) => {\n        for (let i = 0; i < N; i++) {\n          const s = seeds[i], u = (s[0] + T * 0.01 * s[3]) % 1, p = tc.getPoint(u), r = 3.2 * s[3];\n          pos[i * 3] = p.x + s[1] * r; pos[i * 3 + 1] = p.y + s[2] * r * 0.8; pos[i * 3 + 2] = p.z + (s[1] * s[2]) * r;\n        }\n        pg.attributes.position.needsUpdate = true;\n        const ex = kit.lerp(9, -7, kit.smooth(kit.prog(t, 0, D)));\n        ep.position.set(ex, -1.5, 0); ep.rotation.y = T * 0.6;\n        const inside = Math.max(0, 1 - Math.abs(ex) / 5);\n        sparks.forEach((s, i) => { const a = i * 0.63 + T * 3; s.position.set(ex - 3.2 + Math.cos(a) * 1.2, -1.5 + Math.sin(a * 1.7) * 3.2, 4.3); s.material.opacity = inside * kit.blink(T, 0.35, 0.5, i * 0.13); });\n        kit.look(camera, [-2 + t * 0.4, 3, 44], [0, 0, 0]);\n      };\n    }\n    tick = tick2;\n  } else if (CLOSE) {\n    const limb = kit.planet({r: 260, color: 0x2a6fd6, land: 0x3f9a5c, ice: 0x2a6fd6, atmosphere: false}); limb.rotation.z = 1.2; limb.position.set(0, -284, -120); scene.add(limb);\n    const air = kit.ball(268, ADD(0x6fc0ff, 0.16), 3); air.position.copy(limb.position); scene.add(air);\n    const rig = new THREE.Group(); rig.rotation.z = 0.33; scene.add(rig);\n    const grain = kit.ball(0.85, kit.mat(0x9a8670, {rough: 1, emissive: 0xff6a1a, ei: shot === 'glow' ? 1.3 : 0.0}), 1); grain.scale.set(1.2, 0.85, 1); rig.add(grain);\n    for (let i = 0; i < 3; i++) { const b = kit.ball(kit.rand(0.22, 0.32), kit.mat(0x86735f, {rough: 1, emissive: 0xff6a1a, ei: shot === 'glow' ? 1.3 : 0}), 0); b.position.set([1, -1, 0.3][i], [-0.6, 0.2, -0.9][i], [0.5, 0.7, -0.6][i]).setLength(0.75); grain.add(b); }\n    // the squeezed, glowing air in front (the grain flies towards -x)\n    const capGeo = new THREE.SphereGeometry(1.7, 28, 14, 0, Math.PI * 2, 0, Math.PI / 2); capGeo.rotateZ(Math.PI / 2);\n    const capM = ADD(shot === 'glow' ? 0xffa24a : 0xff8a3d, 0);\n    const cap = new THREE.Mesh(capGeo, capM); cap.position.x = -0.2; rig.add(cap);\n    const capH = kit.halo(shot === 'glow' ? 0xffe2a0 : 0xff9a50, 6, 0); capH.position.x = -1.6; rig.add(capH);\n    const capA = new THREE.Object3D(); capA.position.x = -1.7; rig.add(capA);\n    anchors.cap = capA; anchors.grain = grain;\n    // speed lines streaming past\n    const lines = [];\n    for (let i = 0; i < 70; i++) { const l = new THREE.Mesh(new THREE.BoxGeometry(kit.rand(3, 7), 0.05, 0.05), ADD(0xbcd6ff, kit.rand(0.25, 0.6))); l.userData = {y: kit.rand(-9, 9), z: kit.rand(-22, 5), x: kit.rand(-30, 30), sp: kit.rand(30, 55)}; rig.add(l); lines.push(l); }\n    // air molecules piling up in front\n    const NM = shot === 'squeeze' ? 320 : 0, mols = NM ? new THREE.InstancedMesh(new THREE.IcosahedronGeometry(0.11, 0), new THREE.MeshBasicMaterial({color: 0xa8dcff}), NM) : null, md = [], m4 = new THREE.Matrix4();\n    if (mols) { for (let i = 0; i < NM; i++) md.push([kit.rand(0, 1), kit.rand(0, 6.283), Math.sqrt(kit.rand(0, 1)) * 3.6, kit.rand(0.8, 1.2)]); rig.add(mols); }\n    // the glowing trail and sparks behind\n    const trGeo = new THREE.ConeGeometry(0.95, 26, 18, 1, true); trGeo.rotateZ(-Math.PI / 2); trGeo.translate(13, 0, 0);\n    const trail = new THREE.Mesh(trGeo, ADD(0xffa850, shot === 'glow' ? 0.55 : 0)); rig.add(trail);\n    const sparks = []; if (shot === 'glow') for (let i = 0; i < 40; i++) { const s = kit.ball(kit.rand(0.06, 0.16), ADD(0xffd27a, 1), 0); s.userData = {ph: kit.rand(0, 1), y: kit.rand(-1, 1), z: kit.rand(-1, 1)}; rig.add(s); sparks.push(s); }\n    tick = (t, T) => {\n      grain.rotation.set(T * 1.3, T * 0.9, T * 0.4);\n      const fast = shot === 'speed' ? 1 : 0.7;\n      lines.forEach(l => { const u = l.userData; l.position.set(((u.x + T * u.sp * fast + 30) % 60 + 60) % 60 - 30, u.y, u.z); });\n      if (shot === 'speed') {\n        capM.opacity = 0.08 * kit.smooth(kit.prog(t, D * 0.5, D));\n        kit.look(camera, [5.0 - t * 0.5, 2.2, 13 - t * 0.4], [-0.4, 0.3, 0]);\n      } else if (shot === 'squeeze') {\n        const g = kit.smooth(kit.prog(t, 0.3, D * 0.85));\n        capM.opacity = 0.12 + 0.45 * g + 0.08 * Math.sin(T * 9); capH.material.opacity = 0.5 * g;\n        md.forEach((m, i) => {\n          const x0 = -16 + 20 * ((T * 0.55 * m[3] + m[0]) % 1), d = -1.9 - x0;\n          let x = x0, r = m[2];\n          if (d > 0 && d < 3.5) { x = -1.9 - d * (0.2 + 0.8 * d / 3.5); r = m[2] * (1 + 0.35 * (1 - d / 3.5)); }\n          else if (d <= 0) { x = -1.9 + (-d) * 1.4; r = Math.max(m[2], 1.9 + (-d) * 0.4); }\n          m4.makeTranslation(x, Math.cos(m[1]) * r, Math.sin(m[1]) * r); mols.setMatrixAt(i, m4);\n        });\n        mols.instanceMatrix.needsUpdate = true;\n        kit.look(camera, [-1.2 + t * 0.2, 1.8, 11.5], [-1.1, 0.2, 0]);\n      } else {\n        const g = kit.smooth(kit.prog(t, 0, D * 0.5));\n        cap.scale.setScalar(0.85 + 0.1 * g); capM.opacity = 0.2 + 0.12 * g + 0.04 * Math.sin(T * 13); capH.scale.setScalar(5 + 2.5 * g); capH.material.opacity = 0.6;\n        trail.material.opacity = 0.22 + 0.12 * g; trail.scale.y = 1 + 0.06 * Math.sin(T * 17);\n        sparks.forEach(s => { const u = (T * 1.6 + s.userData.ph) % 1; s.position.set(0.8 + u * 16, s.userData.y * (0.6 + u * 2.4), s.userData.z * (0.6 + u * 2.4)); s.material.opacity = 1 - u; });\n        kit.look(camera, [3.0 - t * 0.9, 2.4, 13], [-0.4, 0.3, 0]);\n      }\n    };\n  } else if (shot === 'race') {\n    scene.add(kit.ground({color: 0x5b8a55}));\n    scene.add(kit.at(kit.box(220, 0.4, 420, kit.mat(0x2d66b5, {rough: 0.3, metal: 0.2}), {cast: false}), -134, 0.1, -40));\n    const cluster = (cx, cz, n, maxH) => { for (let i = 0; i < n; i++) { const w = kit.rand(3, 6), h = kit.rand(6, maxH); const b = kit.building({w, h, d: w, lit: 0.6}); b.position.set(cx + kit.rand(-9, 9), 0, cz + kit.rand(-9, 9)); scene.add(b); } };\n    cluster(6, -80, 18, 20); cluster(-8, 20, 22, 28);\n    for (let i = 0; i < 70; i++) { const x = kit.rand(-20, 50), z = kit.rand(-130, 60); if (Math.abs(z + 80) < 12 && Math.abs(x - 6) < 12 || Math.abs(z - 20) < 12 && Math.abs(x + 8) < 12) continue; scene.add(kit.at(kit.tree({h: kit.rand(3, 5)}), x, 0, z)); }\n    const delhi = new THREE.Object3D(); delhi.position.set(6, 22, -80); scene.add(delhi);\n    const mumbai = new THREE.Object3D(); mumbai.position.set(-8, 30, 20); scene.add(mumbai);\n    anchors.delhi = delhi; anchors.mumbai = mumbai;\n    const path = kit.curve([[6, 24, -80], [4, 46, -50], [-2, 46, -14], [-8, 28, 20]]);\n    for (let i = 0; i <= 40; i++) { const p = path.getPoint(i / 40); const d = kit.ball(0.35, ADD(0xffffff, 0.55), 0); d.position.copy(p); scene.add(d); }\n    const g = streak(0xffd9a0, 16, 0.9, 1.4); scene.add(g);\n    tick = (t, T) => {\n      const u = (t % 1.5) / 1.1, p = Math.min(1, u);\n      g.position.copy(path.getPoint(p)); g.aim(path.getTangent(Math.min(0.999, p)));\n      g.tail.scale.y = Math.min(1, 0.2 + u * 2); g.fade(u < 1 ? 1 : 0.15 * (1 - kit.prog(t % 1.5, 1.1, 1.5)));\n      kit.look(camera, [14 - t * 0.8, 100, 112 - t * 1.4], [-1, 6, -30]);\n    };\n  } else if (shot === 'pump') {\n    scene.add(kit.at(kit.box(60, 0.4, 40, 0x334a80, {cast: false}), 0, -0.2, 0));\n    const metal = kit.mat(0xb8c4d6, {rough: 0.35, metal: 0.6});\n    scene.add(kit.at(kit.box(3.2, 0.3, 1.4, 0x22262e), 0, 0.15, 0));\n    const barrel = kit.cyl(0.5, 0.5, 5.2, metal, 20); barrel.position.y = 2.9; scene.add(barrel);\n    scene.add(kit.at(kit.cyl(0.62, 0.62, 0.3, 0x1d2129, 20), 0, 5.6, 0));\n    const hot = kit.cyl(0.54, 0.54, 2.2, ADD(0xff6a1a, 0), 20); hot.position.y = 1.5; scene.add(hot);\n    const hotH = kit.halo(0xff7a2a, 4.5, 0); hotH.position.set(0, 1.5, 0.6); scene.add(hotH);\n    const handle = new THREE.Group();\n    handle.add(kit.at(kit.cyl(0.08, 0.08, 4.4, metal, 8), 0, -2.2, 0), kit.at(kit.box(3.0, 0.38, 0.38, 0xe23b3b), 0, 0, 0));\n    scene.add(handle);\n    const hose = new THREE.Mesh(new THREE.TubeGeometry(kit.curve([[0.5, 0.6, 0.2], [1.6, 0.5, 1.2], [2.4, 1.6, 1.6], [2.9, 2.6, 0.6]]), 30, 0.09, 8), kit.mat(0x111318));\n    scene.add(hose);\n    const wheel = new THREE.Group(); wheel.add(kit.torus(2.4, 0.22, 0x15171c), kit.torus(2.15, 0.07, 0xc9d2de));\n    for (let i = 0; i < 12; i++) { const s = kit.box(0.04, 4.3, 0.04, 0xd8dee8); s.rotation.z = i * Math.PI / 12; wheel.add(s); }\n    wheel.add(kit.cyl(0.22, 0.22, 0.3, 0x9aa4b2, 12)); wheel.children[wheel.children.length - 1].rotation.x = Math.PI / 2;\n    wheel.position.set(3.6, 2.6, -1.4); wheel.rotation.y = -0.5; scene.add(wheel);\n    const puffs = []; for (let i = 0; i < 14; i++) { const p = kit.halo(0xffa060, 0.6, 0); p.userData.ph = i / 14; scene.add(p); puffs.push(p); }\n    anchors.hot = hotH;\n    tick = (t, T) => {\n      const s = 0.5 + 0.5 * Math.sin(T * 9);\n      handle.position.set(0, 5.9 + 1.9 * s, 0);\n      const g = kit.smooth(kit.prog(t, 0.2, D * 0.9));\n      hot.material.opacity = 0.12 + 0.5 * g; hotH.material.opacity = 0.7 * g;\n      puffs.forEach((p, i) => { const u = (T * 0.6 + p.userData.ph) % 1; p.position.set(Math.sin(i * 2.1 + T) * 0.45, 1.0 + u * 4.0, 0.62); p.material.opacity = g * 0.3 * Math.sin(Math.PI * u); });\n      wheel.rotation.z = -T * 0.3;\n      kit.look(camera, [3.0 - t * 0.3, 4.9, 16 - t * 0.4], [1.0, 4.1, 0]);\n    };\n  } else {\n    // side view of the sky: ground, air layers, the 100 km line where the grain burns out\n    scene.add(new THREE.HemisphereLight(0xcfe0ff, 0x304060, 0.7));\n    scene.add(kit.at(kit.box(90, 4, 16, 0x4f8a55), 0, -2, 0));\n    for (let i = 0; i < 9; i++) { const m = kit.at(kit.mountain({r: kit.rand(4, 8), h: kit.rand(4, 9), color: 0x6a86b8}), -36 + i * 9, 1.5, -3); m.castShadow = m.receiveShadow = false; scene.add(m); }\n    for (let i = 0; i < 7; i++) { const h = kit.house({w: 2.2, d: 2, h: 1.6, color: [0xc98b4e, 0xe0b27a, 0xb9743d][i % 3]}); h.position.set(-9 + i * 3, 0, 4); scene.add(h); }\n    const bands = [[0, 5, 0x9ad6ff, 0.34], [5, 10, 0x6fb0f2, 0.26], [10, 15, 0x5084dc, 0.18], [15, 22, 0x3a5cae, 0.1]];\n    bands.forEach(b => { const m = kit.box(90, b[1] - b[0], 6, ADD(b[2], b[3]), {cast: false, receive: false}); m.position.set(0, (b[0] + b[1]) / 2, -1); scene.add(m); });\n    const line = kit.box(90, 0.14, 0.2, ADD(0xbfeaff, 0.9), {cast: false}); line.position.set(0, 13, 2); scene.add(line);\n    const g = streak(0xffe0a0, 14, 0.55, 1.1); scene.add(g);\n    const dir = V(-0.48, -0.876, 0).normalize(), p0 = V(13, 30, 3);\n    const burn = new THREE.Object3D(); burn.position.set(4.0, 13.8, 3); scene.add(burn);\n    anchors.burn = burn;\n    tick = (t, T) => {\n      const u = t % 1.5, y = p0.y + dir.y * 20 * u;\n      g.position.copy(p0).addScaledVector(dir, 20 * u); g.aim(dir);\n      const heat = kit.smooth(kit.prog(-y, -22, -15)), out = kit.smooth(kit.prog(-y, -14.6, -13.5));\n      g.head.scale.setScalar(1 + 0.8 * heat - 1.5 * out); g.h.scale.setScalar(4 * (1 + 0.9 * heat) * (1 - 0.9 * out));\n      g.tail.scale.y = Math.min(1, 0.2 + u * 1.5);\n      g.fade(y < 13.5 ? 0 : kit.smooth(kit.prog(u, 0, 0.1)) * (1 - out * 0.95));\n      line.material.opacity = 0.6 + 0.3 * kit.pulse(T, 1.2);\n      kit.look(camera, [0, 12, 58 - t * 0.8], [1, 11.5, 0]);\n    };\n  }\n  return {scene, camera, anchors, bloom: {strength: shot === 'glow' ? 0.5 : 0.6, radius: 0.5, threshold: shot === 'glow' ? 0.88 : 0.8},\n          update(t) { tick(t, t + (params.start || 0)); }};\n}\n"
+    },
+    {
+      "emoji": "✨",
+      "show": "हर घंटे *5 से 10* लकीरें",
+      "say": "उत्तर में हर घंटे 5 से 10 लकीरें दिख सकती हैं।",
+      "visual": "Looking up at the northern night sky above snowy pine trees, several shooting stars fanning out from one point near a small dipper-shaped group of stars",
+      "params": {
+        "shot": "count"
+      },
+      "big": "5-10 / घंटा",
+      "callouts": [
+        {
+          "anchor": "radiant",
+          "title": "ध्रुव तारे के पास",
+          "text": "लकीरें यहीं से निकलती दिखेंगी",
+          "at": 0.8,
+          "side": "down"
+        }
+      ],
+      "same_as": 0,
+      "cut": true
+    },
+    {
+      "emoji": "🌔",
+      "show": "चाँदनी *छिपा देगी*",
+      "say": "पर तेज़ चाँदनी, कई लकीरें छिपा देगी।",
+      "visual": "A big bright nearly full moon glowing over snowy mountains, its soft light washing out faint shooting stars in the pale blue sky, camera panning slowly",
+      "params": {
+        "shot": "moon"
+      },
+      "callouts": [
+        {
+          "anchor": "moon",
+          "title": "24 को पूर्णिमा",
+          "text": "तेज़ चाँदनी में हल्की लकीरें गुम",
+          "at": 1.0,
+          "side": "down"
+        }
+      ],
+      "same_as": 0,
+      "cut": true
+    },
+    {
+      "emoji": "☄️",
+      "show": "धूमकेतु *टटल* की धूल",
+      "say": "<breath> ये कण, टटल नाम के धूमकेतु की धूल हैं।",
+      "visual": "A dark icy comet nucleus in deep space with a glowing blue head, shedding a long golden tail of dust grains that drift away from the distant sun",
+      "params": {
+        "shot": "comet"
+      },
+      "callouts": [
+        {
+          "anchor": "comet",
+          "title": "धूमकेतु टटल",
+          "text": "बर्फ़ और धूल का बड़ा गोला",
+          "at": 0.9,
+          "side": "down"
+        }
+      ],
+      "same_as": 0,
+      "cut": true
+    },
+    {
+      "emoji": "🌍",
+      "show": "धरती धूल के *बीच से*",
+      "say": "हर दिसंबर धरती इसी धूल से गुज़रती है।",
+      "visual": "The blue Earth moving through a long glittering band of comet dust in space, tiny sparks flashing on its glowing edge as it crosses",
+      "params": {
+        "shot": "trail"
+      },
+      "callouts": [
+        {
+          "anchor": "earth",
+          "title": "धरती",
+          "text": "हर दिसंबर इसी धूल के बीच से",
+          "at": 1.2,
+          "side": "down"
+        }
+      ],
+      "same_as": 0,
+      "cut": true
+    },
+    {
+      "emoji": "💨",
+      "show": "*33 km* हर सेकंड",
+      "say": "हर कण 33 किलोमीटर प्रति सेकंड से हवा में घुसता है।",
+      "visual": "A tiny rocky dust grain racing at enormous speed towards the curved blue edge of the Earth, streaks of light rushing past it",
+      "params": {
+        "shot": "speed"
+      },
+      "big": "33 km/s",
+      "sfx": "whoosh/pass",
+      "callouts": [
+        {
+          "anchor": "grain",
+          "title": "धूल का कण",
+          "text": "रेत के दाने जितना, या उससे छोटा",
+          "at": 0.9,
+          "side": "up"
+        }
+      ],
+      "same_as": 0,
+      "cut": true
+    },
+    {
+      "emoji": "🏙️",
+      "show": "दिल्ली से मुंबई *35 सेकंड*",
+      "say": "यानी 35 सेकंड में दिल्ली से मुंबई पहुँच जाए!",
+      "visual": "A glowing fireball zipping in a bright arc over the Indian countryside from one lit city to a distant coastal city at night, seen from high above",
+      "params": {
+        "shot": "race"
+      },
+      "big": "35 सेकंड",
+      "callouts": [
+        {
+          "anchor": "delhi",
+          "title": "दिल्ली",
+          "text": "सीधी दूरी लगभग 1150 km",
+          "at": 0.3,
+          "side": "up"
+        },
+        {
+          "anchor": "mumbai",
+          "title": "मुंबई",
+          "text": "इस रफ़्तार से बस 35 सेकंड",
+          "at": 1.3,
+          "side": "down"
+        }
+      ],
+      "same_as": 0,
+      "cut": true
+    },
+    {
+      "emoji": "🫸",
+      "show": "आगे की हवा *दबती* है",
+      "say": "इतनी तेज़ी में आगे की हवा दब जाती है।",
+      "visual": "Close-up of a speeding dust grain pushing a crowd of tiny air particles into a dense glowing orange cap in front of it",
+      "params": {
+        "shot": "squeeze"
+      },
+      "callouts": [
+        {
+          "anchor": "cap",
+          "title": "दबी हुई हवा",
+          "text": "आगे की हवा सिकुड़कर गरम होती है",
+          "at": 1.0,
+          "side": "up"
+        }
+      ],
+      "same_as": 0,
+      "cut": true
+    },
+    {
+      "emoji": "🚲",
+      "show": "पंप भी *गरम* होता है",
+      "say": "जैसे साइकिल में हवा भरते हुए पंप गरम होता है।",
+      "visual": "A bicycle floor pump being pushed up and down quickly next to a bicycle wheel, the bottom of its metal barrel glowing warm orange",
+      "params": {
+        "shot": "pump"
+      },
+      "callouts": [
+        {
+          "anchor": "hot",
+          "title": "पंप का निचला भाग",
+          "text": "दबने से हवा गरम होती है",
+          "at": 1.0,
+          "side": "right"
+        }
+      ],
+      "same_as": 0,
+      "cut": true
+    },
+    {
+      "emoji": "🔥",
+      "show": "हवा *चमक* उठती है",
+      "say": "[short pause] दबी हवा 1600 डिग्री से ज़्यादा गरम होकर चमकती है।",
+      "visual": "A dust grain wrapped in a blazing white-yellow glow of hot air, a long fiery trail and sparks streaming behind it high above the blue Earth",
+      "params": {
+        "shot": "glow"
+      },
+      "big": "1600°C+",
+      "pace": "slow",
+      "callouts": [
+        {
+          "anchor": "cap",
+          "title": "1600°C से ज़्यादा",
+          "text": "इतनी गरम हवा चमक उठती है",
+          "at": 1.2,
+          "side": "up"
+        }
+      ],
+      "same_as": 0,
+      "cut": true
+    },
+    {
+      "emoji": "📏",
+      "show": "100 km ऊपर *ख़त्म*",
+      "say": "100 किलोमीटर ऊपर जलता यही दाना, आपका टूटता तारा है।",
+      "visual": "A side view of glowing blue layers of air above hills and a small village, a bright meteor streak burning out high up in the thin upper layer",
+      "params": {
+        "shot": "burn"
+      },
+      "big": "100 km",
+      "callouts": [
+        {
+          "anchor": "burn",
+          "title": "करीब 100 km ऊपर",
+          "text": "कण यहीं जलकर ख़त्म हो जाता है",
+          "at": 1.0,
+          "side": "down"
+        }
+      ],
+      "same_as": 0,
+      "cut": true
+    },
+    {
+      "emoji": "🙋",
+      "show": "आपने कब *देखा* था?",
+      "say": "आपने आख़िरी बार टूटता तारा कब देखा था?",
+      "visual": "A peaceful snowy hill village at night with warm lit windows, moonlight on the snow and a shooting star crossing the sky, camera slowly rising",
+      "params": {
+        "shot": "ask"
+      },
+      "same_as": 0,
+      "cut": true
+    }
+  ],
+  "caption": "आज रात उर्सिड उल्का बौछार: टूटता तारा असल में रेत जितना धूल का कण है 🌠\nधूमकेतु टटल की धूल 33 km प्रति सेकंड से हवा में घुसती है, आगे की हवा दबकर 1600°C से ज़्यादा गरम होकर चमकती है, और कण करीब 100 km ऊपर ही जलकर ख़त्म हो जाता है।\n\nउर्सिड की चोटी 22 दिसंबर को 22:00 UTC के आसपास है, यानी भारत में 23 दिसंबर तड़के करीब 3:30 बजे। अँधेरे आसमान में हर घंटे 5 से 10 उल्काएँ दिख सकती हैं, पर 24 दिसंबर की पूर्णिमा से पहले का तेज़ चाँद कई हल्की लकीरें छिपा देगा। आधी रात के बाद उत्तर की ओर, ध्रुव तारे वाले हिस्से में देखें।\n\nआपने आख़िरी बार टूटता तारा कब देखा था?",
+  "hashtags": [
+    "#ursids",
+    "#meteorshower",
+    "#shootingstar",
+    "#spacefacts",
+    "#hindifacts"
+  ],
+  "sources": [
+    "https://starwalk.space/en/news/B6DD3988-D899-109B-BDD3-0B6270C3A084",
+    "https://earthsky.org/astronomy-essentials/ursid-meteor-shower-active-around-winter-solstice/",
+    "https://en.wikipedia.org/wiki/Ursids",
+    "https://science.nasa.gov/solar-system/meteors-meteorites/facts/",
+    "https://amsmeteors.org/faq",
+    "https://www.space.com/3113-meteors-meteor-showers-science.html",
+    "https://www.popastro.com/meteor/amazing-but-true/"
+  ],
+  "hook_options": [
+    {
+      "say": "आज रात के उर्सिड टूटते तारे रेत जितने छोटे हैं, फिर चमकते कैसे?",
+      "show": "रेत का दाना, *100 km* ऊपर",
+      "score": 10,
+      "style": "how is it done"
+    },
+    {
+      "say": "रेत जितना छोटा कण, 100 किलोमीटर ऊपर से कैसे चमक जाता है?",
+      "show": "100 km ऊपर *चमक?*",
+      "score": 10,
+      "style": "how is it done"
+    },
+    {
+      "say": "आज रात उर्सिड टूटते तारे दिखेंगे, पर ये तारे हैं ही नहीं।",
+      "show": "ये तारे *नहीं* हैं!",
+      "score": 5,
+      "style": "myth vs fact"
+    },
+    {
+      "say": "आज रात दिखने वाला टूटता तारा, असल में होता क्या है?",
+      "show": "टूटता तारा *असल में?*",
+      "score": 8,
+      "style": "why does"
+    },
+    {
+      "say": "टूटता तारा देखकर दुआ माँगते हैं? वो असल में धूल का कण है।",
+      "show": "दुआ वाला *धूल का कण*",
+      "score": 8,
+      "style": "something everyone sees"
+    },
+    {
+      "say": "आज रात 33 किलोमीटर प्रति सेकंड से धूल के कण हवा से टकराएँगे।",
+      "show": "*33 km* हर सेकंड",
+      "score": 7,
+      "style": "a striking number"
+    },
+    {
+      "say": "आज रात आसमान में, एक धूमकेतु का कचरा जलेगा।",
+      "show": "धूमकेतु का *कचरा*",
+      "score": 5,
+      "style": "myth vs fact"
+    },
+    {
+      "say": "धूल का छोटा सा दाना, आसमान में लकीर कैसे खींच देता है?",
+      "show": "दाने की *लकीर*",
+      "score": 8,
+      "style": "how is it done"
+    },
+    {
+      "say": "अगर हवा न होती, तो क्या टूटते तारे दिखते?",
+      "show": "हवा न हो *तो?*",
+      "score": 8,
+      "style": "what if"
+    },
+    {
+      "say": "आज रात के टूटते तारे से भी गरम क्या है? उसके आगे की हवा।",
+      "show": "आगे की हवा *गरम*",
+      "score": 8,
+      "style": "myth vs fact"
+    }
+  ]
+}
