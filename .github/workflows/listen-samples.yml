@@ -1,0 +1,37 @@
+name: Listen back samples
+
+# Test only: transcribes the voice-options samples so wrong words show up before anyone picks a voice.
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        required: true
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  listen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/download-artifact@v4
+        with:
+          name: voice-options
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ github.token }}
+          path: out
+      - run: |
+          pip install -q "faster-whisper>=1.1" "av>=14,<17"
+          python - <<'PY'
+          import glob
+          from faster_whisper import WhisperModel
+          m = WhisperModel("large-v3-turbo", device="cpu", compute_type="int8")
+          for f in sorted(glob.glob("out/*.mp3")):
+              segs, info = m.transcribe(f, language="hi", beam_size=5)
+              print("HEARD", f, round(info.duration, 1), "s |", " ".join(s.text for s in segs))
+          PY
