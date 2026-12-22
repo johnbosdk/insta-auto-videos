@@ -1,0 +1,93 @@
+name: Voice options
+
+# Test only: the same opening in several livelier voices, uploaded as artifact voice-options. Posts nothing.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  samples:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: |
+          pip install -q requests
+          command -v ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
+      - name: Speak
+        env:
+          AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
+          AZURE_SPEECH_REGION: ${{ secrets.AZURE_SPEECH_REGION || vars.AZURE_SPEECH_REGION || 'centralindia' }}
+          GEMINI_WRITER_KEY: ${{ secrets.GEMINI_WRITER_KEY }}
+          PYTHONUNBUFFERED: "1"
+        run: |
+          python - <<'PY'
+          import base64, os, re, subprocess, time, requests
+          key, region, gkey = os.environ["AZURE_SPEECH_KEY"], os.environ["AZURE_SPEECH_REGION"], os.environ["GEMINI_WRITER_KEY"]
+          LINE = ("आज रात इंडिया-श्रीलंका मैच में, बॉलर गेंद पैंट पर क्यों रगड़ेंगे? "
+                  "शौक़ से नहीं… इसी रगड़ से गेंद हवा में घूम जाती है!")
+          os.makedirs("out", exist_ok=True)
+          def mp3(src, name, extra=()):
+              subprocess.run(["ffmpeg","-v","error","-y",*extra,"-i",src,"-af","loudnorm=I=-14","-b:a","160k",f"out/{name}.mp3"], check=True)
+          voices = requests.get(f"https://{region}.tts.speech.microsoft.com/cognitiveservices/voices/list",
+                                headers={"Ocp-Apim-Subscription-Key": key}, timeout=60).json()
+          hi = [v for v in voices if v["Locale"] == "hi-IN" and ("MAI" in v["ShortName"] or "Dragon" in v["ShortName"])]
+          for v in hi: print(v["ShortName"], v["Gender"], v.get("StyleList"))
+          def azure(voice, style, name):
+              body = f'<mstts:express-as style="{style}">{LINE}</mstts:express-as>' if style else LINE
+              ssml = ('<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xmlns:mstts="https://www.w3.org/2001/mstts" '
+                      f'xml:lang="hi-IN"><voice name="{voice}">{body}</voice></speak>')
+              r = requests.post(f"https://{region}.tts.speech.microsoft.com/cognitiveservices/v1", data=ssml.encode(),
+                                headers={"Ocp-Apim-Subscription-Key": key, "Content-Type": "application/ssml+xml",
+                                         "X-Microsoft-OutputFormat": "riff-24khz-16bit-mono-pcm", "User-Agent": "insta-auto-videos"}, timeout=90)
+              print(name, voice, style, r.status_code, len(r.content))
+              if r.status_code == 200 and len(r.content) > 2000:
+                  open("/tmp/a.wav","wb").write(r.content); mp3("/tmp/a.wav", name)
+          azure("hi-IN-Arjun:MAI-Voice-2.1-Flash", "excited", "1-current-voice")
+          # another expressive Azure male voice, if the account has one
+          others = [v for v in hi if v["Gender"] == "Male" and "Arjun" not in v["ShortName"]]
+          others.sort(key=lambda v: (not v.get("StyleList"), "Flash" not in v["ShortName"]))
+          if others:
+              st = others[0].get("StyleList") or []
+              azure(others[0]["ShortName"], next((s for s in ("excited","enthusiastic","joyful","cheerful") if s in st), None), "2-azure-other")
+          models = [m["name"].split("/")[-1] for m in requests.get("https://generativelanguage.googleapis.com/v1beta/models",
+                    params={"pageSize": 200}, headers={"x-goog-api-key": gkey}, timeout=60).json()["models"] if "tts" in m["name"]]
+          models.sort(key=lambda n: ("flash" in n, n), reverse=True)
+          print("gemini tts models", models)
+          direction = ("Say this like a top Indian reel creator telling a friend a secret: fast, high energy, curious, "
+                       "punchy first line, a short beat before the reveal. Natural conversational Hindi.\n\n")
+          for voice, name in (("Puck", "3-gemini-energetic"), ("Charon", "4-gemini-storyteller")):
+              done = False
+              for model in models * 2:
+                  r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+                      headers={"x-goog-api-key": gkey}, timeout=180, json={"contents":[{"parts":[{"text": direction + LINE}]}],
+                      "generationConfig":{"responseModalities":["AUDIO"],"speechConfig":{"voiceConfig":{"prebuiltVoiceConfig":{"voiceName":voice}}}}})
+                  if r.status_code == 200:
+                      part = r.json()["candidates"][0]["content"]["parts"][0]["inlineData"]
+                      rate = re.search(r"rate=(\d+)", part.get("mimeType",""))
+                      open("/tmp/g.pcm","wb").write(base64.b64decode(part["data"]))
+                      mp3("/tmp/g.pcm", name, ("-f","s16le","-ar",rate.group(1) if rate else "24000","-ac","1"))
+                      print(name, model, "ok"); done = True; break
+                  print(name, model, r.status_code, r.text[:200]); time.sleep(20)
+          PY
+      - name: Listen back
+        run: |
+          pip install -q "faster-whisper>=1.1"
+          python - <<'PY'
+          import glob
+          from faster_whisper import WhisperModel
+          m = WhisperModel("large-v3-turbo", device="cpu", compute_type="int8")
+          for f in sorted(glob.glob("out/*.mp3")):
+              segs, info = m.transcribe(f, language="hi", beam_size=5)
+              print("HEARD", f, round(info.duration, 1), "s |", " ".join(s.text for s in segs))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: voice-options
+          path: out/*.mp3
