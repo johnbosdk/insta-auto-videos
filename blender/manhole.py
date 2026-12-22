@@ -159,8 +159,8 @@ def road(M, square):
     for _ in range(700):                                                                     # grit
         x, y = random.uniform(-4, 3.3), random.uniform(-6, 6)
         if max(abs(x), abs(y)) < seat + 0.2: continue
-        bpy.ops.mesh.primitive_ico_sphere_add(radius=random.uniform(.008, .028), subdivisions=1, location=(x, y, .008))
-        put(bpy.context.object, M["concrete"])
+        bpy.ops.mesh.primitive_ico_sphere_add(radius=random.uniform(.005, .014), subdivisions=1, location=(x, y, .003))
+        put(bpy.context.object, M["tar"])
 
 def cover(M, square):
     """The lid with raised pattern; its origin is the middle of its thickness."""
@@ -222,7 +222,7 @@ def s2(M):
         for o, a, b, k in ((side, (-h, -h), (h, -h), smooth(0.02, 0.3, t)), (diag, (-h, -h), (h, h), smooth(0.38, 0.75, t))):
             k = max(0.001, k)
             o.scale = (1, 1, k); o.location = (a[0] + (b[0] - a[0]) * k / 2, a[1] + (b[1] - a[1]) * k / 2, 0.05)
-        camera((0.0, -2.0 + 0.5 * t, 6.2 - 0.4 * t), (0, 0, 0), 55)
+        camera((0.0, -2.75 + 0.5 * t, 6.2 - 0.4 * t), (0, -0.75, 0), 55)     # hole sits above the captions
     return up
 
 def s3(M):
@@ -276,7 +276,7 @@ def main():
     sc = reset(20 if mode == "full" else 24)
     sc.render.resolution_x, sc.render.resolution_y = 720, 1280
     sc.render.use_persistent_data = True
-    sc.view_settings.exposure = 0.65
+    sc.view_settings.exposure = 1.05
     sc.cycles.use_adaptive_sampling = True
     world()
     up = (s0, s1, s2, s3, s4, s5, s6)[i](mats())
