@@ -279,5 +279,35 @@
       "score": 8,
       "style": "why does"
     }
-  ]
+  ],
+  "media_id": "18295126024291875",
+  "permalink": "https://www.instagram.com/reel/DhPcvkuKyNW/",
+  "timestamp": "2026-12-22T07:00:05+0000",
+  "trial": false,
+  "facebook": {
+    "video_id": "1531206982246493",
+    "permalink": "https://www.facebook.com/reel/1531206982246493/"
+  },
+  "posted_at": "2026-12-22T07:00:50.498131+00:00",
+  "duration": 41.19,
+  "photo_credits": [],
+  "qa": {
+    "warnings": [
+      "scene 2: the text reader couldn't read the headline well (0%)",
+      "scene 7: the text reader couldn't read the headline well (25%)"
+    ],
+    "info": {
+      "duration": 41.19,
+      "loudness_lufs": -14.1,
+      "music_below_voice_db": 25.7,
+      "listen_back_worst": 1.0,
+      "headline_read": [
+        1.0,
+        0.0,
+        0.6,
+        0.25
+      ]
+    }
+  },
+  "unclear_words": []
 }
