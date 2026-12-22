@@ -1,0 +1,48 @@
+name: Voice emotion test
+
+# Test only: Gemini voices with laughs, sighs and coughs. Uploads artifact voice-options. Posts nothing.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  samples:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Speak
+        env:
+          GEMINI_WRITER_KEY: ${{ secrets.GEMINI_WRITER_KEY }}
+          PYTHONUNBUFFERED: "1"
+        run: |
+          pip install -q requests imageio-ffmpeg
+          python - <<'PY'
+          import base64, os, re, subprocess, time, requests, imageio_ffmpeg
+          key = os.environ["GEMINI_WRITER_KEY"]
+          LINE = ("<sigh> मैच से पहले हर बार यही सवाल… <short pause> बॉलर गेंद पैंट पर क्यों रगड़ते हैं? "
+                  "<laugh> नहीं नहीं, पैंट साफ़ करने के लिए नहीं! <breath> <cough> सुनिए… "
+                  "इसी रगड़ से गेंद चमकती है, <short pause> और फिर हवा में घूम जाती है! <gasp>")
+          os.makedirs("out", exist_ok=True)
+          for voice, name in (("Puck", "5-emotion-male"), ("Aoede", "6-emotion-female")):
+              for model in ["gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"] * 2:
+                  r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+                      headers={"x-goog-api-key": key}, timeout=180, json={"contents":[{"parts":[{"text": LINE}]}],
+                      "generationConfig":{"responseModalities":["AUDIO"],"speechConfig":{"voiceConfig":{"prebuiltVoiceConfig":{"voiceName":voice}}}}})
+                  if r.status_code == 200:
+                      part = r.json()["candidates"][0]["content"]["parts"][0]["inlineData"]
+                      rate = re.search(r"rate=(\d+)", part.get("mimeType",""))
+                      open("g.pcm","wb").write(base64.b64decode(part["data"]))
+                      subprocess.run([imageio_ffmpeg.get_ffmpeg_exe(),"-v","error","-y","-f","s16le","-ar",rate.group(1) if rate else "24000",
+                                      "-ac","1","-i","g.pcm","-af","loudnorm=I=-15","-ar","44100","-b:a","160k",f"out/{name}.mp3"], check=True)
+                      print("OK", name, model); break
+                  print("FAIL", name, model, r.status_code, r.text[:300]); time.sleep(30)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: voice-options
+          path: out/*.mp3
