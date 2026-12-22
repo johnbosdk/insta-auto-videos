@@ -1343,7 +1343,22 @@ def render(script_path, out_dir, crf=18):
     import tts
     from common import posted_records
     voice = tts.pick_video_voice(script.get("lang", "en"), turn_count(), script.get("voice"))
-    clips = [polish_voice(c) for c in synth_voice(scenes, lc, script.get("lang", "en"), script.get("pronounce"), voice)]
+    raw = None
+    lang_ = script.get("lang", "en")
+    who = script.get("gemini_voice") or (tts.GEMINI_REEL_VOICES[turn_count() % len(tts.GEMINI_REEL_VOICES)]
+                                         if cfg.get("gemini_voice") and not script.get("voice") else None)
+    if who and lang_ in ("hi", "hinglish"):
+        try:
+            raw, said = tts.gemini_reel(scenes, lang_, who, script.get("pronounce"))
+            raw = [trim(np.asarray(a, dtype=np.float32)) for a in raw]
+            VOICE_USED.extend(["gemini"] * len(raw))
+            SPOKEN.extend(said)
+        except Exception as e:  # noqa: BLE001
+            raw = None
+            print(f"gemini voice failed, using the usual voice: {str(e)[:300]}")
+    if raw is None:
+        raw = synth_voice(scenes, lc, lang_, script.get("pronounce"), voice)
+    clips = [polish_voice(c) for c in raw]
     # performance contour: hooks and quick lists a little louder, the key fact a little softer
     energy = {"fast": 1.19, "slow": 0.84}
     clips = [c * energy.get(sc.get("pace"), 1.0) for c, sc in zip(clips, scenes)]
@@ -1356,10 +1371,10 @@ def render(script_path, out_dir, crf=18):
                                  lambda c, sc: polish_voice(c) * energy.get(sc.get("pace"), 1.0))
             worst = min((r.get("match", 1) for r in asr or []), default=1)
             expressive = VOICE_USED and VOICE_USED[-1] == "azure" and "MAI-Voice" in (tts.AZURE_VOICE or "")
-            if worst < 0.85 and VOICE_USED and (VOICE_USED[-1] in RANDOM_VOICES or expressive):
+            if worst < 0.85 and VOICE_USED and (VOICE_USED[-1] in RANDOM_VOICES + ("gemini",) or expressive):
                 # still unclear after retakes: redo the whole video with a steady voice (one voice per video).
                 # Expressive Arjun -> Azure's standard Madhur; the free voices -> Polly.
-                redo = "azure" if expressive else "polly"
+                redo = "azure" if expressive or VOICE_USED[-1] == "gemini" else "polly"
                 if expressive:
                     tts.AZURE_VOICE = tts.voice_config()["azure"].get("fallback", "hi-IN-MadhurNeural")
                 print(f"listen-back still {worst:.0%} after retakes: redoing the video with {tts.AZURE_VOICE if expressive else redo}")

@@ -487,3 +487,88 @@ def speak(text, lang, lc, log=print, pace=None, extra=None):
             errors.append(f"{eng}: {e}")
             print(f"voice engine {eng} failed, trying the next one: {str(e)[:300]}")
     raise RuntimeError("all voice engines failed: " + "; ".join(errors))
+
+
+# ------------------------------------------------------------------ Gemini voices (user's pick, 22 Dec 2026)
+GEMINI_REEL_VOICES = ["Puck", "Aoede"]          # male and female, on alternate videos
+_SOUNDS = ("laugh", "sigh", "gasp", "breath", "chuckle", "short pause", "long pause", "cough")
+
+
+def _gemini_line(text, lang, extra):
+    """Gemini performs <laugh>-style tags and reads [square] ones aloud, so convert the script's pause marks."""
+    text = text.replace("[short pause]", "<short pause>").replace("[pause]", "<short pause>")
+    text = re.sub(r"\[[^\]]*\]", "", text)
+    text = voice_text(text, lang, "gemini", extra)
+    return re.sub(r"<([^>]+)>", lambda m: m.group(0) if m.group(1).lower() in _SOUNDS else "", text).strip()
+
+
+def _split_at_pauses(audio, lines):
+    """Cut one long take into len(lines) scenes: at the pauses that best match each line's share of the words."""
+    n = len(lines)
+    hop = int(0.02 * SR)
+    frames = len(audio) // hop
+    rms = np.sqrt(np.mean(audio[:frames * hop].reshape(frames, hop) ** 2, axis=1))
+    quiet = rms < max(0.008, 0.05 * np.percentile(rms, 95))
+    pauses, k = [], 0                                   # (middle in seconds, length in seconds)
+    while k < frames:
+        if quiet[k]:
+            j = k
+            while j < frames and quiet[j]:
+                j += 1
+            if (j - k) >= 9 and k > 0 and j < frames:
+                pauses.append(((k + j) / 2 * 0.02, (j - k) * 0.02))
+            k = j
+        else:
+            k += 1
+    if len(pauses) < n - 1:
+        raise RuntimeError(f"only {len(pauses)} pauses for {n} scenes")
+    total = len(audio) / SR
+    size = np.array([len(strip_tags(x)) + 4 for x in lines], float)
+    want = size / size.sum() * total
+    # best[i][p]: lowest cost when scene i ends at pause p
+    cost = lambda i, a, b: (b - a - want[i]) ** 2
+    best = [{p: (cost(0, 0, t) - 2.0 * d, None) for p, (t, d) in enumerate(pauses)}]
+    for i in range(1, n - 1):
+        row = {}
+        for p, (t, d) in enumerate(pauses):
+            opts = [(v + cost(i, pauses[q][0], t) - 2.0 * d, q) for q, (v, _) in best[i - 1].items() if q < p]
+            if opts:
+                row[p] = min(opts)
+        best.append(row)
+    cuts = []
+    if n > 1:
+        p = min(best[n - 2], key=lambda q: best[n - 2][q][0] + cost(n - 1, pauses[q][0], total))
+        for i in range(n - 2, -1, -1):
+            cuts.append(int(pauses[p][0] * SR))
+            p = best[i][p][1]
+    edges = [0] + cuts[::-1] + [len(audio)]
+    return [audio[a:b] for a, b in zip(edges, edges[1:])]
+
+
+def gemini_reel(scenes, lang, voice, extra=None):
+    """The whole reel in ONE request (the free tier allows only a few a day), cut into one clip per scene.
+    Returns (clips, spoken lines); raises if it can't, so the usual voice takes over."""
+    key = os.environ.get("GEMINI_WRITER_KEY")
+    if not key:
+        raise RuntimeError("GEMINI_WRITER_KEY not set")
+    lines = [_gemini_line(sc["say"], lang, extra) for sc in scenes]
+    body = {"contents": [{"parts": [{"text": " <long pause> ".join(lines)}]}],
+            "generationConfig": {"responseModalities": ["AUDIO"],
+                                 "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}}}}
+    import time as _time
+    last = ""
+    for model in ("gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts") * 2:
+        r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+                          headers={"x-goog-api-key": key}, json=body, timeout=240)
+        if r.status_code == 200:
+            part = r.json()["candidates"][0]["content"]["parts"][0]["inlineData"]
+            pcm = np.frombuffer(base64.b64decode(part["data"]), dtype="<i2").astype(np.float32) / 32768
+            m = re.search(r"rate=(\d+)", part.get("mimeType", ""))
+            audio = _to_sr(pcm, int(m.group(1)) if m else 24000)
+            clips = [_tighten_pauses(c, SR) for c in _split_at_pauses(audio, lines)]
+            print(f"gemini voice {voice} ({model}): {len(clips)} scenes, {len(audio) / SR:.1f} s")
+            return clips, lines
+        last = f"gemini tts {r.status_code} ({model}): {r.text[:200]}"
+        print(last)
+        _time.sleep(40)
+    raise RuntimeError(last)
