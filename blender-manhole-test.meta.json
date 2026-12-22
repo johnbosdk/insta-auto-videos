@@ -1,0 +1,104 @@
+{
+  "id": "blender-manhole-test",
+  "duration": 27.48,
+  "thumb_offset_ms": 400,
+  "lang": "hinglish",
+  "video": "blender-manhole-test.mp4",
+  "photo_credits": [],
+  "voice_engine": [
+    "gemini"
+  ],
+  "listen_back": [
+    {
+      "scene": 0,
+      "expected": "सड़क पर लगे ढक्कन, अक्सर गोल क्यों होते हैं?",
+      "voice_text": "सड़क पर लगे ढक्कन, अक्सर गोल क्यों होते हैं?",
+      "heard": "सडक पर लगे धकन अक्सर गोल क्यों होते हैं?",
+      "unclear_words": [],
+      "match": 1.0,
+      "tail_cut": null
+    },
+    {
+      "scene": 1,
+      "expected": "चौकोर ढक्कन को तिरछा घुमाइए, और वो सीधा अंदर गिर सकता है!",
+      "voice_text": "चौकोर ढक्कन को तिरछा घुमाइए, और वो सीधा अंदर गिर सकता है!",
+      "heard": "चौकोर धक्कन को तिर्चा घुमाईए और वो सीधा अंदर गिर सकता है.",
+      "unclear_words": [],
+      "match": 1.0,
+      "tail_cut": null
+    },
+    {
+      "scene": 2,
+      "expected": "क्योंकि चौकोर का तिरछा नाप, उसकी सीधी भुजा से लंबा होता है।",
+      "voice_text": "क्योंकि चौकोर का तिरछा नाप, उसकी सीधी भुजा से लंबा होता है।",
+      "heard": "क्योंकि चौकोर का तिर्छा नाप उसकी सीधी भुजा से लंबा होता है।",
+      "unclear_words": [],
+      "match": 1.0,
+      "tail_cut": null
+    },
+    {
+      "scene": 3,
+      "expected": "<gasp> पर गोले की चौड़ाई, हर तरफ़ से बराबर होती है।",
+      "voice_text": "<gasp> पर गोले की चौड़ाई, हर तरफ़ से बराबर होती है।",
+      "heard": "पर गोली की चोड़ाई हर तरफ से बराबर होती है",
+      "unclear_words": [],
+      "match": 1.0,
+      "tail_cut": null
+    },
+    {
+      "scene": 4,
+      "expected": "इसलिए गोल ढक्कन को कैसे भी घुमाओ, वो किनारे पर अटक जाता है।",
+      "voice_text": "इसलिए गोल ढक्कन को कैसे भी घुमाओ, वो किनारे पर अटक जाता है।",
+      "heard": "इसलिए गोल्ड हकन को कैसे भी घुमाओ, वो केनारे पर अटक जाता है।",
+      "unclear_words": [
+        "ढक्कन"
+      ],
+      "match": 0.92,
+      "tail_cut": null
+    },
+    {
+      "scene": 5,
+      "expected": "और इतना भारी ढक्कन, लुढ़का कर आराम से ले जा सकते हैं।",
+      "voice_text": "और इतना भारी ढक्कन, लुढ़का कर आराम से ले जा सकते हैं।",
+      "heard": "और इतना भारी रक्कन लोड़का कर आराम से ले जा सकते हैं।",
+      "unclear_words": [],
+      "match": 1.0,
+      "tail_cut": null
+    },
+    {
+      "scene": 6,
+      "expected": "ऐसे और इंटरेस्टिंग फ़ैक्ट्स जानने के लिए हमें फ़ॉलो करें। [short pause] आपकी गली का ढक्कन कैसा है, गोल या चौकोर?",
+      "voice_text": "ऐसे और interesting facts जानने के लिए हमें follow करें। <short pause> आपकी गली का ढक्कन कैसा है, गोल या चौकोर?",
+      "heard": "ऐसे और इंट्रेस्टिंग फैक्स डानने के लिए हमें फॉलो करें। आपकी कली का धक्कन कैसा है? गोल या चोकोर?",
+      "unclear_words": [],
+      "match": 1.0,
+      "tail_cut": null
+    }
+  ],
+  "layouts": [
+    "full",
+    "full",
+    "full",
+    "full",
+    "full",
+    "full",
+    "full"
+  ],
+  "ai_visuals": 0,
+  "qa": {
+    "ok": true,
+    "errors": [],
+    "warnings": [
+      "unclear words: ढक्कन"
+    ],
+    "info": {
+      "duration": 27.48,
+      "loudness_lufs": -14.5,
+      "music_below_voice_db": 29.2,
+      "listen_back_worst": 0.92,
+      "headline_read": [
+        1.0
+      ]
+    }
+  }
+}
