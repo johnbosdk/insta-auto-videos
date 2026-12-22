@@ -1,0 +1,44 @@
+name: Judge audio
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "Run that made the video (artifact videos-<run_id>)"
+        required: true
+      video_id:
+        description: "Script id, e.g. 2026-12-22-03-..."
+        required: true
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  judge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install tools
+        run: |
+          pip install -q requests
+          command -v ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
+      - uses: actions/download-artifact@v4
+        with:
+          name: videos-${{ inputs.run_id }}
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ github.token }}
+          path: video
+      - name: Listen
+        env:
+          GEMINI_WRITER_KEY: ${{ secrets.GEMINI_WRITER_KEY }}
+          VIDEO_ID: ${{ inputs.video_id }}
+          PYTHONUNBUFFERED: "1"
+        run: |
+          f=$(find video -name "*.mp4" -path "*$VIDEO_ID*" | head -1)
+          test -n "$f" || { find video -type f; exit 1; }
+          python pipeline/judge_audio.py "$f"
