@@ -1,0 +1,340 @@
+{
+  "id": "2026-12-22-05-gend-hawa-mein-mudti-part-2",
+  "post_at": "2026-12-22T20:30:00+05:30",
+  "lang": "hinglish",
+  "category": "science",
+  "style": "3d",
+  "niche": "Roz dekhte ho, matlab pata hai?",
+  "pronounce": {},
+  "label": "Jaano Kaise",
+  "title": "Part 2/2: Cricket ball hawa mein swing kaise hoti hai?",
+  "scenes": [
+    {
+      "emoji": "🏏",
+      "show": "Hawa mein *mudti kaise?*",
+      "say": "आज के मैच में बॉलर एक तरफ़ चमकाएँगे… गेंद हवा में मुड़ती कैसे है?",
+      "say_roman": "Aaj ke match mein bowler ek taraf chamkaayenge… gend hawa mein mudti kaise hai?",
+      "visual": "A white cricket ball spinning in flight seen from above, glowing streams of air flowing around it, smooth on one side and swirling on the seam side",
+      "params": {
+        "shot": "p2hook"
+      },
+      "pace": "fast",
+      "three": "export default function build({THREE, kit, params}) {\n  // One cricket world: a night stadium with a bowler polishing the ball, a big close-up ball\n  // (one shiny half, one rough half, raised seam with 6 rows of stitches, cork + string core),\n  // an air-flow view of the swinging ball, plus a shoe, a rowing boat and a gully-cricket street.\n  const shot = params.shot || 'hook', D = params.duration || 4;\n  const STADIUM = ['hook', 'oneside', 'question', 'ask', 'match', 'speed'].includes(shot);\n  const FLOW = ['p2hook', 'layer', 'smooth', 'seamside', 'cling', 'wake', 'reverse', 'end'].includes(shot);\n  const MACRO = ['core', 'seam', 'new', 'polish', 'rough', 'rule', 'half'].includes(shot);\n  kit.seed(2212);\n  let cfg;\n  if (STADIUM) cfg = {sky: 'night', top: '#0d1c52', bottom: '#4a74c8', fogDensity: 0.0018, stars: true, keyPos: [25, 60, 30], shadowSize: 40, fov: 38};\n  else if (FLOW) cfg = {sky: 'studio', top: '#0f2158', bottom: '#3561b8', fov: 38, shadows: false};\n  else if (MACRO) cfg = {sky: 'studio', top: '#1c2d72', bottom: '#5a86dc', fov: 36, keyPos: [-12, 20, 26], shadowSize: 12};\n  else if (shot === 'shoes') cfg = {sky: 'studio', top: '#2c2a62', bottom: '#c07fa6', fov: 36, keyPos: [-8, 20, 14], shadowSize: 10};\n  else if (shot === 'boat') cfg = {sky: 'dusk', top: '#2a3a80', bottom: '#f6ad72', fogDensity: 0.0035, keyPos: [-40, 30, 30], shadowSize: 30, fov: 38};\n  else cfg = {sky: 'dusk', top: '#25337a', bottom: '#f4a37a', fogDensity: 0.005, keyPos: [-20, 30, 20], shadowSize: 30, fov: 40};\n  const {scene, camera, key} = kit.world(cfg);\n  const anchors = {};\n  const mk = (name, parent, x, y, z) => { const o = new THREE.Object3D(); o.position.set(x, y, z); parent.add(o); anchors[name] = o; return o; };\n  let tick = () => {};\n\n  // ---------------------------------------------------------------- the big ball\n  const makeBall = (R) => {\n    const g = new THREE.Group(), inner = new THREE.Group(); g.add(inner);\n    const SH = new THREE.MeshStandardMaterial({color: 0xf7f8fc, roughness: 0.12, metalness: 0.18, emissive: 0x2c3140, emissiveIntensity: 0.7, side: THREE.DoubleSide});\n    const RO = new THREE.MeshStandardMaterial({color: 0xd5c9b2, roughness: 1, metalness: 0, flatShading: true, emissive: 0x231d15, emissiveIntensity: 0.6, side: THREE.DoubleSide});\n    const hemi = (up, m) => { const x = new THREE.Mesh(new THREE.SphereGeometry(R, 48, 24, 0, Math.PI * 2, up ? 0 : Math.PI / 2, Math.PI / 2), m); x.castShadow = x.receiveShadow = true; return x; };\n    const topG = new THREE.Group(), botG = new THREE.Group();\n    const top = hemi(true, RO), bot = hemi(false, SH); topG.add(top); botG.add(bot); inner.add(topG, botG);\n    const SEAM = new THREE.MeshStandardMaterial({color: 0xf1ece0, roughness: 0.6, emissive: 0x3a7d5a, emissiveIntensity: 0.15});\n    const seam = new THREE.Mesh(new THREE.TorusGeometry(R * 1.0, R * 0.04, 8, 140), SEAM); seam.rotation.x = Math.PI / 2; inner.add(seam);\n    const rows = [];\n    const sg = new THREE.BoxGeometry(R * 0.018, R * 0.016, R * 0.055), sm = new THREE.MeshStandardMaterial({color: 0x1f8a55, emissive: 0x0f5a34, emissiveIntensity: 0.6, roughness: 0.5});\n    const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler();\n    for (const k of [-3, -2, -1, 1, 2, 3]) {\n      const y = k * R * 0.05 + Math.sign(k) * R * 0.02, rr = Math.sqrt(R * R - y * y) * 1.006, n = 80;\n      const im = new THREE.InstancedMesh(sg, sm, n);\n      for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2; e.set(0, -a, 0); q.setFromEuler(e); m4.compose(new THREE.Vector3(Math.cos(a) * rr, y, Math.sin(a) * rr), q, new THREE.Vector3(1, 1, 1)); im.setMatrixAt(i, m4); }\n      (k > 0 ? topG : botG).add(im); rows.push(im);\n    }\n    const scuff = (up, list, cols) => {\n      for (let i = 0; i < 34; i++) {\n        let v; do { v = new THREE.Vector3(kit.rand(-1, 1), kit.rand(-1, 1), kit.rand(-1, 1)); } while (v.length() > 1 || v.length() < 0.2 || (up ? v.y / v.length() < 0.22 : v.y / v.length() > -0.22));\n        v.normalize();\n        const s = kit.rand(0.06, 0.14) * R, m = new THREE.Mesh(new THREE.SphereGeometry(1, 8, 6), kit.mat(cols[i % cols.length], {rough: 1}));\n        m.position.copy(v).multiplyScalar(R * 0.985); m.lookAt(v.clone().multiplyScalar(R * 3)); m.userData.s = new THREE.Vector3(s, s * kit.rand(0.4, 0.9), s * 0.16); m.scale.copy(m.userData.s);\n        m.userData.k = i / 34; (up ? topG : botG).add(m); list.push(m);\n      }\n    };\n    const scuffTop = [], scuffBot = [];\n    scuff(true, scuffTop, [0xa99778, 0xc2b294, 0x8f7f66]); scuff(false, scuffBot, [0xb7a98e, 0xcfc2a8]);\n    scuffBot.forEach(s => { s.visible = false; });\n    const sparkles = [];\n    for (let i = 0; i < 10; i++) {\n      const v = new THREE.Vector3(kit.rand(-0.8, 0.8), kit.rand(-1, -0.35), kit.rand(-0.8, 0.8)).normalize();\n      const h = kit.halo(0xffffff, R * 0.55, 0.9); h.position.copy(v).multiplyScalar(R * 1.03); h.userData.ph = i * 0.7; botG.add(h); sparkles.push(h);\n    }\n    const coreG = new THREE.Group(); coreG.visible = false; inner.add(coreG);\n    const cork = kit.ball(R * 0.4, kit.mat(0xa8622c, {emissive: 0x6a2a08, ei: 0.5, rough: 1}), 2); coreG.add(cork);\n    for (let i = 0; i < 46; i++) {\n      const r = R * kit.rand(0.5, 0.8), t = new THREE.Mesh(new THREE.TorusGeometry(r, R * 0.014, 4, 48), kit.mat(i % 3 ? 0xf3e6c4 : 0xe0c98f, {rough: 0.9}));\n      t.rotation.set(kit.rand(0, 6.28), kit.rand(0, 6.28), kit.rand(0, 6.28)); coreG.add(t);\n    }\n    return {g, inner, topG, botG, top, bot, seam, SEAM, rows, scuffTop, scuffBot, sparkles, coreG, cork, SH, RO, R};\n  };\n  const twinkle = (b, T, k = 1) => b.sparkles.forEach(h => { h.material.opacity = k * (0.25 + 0.75 * Math.pow(kit.pulse(T, 1.3, h.userData.ph), 3)); });\n  // points on the visible surface: shiny side / rough side / seam, facing the camera\n  const surf = (b, side) => {\n    const c = new THREE.Vector3(); b.g.getWorldPosition(c);\n    const toCam = camera.position.clone().sub(c).normalize();\n    const n = new THREE.Vector3(0, 1, 0).applyQuaternion(b.g.getWorldQuaternion(new THREE.Quaternion()));\n    let d;\n    if (side === 'seam') d = toCam.clone().sub(n.clone().multiplyScalar(toCam.dot(n)));\n    else d = toCam.clone().multiplyScalar(0.8).add(n.clone().multiplyScalar(side === 'rough' ? 0.62 : -0.62));\n    return c.add(d.normalize().multiplyScalar(b.R * 1.02));\n  };\n\n  // ---------------------------------------------------------------- stadium\n  if (STADIUM) {\n    key.color.set(0xffffff); key.intensity = 2.1;\n    const fill = new THREE.DirectionalLight(0xfff2d8, 1.1); fill.position.set(-30, 50, -40); scene.add(fill);\n    scene.add(new THREE.HemisphereLight(0xcfe0ff, 0x2c5a32, 0.55));\n    scene.add(kit.ground({size: 900, color: 0x2a6e37}));\n    for (let k = 0; k < 8; k++) { const r = 68 - k * 8.2; scene.add(kit.at(kit.cyl(r, r, 0.04, k % 2 ? 0x46ad55 : 0x3b9a4a, 72, {cast: false}), 0, 0.02 + k * 0.003, 0)); }\n    const rope = new THREE.Mesh(new THREE.TorusGeometry(66, 0.35, 6, 120), kit.mat(0xfbbf24, {emissive: 0x7a4a00, ei: 0.4})); rope.rotation.x = Math.PI / 2; rope.position.y = 0.3; scene.add(rope);\n    scene.add(kit.at(kit.box(3.05, 0.06, 22, 0xdcc78f, {cast: false}), 0, 0.06, 0));\n    for (const s of [-1, 1]) {\n      for (const dz of [0, 1.22]) scene.add(kit.at(kit.box(3.7, 0.07, 0.06, 0xffffff, {cast: false}), 0, 0.07, s * (10.06 - dz)));\n      for (const x of [-0.11, 0, 0.11]) scene.add(kit.at(kit.cyl(0.035, 0.035, 0.71, 0xf8f5ea, 6), x, 0.36, s * 10.06));\n      scene.add(kit.at(kit.box(0.26, 0.03, 0.04, 0xf8f5ea), 0, 0.73, s * 10.06));\n    }\n    const stand = new THREE.Mesh(new THREE.CylinderGeometry(97, 72, 22, 72, 1, true), new THREE.MeshStandardMaterial({color: 0x243466, roughness: 0.9, side: THREE.DoubleSide}));\n    stand.position.y = 11.5; scene.add(stand);\n    const roof = new THREE.Mesh(new THREE.CylinderGeometry(104, 97, 3, 72, 1, true), new THREE.MeshStandardMaterial({color: 0xd9dde8, roughness: 0.6, side: THREE.DoubleSide})); roof.position.y = 24; scene.add(roof);\n    const NC = 2600, crowd = new THREE.InstancedMesh(new THREE.BoxGeometry(0.75, 1.0, 0.75), new THREE.MeshStandardMaterial({roughness: 0.8}), NC);\n    const cc = [0xf43f5e, 0xfbbf24, 0x38bdf8, 0xffffff, 0x22c55e, 0xa78bfa, 0xfb923c, 0xf472b6], m4 = new THREE.Matrix4(), col = new THREE.Color(), seats = [];\n    for (let i = 0; i < NC; i++) {\n      const a = kit.rand(0, 6.283), tt = kit.rand(0.04, 0.96), r = 72.5 + 24 * tt, y = 1.2 + 21.5 * tt;\n      m4.makeTranslation(Math.cos(a) * r, y + 0.5, Math.sin(a) * r); crowd.setMatrixAt(i, m4); crowd.setColorAt(i, col.set(cc[i % cc.length])); seats.push([Math.cos(a) * r, y + 1.4, Math.sin(a) * r]);\n    }\n    scene.add(crowd);\n    const flashes = [];\n    for (let i = 0; i < 26; i++) { const p = seats[i * 97 % NC], h = kit.halo(0xffffff, 3.2, 0); h.position.set(p[0], p[1], p[2]); h.userData.ph = kit.rand(0, 3); scene.add(h); flashes.push(h); }\n    for (let k = 0; k < 4; k++) {\n      const a = Math.PI / 4 + k * Math.PI / 2, x = Math.cos(a) * 106, z = Math.sin(a) * 106;\n      scene.add(kit.at(kit.cyl(0.9, 1.6, 52, 0x9aa4b8, 8), x, 26, z));\n      const head = new THREE.Group(); head.position.set(x, 54, z);\n      head.add(kit.box(12, 6.5, 1, 0x2a3348));\n      for (let i = 0; i < 6; i++) for (let j = 0; j < 3; j++) head.add(kit.at(kit.box(1.5, 1.5, 0.3, kit.glowMat(0xfff4d6, 3.2), {cast: false}), -4.6 + i * 1.84, -1.9 + j * 1.9, 0.6));\n      const hl = kit.halo(0xfff1c8, 40, 0.75); hl.position.z = 2; head.add(hl);\n      head.lookAt(0, 0, 0); scene.add(head);\n    }\n    // bowler (generic kit) with the white ball in his right hand\n    const bowler = kit.person({shirt: 0x8b5cf6, pants: 0xe5e7eb, skin: 0xb9805a, hair: 0x1a1410});\n    const hb = kit.ball(0.11, kit.mat(0xffffff, {emissive: 0x9a9a9a, ei: 0.6, rough: 0.3}), 2); hb.position.set(0, -0.7, 0); bowler.armR.add(hb);\n    const hbh = kit.halo(0xffffff, 0.9, 0); hbh.position.copy(hb.position); bowler.armR.add(hbh);\n    mk('ball', bowler.armR, 0, -0.7, 0);\n    bowler.position.set(0, 0, 22); scene.add(bowler);\n    const batter = kit.person({shirt: 0xf59e0b, pants: 0xf1f5f9, skin: 0x8d5a3b});\n    batter.head.add(kit.at(kit.ball(0.31, 0x1e3a8a, 2), 0, 0.04, 0));\n    batter.armR.add(kit.at(kit.box(0.11, 0.9, 0.05, 0xdca86a), 0, -0.95, -0.08));\n    batter.position.set(0.35, 0, -11.2); batter.rotation.y = Math.PI; scene.add(batter);\n    // a flying ball with a glowing trail (for the bending-ball shots)\n    const fb = kit.ball(0.2, kit.glowMat(0xffffff, 1.1), 2), fbh = kit.halo(0xffffff, 0.8, 0.8); fb.add(fbh); scene.add(fb);\n    const trail = []; for (let i = 0; i < 18; i++) { const h = kit.halo(0xfff3a0, 0.6 - i * 0.025, 0.75 - i * 0.04); scene.add(h); trail.push(h); }\n    const fpos = (p, big) => [0.25 + (big ? 1.6 : 0.95) * p * p, kit.lerp(2.2, 0.35, p) + (big ? 0.0 : 0), kit.lerp(9.4, -10.3, p)];\n    let pathLine = null;\n    if (shot === 'speed') {\n      const pts = []; for (let i = 0; i <= 30; i++) pts.push(fpos(i / 30, true));\n      pathLine = new THREE.Mesh(new THREE.TubeGeometry(kit.curve(pts), 60, 0.12, 6), kit.glowMat(0xffd84a, 2.4)); scene.add(pathLine);\n      scene.add(kit.at(kit.box(0.06, 0.05, 19.7, kit.glowMat(0xffffff, 0.6), {cast: false}), 0.25, 0.12, -0.45));\n    }\n    const flying = shot === 'question' || shot === 'speed';\n    fb.visible = flying; trail.forEach(h => { h.visible = flying; });\n    tick = (t, T) => {\n      flashes.forEach(h => { h.material.opacity = kit.blink(T + h.userData.ph, 2.3, 0.05) * 0.9; });\n      bowler.head.rotation.x = 0.05 * Math.sin(T * 2);\n      const rub = () => { bowler.armR.rotation.x = 0.2 + 0.45 * Math.sin(T * 11); bowler.armR.rotation.z = -0.08; bowler.armR.position.y = 1.45 + 0.04 * Math.sin(T * 11); bowler.armL.rotation.x = 0.1 * Math.sin(T * 2); };\n      hbh.material.opacity = 0;\n      if (shot === 'hook') { rub(); bowler.position.z = 22 - t * 0.35; kit.look(camera, [2.4 - t * 0.25, 0.8, 15.4 - t * 0.2], [0.1, 1.75, bowler.position.z]); }\n      else if (shot === 'oneside') { rub(); hbh.material.opacity = 0.55 + 0.45 * kit.pulse(T, 0.6); kit.look(camera, [1.5 - t * 0.1, 0.72, 19.6 + t * 0.05], [0.4, 0.72, 22]); }\n      else if (shot === 'match') { rub(); bowler.rotation.y = 0.25; kit.look(camera, [-3.4 + t * 0.35, 1.7, 16.4 + t * 0.15], [0, 1.25, 22]); }\n      else if (flying) {\n        bowler.visible = false;\n        const sp = shot === 'speed' ? 0.42 : 0.5, p = (t * sp) % 1, big = shot === 'speed';\n        const P = fpos(p, big); fb.position.set(P[0], P[1], P[2]);\n        trail.forEach((h, i) => { const q = p - (i + 1) * 0.018; h.visible = q > 0; if (q > 0) { const Q = fpos(q, big); h.position.set(Q[0], Q[1], Q[2]); } });\n        if (shot === 'question') kit.look(camera, [1.3, 3.0, 17 - t * 0.3], [0.4, 0.8, -4]);\n        else kit.look(camera, [-0.6, 7.5 - t * 0.2, 19.5], [0.7, 0.3, -4]);\n      } else { // ask: wide stadium, camera circling\n        rub(); kit.orbit(camera, [0, 8, 0], 58, 9 + t * 0.5, 200 + t * 5);\n      }\n    };\n  }\n\n  // ---------------------------------------------------------------- close-up ball\n  else if (MACRO) {\n    key.intensity = 2.4; key.color.set(0xffffff);\n    const rim = new THREE.DirectionalLight(0x9fd0ff, 1.4); rim.position.set(18, 8, -14); scene.add(rim);\n    scene.add(kit.at(kit.halo(0xa8ccff, 34, 0.4), 0, 0, -14));\n    const dust = []; for (let i = 0; i < 40; i++) { const d = kit.halo(0xdbeafe, kit.rand(0.15, 0.4), 0.6); d.userData = {x: kit.rand(-9, 9), y: kit.rand(-8, 10), z: kit.rand(-8, 4), s: kit.rand(0.2, 0.6)}; scene.add(d); dust.push(d); }\n    const b = makeBall(3); scene.add(b.g);\n    const tilt = -Math.PI / 2 + 0.38;\n    b.g.rotation.set(0, 0.5, tilt);\n    mk('shine', scene, 0, 0, 0); mk('rough', scene, 0, 0, 0); mk('seam', scene, 0, 0, 0);\n    let cloth = null, drops = [], drop = null, ring = null, paper = null, cross = null, specks = [];\n    if (shot === 'core') mk('cork', b.cork, 0, 0, 0);\n    if (shot === 'polish') {\n      cloth = new THREE.Group(); cloth.add(kit.box(2.2, 1.5, 0.3, kit.mat(0x2d4f9a, {rough: 1}))); for (let i = 0; i < 4; i++) cloth.add(kit.at(kit.box(2.22, 0.07, 0.32, 0x5b84d6), 0, -0.55 + i * 0.37, 0)); scene.add(cloth);\n      for (let i = 0; i < 7; i++) { const d = kit.ball(0.24, kit.glowMat(0x7dd3fc, 1.6), 1, {cast: false}); scene.add(d); d.userData.k = i / 7; d.userData.v = new THREE.Vector3(kit.rand(-1, -0.3), kit.rand(-0.5, 0.7), kit.rand(0.4, 1)).normalize(); drops.push(d); }\n    }\n    if (shot === 'rough') for (let i = 0; i < 30; i++) { const s = kit.ball(kit.rand(0.05, 0.12), 0xc9b896, 0, {cast: false}); s.userData = {v: new THREE.Vector3(kit.rand(0.2, 1), kit.rand(-0.6, 0.8), kit.rand(0, 1)).normalize(), ph: kit.rand(0, 1)}; scene.add(s); specks.push(s); }\n    if (shot === 'rule') {\n      drop = kit.ball(0.38, kit.glowMat(0x67e8f9, 1.5), 2, {cast: false}); drop.scale.y = 1.25; scene.add(drop);\n      ring = kit.halo(0x4ade80, 4.5, 0); scene.add(ring);\n      paper = new THREE.Group(); paper.add(kit.box(2.6, 0.35, 1.8, 0x9a6b35)); const gr = new THREE.InstancedMesh(new THREE.BoxGeometry(0.12, 0.1, 0.12), kit.mat(0x5b3a1a), 120); const mm = new THREE.Matrix4(); for (let i = 0; i < 120; i++) { mm.makeTranslation(kit.rand(-1.2, 1.2), 0.2, kit.rand(-0.8, 0.8)); gr.setMatrixAt(i, mm); } paper.add(gr); scene.add(paper);\n      cross = new THREE.Group(); for (const s of [-1, 1]) cross.add(kit.at(kit.box(4.6, 0.55, 0.4, kit.glowMat(0xff3b3b, 2.2), {cast: false}), 0, 0, 0, 0, 0, s * Math.PI / 4)); cross.position.set(0.3, 0.8, 6.5); scene.add(cross);\n    }\n    if (shot === 'new') { b.top.material = b.SH; b.scuffTop.concat(b.scuffBot).forEach(s => { s.visible = true; s.scale.setScalar(0.0001); }); }\n    if (shot === 'core') { b.coreG.visible = true; b.seam.visible = false; b.rows.forEach(r => { r.visible = false; }); }\n    if (shot === 'seam') b.rows.forEach(r => { r.visible = false; });\n    if (shot === 'rough') { b.g.rotation.y = -0.55; b.scuffTop.forEach(s => s.scale.setScalar(0.0001)); }\n    if (shot === 'half') b.g.rotation.y = 0.0;\n    tick = (t, T) => {\n      const p = kit.prog(t, 0, D), e = kit.smooth(p);\n      dust.forEach(d => { const u = d.userData; d.position.set(u.x + 0.4 * Math.sin(T * u.s + u.y), ((u.y + T * u.s) + 9) % 19 - 9, u.z); });\n      b.inner.rotation.y = T * 0.6;\n      twinkle(b, T, shot === 'rough' ? 0.35 : 1);\n      let cam = [Math.sin(t * 0.4) * 1.2, 1.4, 24 - t * 0.35], tg = [0, 1.0, 0];\n      if (shot === 'core') {\n        const g2 = kit.smooth(kit.prog(t, 0.15, D * 0.45)) * 2.6; b.topG.position.y = g2; b.botG.position.y = -g2;\n        b.coreG.rotation.y = T * 0.9; b.coreG.rotation.x = 0.3 * Math.sin(T * 0.7); b.cork.material.emissiveIntensity = 0.4 + 0.5 * kit.pulse(T, 1.2);\n        b.g.rotation.set(0.15, 0.35, tilt - 0.15); cam = [2.5 - t * 0.3, 1.8, 29 - t * 0.6];\n      } else if (shot === 'seam') {\n        b.rows.forEach((r, i) => { r.visible = t > 0.25 + i * (D * 0.75 / 6); });\n        b.SEAM.emissiveIntensity = 0.2 + 0.8 * kit.pulse(T, 0.9); b.g.rotation.set(0.2, 0.15, tilt + 0.2); b.inner.rotation.y = T * 0.35; cam = [-1.5 + t * 0.4, 1.0, 21.5 - t * 0.3];\n      } else if (shot === 'new') {\n        const all = b.scuffTop.concat(b.scuffBot); all.forEach(s => { const k = kit.backOut(kit.prog(p, 0.15 + s.userData.k * 0.6, 0.3 + s.userData.k * 0.6)); s.scale.copy(s.userData.s).multiplyScalar(Math.max(0.0001, k)); });\n        twinkle(b, T, 1 - 0.8 * e); b.g.rotation.y = 0.2 * Math.sin(T * 0.5);\n      } else if (shot === 'polish') {\n        const sp = surf(b, 'shine'), c = new THREE.Vector3();\n        const off = new THREE.Vector3(0, 0.7 * Math.sin(T * 7), 0);\n        cloth.position.copy(sp).sub(c).multiplyScalar(1.06).add(off); cloth.position.x -= 1.1; cloth.position.y -= 0.9; cloth.lookAt(0, 0, 0); cloth.rotation.z += 0.3;\n        drops.forEach(d => { const k = kit.prog(p, d.userData.k * 0.7, d.userData.k * 0.7 + 0.15); d.visible = k > 0; d.position.copy(d.userData.v).multiplyScalar(3.08); d.scale.setScalar(kit.backOut(k) + 0.0001); });\n        twinkle(b, T, 0.4 + 0.9 * e); cam = [-2.2 + t * 0.3, 1.3, 23 - t * 0.3]; tg = [-0.6, 1.0, 0];\n      } else if (shot === 'rough') {\n        b.scuffTop.forEach(s => { const k = kit.backOut(kit.prog(p, s.userData.k * 0.65, s.userData.k * 0.65 + 0.15)); s.scale.copy(s.userData.s).multiplyScalar(Math.max(0.0001, k)); });\n        specks.forEach(s => { const u = s.userData, a = ((T * 0.45 + u.ph) % 1); s.position.copy(u.v).multiplyScalar(3.1 + a * 4); s.position.x += 1.2; s.material.opacity = 1; s.scale.setScalar(1 - a); });\n        cam = [2.4 - t * 0.3, 1.2, 23 - t * 0.3]; tg = [0.6, 1.0, 0];\n      } else if (shot === 'rule') {\n        const k1 = kit.prog(t, 0.1, D * 0.35), k2 = kit.prog(t, D * 0.45, D * 0.62), k3 = kit.prog(t, D * 0.62, D * 0.8);\n        const sp = surf(b, 'shine');\n        drop.position.set(kit.lerp(sp.x, sp.x, k1), kit.lerp(7.5, sp.y + 0.3, kit.easeIn(k1)), sp.z); drop.visible = k1 < 1;\n        ring.position.copy(sp); ring.material.opacity = k1 >= 1 ? 0.9 * (1 - kit.prog(t, D * 0.35, D * 0.6)) : 0;\n        paper.position.set(kit.lerp(8, 2.0, kit.easeOut(k2)) + 6 * kit.easeIn(k3), -2.0, 4.2); paper.rotation.set(0.5, 0.3, 1.1);\n        cross.scale.setScalar(Math.max(0.0001, kit.backOut(kit.prog(t, D * 0.5, D * 0.66))));\n        cross.rotation.z = 0.08 * Math.sin(T * 6);\n        b.g.rotation.y = 0.35; cam = [0.5, 1.4, 24 - t * 0.2];\n      } else if (shot === 'half') {\n        b.g.rotation.y = kit.lerp(0.75, -0.75, e); cam = [0, 1.3, 22.5 - t * 0.2];\n      }\n      kit.look(camera, cam, tg);\n      anchors.shine.position.copy(surf(b, 'shine')); anchors.rough.position.copy(surf(b, 'rough')); anchors.seam.position.copy(surf(b, 'seam'));\n    };\n  }\n\n  // ---------------------------------------------------------------- air flow around the ball (seen from above)\n  else if (FLOW) {\n    key.intensity = 2.0; key.color.set(0xffffff);\n    const rim = new THREE.DirectionalLight(0xb6d4ff, 1.0); rim.position.set(-10, -6, 12); scene.add(rim);\n    const mode = shot === 'layer' ? 'lam' : shot === 'reverse' ? 'rev' : 'conv';\n    const R = 3, F = new THREE.Group(); F.rotation.z = -Math.PI / 2; scene.add(F); // flow runs along local +X = screen downwards\n    scene.add(kit.at(kit.halo(0x8fb8ff, 30, 0.3), 0, 0, -12));\n    const b = makeBall(R); b.g.rotation.z = -40 * Math.PI / 180; F.add(b.g);\n    if (mode === 'rev') b.scuffBot.forEach(s => { s.visible = true; });\n    const sepTop = mode === 'conv' ? 118 : mode === 'rev' ? 82 : 100, sepBot = mode === 'conv' ? 80 : mode === 'rev' ? 112 : 100;\n    const turbTop = mode === 'lam' ? 999 : mode === 'conv' ? 40 : 0, turbBot = mode === 'rev' ? 0 : 999;\n    const vel = (x, y) => { const r2 = x * x + y * y, r4 = r2 * r2, k = R * R; return [1 - k * (x * x - y * y) / r4, -2 * k * x * y / r4]; };\n    const W = mode === 'conv' ? -1.5 : mode === 'rev' ? 1.5 : 0, ds = 0.07;\n    const LAM = 0x67e8f9, TUR = 0xff9f43;\n    const paths = [];\n    const ys = [-6.6, -5.2, -4.2, -3.4, -2.7, -2.1, -1.6, -1.15, -0.75, -0.45, 0.45, 0.75, 1.15, 1.6, 2.1, 2.7, 3.4, 4.2, 5.2, 6.6];\n    ys.forEach((y0, pi) => {\n      const side = y0 > 0 ? 1 : -1, sepA = (side > 0 ? sepTop : sepBot) * Math.PI / 180, tA = (side > 0 ? turbTop : turbBot) * Math.PI / 180;\n      let x = -17, y = y0, sep = false, dir = null, s0 = 0; const pts = [], tur = [];\n      for (let i = 0; i < 560 && x < 17; i++) {\n        let dx, dy;\n        const r = Math.hypot(x, y), th = Math.PI - Math.abs(Math.atan2(y, x));\n        if (!sep) {\n          const v = vel(x, y), n = Math.hypot(v[0], v[1]) || 1; dx = v[0] / n; dy = v[1] / n;\n          if (r < R * 1.5 && th >= sepA && x > -R) { sep = true; dir = [dx, dy]; s0 = i; }\n        }\n        if (sep) { const k = Math.min(1, (i - s0) * ds / 8); dx = kit.lerp(dir[0], 1, k * 0.75); dy = dir[1] * (1 - k * 0.75); const n = Math.hypot(dx, dy); dx /= n; dy /= n; }\n        x += dx * ds; y += dy * ds;\n        const r2 = Math.hypot(x, y); if (r2 < R * 1.05) { x *= R * 1.05 / r2; y *= R * 1.05 / r2; }\n        let yy = y; if (!sep && x > 0) yy += W * kit.smooth(x / 9) * Math.exp(-(Math.abs(y0) - 1) / 3.5) * (Math.abs(y0) > 2.4 ? 1 : 0);\n        const near = Math.exp(-(r2 - R) / 1.1);\n        const isT = th >= tA && x > -R * 1.2 && (near > 0.25 || sep) && Math.abs(y0) < 3;\n        pts.push([x, yy]); tur.push(isT ? (sep ? 1 : near) : 0);\n      }\n      // jitter for the turbulent part\n      const ph = pi * 1.7;\n      const out = pts.map((q, i) => {\n        if (!tur[i]) return new THREE.Vector3(q[0], q[1], 0.15);\n        const a = i > 0 ? pts[i][0] - pts[i - 1][0] : 1, c = i > 0 ? pts[i][1] - pts[i - 1][1] : 0, n = Math.hypot(a, c) || 1;\n        const amp = 0.16 * tur[i], w = amp * (Math.sin(i * 0.55 + ph) + 0.6 * Math.sin(i * 1.37 + ph * 2));\n        return new THREE.Vector3(q[0] - c / n * w, q[1] + a / n * w, 0.15);\n      });\n      const turbAny = tur.some(v => v > 0.3);\n      const geo = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(out), Math.min(420, out.length), 0.045, 4);\n      const lm = new THREE.MeshBasicMaterial({color: turbAny ? TUR : LAM, transparent: true, opacity: 0.55, depthWrite: false});\n      const line = new THREE.Mesh(geo, lm); F.add(line);\n      paths.push({pts: out, line, lm, side, turb: turbAny, ph: kit.rand(0, 1)});\n    });\n    const NDOT = 5, dots = new THREE.InstancedMesh(new THREE.SphereGeometry(0.13, 8, 6), new THREE.MeshBasicMaterial({color: 0xffffff}), paths.length * NDOT);\n    const dc = new THREE.Color(); paths.forEach((P, i) => { for (let j = 0; j < NDOT; j++) dots.setColorAt(i * NDOT + j, dc.set(P.turb ? 0xffd2a1 : 0xd5fbff)); });\n    F.add(dots);\n    // eddies in the wake\n    const wy = mode === 'conv' ? -1.3 : mode === 'rev' ? 1.3 : 0, eddies = [];\n    for (let i = 0; i < 14; i++) { const h = kit.halo(mode === 'lam' ? 0x9be7ff : 0xffb46b, 0.7, 0.8); h.userData = {cx: R + 1.6 + (i % 4) * 1.3, cy: wy + kit.rand(-0.9, 0.9), r: kit.rand(0.35, 0.8), sp: kit.rand(2, 3.5) * (i % 2 ? 1 : -1), ph: kit.rand(0, 6)}; F.add(h); eddies.push(h); }\n    // the push on the ball\n    const arrow = new THREE.Group(), am = kit.glowMat(0xffe14a, 2.0);\n    arrow.add(kit.at(kit.cyl(0.3, 0.3, 2.4, am, 10, {cast: false}), 0, 1.2, 0), kit.at(kit.cone(0.8, 1.3, am, 12, {cast: false}), 0, 3.05, 0));\n    const dirSign = mode === 'rev' ? -1 : 1; arrow.position.set(0, 0, R + 0.7); arrow.rotation.z = dirSign > 0 ? 0 : Math.PI; F.add(arrow);\n    mk('push', arrow, 0, 3.6, 0);\n    const lay = new THREE.Mesh(new THREE.TorusGeometry(R * 1.08, 0.09, 6, 120), new THREE.MeshBasicMaterial({color: 0xbaf6ff, transparent: true, opacity: 0})); lay.position.z = 0.2; F.add(lay);\n    const sa = (deg, side) => { const a = side > 0 ? Math.PI - deg * Math.PI / 180 : -(Math.PI - deg * Math.PI / 180); return [Math.cos(a) * R * 1.08, Math.sin(a) * R * 1.08]; };\n    const pT = sa(sepTop, 1), pB = sa(sepBot, -1);\n    const mT = kit.halo(0xffe14a, 1.8, 0), mB = kit.halo(0xffe14a, 1.8, 0); mT.position.set(pT[0], pT[1], 0.4); mB.position.set(pB[0], pB[1], 0.4); F.add(mT, mB);\n    mk('late', F, pT[0], pT[1], 0.4); mk('early', F, pB[0], pB[1], 0.4);\n    const sm = sa(40, 1); mk('seamF', F, sm[0], sm[1], 0.4);\n    const smoothA = sa(55, -1); mk('smoothS', F, smoothA[0], smoothA[1], 0.4);\n    const showArrow = ['wake', 'reverse', 'end'].includes(shot);\n    arrow.visible = showArrow;\n    tick = (t, T) => {\n      const p = kit.prog(t, 0, D);\n      b.inner.rotation.y = T * 2.2;\n      paths.forEach((P, i) => {\n        let op = 0.55;\n        if (shot === 'smooth') op = P.side < 0 ? 0.8 : 0.12;\n        if (shot === 'seamside') op = P.side > 0 ? 0.85 : 0.12;\n        P.lm.opacity = op;\n        const L = P.pts.length;\n        for (let j = 0; j < NDOT; j++) {\n          const u = ((T * 0.11 + P.ph + j / NDOT) % 1), f = u * (L - 1), k = Math.floor(f), a = P.pts[k], c = P.pts[Math.min(L - 1, k + 1)], w = f - k;\n          const m4 = new THREE.Matrix4().makeTranslation(kit.lerp(a.x, c.x, w), kit.lerp(a.y, c.y, w), 0.25);\n          const vis = op > 0.3 ? 1 : 0.0001; m4.scale(new THREE.Vector3(vis, vis, vis)); dots.setMatrixAt(i * NDOT + j, m4);\n        }\n      });\n      dots.instanceMatrix.needsUpdate = true;\n      eddies.forEach(h => { const u = h.userData, a = T * u.sp + u.ph; h.position.set(u.cx + Math.cos(a) * u.r + ((T * 0.8 + u.ph) % 2.5), u.cy + Math.sin(a) * u.r, 0.3); });\n      const pop = kit.backOut(kit.prog(t, 0.3, 1.1)); arrow.scale.setScalar(Math.max(0.0001, pop) * (0.9 + 0.1 * kit.pulse(T, 0.6)));\n      lay.material.opacity = shot === 'layer' ? 0.35 + 0.35 * kit.pulse(T, 1.0) : 0;\n      const showM = shot === 'cling' || shot === 'smooth' || shot === 'seamside' || shot === 'reverse';\n      mT.material.opacity = showM && shot !== 'smooth' ? 0.6 + 0.4 * kit.pulse(T, 0.7) : 0;\n      mB.material.opacity = showM && shot !== 'seamside' ? 0.6 + 0.4 * kit.pulse(T, 0.7, 0.35) : 0;\n      F.position.x = 0;\n      if (shot === 'wake') F.position.x = 0.9 * kit.smooth(kit.prog(t, 0.4, D));\n      // camera: flow comes from the top of the screen\n      let cam = [0, 0.8, 22 - t * 0.3], tg = [0, 1.4, 0];\n      if (shot === 'p2hook') { cam = [Math.sin(t * 0.5) * 2, 1, 27 - t * 1.5]; tg = [0, 0.6, 0]; }\n      else if (shot === 'smooth') { cam = [-2.2, -0.2, 17.5 - t * 0.3]; tg = [-1.4, 0.2, 0]; }\n      else if (shot === 'seamside') { cam = [2.2, -0.2, 17.5 - t * 0.3]; tg = [1.4, 0.2, 0]; }\n      else if (shot === 'cling') { cam = [0, -0.5, 20 - t * 0.3]; tg = [0, 0.0, 0]; }\n      else if (shot === 'wake') { cam = [0.5, -0.5, 22]; tg = [0.5, 0.0, 0]; }\n      else if (shot === 'end') { const a = -0.35 + t * 0.13; cam = [Math.sin(a) * 22, -1.5 + t * 0.3, Math.cos(a) * 22]; tg = [0, 1.0, 0]; }\n      kit.look(camera, cam, tg);\n    };\n  }\n\n  // ---------------------------------------------------------------- two shoes: one polished, one dusty\n  else if (shot === 'shoes') {\n    key.intensity = 2.3;\n    scene.add(kit.at(kit.box(40, 0.4, 30, 0xc88a55), 0, -0.2, 0));\n    for (let i = -6; i <= 6; i++) scene.add(kit.at(kit.box(0.06, 0.02, 30, 0x9c6233, {cast: false}), i * 2.2, 0.01, 0));\n    const shoe = (m, sole) => { const g = new THREE.Group(); g.add(kit.at(kit.extrude([[0, 0.25], [3.6, 0.25], [3.95, 0.45], [3.85, 0.8], [3.2, 1.0], [2.2, 1.25], [1.5, 1.75], [0.55, 1.85], [0.1, 1.7], [0, 1.1]], 1.35, m), -1.95, 0, 0)); g.add(kit.at(kit.box(4.05, 0.26, 1.5, sole), 0.02, 0.13, 0)); g.add(kit.at(kit.box(0.7, 0.42, 1.46, sole), -1.6, 0.3, 0)); for (let i = 0; i < 4; i++) g.add(kit.at(kit.box(0.09, 0.05, 1.0, 0xf8fafc), -0.25 + i * 0.26, 1.62 - i * 0.12, 0, 0, 0, -0.5)); return g; };\n    const shiny = shoe(new THREE.MeshStandardMaterial({color: 0x7a3416, roughness: 0.1, metalness: 0.35, emissive: 0x3a1406, emissiveIntensity: 0.6}), 0xe9dcc3);\n    const dusty = shoe(kit.mat(0xa39480, {rough: 1}), 0xb8ad99);\n    shiny.position.set(-0.3, 0, 2.0); shiny.rotation.y = 0.25; dusty.position.set(0.5, 0, -2.2); dusty.rotation.y = 0.25; scene.add(shiny, dusty);\n    for (let i = 0; i < 26; i++) { const s = kit.ball(kit.rand(0.06, 0.16), 0x7a6b58, 0, {cast: false}); s.position.set(kit.rand(-1.6, 1.6), kit.rand(0.4, 1.7), 0.75); s.scale.z = 0.35; dusty.add(s); }\n    const sp = []; for (let i = 0; i < 6; i++) { const h = kit.halo(0xffffff, kit.rand(0.35, 0.6), 0.9); h.position.set(kit.rand(-1.6, 1.8), kit.rand(0.5, 1.8), 0.8); h.userData.ph = i * 0.5; shiny.add(h); sp.push(h); }\n    const brush = new THREE.Group(); brush.add(kit.box(1.0, 0.32, 0.45, 0xd97706)); for (let i = 0; i < 5; i++) brush.add(kit.at(kit.box(0.12, 0.22, 0.38, 0x3b2410), -0.4 + i * 0.2, -0.26, 0)); scene.add(brush);\n    const puffs = []; for (let i = 0; i < 14; i++) { const h = kit.halo(0xc9b79c, 0.8, 0.5); h.userData.ph = i / 14; scene.add(h); puffs.push(h); }\n    mk('shiny', shiny, 0.6, 1.0, 0.8); mk('dusty', dusty, 0.6, 1.0, 0.8);\n    tick = (t, T) => {\n      sp.forEach(h => { h.material.opacity = 0.2 + 0.8 * Math.pow(kit.pulse(T, 1.1, h.userData.ph), 3); });\n      brush.position.set(0.9 + 0.45 * Math.sin(T * 8), 1.45, 2.75); brush.rotation.set(0.3, 0.25, -0.35);\n      puffs.forEach(h => { const a = (T * 0.5 + h.userData.ph) % 1; h.position.set(0.5 + Math.sin(h.userData.ph * 20) * 1.6 * a, 0.6 + a * 2.4, -1.6 + Math.cos(h.userData.ph * 20) * 0.5); h.material.opacity = 0.6 * (1 - a); h.scale.setScalar(0.6 + a * 1.4); });\n      kit.look(camera, [0.8 + Math.sin(t * 0.3) * 0.8, 6.4 - t * 0.12, 19.5 - t * 0.3], [0.1, 1.9, -0.5]);\n    };\n  }\n\n  // ---------------------------------------------------------------- rowing boat: push water back, boat goes forward\n  else if (shot === 'boat') {\n    key.intensity = 2.0;\n    scene.add(kit.ocean({size: 500, color: 0x4f9de0, waves: 0.12})); scene.add(new THREE.HemisphereLight(0xffd9b0, 0x3a6fb0, 0.9));\n    for (let i = 0; i < 9; i++) { const h = kit.rand(18, 40); scene.add(kit.at(kit.mountain({r: kit.rand(30, 50), h, color: [0x5b5f9e, 0x6b5f9a, 0x4f6aa0][i % 3]}), -160 + i * 42, h / 2 - 2, -150 + kit.rand(-15, 10))); }\n    for (let i = 0; i < 30; i++) scene.add(kit.at(kit.tree({h: kit.rand(4, 8), color: 0x2f7d5a}), -110 + i * 7.5 + kit.rand(-2, 2), 0.5, -95 + kit.rand(-5, 5)));\n    scene.add(kit.at(kit.box(260, 1, 14, 0x6c8f4a), 0, 0, -98));\n    const sun = kit.halo(0xffd08a, 50, 0.85); sun.position.set(-30, 22, -170); scene.add(sun);\n    const boat = new THREE.Group();\n    boat.add(kit.extrude([[-3.6, 1.05], [-2.4, 0], [2.4, 0], [3.0, 1.05]], 1.8, 0xd9531e));\n    boat.add(kit.at(kit.box(6.4, 0.16, 1.95, 0xfde68a), -0.3, 1.08, 0), kit.at(kit.box(0.6, 0.15, 1.7, 0xa16207), 0.4, 0.6, 0));\n    const rower = kit.person({shirt: 0x0ea5e9, pants: 0x1e293b, skin: 0xb9805a}); rower.position.set(0.4, -0.05, 0); rower.rotation.y = -Math.PI / 2; boat.add(rower);\n    const oars = [-1, 1].map(s => { const pv = new THREE.Group(); pv.position.set(0.1, 1.15, s * 0.95); const sh = kit.at(kit.cyl(0.06, 0.06, 3.6, 0xe7c08a, 6), 0, 0, s * 1.6, 0, Math.PI / 2, 0); pv.add(sh); pv.add(kit.at(kit.box(0.12, 0.7, 0.9, 0xe7c08a), 0, -0.05, s * 3.3)); pv.userData.s = s; boat.add(pv); return pv; });\n    scene.add(boat);\n    const spl = []; for (let i = 0; i < 40; i++) { const h = kit.ball(kit.rand(0.08, 0.18), kit.glowMat(0xd9f6ff, 0.9), 0, {cast: false}); h.userData = {ph: i / 40, s: i % 2 ? 1 : -1, vz: kit.rand(-0.4, 0.4)}; scene.add(h); spl.push(h); }\n    mk('boat', boat, -2.5, 1.4, 0); mk('water', scene, 0, 0.5, 3);\n    const bx = T => -T * 1.4 - 0.25 * Math.sin(T * 3.4);\n    tick = (t, T) => {\n      const X = bx(T); boat.position.set(X, 0.15 + 0.06 * Math.sin(T * 2), 0); boat.rotation.z = 0.02 * Math.sin(T * 3.4);\n      const st = Math.sin(T * 3.4);\n      oars.forEach(o => { o.rotation.y = o.userData.s * 0.55 * st; o.rotation.x = o.userData.s * (0.38 + 0.1 * Math.cos(T * 3.4)); });\n      rower.armL.rotation.x = rower.armR.rotation.x = -1.3 + 0.35 * st; rower.rotation.z = 0.12 * st;\n      spl.forEach(h => { const u = h.userData, age = (T * 0.9 + u.ph) % 1, tb = T - age / 0.9, bxs = bx(tb); h.position.set(bxs + 0.3 + age * 3.4, 0.15 + Math.sin(Math.PI * age) * 0.9, u.s * 4.1 + u.vz * age * 2); h.scale.setScalar(1 - age * 0.8); });\n      anchors.water.position.set(X + 3.0, 0.5, 4.0);\n      kit.look(camera, [X + 0.6 + t * 0.2, 7.0, 17.5], [X - 0.6, 0.6, 0]);\n    };\n  }\n\n  // ---------------------------------------------------------------- gully cricket at dusk, tape ball\n  else {\n    key.intensity = 1.9;\n    scene.add(kit.ground({size: 600, color: 0x9a8f7c}));\n    scene.add(kit.at(kit.box(10, 0.1, 90, 0x7a7680, {cast: false}), 0, 0.05, -20));\n    const hc = [0xf472b6, 0xfbbf24, 0x60a5fa, 0x34d399, 0xf87171, 0xa78bfa, 0xfb923c, 0x2dd4bf];\n    for (let i = 0; i < 9; i++) for (const s of [-1, 1]) { const h = kit.rand(4, 7); scene.add(kit.at(kit.house({w: 6.5, d: 6, h, color: hc[(i * 2 + (s > 0 ? 1 : 0)) % hc.length], roof: 0x8b3a3a}), s * 9.2, 0, 14 - i * 7.5)); }\n    const bulbs = [];\n    for (const z of [-4, -13, -22]) { scene.add(kit.at(kit.cyl(0.03, 0.03, 18.4, 0x222222, 4), 0, 6.2, z, 0, 0, Math.PI / 2)); for (let i = 0; i < 9; i++) { const l = kit.glowLight([0xff5f5f, 0xffd166, 0x6ee7b7, 0x60a5fa, 0xf472b6][i % 5], {size: 0.35, cast: false, halo: 1.3}); l.position.set(-8 + i * 2, 6.0 - 0.5 * Math.sin(i / 8 * Math.PI), z); l.userData.ph = i * 0.4; scene.add(l); bulbs.push(l); } }\n    const crate = new THREE.Group(); crate.add(kit.at(kit.box(1.0, 0.8, 0.6, 0x8a5a2b), 0, 0.4, 0)); for (const x of [-0.25, 0, 0.25]) crate.add(kit.at(kit.box(0.06, 0.62, 0.02, 0xffffff, {cast: false}), x, 0.42, 0.31)); crate.position.set(0, 0, -15.5); scene.add(crate);\n    const kid1 = kit.person({shirt: 0xef4444, pants: 0x1e3a8a, skin: 0xa86f4c, scale: 0.85}); kid1.position.set(0.3, 0, 0.9); scene.add(kid1);\n    const kid2 = kit.person({shirt: 0xfacc15, pants: 0x334155, skin: 0x8d5a3b, scale: 0.85}); kid2.position.set(0.5, 0, -14.6); kid2.rotation.y = Math.PI; kid2.armR.add(kit.at(kit.box(0.11, 0.85, 0.05, 0xdca86a), 0, -0.9, -0.08)); scene.add(kid2);\n    const tb = new THREE.Group(), r = 0.16;\n    tb.add(new THREE.Mesh(new THREE.SphereGeometry(r, 20, 12, 0, Math.PI * 2, 0, Math.PI / 2), kit.mat(0xd9f99d, {emissive: 0x4d7c0f, ei: 0.5})));\n    tb.add(new THREE.Mesh(new THREE.SphereGeometry(r, 20, 12, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), kit.mat(0x111827, {rough: 0.25, metal: 0.2})));\n    tb.add(kit.halo(0xfff7c2, 0.9, 0.6)); scene.add(tb);\n    mk('tape', tb, 0, 0, 0);\n    const bp = p => [0.35 + 1.1 * p * p, p < 0.7 ? kit.lerp(1.5, 0.2, p / 0.7) : 0.2 + 1.2 * (p - 0.7) * (1 - p) * 4, kit.lerp(0.3, -14.8, p)];\n    tick = (t, T) => {\n      bulbs.forEach(l => l.setOn(0.6 + 0.4 * kit.pulse(T, 1.4, l.userData.ph)));\n      const p = (t * 0.42) % 1, P = bp(p); tb.position.set(P[0], P[1], P[2]); tb.rotation.x = -T * 8; tb.rotation.z = 0.4;\n      kid1.armR.rotation.x = -2.4 + 0.3 * Math.sin(T * 2);\n      kit.look(camera, [3.0 + Math.sin(t * 0.3) * 0.5, 2.6 + t * 0.15, 12 - t * 0.25], [0.2, 1.2, -8]);\n    };\n  }\n  return {scene, camera, anchors, bloom: {strength: STADIUM ? 0.55 : FLOW ? 0.5 : 0.4, radius: 0.5, threshold: 0.85},\n          update(t) { tick(t, t + (params.start || 0)); }};\n}\n"
+    },
+    {
+      "emoji": "💨",
+      "show": "Hawa ki *patli parat*",
+      "say": "उड़ती गेंद से, हवा की पतली परत चिपककर बहती है।",
+      "say_roman": "Udti gend se, hawa ki patli parat chipakkar behti hai.",
+      "visual": "Top view of a white cricket ball in a wind stream, thin glowing lines of air hugging its curved surface in a smooth layer",
+      "params": {
+        "shot": "layer"
+      },
+      "callouts": [
+        {
+          "anchor": "smoothS",
+          "title": "Patli parat",
+          "text": "gend se chipki hawa",
+          "at": 1.0,
+          "side": "left"
+        }
+      ],
+      "same_as": 0,
+      "cut": true
+    },
+    {
+      "emoji": "🧊",
+      "show": "Chikni taraf: *jaldi* alag",
+      "say": "चिकनी तरफ़ ये परत, जल्दी अलग हो जाती है।",
+      "say_roman": "Chikni taraf ye parat, jaldi alag ho jaati hai.",
+      "visual": "Close view of the smooth shiny side of a cricket ball, glowing cyan air lines peeling away from the surface early and flowing off behind",
+      "params": {
+        "shot": "smooth"
+      },
+      "callouts": [
+        {
+          "anchor": "early",
+          "title": "Yahan alag",
+          "text": "chikni taraf, jaldi",
+          "at": 1.0,
+          "side": "left"
+        }
+      ],
+      "same_as": 0,
+      "cut": true
+    },
+    {
+      "emoji": "🌀",
+      "show": "Silaai se *halchal*",
+      "say": "सिलाई वाली तरफ़, परत में हलचल मच जाती है।",
+      "say_roman": "Silaai wali taraf, parat mein halchal mach jaati hai.",
+      "visual": "Close view of the raised seam of a cricket ball tripping the passing air, orange glowing streams breaking into small swirls and eddies",
+      "params": {
+        "shot": "seamside"
+      },
+      "callouts": [
+        {
+          "anchor": "seamF",
+          "title": "Silaai",
+          "text": "hawa mein halchal",
+          "at": 0.9,
+          "side": "right"
+        }
+      ],
+      "same_as": 0,
+      "cut": true
+    },
+    {
+      "emoji": "🧲",
+      "show": "Halchal = *zyada der*",
+      "say": "हलचल वाली परत, ज़्यादा देर चिपकी रहती है।",
+      "say_roman": "Halchal wali parat, zyada der chipki rehti hai.",
+      "visual": "Orange swirling air clinging around the seam side of a cricket ball much longer while the smooth side's flow separates earlier, glowing markers at both points",
+      "params": {
+        "shot": "cling"
+      },
+      "callouts": [
+        {
+          "anchor": "late",
+          "title": "Der se alag",
+          "text": "silaai wali taraf",
+          "at": 0.8,
+          "side": "right"
+        }
+      ],
+      "same_as": 0,
+      "cut": true
+    },
+    {
+      "emoji": "➡️",
+      "show": "Gend *silaai ki or*",
+      "say": "इसलिए पीछे की हवा चिकनी तरफ़ मुड़ती है, गेंद सिलाई की ओर।",
+      "say_roman": "Isliye peeche ki hawa chikni taraf mudti hai, gend silaai ki or.",
+      "visual": "Glowing air behind a cricket ball bending towards its smooth side while a bright golden arrow pushes the ball towards the seam side",
+      "params": {
+        "shot": "wake"
+      },
+      "sfx": "swell/air",
+      "callouts": [
+        {
+          "anchor": "push",
+          "title": "Dhakka",
+          "text": "silaai ki taraf",
+          "at": 1.6,
+          "side": "right"
+        }
+      ],
+      "same_as": 0,
+      "cut": true
+    },
+    {
+      "emoji": "🚣",
+      "show": "Chappu ka *usool*",
+      "say": "जैसे चप्पू पानी पीछे धकेले, तो नाव आगे बढ़े।",
+      "say_roman": "Jaise chappu paani peeche dhakele, toh naav aage badhe.",
+      "visual": "A small wooden rowing boat on a calm lake at sunset, its oars pushing water backwards in sparkling splashes as the boat glides forward",
+      "params": {
+        "shot": "boat"
+      },
+      "callouts": [
+        {
+          "anchor": "water",
+          "title": "Paani peeche",
+          "text": "naav aage",
+          "at": 1.0,
+          "side": "up"
+        }
+      ],
+      "same_as": 0,
+      "cut": true
+    },
+    {
+      "emoji": "⚡",
+      "show": "Sabse zyada swing *110 km/h*",
+      "say": "सबसे ज़्यादा स्विंग, करीब 110 km/h पर होती है।",
+      "say_roman": "Sabse zyada swing, kareeb 110 km/h par hoti hai.",
+      "visual": "Top view of a floodlit cricket pitch with a glowing golden path showing a white ball curving sideways in the air on its way to the stumps",
+      "params": {
+        "shot": "speed"
+      },
+      "big": "110 km/h",
+      "same_as": 0,
+      "cut": true
+    },
+    {
+      "emoji": "🔄",
+      "show": "*Reverse* swing",
+      "say": "तेज़ फेंकी पुरानी गेंद, उल्टी भी मुड़ सकती है: रिवर्स स्विंग।",
+      "say_roman": "Tez phenki purani gend, ulti bhi mud sakti hai: reverse swing.",
+      "visual": "An old scuffed cricket ball seen from above in a glowing air stream, both sides swirling, a golden arrow flipping to push it the opposite way",
+      "params": {
+        "shot": "reverse"
+      },
+      "callouts": [
+        {
+          "anchor": "push",
+          "title": "Ulta dhakka",
+          "text": "purani, tez gend",
+          "at": 1.8,
+          "side": "left"
+        }
+      ],
+      "same_as": 0,
+      "cut": true
+    },
+    {
+      "emoji": "✨",
+      "show": "Chamak + silaai = *swing*",
+      "say": "यानी चमक और सिलाई मिलकर, हवा से गेंद मोड़ते हैं।",
+      "say_roman": "Yaani chamak aur silaai milkar, hawa se gend modte hain.",
+      "visual": "A white cricket ball rotating slowly with glowing streams of air bending around its shiny half and its seam, the camera orbiting gently",
+      "params": {
+        "shot": "end"
+      },
+      "pace": "slow",
+      "same_as": 0,
+      "cut": true
+    },
+    {
+      "emoji": "🏘️",
+      "show": "Gully mein *swing?*",
+      "say": "कभी गली क्रिकेट में आपने गेंद स्विंग कराई है?",
+      "say_roman": "Kabhi gali cricket mein aapne gend swing karaayi hai?",
+      "visual": "A narrow Indian street at dusk lit by colourful string lights, a half-taped tennis ball bouncing and curving towards a wooden crate used as a wicket",
+      "params": {
+        "shot": "gully"
+      },
+      "callouts": [
+        {
+          "anchor": "tape",
+          "title": "Tape wali gend",
+          "text": "aadhi tape, aadhi khuli",
+          "at": 1.2,
+          "side": "left"
+        }
+      ],
+      "same_as": 0,
+      "cut": true
+    }
+  ],
+  "caption": "Part 2/2: Cricket ball hawa mein swing kaise hoti hai? 🏏💨\nSilaai wali taraf hawa ki patli parat zyada der chipki rehti hai, isliye gend silaai ki taraf mud jaati hai.\n\nPart 1 mein dekha tha ki bowler gend ki ek taraf paseene se chamkaate hain. Chikni taraf hawa jaldi alag hoti hai, silaai wali taraf der se, aur peeche ki hawa ek taraf mud jaati hai. Swing par research ke mutabik nayi gend lagbhag 110 km/h par sabse zyada swing hoti hai, aur bahut tez phenki purani gend ulti taraf bhi mud sakti hai, yani reverse swing. Aaj raat India vs Sri Lanka, 1st T20I, Rajkot.\n\nKabhi gali cricket mein aapne gend swing karaayi hai?",
+  "hashtags": [
+    "#swingbowling",
+    "#reverseswing",
+    "#cricketscience",
+    "#indvssl",
+    "#hindifacts"
+  ],
+  "sources": [
+    "https://africa.espn.com/cricket/story/_/id/23193364/truth-conventional-reverse-contrast-swing",
+    "https://theconversation.com/crickets-dark-art-of-swing-bowling-explained-93981",
+    "https://en.wikipedia.org/wiki/Swing_bowling",
+    "https://www.espn.in/cricket/scores/series/24286"
+  ],
+  "hook_options": [
+    {
+      "say": "आज के मैच में बॉलर एक तरफ़ चमकाएँगे… गेंद हवा में मुड़ती कैसे है?",
+      "say_roman": "Aaj ke match mein bowler ek taraf chamkaayenge… gend hawa mein mudti kaise hai?",
+      "show": "Hawa mein *mudti kaise?*",
+      "score": 8,
+      "style": "how is it done"
+    },
+    {
+      "say": "बॉलर एक तरफ़ चमकाते हैं, गेंद हवा में मुड़ती कैसे है?",
+      "say_roman": "Bowler ek taraf chamkaate hain, gend hawa mein mudti kaise hai?",
+      "show": "Hawa mein *mudti kaise?*",
+      "style": "how is it done",
+      "score": 8
+    },
+    {
+      "say": "आज के मैच की सफ़ेद गेंद, हवा में मुड़ती कैसे है?",
+      "say_roman": "Aaj ke match ki safed gend, hawa mein mudti kaise hai?",
+      "show": "Gend *mudti* kaise?",
+      "style": "how is it done",
+      "score": 8
+    },
+    {
+      "say": "करीब 110 km/h पर गेंद सबसे ज़्यादा क्यों मुड़ती है?",
+      "say_roman": "Kareeb 110 km/h par gend sabse zyada kyun mudti hai?",
+      "show": "*110 km/h* ka raaz",
+      "style": "a striking number",
+      "score": 10
+    },
+    {
+      "say": "पुरानी गेंद कभी-कभी उल्टी तरफ़ क्यों मुड़ने लगती है?",
+      "say_roman": "Purani gend kabhi-kabhi ulti taraf kyun mudne lagti hai?",
+      "show": "*Ulti* kyun mudi?",
+      "style": "why does",
+      "score": 8
+    },
+    {
+      "say": "हवा की एक पतली परत, गेंद को कैसे मोड़ देती है?",
+      "say_roman": "Hawa ki ek patli parat, gend ko kaise mod deti hai?",
+      "show": "Hawa ki *patli parat*",
+      "style": "something everyone sees but nobody notices",
+      "score": 8
+    },
+    {
+      "say": "स्विंग बॉलर के हाथ का जादू है, या हवा का?",
+      "say_roman": "Swing bowler ke haath ka jaadu hai, ya hawa ka?",
+      "show": "Haath ya *hawa?*",
+      "style": "myth vs fact",
+      "score": 8
+    },
+    {
+      "say": "गेंद की सिलाई, हवा को स्टीयरिंग कैसे बना देती है?",
+      "say_roman": "Gend ki silaai, hawa ko steering kaise bana deti hai?",
+      "show": "Silaai ka *steering?*",
+      "style": "how is it done",
+      "score": 8
+    },
+    {
+      "say": "22 गज़ के सफ़र में गेंद, बिना धक्का दिए कैसे मुड़ती है?",
+      "say_roman": "22 gaz ke safar mein gend, bina dhakka diye kaise mudti hai?",
+      "show": "22 gaz mein *kaise?*",
+      "style": "a striking number",
+      "score": 10
+    },
+    {
+      "say": "अगर गेंद के दोनों तरफ़ खुरदुरे हों, तो क्या होगा?",
+      "say_roman": "Agar gend ke dono taraf khurdure hon, toh kya hoga?",
+      "show": "Dono taraf *khurduri?*",
+      "style": "what if",
+      "score": 8
+    },
+    {
+      "say": "चप्पू और क्रिकेट बॉल में क्या कनेक्शन है?",
+      "say_roman": "Chappu aur cricket ball mein kya connection hai?",
+      "show": "Chappu aur *gend?*",
+      "style": "myth vs fact",
+      "score": 8
+    }
+  ],
+  "media_id": "18156642895548395",
+  "permalink": "https://www.instagram.com/reel/DhQTtXygIZA/",
+  "timestamp": "2026-12-22T15:00:05+0000",
+  "trial": false,
+  "facebook": {
+    "video_id": "2107869196573342",
+    "permalink": "https://www.facebook.com/reel/2107869196573342/"
+  },
+  "posted_at": "2026-12-22T15:01:17.744143+00:00",
+  "duration": 44.61,
+  "photo_credits": [],
+  "qa": {
+    "warnings": [
+      "scene 7: the text reader couldn't read the headline well (24%)"
+    ],
+    "info": {
+      "duration": 44.61,
+      "loudness_lufs": -14.1,
+      "music_below_voice_db": 25.2,
+      "listen_back_worst": 1.0,
+      "headline_read": [
+        0.58,
+        0.24
+      ]
+    }
+  },
+  "unclear_words": []
+}
