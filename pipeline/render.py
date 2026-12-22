@@ -474,6 +474,8 @@ def build_audio(clips, seed, category=None, scenes=None, work=None):
         music = make_beat(total, seed)
     music = np.pad(music, (0, max(0, n - len(music))))[:n]
     level = 0.035 if SOLEMN else 0.025 if from_library else 0.07   # a full track sits lower than the soft beat
+    if VOICE_USED and VOICE_USED[-1] == "gemini":
+        level *= 0.75                                  # Gemini takes are quieter: keep the music 21+ dB under
     music *= level / (np.sqrt(np.mean(music ** 2)) or 1.0)   # ~ -23 dBFS beat, -27 track, -29 solemn
     env = np.convolve(np.abs(voice), np.ones(1800) / 1800, mode="same")
     env = np.clip(env / (np.max(env) or 1) * 3, 0, 1)
