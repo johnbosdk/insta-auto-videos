@@ -324,5 +324,38 @@
       "score": 8,
       "style": "myth vs fact"
     }
-  ]
+  ],
+  "media_id": "18590793844077565",
+  "permalink": "https://www.instagram.com/reel/DhQhXVNMb_1/",
+  "timestamp": "2026-12-22T17:00:06+0000",
+  "trial": false,
+  "facebook": {
+    "video_id": "2276279673269563",
+    "permalink": "https://www.facebook.com/reel/2276279673269563/"
+  },
+  "posted_at": "2026-12-22T17:00:48.073865+00:00",
+  "duration": 43.97,
+  "photo_credits": [],
+  "qa": {
+    "warnings": [
+      "scene 5: the text reader couldn't read the headline well (14%)",
+      "scene 6: the text reader couldn't read the headline well (11%)",
+      "scene 9: the text reader couldn't read the headline well (0%)"
+    ],
+    "info": {
+      "duration": 43.97,
+      "loudness_lufs": -14.1,
+      "music_below_voice_db": 26.6,
+      "listen_back_worst": 1.0,
+      "headline_read": [
+        0.95,
+        0.87,
+        0.14,
+        0.11,
+        0.0,
+        0.67
+      ]
+    }
+  },
+  "unclear_words": []
 }
