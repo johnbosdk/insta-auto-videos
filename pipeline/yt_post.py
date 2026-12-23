@@ -7,6 +7,16 @@ import time
 import requests
 
 AUTH = {}
+# The science channel, by name. Buffer also holds the kids' channel, which must never get these reels.
+CHANNEL_NAMES = {"abhishek jaiswal", "its ai abhishek"}
+
+
+def pick(chans):
+    hits = [c["id"] for c in chans
+            if c["service"] == "youtube" and (c.get("displayName") or "").strip().lower() in CHANNEL_NAMES]
+    if len(hits) != 1:
+        raise SystemExit(f"not posted: expected one science channel on Buffer, found {len(hits)}")
+    return hits[0]
 
 
 def ask(q, v=None):
@@ -20,8 +30,8 @@ def ask(q, v=None):
 def upload(video, script):
     AUTH["Authorization"] = f"Bearer {os.environ['BUFFER_API_KEY'].strip()}"
     org = ask("query { account { organizations { id } } }")["account"]["organizations"][0]["id"]
-    chans = ask('query { channels(input: {organizationId: "%s"}) { id service } }' % org)["channels"]
-    channel = next(c["id"] for c in chans if c["service"] == "youtube")
+    chans = ask('query { channels(input: {organizationId: "%s"}) { id service displayName } }' % org)["channels"]
+    channel = pick(chans)
 
     data = open(video, "rb").read()
     b64 = lambda s: base64.b64encode(s.encode()).decode()

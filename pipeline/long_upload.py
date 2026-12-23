@@ -11,6 +11,7 @@ from pathlib import Path
 import requests
 
 API = "https://zernio.com/api/v1"
+CHANNEL_NAMES = {"abhishek jaiswal", "its ai abhishek"}
 
 
 def main(script_path, folder):
@@ -27,9 +28,11 @@ def main(script_path, folder):
             raise SystemExit(f"zernio {method} {path}: {r.status_code} {r.text[:600]}")
         return r.json()
 
-    acc = [a for a in call("GET", "/accounts").get("accounts", []) if a.get("platform") == "youtube"]
-    if not acc:
-        raise SystemExit("no YouTube account on Zernio")
+    # The science channel, by name: Zernio may also hold the kids' channel, which must never get these videos.
+    acc = [a for a in call("GET", "/accounts").get("accounts", []) if a.get("platform") == "youtube"
+           and (a.get("displayName") or a.get("username") or "").strip().lower() in CHANNEL_NAMES]
+    if len(acc) != 1:
+        raise SystemExit(f"not uploading: expected one science channel on Zernio, found {len(acc)}")
     urls = {}
     for kind, f, mime in (("video", folder / f"{sid}.mp4", "video/mp4"), ("thumb", folder / f"{sid}.jpg", "image/jpeg")):
         p = call("POST", "/media/presign", json={"filename": f.name, "contentType": mime, "size": f.stat().st_size})
