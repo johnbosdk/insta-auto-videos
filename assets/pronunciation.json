@@ -355,7 +355,17 @@
   "चांस": "chance",
   "वेबसाइट्स": "websites",
   "पंप": "pump",
-  "साइकिल": "cycle"
+  "साइकिल": "cycle",
+  "फ़्लाईओवर": "flyover",
+  "थर्मामीटर": "thermometer",
+  "स्प्रिंकलर": "sprinkler",
+  "पैंटोग्राफ़": "pantograph",
+  "ट्रांज़िस्टर": "transistor",
+  "जर्मेनियम": "germanium",
+  "स्विच": "switch",
+  "ट्यूब": "tube",
+  "जार": "jar",
+  "टू": "two"
  },
  "hi_rules": [
   [

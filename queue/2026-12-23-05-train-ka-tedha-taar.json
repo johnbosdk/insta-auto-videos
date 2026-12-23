@@ -1,0 +1,239 @@
+{
+ "id": "2026-12-23-05-train-ka-tedha-taar",
+ "post_at": "2026-12-23T22:30:00+05:30",
+ "lang": "hi",
+ "category": "transport",
+ "style": "3d",
+ "niche": "Roz dekhte ho, matlab pata hai? (everyday things decoded)",
+ "pronounce": {},
+ "label": "विज्ञान",
+ "title": "ट्रेन के ऊपर का बिजली का तार टेढ़ा-मेढ़ा क्यों लगाया जाता है?",
+ "scenes": [
+  {
+   "emoji": "🚆",
+   "show": "ट्रेन का तार *टेढ़ा* क्यों?",
+   "pace": "fast",
+   "params": {
+    "shot": "hook"
+   },
+   "three": "export default function build({THREE, kit, params}) {\n  // An Indian electrified line at golden hour: a red-and-cream electric loco with a half pantograph on its roof,\n  // the copper contact wire held by masts on alternate sides so it zigzags left and right of the track centre\n  // (stagger exaggerated so it reads on a phone), the messenger wire above with droppers, sparks where the\n  // carbon strip rubs the wire. 'straight' and 'groove' show the what-if: a straight wire wearing one groove.\n  // 'pencil' is a separate little desk set for the everyday comparison.\n  const shot = params.shot || 'hook', D = params.duration || 4, T0 = params.start || 0;\n  const STRAIGHT = shot === 'straight' || shot === 'groove';\n  const PENCIL = shot === 'pencil';\n  const DUSK = shot === 'smart' || shot === 'ask';\n  const TOP = shot === 'stagger';\n  const CLOSE = shot === 'strip' || shot === 'straight' || shot === 'groove';\n  const {scene, camera, key} = kit.world(DUSK\n    ? {sky: 'dusk', top: '#33427f', bottom: '#ffb27c', fogDensity: 0.004, stars: false, keyPos: [-30, 14, -50], shadowSize: 34, fov: 40}\n    : {sky: 'day', top: '#6d9de4', bottom: '#ffe0b8', fogDensity: 0.0038, stars: false, keyPos: [-30, 30, -30], shadowSize: 34, fov: 38});\n  kit.seed(2312);\n  key.color.set(DUSK ? 0xffc690 : 0xfff1dc); key.intensity = DUSK ? 2.1 : 2.5;\n  scene.add(new THREE.HemisphereLight(0xe6eeff, 0x6f7f52, DUSK ? 0.35 : 0.4));\n\n  const anchors = {};\n  const mark = (name, x, y, z) => { const o = new THREE.Object3D(); o.position.set(x, y, z); scene.add(o); anchors[name] = o; return o; };\n  const V3 = (a) => new THREE.Vector3(a[0], a[1], a[2]);\n  const UP = new THREE.Vector3(0, 1, 0);\n  const cylBetween = (a, b, r, m, seg = 8) => {\n    const A = V3(a), B = V3(b), dir = B.clone().sub(A), L = dir.length();\n    const c = new THREE.Mesh(new THREE.CylinderGeometry(r, r, L, seg), m);\n    c.position.copy(A).add(B).multiplyScalar(0.5); c.quaternion.setFromUnitVectors(UP, dir.normalize());\n    c.castShadow = true; c.receiveShadow = true; return c;\n  };\n\n  // ---------------------------------------------------------------- the line\n  const RT = 0.77, M = 20, S = STRAIGHT ? 0 : 0.7, WY = 6.35, MY = 7.75;\n  const sideOf = k => ((((k % 2) + 2) % 2) === 0 ? 1 : -1);\n  const sx = k => S * sideOf(k);\n  const wireX = z => { const k = Math.floor(z / M), f = z / M - k; return kit.lerp(sx(k), sx(k + 1), f); };\n  const msgY = z => { const f = ((z / M) % 1 + 1) % 1; return MY - 0.3 * 4 * f * (1 - f); };\n  const V = 14;                                          // train speed, m/s\n  const zTrainAt = T => 30 - V * T;\n  const zp = 5.0;                                        // pantograph position on the loco (local z)\n\n  const steel = kit.mat(0x9aa7b4, {metal: 0.5, rough: 0.45});\n  const insul = kit.mat(0xf1e9d6, {rough: 0.5});\n  const copper = new THREE.MeshStandardMaterial({color: 0xe08a48, emissive: TOP ? 0xff7a2a : 0x7a3410, emissiveIntensity: TOP ? 0.9 : 0.45, metalness: 0.55, roughness: 0.35});\n  const msgMat = new THREE.MeshStandardMaterial({color: 0xb8a58e, metalness: 0.5, roughness: 0.4});\n\n  if (!PENCIL) {\n    // ground, fields of mustard and wheat, trees, a few village houses\n    scene.add(kit.at(kit.box(1600, 1, 1800, DUSK ? 0x8fb064 : 0x9fca6e, {cast: false}), 0, -0.5, -300));\n    const FC = [0xf3d34a, 0x84c45a, 0xeccb4c, 0x6db64f, 0xbcdc7c, 0xf6dc6a];\n    for (let i = 0; i < 30; i++) for (const sd of [-1, 1]) {\n      const w = kit.rand(16, 34), d = kit.rand(20, 40);\n      const x = sd * (9 + w / 2 + kit.rand(0, 30)), z = 110 - i * 28 + kit.rand(-6, 6);\n      scene.add(kit.at(kit.box(w, 0.14, d, FC[(i * 2 + (sd > 0 ? 1 : 0)) % 6], {cast: false}), x, 0.07, z));\n    }\n    for (let i = 0; i < 110; i++) {\n      const sd = kit.rand() < 0.5 ? -1 : 1, x = sd * kit.rand(10, 80), z = kit.rand(-720, 110);\n      scene.add(kit.at(kit.tree({h: kit.rand(3.5, 7), color: 0x2f7d4f, color2: 0x46a865}), x, 0, z));\n    }\n    const HC = [0xf4c27a, 0xe88a6a, 0xf2e2c4, 0x9fd3c7, 0xf7a072];\n    for (let i = 0; i < 14; i++) {\n      const sd = i % 2 ? 1 : -1;\n      scene.add(kit.at(kit.house({w: kit.rand(4, 6), d: 4, h: kit.rand(3, 4), color: HC[i % 5], roof: 0x9b2c2c, lit: false}), sd * kit.rand(26, 60), 0, 60 - i * 55));\n    }\n    scene.add(kit.at(kit.track({length: 860}), 0, 0, -300));\n\n    // masts on alternate sides; each one's arm pulls the contact wire towards its own side\n    for (let k = -36; k <= 6; k++) {\n      const z = k * M, side = sideOf(k), mx = side * 3.4, wx = sx(k);\n      scene.add(kit.at(kit.box(0.34, 9.2, 0.34, steel), mx, 4.6, z));\n      scene.add(kit.at(kit.box(0.8, 0.3, 0.8, 0x8f969e), mx, 0.15, z));\n      scene.add(cylBetween([mx, 8.4, z], [0, MY + 0.12, z], 0.06, steel));\n      scene.add(cylBetween([mx, 6.95, z], [wx + side * 0.9, 6.95, z], 0.06, steel));\n      scene.add(cylBetween([wx + side * 0.9, 6.95, z], [wx, WY + 0.04, z], 0.04, steel));\n      scene.add(cylBetween([mx, 6.95, z], [mx, 8.4, z], 0.05, steel));\n      for (const y of [6.95, 8.4]) { const ins = kit.cyl(0.13, 0.13, 0.35, insul, 10); ins.rotation.z = Math.PI / 2; ins.position.set(mx - side * 0.45, y, z); scene.add(ins); }\n    }\n    // contact wire (one straight run per span), messenger wire with sag, droppers\n    for (let k = -36; k < 6; k++) {\n      const z1 = k * M, z2 = (k + 1) * M;\n      scene.add(cylBetween([sx(k), WY, z1], [sx(k + 1), WY, z2], 0.05, copper));\n      for (let j = 0; j < 5; j++) {\n        const a = z1 + j * M / 5, b = z1 + (j + 1) * M / 5;\n        scene.add(cylBetween([0, msgY(a + 0.001), a], [0, msgY(b - 0.001), b], 0.035, msgMat));\n      }\n      for (let j = 1; j < 5; j++) { const z = z1 + j * M / 5; scene.add(cylBetween([0, msgY(z), z], [wireX(z), WY + 0.05, z], 0.014, msgMat, 5)); }\n    }\n  }\n\n  // ---------------------------------------------------------------- the train\n  const CREAM = 0xf7f1e3, RED = 0xd8312c, CARBON = 0x2b2b30;\n  const train = new THREE.Group();\n  const loco = new THREE.Group();\n  loco.add(kit.at(kit.box(3.0, 0.6, 17.2, 0x2b2f38), 0, 1.2, 0));\n  loco.add(kit.at(kit.box(3.1, 2.6, 14.4, CREAM), 0, 2.8, 1.3));\n  loco.add(kit.at(kit.box(3.14, 0.8, 14.42, RED), 0, 2.0, 1.3));\n  loco.add(kit.at(kit.box(3.15, 0.16, 14.44, 0xf2b705), 0, 2.48, 1.3));\n  loco.add(kit.at(kit.box(3.1, 1.6, 2.6, RED), 0, 2.3, -7.2));\n  loco.add(kit.at(kit.box(3.1, 1.2, 2.0, CREAM), 0, 3.6, -6.9));\n  loco.add(kit.at(kit.box(3.15, 0.16, 2.62, 0xf2b705), 0, 3.0, -7.2));\n  loco.add(kit.at(kit.box(2.7, 0.8, 0.08, kit.glowMat(0x34558a, 0.3)), 0, 3.65, -7.93, 0, -0.2));\n  loco.add(kit.at(kit.box(2.9, 0.26, 16.6, 0x9aa3ad), 0, 4.2, 0));\n  for (const s of [-1, 1]) for (let i = 0; i < 4; i++) loco.add(kit.at(kit.box(0.05, 0.55, 0.9, kit.glowMat(0x8fb8e8, 0.25)), s * 1.56, 3.4, -3 + i * 2.6));\n  for (const z of [-5.6, -4.0, -2.4, 2.4, 4.0, 5.6]) for (const s of [-1, 1]) { const w = kit.cyl(0.5, 0.5, 0.25, 0x1f2937, 14); w.rotation.z = Math.PI / 2; w.position.set(s * 0.75, 0.5, z); loco.add(w); }\n  for (const z of [-4, 4]) loco.add(kit.at(kit.box(2.6, 0.5, 4.6, 0x1f2937), 0, 0.75, z));\n  const head = kit.glowLight(0xfff1c4, {size: 0.38, intensity: 10, distance: 40}); head.position.set(0, 4.05, -8.55); loco.add(head);\n  for (const z of [-2.5, 1.0]) loco.add(kit.at(kit.cyl(0.12, 0.12, 0.3, insul, 8), 0.6, 4.45, z));\n  // half pantograph near the rear of the roof\n  loco.add(kit.at(kit.box(1.5, 0.12, 1.7, 0x6b7280), 0, 4.48, zp + 0.6));\n  for (const s of [-1, 1]) for (const dz of [-0.2, 1.3]) loco.add(kit.at(kit.cyl(0.09, 0.09, 0.2, insul, 8), s * 0.6, 4.36, zp + dz));\n  const arm = kit.mat(0xd7dde4, {metal: 0.6, rough: 0.3});\n  for (const s of [-0.18, 0.18]) {\n    loco.add(cylBetween([s, 4.58, zp + 1.25], [s * 0.5, 5.05, zp - 0.55], 0.055, arm));\n    loco.add(cylBetween([s * 0.5, 5.05, zp - 0.55], [s * 0.3, 5.36, zp], 0.045, arm));\n  }\n  loco.add(kit.at(kit.box(2.3, 0.07, 0.22, 0x4b5563), 0, 5.38, zp));\n  for (const s of [-1, 1]) loco.add(kit.at(kit.box(0.5, 0.06, 0.18, 0x4b5563), s * 1.36, 5.3, zp, 0, 0, -s * 0.55));\n  const stripL = kit.at(kit.box(0.78, 0.1, 0.16, CARBON), -0.46, 5.47, zp);\n  const stripR = kit.at(kit.box(0.78, 0.1, 0.16, CARBON), 0.46, 5.47, zp);\n  const stripC = kit.at(kit.box(0.14, 0.1, 0.16, CARBON), 0, 5.47, zp);\n  loco.add(stripL, stripR, stripC);\n  const grooveGlow = kit.at(kit.box(0.13, 0.02, 0.17, kit.glowMat(0xff7a2a, 2.6), {cast: false}), 0, 5.52, zp);\n  grooveGlow.visible = STRAIGHT; loco.add(grooveGlow);\n  train.add(loco);\n  // three blue coaches behind the loco\n  for (let i = 0; i < 3; i++) {\n    const c = new THREE.Group(), z0 = 9.3 + 9.1 + i * 18.6;\n    c.add(kit.at(kit.box(3.05, 2.9, 18, 0x2f63b0), 0, 2.65, 0));\n    c.add(kit.at(kit.box(3.08, 0.2, 18.02, 0xf2e6c8), 0, 2.0, 0));\n    for (const s of [-1, 1]) c.add(kit.at(kit.box(0.04, 0.6, 16, kit.glowMat(0xffe2a0, shot === 'smart' ? 1.1 : 0.3)), s * 1.53, 3.05, 0));\n    c.add(kit.at(kit.box(2.8, 0.3, 18, 0x9aa3ad), 0, 4.2, 0));\n    c.add(kit.at(kit.box(2.9, 0.5, 17, 0x1f2937), 0, 1.0, 0));\n    for (const z of [-6.5, -5, 5, 6.5]) for (const s of [-1, 1]) { const w = kit.cyl(0.45, 0.45, 0.22, 0x1f2937, 12); w.rotation.z = Math.PI / 2; w.position.set(s * 0.75, 0.45, z); c.add(w); }\n    c.position.z = z0; c.visible = !(shot === 'ask' && i === 0); train.add(c);\n  }\n  if (!PENCIL && !TOP && shot !== 'ask') scene.add(train);\n  anchors.strip = stripC;\n  anchors.groove = grooveGlow;\n\n  // sparks where the strip rubs the wire\n  const spark = kit.glowLight(0xcfeaff, {size: CLOSE ? 0.08 : 0.2, intensity: CLOSE ? 1.5 : 4, distance: 5, halo: CLOSE ? 0.6 : 0.8});\n  if (!PENCIL && !TOP && shot !== 'ask') scene.add(spark);\n  const bitM = kit.glowMat(0xe8f7ff, CLOSE ? 1.8 : 3), bits = [];\n  for (let i = 0; i < (CLOSE ? 10 : 12); i++) {\n    const b = kit.ball(CLOSE ? 0.012 : 0.028, bitM, 0, {cast: false});\n    b.userData = {ph: i / 16, vx: kit.rand(-1.4, 1.4), vy: kit.rand(0.3, 2.0), vz: kit.rand(0.8, 3.2)};\n    if (!PENCIL && !TOP && shot !== 'ask') scene.add(b); bits.push(b);\n  }\n\n  // top-down helpers: glowing centre line of the track and offset bars at the masts\n  const zTop = zTrainAt(T0) + zp - 14;\n  if (TOP) {\n    for (let z = zTop - 30; z < zTop + 30; z += 2) scene.add(kit.at(kit.box(0.12, 0.03, 1.1, kit.glowMat(0xffe14d, 1.6), {cast: false}), 0, 0.82, z));\n    const k0 = Math.round(zTop / M);\n    for (const k of [k0 - 1, k0, k0 + 1]) {\n      const z = k * M, x = sx(k);\n      scene.add(kit.at(kit.box(Math.abs(x), 0.12, 0.22, kit.glowMat(0xff4d6d, 2.2), {cast: false}), x / 2, WY + 0.15, z));\n      scene.add(kit.at(kit.box(0.1, 0.1, 2.0, kit.glowMat(0xffe14d, 2.2), {cast: false}), 0, WY + 0.15, z));\n    }\n    const kw = k0 * M < zTop ? k0 : k0 - 1;\n    mark('wire', sx(kw), WY, kw * M);\n  }\n  const bead = kit.glowLight(0xfff3a0, {size: 0.35, intensity: 4, distance: 6, halo: 0.9}); if (TOP) scene.add(bead);\n  // registration-arm anchors for the aerial shot\n  if (shot === 'masts') {\n    const zMid = zTrainAt(T0 + D / 2);\n    const kA = Math.floor((zMid - 28) / M), kB = kA - 1;\n    for (const k of [kA, kB]) mark(sx(k) < 0 ? 'left' : 'right', sx(k), WY, k * M);\n  }\n\n  // ---------------------------------------------------------------- the pencil desk (everyday comparison)\n  const X0 = 700, trail = [];\n  let pencilOuter = null, pencilInner = null;\n  const pathAt = p => [X0 - 1.7 + 3.4 * p, 0.05, 0.55 * Math.sin(p * Math.PI * 5) + 0.25 * Math.sin(p * Math.PI * 13)];\n  if (PENCIL) {\n    scene.add(kit.at(kit.box(40, 1, 40, 0xb7835a, {cast: false}), X0, -0.5, 0));\n    scene.add(kit.at(kit.box(4.6, 0.04, 6.4, 0xfbfaf3), X0, 0.02, 0.3));\n    for (let i = 0; i < 9; i++) scene.add(kit.at(kit.box(4.4, 0.005, 0.02, 0x9cc3ef, {cast: false}), X0, 0.045, -2.5 + i * 0.7));\n    scene.add(kit.at(kit.box(0.02, 0.005, 6.2, 0xf4a6a6, {cast: false}), X0 - 1.9, 0.045, 0.3));\n    pencilInner = new THREE.Group();\n    const lead = kit.cone(0.05, 0.16, 0x2a2a2a, 6); lead.rotation.x = Math.PI; lead.position.y = 0.08; pencilInner.add(lead);\n    const wood = kit.cone(0.17, 0.5, 0xeac48c, 6); wood.rotation.x = Math.PI; wood.position.y = 0.36; pencilInner.add(wood);\n    pencilInner.add(kit.at(kit.cyl(0.17, 0.17, 3.0, 0xf6c20f, 6), 0, 2.1, 0));\n    pencilInner.add(kit.at(kit.box(0.05, 3.0, 0.08, 0x2f7d4f), 0.15, 2.1, 0));\n    pencilInner.add(kit.at(kit.cyl(0.18, 0.18, 0.3, kit.mat(0xc9ced6, {metal: 0.7, rough: 0.3}), 12), 0, 3.75, 0));\n    pencilInner.add(kit.at(kit.cyl(0.17, 0.17, 0.3, 0xf48fb1, 12), 0, 4.05, 0));\n    pencilOuter = new THREE.Group(); pencilOuter.add(pencilInner); pencilOuter.rotation.x = 0.45; pencilOuter.rotation.z = -0.25; scene.add(pencilOuter);\n    const tm = kit.mat(0x3b3b40, {rough: 0.9});\n    for (let i = 0; i < 160; i++) { const p = i / 159, q = pathAt(p), b = kit.box(0.07, 0.01, 0.07, tm, {cast: false}); b.position.set(q[0], 0.05, q[2]); b.visible = false; b.userData.p = p; scene.add(b); trail.push(b); }\n    mark('tip', X0, 0.1, 0);\n  }\n\n  // window frame for the 'ask' shot (rides with the camera)\n  if (shot === 'ask') {\n    const fm = kit.mat(0x2c3550, {rough: 0.6, emissive: 0x141a2c});\n    const fr = new THREE.Group();\n    fr.add(kit.at(kit.box(0.5, 0.034, 0.02, fm, {cast: false}), 0, 0.18, -0.5));\n    fr.add(kit.at(kit.box(0.5, 0.034, 0.02, fm, {cast: false}), 0, -0.18, -0.5));\n    fr.add(kit.at(kit.box(0.03, 0.5, 0.02, fm, {cast: false}), -0.101, 0, -0.5));\n    fr.add(kit.at(kit.box(0.03, 0.5, 0.02, fm, {cast: false}), 0.101, 0, -0.5));\n    camera.add(fr); scene.add(camera);\n    const sun = kit.sun({r: 4}); sun.position.set(60, 22, zTrainAt(T0) - 360); sun.traverse(o => { if (o.material) o.material.fog = false; }); scene.add(sun);\n  }\n  if (shot === 'smart') { const sun = kit.sun({r: 5}); sun.position.set(-150, 30, zTrainAt(T0) - 330); sun.traverse(o => { if (o.material) o.material.fog = false; }); scene.add(sun); }\n\n  return {\n    scene, camera, anchors,\n    bloom: {strength: CLOSE ? 0.3 : (DUSK ? 0.8 : 0.5), radius: 0.5, threshold: 0.84},\n    update(t) {\n      const T = t + T0;\n      let zT = zTrainAt(T);\n      if (shot === 'smart') zT = zTrainAt(T0) - 26 * t;\n      if (shot === 'ask') zT = zTrainAt(T0) - 22 * t;\n      train.position.set(0, RT, zT);\n      const zc = zT + zp, xc = wireX(zc);\n      const fl = 0.45 + 0.55 * Math.abs(Math.sin(T * 37.3) * Math.sin(T * 11.7 + 1.3));\n      spark.position.set(xc, WY - 0.06, zc); spark.setOn(STRAIGHT ? Math.min(1, fl + 0.3) : fl);\n      bits.forEach((b, i) => {\n        const age = ((T * 2.6 + b.userData.ph) % 1) * 0.45;\n        b.position.set(xc + b.userData.vx * age, WY - 0.05 + b.userData.vy * age - 6 * age * age, zc + b.userData.vz * age);\n        b.visible = !PENCIL && age < 0.42;\n      });\n      // wear in the what-if shots: the centre of the strip is cut away into a groove\n      let wear = 0;\n      if (shot === 'straight') wear = kit.lerp(0.05, 0.45, kit.prog(t, 0.3, D));\n      if (shot === 'groove') wear = kit.lerp(0.45, 0.85, kit.prog(t, 0.0, D));\n      stripC.scale.y = 1 - wear; stripC.position.y = 5.42 + 0.05 * (1 - wear);\n      grooveGlow.position.y = 5.42 + 0.1 * (1 - wear) + 0.005;\n      grooveGlow.material.emissiveIntensity = 1.6 + 1.2 * fl;\n      // the key light and its shadows follow the action\n      const zf = PENCIL ? 0 : zc;\n      key.position.set((PENCIL ? X0 : 0) - 30, DUSK ? 14 : 30, zf - 30); key.target.position.set(PENCIL ? X0 : 0, 0, zf);\n\n      if (shot === 'hook') {\n        kit.shots(camera, [{t: 0, pos: [1.7, 12.0, zc + 10], target: [-0.6, 5.4, zc - 11]},\n                           {t: D, pos: [1.2, 11.2, zc + 8], target: [-0.5, 5.4, zc - 13]}], t);\n      } else if (shot === 'strip') {\n        kit.shots(camera, [{t: 0, pos: [0.5, 8.4, zc - 4.0], target: [0, 6.2, zc + 0.3]},\n                           {t: D, pos: [0.3, 8.2, zc - 3.6], target: [0, 6.2, zc + 0.3]}], t);\n      } else if (shot === 'straight') {\n        kit.shots(camera, [{t: 0, pos: [0.5, 8.4, zc - 4.0], target: [0, 6.2, zc + 0.3]},\n                           {t: D, pos: [0.3, 8.0, zc - 3.2], target: [0, 6.2, zc + 0.3]}], t);\n      } else if (shot === 'groove') {\n        kit.shots(camera, [{t: 0, pos: [0.7, 7.4, zc - 2.0], target: [0, 6.25, zc + 0.2]},\n                           {t: D, pos: [0.55, 7.2, zc - 1.6], target: [0, 6.25, zc + 0.2]}], t);\n      } else if (shot === 'masts') {\n        const zm = zTrainAt(T0 + D / 2);\n        kit.shots(camera, [{t: 0, pos: [11, 19, zm + 4], target: [0, 5.5, zm - 40]},\n                           {t: D, pos: [8, 18, zm - 4], target: [0, 5.5, zm - 46]}], t);\n      } else if (shot === 'pencil') {\n        const p = kit.lerp(0.08, 0.92, kit.prog(t, 0.05, D - 0.05)), q = pathAt(p);\n        pencilOuter.position.set(q[0], q[1], q[2]);\n        pencilInner.rotation.y = T * 2.4;\n        trail.forEach(b => { b.visible = b.userData.p <= p; });\n        anchors.tip.position.set(q[0], 0.1, q[2]);\n        const cx = X0 - 1.7 + 3.4 * p;\n        kit.look(camera, [cx + 1.3, 4.2, 4.6], [cx - 0.3, 0.5, 0.2]);\n      } else if (shot === 'stagger') {\n        const zb = zTop + 14 - 14 * T;\n        const kb = Math.floor(zb / M); void kb;\n        bead.position.set(wireX(zb), WY - 0.02, zb); bead.setOn(0.8 + 0.2 * kit.pulse(T, 0.6));\n        kit.shots(camera, [{t: 0, pos: [1.6, 17, zTop + 13], target: [0, 4.5, zTop - 12]},\n                           {t: D, pos: [1.2, 16.5, zTop + 8], target: [0, 4.5, zTop - 17]}], t);\n      } else if (shot === 'smart') {\n        kit.look(camera, [-12, 8.5, zT - 32], [0, 4.6, zT - 3]);\n      } else if (shot === 'ask') {\n        kit.look(camera, [1.4, RT + 3.25, zT + 18.4], [3.0, RT + 7.6, zT + 18.4 - 18]);\n      } else {\n        kit.shots(camera, [{t: 0, pos: [-9, 7.5, zc - 20], target: [0, 5.2, zc]},\n                           {t: D, pos: [-7, 7.0, zc - 16], target: [0, 5.4, zc]}], t);\n      }\n    },\n  };\n}",
+   "say": "ट्रेन के ऊपर वाला तार टेढ़ा-मेढ़ा क्यों लगाया जाता है?",
+   "visual": "Camera gliding just above an electric locomotive's roof at golden hour, its pantograph sparking against a copper overhead wire that zigzags left and right between steel masts ahead",
+   "callouts": [
+    {
+     "anchor": "strip",
+     "title": "पैंटोग्राफ़",
+     "text": "यहीं तार को छूता है",
+     "at": 1.2,
+     "side": "up"
+    }
+   ]
+  },
+  {
+   "emoji": "⚡",
+   "show": "*कार्बन* पट्टी लेती है बिजली",
+   "params": {
+    "shot": "strip"
+   },
+   "same_as": 0,
+   "cut": true,
+   "say": "पैंटोग्राफ़ की कार्बन पट्टी, तार से रगड़कर बिजली लेती है।",
+   "visual": "Close-up of a pantograph's dark carbon strip sliding under a copper contact wire at golden hour, small blue sparks flicking as the touching point drifts sideways",
+   "callouts": [
+    {
+     "anchor": "strip",
+     "title": "कार्बन पट्टी",
+     "text": "रगड़ से धीरे-धीरे घिसती है",
+     "at": 0.8,
+     "side": "up"
+    }
+   ]
+  },
+  {
+   "emoji": "📏",
+   "show": "सीधे तार से *खाँचा*",
+   "params": {
+    "shot": "straight"
+   },
+   "same_as": 0,
+   "cut": true,
+   "say": "तार सीधा होता, तो पट्टी में एक ही जगह खाँचा बन जाता।",
+   "visual": "Close-up of a pantograph carbon strip under a perfectly straight copper wire, sparks fixed at one point in the middle as a glowing line forms there",
+   "callouts": [
+    {
+     "anchor": "groove",
+     "title": "एक ही जगह",
+     "text": "बार-बार वहीं रगड़, गहरा खाँचा",
+     "at": 1.2,
+     "side": "up"
+    }
+   ]
+  },
+  {
+   "emoji": "↔️",
+   "show": "खंभे खींचें *दाएँ-बाएँ*",
+   "params": {
+    "shot": "masts"
+   },
+   "same_as": 0,
+   "cut": true,
+   "say": "इसलिए हर खंभे पर तार बारी-बारी दाएँ-बाएँ बँधता है।",
+   "visual": "Aerial shot flying slowly along an electrified railway through mustard fields at golden hour, masts on alternate sides pulling the copper wire into a gentle zigzag",
+   "callouts": [
+    {
+     "anchor": "left",
+     "title": "इधर खिंचा",
+     "text": "एक खंभा बाईं ओर",
+     "at": 0.6,
+     "side": "up"
+    },
+    {
+     "anchor": "right",
+     "title": "उधर खिंचा",
+     "text": "अगला खंभा दाईं ओर",
+     "at": 1.8,
+     "side": "up"
+    }
+   ]
+  },
+  {
+   "emoji": "✏️",
+   "show": "*पेंसिल* घुमाओ, नोक बराबर",
+   "params": {
+    "shot": "pencil"
+   },
+   "same_as": 0,
+   "cut": true,
+   "say": "जैसे पेंसिल घुमाकर लिखो, तो नोक बराबर घिसती है।",
+   "visual": "Close-up of a yellow wooden pencil slowly rotating as it draws a wavy grey line across lined paper on a warm wooden desk",
+   "callouts": [
+    {
+     "anchor": "tip",
+     "title": "घूमती नोक",
+     "text": "हर तरफ़ से बराबर घिसाई",
+     "at": 1.0,
+     "side": "up"
+    }
+   ]
+  },
+  {
+   "emoji": "📐",
+   "show": "करीब *20 सेमी* इधर-उधर",
+   "params": {
+    "shot": "stagger"
+   },
+   "same_as": 0,
+   "cut": true,
+   "pace": "slow",
+   "big": "20 cm",
+   "say": "सीधी पटरी पर तार करीब 20 सेंटीमीटर इधर-उधर जाता है।",
+   "visual": "Top-down view of a railway track with a glowing centre line as a copper overhead wire swings slightly to each side between masts, a locomotive roof gliding underneath",
+   "callouts": [
+    {
+     "anchor": "wire",
+     "title": "पटरी के बीच से",
+     "text": "हर खंभे पर दूसरी तरफ़",
+     "at": 0.9,
+     "side": "right"
+    }
+   ]
+  },
+  {
+   "emoji": "💡",
+   "show": "ग़लती नहीं, *समझदारी*",
+   "params": {
+    "shot": "smart"
+   },
+   "same_as": 0,
+   "cut": true,
+   "sfx": "train/pass",
+   "say": "यानी ये टेढ़ापन ग़लती नहीं, समझदारी है।",
+   "visual": "Wide sunset shot of a red and cream electric locomotive with blue coaches racing under a zigzag overhead wire, sparks glowing at the pantograph, mustard fields around"
+  },
+  {
+   "emoji": "🪟",
+   "show": "खिड़की से *देखा* है?",
+   "params": {
+    "shot": "ask"
+   },
+   "same_as": 0,
+   "cut": true,
+   "say": "आपने खिड़की से ये टेढ़ा तार देखा है?",
+   "visual": "View from a moving train window at sunset, steel masts and overhead wires sliding past against an orange sky over golden mustard fields"
+  }
+ ],
+ "hook_options": [
+  {
+   "say": "ट्रेन के ऊपर वाला तार टेढ़ा-मेढ़ा क्यों लगाया जाता है?",
+   "show": "ट्रेन का तार *टेढ़ा* क्यों?",
+   "style": "why does",
+   "score": 8
+  },
+  {
+   "say": "ट्रेन का बिजली वाला तार हर खंभे पर 20 सेंटीमीटर क्यों मुड़ता है?",
+   "show": "हर खंभे पर *20 सेमी*",
+   "style": "a striking number",
+   "score": 10
+  },
+  {
+   "say": "रोज़ ट्रेन से जाते हो, ऊपर का तार सीधा है या टेढ़ा?",
+   "show": "तार सीधा या *टेढ़ा?*",
+   "style": "everyone sees, nobody notices",
+   "score": 8
+  },
+  {
+   "say": "अगर ट्रेन का ऊपर वाला तार बिल्कुल सीधा होता, तो क्या होता?",
+   "show": "तार *सीधा* होता तो?",
+   "style": "what if",
+   "score": 8
+  },
+  {
+   "say": "टेढ़ा तार यानी लापरवाह काम? असल में ये पूरी इंजीनियरिंग है।",
+   "show": "टेढ़ा तार, *ग़लती?*",
+   "style": "myth vs fact",
+   "score": 8
+  },
+  {
+   "say": "बिजली वाली ट्रेन, बिना प्लग के तार से बिजली कैसे लेती है?",
+   "show": "बिना *प्लग* बिजली?",
+   "style": "how is it done",
+   "score": 8
+  },
+  {
+   "say": "पैंटोग्राफ़ रोज़ हज़ारों किलोमीटर तार से रगड़ता है, फिर टूटता क्यों नहीं?",
+   "show": "हज़ारों km *रगड़*",
+   "style": "a striking number",
+   "score": 10
+  },
+  {
+   "say": "ट्रेन के ऊपर की पट्टी एक ही जगह क्यों नहीं घिसती?",
+   "show": "पट्टी *बराबर* कैसे घिसे?",
+   "style": "why does",
+   "score": 8
+  },
+  {
+   "say": "क्या ये टेढ़ा तार ट्रेन के लिए ख़तरनाक है?",
+   "show": "टेढ़ा तार *ख़तरनाक?*",
+   "style": "is it dangerous",
+   "score": 8
+  },
+  {
+   "say": "खिड़की से दिखता वो टेढ़ा-मेढ़ा तार, किसी ने ग़लती से नहीं लगाया।",
+   "show": "टेढ़ा तार, *जानबूझकर*",
+   "style": "everyone sees, nobody notices",
+   "score": 5
+  }
+ ],
+ "caption": "ट्रेन के ऊपर का बिजली का तार टेढ़ा-मेढ़ा क्यों होता है? 🚆⚡\nहर खंभे पर तार बारी-बारी करीब 20 सेंटीमीटर दाएँ और बाएँ बाँधा जाता है, ताकि पैंटोग्राफ़ की कार्बन पट्टी पूरी चौड़ाई में बराबर घिसे।\n\nइंजन के ऊपर लगा पैंटोग्राफ़ इसी तार से रगड़ते हुए बिजली लेता है। तार सीधा होता, तो पट्टी बस एक ही लकीर पर घिसती और वहाँ जल्दी गहरा खाँचा बन जाता। मोड़ पर ये खिसकाव ज़्यादा से ज़्यादा 30 सेंटीमीटर तक रखा जाता है।\n\nआपने खिड़की से ये टेढ़ा तार देखा है?",
+ "hashtags": [
+  "#indianrailways",
+  "#pantograph",
+  "#railfacts",
+  "#trainfacts",
+  "#hindifacts"
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Overhead_line",
+  "https://www.scribd.com/presentation/713009512/o-Stagger"
+ ]
+}

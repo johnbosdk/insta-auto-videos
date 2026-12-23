@@ -1,0 +1,257 @@
+{
+ "id": "2026-12-23-04-pale-mein-paani-part-2",
+ "post_at": "2026-12-23T20:30:00+05:30",
+ "lang": "hinglish",
+ "category": "science",
+ "style": "3d",
+ "niche": "Mausam ka science",
+ "pronounce": {},
+ "label": "Jaano Kyun",
+ "title": "Part 2/2: Pale se bachane ke liye kisan khet kyun seenchte hain?",
+ "scenes": [
+  {
+   "emoji": "💧",
+   "show": "Pale se bachaye *paani*?",
+   "pace": "fast",
+   "say": "साफ़ रात में पत्ते जमते हैं, तो किसान खेत क्यों सींचते हैं?",
+   "say_roman": "Saaf raat mein patte jamte hain, toh kisan khet kyun seenchte hain?",
+   "visual": "Moonlit farm field at night where water flows down the furrows on one side keeping plants green while the dry side glitters with white frost",
+   "params": {
+    "shot": "water"
+   },
+   "three": "export default function build({THREE, kit, params}) {\n  // A north Indian wheat-and-mustard farm on a clear winter night. One hero plant close to the camera, a\n  // white thermometer box on legs beside it, rows of plants behind, a tubewell and a head channel at the far\n  // end, a farmhouse with a warm window. Heat leaves the leaves as small orange sparks; clouds can slide in\n  // as a blanket; frost grows on the leaves; water runs down the furrows; a sprinkler coats a leaf in ice.\n  // Two small sets far to the side: a soil cut-away (wet vs dry) and a bed with a hot-water bottle.\n  const shot = params.shot || 'hook', D = params.duration || 4, S = params.start || 0;\n  const SK = {\n    farmer: ['#2b2f74', '#f3a274', true], quilt: ['#1f3270', '#f1ad8a', true], ask: ['#5f9de2', '#ffe1a4', false],\n    soil: ['#1b2756', '#5d70a8', false], bottle: ['#1d2148', '#5a4a7a', false],\n  }[shot] || ['#10245e', '#7f9dd8', true];\n  const DAWN = shot === 'ask', DUSK = shot === 'farmer', PRE = shot === 'quilt';\n  const {scene, camera, key} = kit.world({sky: DAWN ? 'day' : 'night', top: SK[0], bottom: SK[1], stars: SK[2],\n    fogDensity: 0.006, keyPos: DAWN ? [24, 14, -30] : (DUSK ? [30, 18, -20] : [-18, 34, 22]), shadowSize: 24, fov: 38});\n  kit.seed(2312);\n  key.color.set(DAWN ? 0xffe2b0 : (DUSK ? 0xffc9a0 : 0xdfe8ff)); key.intensity = DAWN ? 2.4 : 1.9;\n  const hemi = new THREE.HemisphereLight(DAWN ? 0xfff1d8 : 0xd6e2ff, DAWN ? 0x6f8f4e : 0x3b4a72, DAWN ? 0.7 : 0.75); scene.add(hemi);\n  if (shot === 'bottle') { key.intensity = 0.7; hemi.intensity = 0.2; }\n  const anchors = {};\n  const mark = (n, x, y, z) => { const o = new THREE.Object3D(); o.position.set(x, y, z); scene.add(o); anchors[n] = o; return o; };\n  const NOC = {cast: false};\n\n  // ---------------------------------------------------------------- frost amount for this shot\n  const FROST = {hook: [1, 1], therm: [0.85, 0.85], radiate: [0.05, 0.25], blanket: [0, 0], zero: [0.2, 0.7], frost: [0.65, 1],\n    farmer: [0, 0], part2: [0.7, 0.7], water: [1, 1]}[shot] || [0, 0];\n  const WATER_SHOT = shot === 'water';\n\n  // ---------------------------------------------------------------- ground, field, furrows\n  scene.add(kit.at(kit.box(120, 1, 120, DAWN ? 0x7fae5a : 0x4f7f4c, NOC), 0, -0.5, -20));\n  scene.add(kit.at(kit.box(12.6, 0.12, 16.8, 0x8a6143, NOC), 0, 0.0, -3.7));\n  const ROWS = [], FUR = [];\n  for (let x = -5.5; x <= 5.51; x += 1) ROWS.push(x);\n  for (let x = -5; x <= 5.01; x += 1) FUR.push(x);\n  FUR.forEach(x => scene.add(kit.at(kit.box(0.34, 0.03, 16.2, 0x5e3f2a, NOC), x, 0.065, -3.8)));\n  // field plants as instanced meshes (stem cone, upper cone, mustard flower), plus a frost coat\n  const plants = [];\n  ROWS.forEach((x, ri) => { for (let z = -11.2; z <= 3.85; z += 0.6) {\n    if (Math.abs(x - 0.5) < 0.1 && z > 2.4) continue;                         // hero plant spot and the space in front of it\n    if (Math.abs(x - 1.5) < 0.1 && z > 1.9) continue;                         // sprinkler spot\n    plants.push({x: x + kit.rand(-0.06, 0.06), z: z + kit.rand(-0.08, 0.08), s: kit.rand(0.8, 1.15), m: ri % 3 === 1, r: kit.rand(0, 6.3)});\n  } });\n  const N = plants.length, m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), v = new THREE.Vector3(), s3 = new THREE.Vector3();\n  const leafMatA = kit.mat(0x3f9f50), leafMatB = kit.mat(0x63c46a);\n  const lowC = new THREE.InstancedMesh(new THREE.ConeGeometry(0.2, 0.38, 6), leafMatA, N);\n  const topC = new THREE.InstancedMesh(new THREE.ConeGeometry(0.13, 0.3, 6), leafMatB, N);\n  const flw = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(0.075, 0), kit.mat(0xffd23f, {emissive: 0x8a6a00, ei: 0.35}), N);\n  const frostMat = kit.mat(0xeaf4ff, {opacity: 0.001, rough: 0.5, emissive: 0x8fb6ff, ei: 0.25});\n  frostMat.depthWrite = false;\n  const frostSide = p => !WATER_SHOT || p.x < 0;\n  const fp = plants.filter(frostSide);\n  const frc = new THREE.InstancedMesh(new THREE.ConeGeometry(0.215, 0.41, 6), frostMat, Math.max(1, fp.length));\n  let fi = 0;\n  plants.forEach((p, i) => {\n    e.set(0, p.r, 0); q.setFromEuler(e);\n    s3.set(p.s, p.s, p.s); m4.compose(v.set(p.x, 0.25 * p.s, p.z), q, s3); lowC.setMatrixAt(i, m4);\n    m4.compose(v.set(p.x, 0.5 * p.s, p.z), q, s3); topC.setMatrixAt(i, m4);\n    if (p.m) m4.compose(v.set(p.x, 0.68 * p.s, p.z), q, s3); else m4.compose(v.set(0, -50, 0), q, s3);\n    flw.setMatrixAt(i, m4);\n    if (frostSide(p)) { s3.set(p.s * 1.02, p.s * 1.02, p.s * 1.02); m4.compose(v.set(p.x, 0.255 * p.s, p.z), q, s3); frc.setMatrixAt(fi++, m4); }\n  });\n  [lowC, topC, flw].forEach(o => { o.castShadow = true; o.receiveShadow = true; scene.add(o); });\n  frc.castShadow = false; scene.add(frc);\n  if (fp.length === 0) frc.visible = false;\n\n  // ---------------------------------------------------------------- hero plant (close to camera)\n  const HX = 0.5, HZ = 3.0;\n  const hero = new THREE.Group(); hero.position.set(HX, 0, HZ); scene.add(hero);\n  hero.add(kit.at(kit.cyl(0.016, 0.024, 0.62, 0x3c8a44, 6), 0, 0.31, 0));\n  const heroLeafMat = kit.mat(0x4fc15f, {rough: 0.6});\n  const iceMat = new THREE.MeshStandardMaterial({color: 0xc9efff, transparent: true, opacity: 0.0, roughness: 0.1, metalness: 0.1,\n    emissive: 0xffa060, emissiveIntensity: 0, depthWrite: false});\n  const leaves = [], shells = [], ices = [], crystals = [];\n  const crystGeo = new THREE.OctahedronGeometry(0.016, 0), crystMat = kit.glowMat(0xf2f8ff, 1.6);\n  for (let i = 0; i < 8; i++) {\n    const piv = new THREE.Group();\n    piv.position.y = 0.1 + i * 0.055; piv.rotation.y = i * 2.4; piv.rotation.z = -0.32 - (i % 3) * 0.08;\n    const L = 0.22 - i * 0.012;\n    const leaf = kit.ball(0.1, heroLeafMat, 1); leaf.scale.set(L * 10, 0.22, 0.62); leaf.position.x = L * 0.95; piv.add(leaf); leaves.push(leaf);\n    const sh = kit.ball(0.1, frostMat, 1, NOC); sh.scale.set(L * 10.6, 0.34, 0.7); sh.position.x = L * 0.95; piv.add(sh); shells.push(sh);\n    const ic = new THREE.Mesh(new THREE.IcosahedronGeometry(0.1, 1), iceMat); ic.scale.set(L * 11.2, 0.48, 0.8); ic.position.x = L * 0.95; piv.add(ic); ices.push(ic);\n    for (let k = 0; k < 7; k++) {\n      const c = new THREE.Mesh(crystGeo, crystMat); c.position.set(L * kit.rand(0.25, 1.7), 0.026, kit.rand(-0.045, 0.045));\n      c.rotation.set(kit.rand(0, 3), kit.rand(0, 3), 0); c.userData.ph = kit.rand(0, 6); piv.add(c); crystals.push(c);\n    }\n    hero.add(piv);\n  }\n  for (let k = 0; k < 9; k++) hero.add(kit.at(kit.ball(0.03, kit.mat(0xffd23f, {emissive: 0x8a6a00, ei: 0.4}), 0), kit.rand(-0.05, 0.05), 0.64 + kit.rand(0, 0.06), kit.rand(-0.05, 0.05)));\n  mark('leaf', HX + 0.17, 0.3, HZ + 0.08);\n\n  // ---------------------------------------------------------------- thermometer box on legs\n  const TX = -0.9, TZ = 2.1;\n  const tb = new THREE.Group(); tb.position.set(TX, 0, TZ); scene.add(tb);\n  for (const [a, b] of [[-0.19, -0.15], [0.19, -0.15], [-0.19, 0.15], [0.19, 0.15]]) tb.add(kit.at(kit.box(0.035, 1.08, 0.035, 0xf1f1ec), a, 0.54, b));\n  tb.add(kit.at(kit.box(0.5, 0.48, 0.4, 0xf7f7f2), 0, 1.32, 0));\n  tb.add(kit.at(kit.box(0.58, 0.04, 0.48, 0xe6e6e0), 0, 1.58, 0));\n  for (let k = 0; k < 6; k++) tb.add(kit.at(kit.box(0.46, 0.018, 0.012, 0xc9ccd2, NOC), 0, 1.13 + k * 0.07, 0.205));\n  tb.add(kit.at(kit.box(0.07, 0.34, 0.012, 0xffffff, NOC), 0.16, 1.32, 0.215));\n  const redBar = kit.box(0.022, 0.1, 0.014, kit.glowMat(0xff3b3b, 1.6), NOC); redBar.position.set(0.16, 1.22, 0.222); tb.add(redBar);\n  tb.add(kit.at(kit.ball(0.024, kit.glowMat(0xff3b3b, 1.6), 1, NOC), 0.16, 1.17, 0.222));\n  mark('therm', TX, 1.34, TZ + 0.25);\n\n  // ---------------------------------------------------------------- far end: tubewell, head channel, farmhouse, trees\n  const CZ = -11.9;\n  scene.add(kit.at(kit.box(13, 0.16, 0.6, 0x6e4a32, NOC), 0, 0.02, CZ));\n  const chanWater = kit.box(1, 0.05, 0.42, kit.mat(0x5fb4ff, {emissive: 0x2a6acc, ei: 0.3, rough: 0.15, metal: 0.2}), NOC);\n  chanWater.position.set(6.5, 0.12, CZ); scene.add(chanWater);\n  scene.add(kit.at(kit.box(1.3, 1.1, 1.2, 0xc4664c), 7.4, 0.55, CZ - 0.9));\n  scene.add(kit.at(kit.box(1.5, 0.1, 1.4, 0x8f3b2a), 7.4, 1.15, CZ - 0.9));\n  const pipe = kit.cyl(0.09, 0.09, 0.7, 0x8b96a6, 10); pipe.rotation.z = Math.PI / 2; pipe.position.set(6.6, 0.55, CZ - 0.4); scene.add(pipe);\n  const pour = kit.cyl(0.07, 0.11, 0.48, kit.mat(0x8fd0ff, {opacity: 0.8, emissive: 0x3a7ad6, ei: 0.6}), 8, NOC); pour.position.set(6.2, 0.33, CZ - 0.32); scene.add(pour);\n  const ripples = [];\n  for (let k = 0; k < 16; k++) { const r = kit.box(0.18, 0.02, 0.3, kit.glowMat(0xd9f1ff, 0.35), NOC); r.userData.ph = k / 16; scene.add(r); ripples.push(r); }\n  const lantern = kit.glowLight(0xffb85c, {size: 0.13, intensity: 3, distance: 6, halo: 0.8}); lantern.position.set(4.0, 0.5, CZ - 0.7); scene.add(lantern);\n  scene.add(kit.at(kit.cyl(0.07, 0.09, 0.22, 0x3b3b3b, 8), 4.0, 0.31, CZ - 0.7));\n  mark('water', 4.2, 0.25, CZ);\n  const fw = [];\n  FUR.forEach(x => { if (x > 0) { const w = kit.box(0.26, 0.03, 1, kit.mat(0x6cbcff, {emissive: 0x2d6fd0, ei: 0.45, rough: 0.12, metal: 0.25}), NOC); w.position.set(x, 0.09, 0); scene.add(w); fw.push(w); } });\n  const house = kit.house({w: 3.2, d: 2.6, h: 2.2, color: 0xeacb9c, roof: 0xb44a30, lit: false});\n  house.add(kit.at(kit.box(0.55, 0.5, 0.05, kit.glowMat(0xffc46b, 0.8), NOC), 0.6, 1.2, 1.33)); house.position.set(-7.2, 0, -15); house.rotation.y = 0.4; scene.add(house);\n  scene.add(kit.at(kit.cone(1.1, 1.6, 0xe7c35a, 8), -4.2, 0.8, -14.5));\n  for (let i = 0; i < 16; i++) { const a = i / 16; scene.add(kit.at(kit.tree({h: kit.rand(2.4, 4), color: 0x2f6f48, color2: 0x3e9a5e}), kit.lerp(-14, 14, a) + kit.rand(-1, 1), 0, -19 - kit.rand(0, 5))); }\n  for (let i = 0; i < 6; i++) scene.add(kit.at(kit.tree({h: kit.rand(2.2, 3.4), color: 0x2f6f48, color2: 0x3e9a5e}), -kit.rand(8.5, 11), 0, kit.rand(-12, 2)));\n  for (let i = 0; i < 12; i++) scene.add(kit.at(kit.tree({h: kit.rand(2.6, 4.2), color: 0x2f6f48, color2: 0x3e9a5e}), kit.rand(15, 21), 0, kit.lerp(-20, -6, i / 11) + kit.rand(-0.6, 0.6)));\n\n  // ---------------------------------------------------------------- sky: moon, clouds, sun\n  if (!DAWN && !['soil', 'bottle'].includes(shot)) { const mn = kit.moon({r: 1.0, pos: DUSK ? [-16, 9, -34] : [-9, 15, -26]}); scene.add(mn); }\n  const clouds = [];\n  for (let i = 0; i < 12; i++) { const c = kit.cloud({size: kit.rand(0.9, 1.4), opacity: 0.96, color: 0xd5ddef}); c.userData.x = kit.rand(-11, 11); c.position.set(c.userData.x, kit.rand(6.6, 7.6), kit.rand(-12, 6)); c.material.emissive.set(0x4a5a88); c.material.emissiveIntensity = 1; c.visible = shot === 'blanket'; scene.add(c); clouds.push(c); }\n  mark('cloud', 0.5, 6.6, 2);\n  const sun = kit.sun({r: 1.6}); sun.visible = DAWN; sun.position.set(7, 1.2, -30); scene.add(sun);\n\n  // ---------------------------------------------------------------- heat sparks\n  const sparkMat = kit.glowMat(0xffa040, 2.6);\n  const sparks = [];\n  for (let i = 0; i < 70; i++) {\n    const near = i < 26;\n    const sp = kit.ball(near ? 0.028 : 0.05, sparkMat, 0, NOC);\n    sp.userData = {x: near ? HX + kit.rand(-0.35, 0.35) : kit.rand(-5, 5), z: near ? HZ + kit.rand(-0.35, 0.35) : kit.rand(-8, 5),\n      y: near ? kit.rand(0.15, 0.55) : 0.55, sp: kit.rand(0.12, 0.22), ph: kit.rand(0, 1), w: kit.rand(0, 6)};\n    sp.visible = false; scene.add(sp); sparks.push(sp);\n  }\n\n  // ---------------------------------------------------------------- warm haze (wet field)\n  const hazes = [];\n  for (let i = 0; i < 9; i++) { const h = kit.halo(0xffa65a, kit.rand(3, 5), 0); h.position.set(kit.rand(0.5, 5.5), kit.rand(0.4, 0.9), kit.rand(-8, 5)); hazes.push(h); scene.add(h); }\n\n  // ---------------------------------------------------------------- sprinkler\n  const spr = new THREE.Group(); spr.position.set(1.5, 0, 2.3); scene.add(spr);\n  spr.add(kit.at(kit.cyl(0.02, 0.025, 0.95, 0x7b8796, 8), 0, 0.47, 0));\n  const head = kit.group(kit.at(kit.box(0.08, 0.06, 0.08, 0x3f4a5a), 0, 0, 0), kit.at(kit.box(0.24, 0.02, 0.02, 0x3f4a5a), 0.1, 0.02, 0));\n  head.position.y = 0.97; spr.add(head);\n  const drops = [];\n  for (let i = 0; i < 60; i++) { const d = kit.ball(0.014, kit.glowMat(0xbfe8ff, 1.4), 0, NOC); d.userData = {a: kit.rand(0, 6.28), ph: kit.rand(0, 1), r: kit.rand(0.7, 1.7)}; scene.add(d); drops.push(d); }\n  spr.visible = shot === 'sprinkle' || shot === 'hold';\n  drops.forEach(d => { d.visible = shot === 'sprinkle'; });\n\n  // ---------------------------------------------------------------- side set 1: soil cut-away (wet vs dry)\n  const SX = 300;\n  const heatDots = [], dryDots = [];\n  if (shot === 'soil') {\n    scene.add(kit.at(kit.box(9, 0.3, 5, 0x2a3358, NOC), SX, -0.15, 0));\n    scene.add(kit.at(kit.box(9, 6, 0.3, 0x34437a, NOC), SX, 2.5, -2.4));\n    const dry = kit.box(1.0, 0.9, 1.0, kit.mat(0xd4ad72, {rough: 1})); dry.position.set(SX - 0.62, 0.45, 0); scene.add(dry);\n    const wet = kit.box(1.0, 0.9, 1.0, kit.mat(0x5d3c26, {rough: 0.45})); wet.position.set(SX + 0.62, 0.45, 0); scene.add(wet);\n    for (let i = 0; i < 18; i++) scene.add(kit.at(kit.ball(kit.rand(0.025, 0.05), 0x3a2a1c, 0, NOC), SX - 0.62 + kit.rand(-0.42, 0.42), kit.rand(0.08, 0.82), 0.51));\n    for (let i = 0; i < 12; i++) scene.add(kit.at(kit.ball(kit.rand(0.03, 0.06), 0xc49a5e, 0), SX - 0.62 + kit.rand(-0.45, 0.45), 0.92, kit.rand(-0.45, 0.45)));\n    for (let i = 0; i < 10; i++) scene.add(kit.at(kit.ball(0.014, kit.glowMat(0x9fd8ff, 1.3), 0, NOC), SX + 0.62 + kit.rand(-0.42, 0.42), kit.rand(0.08, 0.82), 0.51));\n    for (let i = 0; i < 26; i++) { const d = kit.ball(0.024, kit.glowMat(0xff9a3c, 2.2), 0, NOC); d.position.set(SX + 0.62 + kit.rand(-0.43, 0.43), kit.rand(0.06, 0.84), 0.52); d.userData.ph = kit.rand(0, 6); scene.add(d); heatDots.push(d); }\n    for (let i = 0; i < 5; i++) { const d = kit.ball(0.024, kit.glowMat(0xff9a3c, 2.2), 0, NOC); d.position.set(SX - 0.62 + kit.rand(-0.4, 0.4), kit.rand(0.4, 0.8), 0.52); d.userData.ph = kit.rand(0, 1); scene.add(d); dryDots.push(d); }\n    for (const [x, fro] of [[SX - 0.62, true], [SX + 0.62, false]]) for (let k = 0; k < 3; k++) {\n      const px = x - 0.3 + k * 0.3;\n      scene.add(kit.at(kit.cone(0.08, 0.18, fro ? 0xdfeeff : 0x45b157, 6), px, 0.99, 0.1));\n      scene.add(kit.at(kit.cone(0.05, 0.13, fro ? 0xf4f9ff : 0x6fd174, 6), px, 1.1, 0.1));\n    }\n    const fill = new THREE.PointLight(0xfff2dc, 10, 14); fill.position.set(SX, 2.6, 3.5); scene.add(fill);\n    mark('dry', SX - 0.62, 0.75, 0.55); mark('wet', SX + 0.62, 0.75, 0.55);\n  }\n\n  // ---------------------------------------------------------------- side set 2: bed, quilt and hot-water bottle\n  const BZ = -40;\n  let bottleGlow = null, quilt = null;\n  if (shot === 'bottle') {\n    scene.add(kit.at(kit.box(10, 0.2, 8, 0x6b4f3f, NOC), SX, -0.1, BZ));\n    scene.add(kit.at(kit.box(10, 5, 0.3, 0x8f86b8, NOC), SX, 2.4, BZ - 2.2));\n    scene.add(kit.at(kit.box(1.5, 1.2, 0.08, 0x13204e, NOC), SX + 1.6, 2.4, BZ - 2.0));\n    scene.add(kit.at(kit.box(1.6, 0.08, 0.12, 0xf2efe6, NOC), SX + 1.6, 1.8, BZ - 1.98), kit.at(kit.box(1.6, 0.08, 0.12, 0xf2efe6, NOC), SX + 1.6, 3.0, BZ - 1.98));\n    const mn = kit.halo(0xdfe8ff, 0.7, 0.9); mn.position.set(SX + 1.9, 2.7, BZ - 1.9); scene.add(mn);\n    scene.add(kit.at(kit.box(2.6, 0.45, 1.6, 0x9a6a3f), SX, 0.225, BZ));\n    scene.add(kit.at(kit.box(0.12, 0.9, 1.6, 0x8a5a33), SX - 1.3, 0.45, BZ));\n    scene.add(kit.at(kit.box(2.45, 0.2, 1.48, 0xd8d0c2), SX, 0.55, BZ));\n    scene.add(kit.at(kit.box(0.5, 0.14, 0.9, 0xffffff), SX - 0.95, 0.72, BZ));\n    const bottle = kit.ball(0.3, kit.mat(0xd8343c, {rough: 0.4}), 2); bottle.scale.set(1.15, 0.38, 0.8); bottle.position.set(SX + 0.55, 0.74, BZ + 0.35); scene.add(bottle);\n    scene.add(kit.at(kit.cyl(0.05, 0.06, 0.12, 0xb02a32, 8), SX + 0.55, 0.76, BZ + 0.0, 0, Math.PI / 2));\n    quilt = new THREE.Group();\n    const qm = kit.box(1.7, 0.16, 1.5, 0xe2507c); quilt.add(qm);\n    for (let i = 0; i < 6; i++) quilt.add(kit.at(kit.box(0.22, 0.02, 0.22, i % 2 ? 0xffd25a : 0x5ec8e0, NOC), -0.6 + (i % 3) * 0.55, 0.09, -0.35 + Math.floor(i / 3) * 0.55));\n    const fold = kit.box(1.7, 0.1, 0.45, 0xf28aa8); fold.position.set(0, 0.11, 0.62); fold.rotation.x = -0.25; quilt.add(fold);\n    quilt.position.set(SX + 0.2, 0.74, BZ - 0.45); scene.add(quilt);\n    bottleGlow = kit.glowLight(0xff8a3d, {size: 0.22, intensity: 3, distance: 3, halo: 0.9}); bottleGlow.position.set(SX + 0.55, 0.85, BZ + 0.36); scene.add(bottleGlow);\n    const fill = new THREE.PointLight(0xffe2c4, 2.5, 12); fill.position.set(SX + 1.5, 3, BZ + 3); scene.add(fill);\n    mark('bottle', SX + 0.55, 0.8, BZ + 0.4);\n  }\n\n  // per-shot static setup\n  const furFront = {water: null, release: 4.2, sprinkle: 4.2, hold: 4.2, quilt: 4.2, ask: 4.2}[shot];\n  if (WATER_SHOT) { mark('dry', -1.5, 0.7, 0.4); mark('wet', 1.5, 0.7, 0.4); }\n  fw.forEach(w => { w.visible = furFront !== undefined; });\n  if (DAWN) { leafMatA.color.set(0x48ac58); leafMatB.color.set(0x74d27a); }\n\n  return {\n    scene, camera, anchors,\n    bloom: {strength: DAWN ? 0.45 : (shot === 'bottle' ? 0.5 : 0.8), radius: 0.55, threshold: DAWN || shot === 'bottle' ? 0.92 : 0.8},\n    update(t) {\n      const T = t + S, p = kit.prog(t, 0, D);\n      // frost on field and hero leaves\n      const fr = kit.lerp(FROST[0], FROST[1], kit.smooth(p));\n      frostMat.opacity = Math.max(0.001, fr * 0.85);\n      const cold = shot === 'zero' || shot === 'frost' ? kit.smooth(kit.prog(t, 0, D * 0.8)) : (shot === 'hook' || shot === 'therm' || shot === 'part2' ? 0.7 : 0);\n      heroLeafMat.color.setRGB(kit.lerp(0.31, 0.62, cold), kit.lerp(0.76, 0.78, cold), kit.lerp(0.37, 0.9, cold), THREE.SRGBColorSpace);\n      const cs = shot === 'frost' ? kit.easeOut(kit.prog(t, 0.1, D * 0.75)) : (['hook', 'therm', 'part2'].includes(shot) ? 1 : (shot === 'zero' ? kit.prog(t, D * 0.5, D) * 0.5 : 0));\n      crystals.forEach(c => { c.scale.setScalar(Math.max(0.001, cs * (0.75 + 0.5 * Math.sin(T * 5 + c.userData.ph)))); c.visible = cs > 0.01; c.rotation.y = T * 1.5 + c.userData.ph; });\n      shells.forEach(s => { s.visible = fr > 0.02 && !WATER_SHOT; });\n      // ice shell (sprinkler)\n      const iceOn = shot === 'sprinkle' ? kit.smooth(kit.prog(t, 0.3, D * 0.8)) : (shot === 'hold' ? 1 : 0);\n      iceMat.opacity = iceOn * 0.42; iceMat.emissiveIntensity = iceOn * (0.1 + 0.18 * kit.pulse(T, 1.3));\n      ices.forEach(m => { m.visible = iceOn > 0.01; });\n      // thermometer bar shimmer\n      redBar.scale.y = 1 + 0.05 * Math.sin(T * 2);\n      // channel water and furrows\n      const chanFill = DUSK ? kit.easeInOut(kit.prog(t, 0, D * 0.95)) : (['water', 'release', 'sprinkle', 'hold', 'quilt'].includes(shot) ? 1 : 0);\n      const cl = Math.max(0.01, chanFill * 12.4);\n      chanWater.scale.x = cl; chanWater.position.x = 6.5 - cl / 2; chanWater.visible = chanFill > 0;\n      pour.visible = chanFill > 0 && !DAWN; pour.scale.set(1 + 0.08 * Math.sin(T * 14), 1, 1 + 0.08 * Math.cos(T * 11));\n      ripples.forEach(r => { const c = (T * 0.45 + r.userData.ph) % 1; const x = 6.4 - c * cl; r.position.set(x, 0.15, CZ + Math.sin(c * 20 + r.userData.ph * 9) * 0.1); r.visible = chanFill > 0 && c * 12.4 < cl; });\n      lantern.setOn(DUSK || PRE ? 0.9 + 0.1 * Math.sin(T * 9) : 0); lantern.visible = DUSK;\n      if (furFront !== undefined) {\n        const front = furFront === null ? kit.lerp(-6, 4.2, kit.easeInOut(kit.prog(t, 0, D * 0.95))) : furFront;\n        fw.forEach((w, i) => { const f = front - i * 0.25; const L = Math.max(0.01, f + 11.6); w.scale.z = L; w.position.z = -11.6 + L / 2; });\n      }\n      // heat sparks\n      sparks.forEach((s, i) => {\n        const u = s.userData; let on = false;\n        if (shot === 'radiate' || shot === 'zero' || shot === 'frost' || shot === 'hook') {\n          on = shot === 'radiate' || i % 3 === 0;\n          const c = (T * u.sp + u.ph) % 1;\n          s.position.set(u.x + 0.25 * Math.sin(c * 6 + u.w), u.y + c * 14, u.z + 0.2 * Math.cos(c * 5 + u.w));\n          s.scale.setScalar(1 - c * 0.7);\n        } else if (shot === 'blanket') {\n          on = true;\n          const c = (T * u.sp * 1.3 + u.ph) % 1, top = 6.4 - u.y, k = c < 0.5 ? c / 0.5 : 1 - (c - 0.5) / 0.5;\n          s.position.set(u.x + (c < 0.5 ? 0 : 0.4) * Math.sin(u.w), u.y + k * top, u.z + 0.3 * Math.sin(c * 3 + u.w));\n          s.scale.setScalar(0.9);\n        } else if (shot === 'release' || shot === 'water' || shot === 'quilt') {\n          on = shot !== 'water' || i % 2 === 0;\n          const c = (T * u.sp * 0.6 + u.ph) % 1;\n          const fx = FUR[5 + (i % 5) + 1] ?? 3, ux = shot === 'release' && i < 26 ? HX + 0.5 + (u.x - HX) * 1.4 : fx + 0.18 * Math.sin(u.w);\n          s.position.set(ux + 0.12 * Math.sin(c * 6 + u.w), 0.1 + c * 1.15, (shot === 'release' && i < 26 ? u.z : u.z) + 0.1 * Math.cos(c * 4));\n          s.scale.setScalar((1 - c) * 0.8 + 0.1);\n        }\n        s.visible = on;\n      });\n      // hazes over the wet side\n      hazes.forEach((h, i) => { const tgt = shot === 'quilt' ? 0.16 : (shot === 'water' || shot === 'release' ? 0.1 : 0); h.material.opacity = tgt * (0.7 + 0.3 * Math.sin(T * 0.8 + i)); h.position.y = 0.6 + 0.15 * Math.sin(T * 0.6 + i); });\n      // clouds slide in as a blanket\n      clouds.forEach((c, i) => { c.position.x = c.userData.x + 26 * (1 - kit.easeOut(kit.prog(t, 0, 1.6 + i * 0.05))); });\n      // sprinkler\n      head.rotation.y = T * 2.2;\n      drops.forEach(d => { const c = (T * 0.9 + d.userData.ph) % 1, a = d.userData.a + T * 0.6, r = d.userData.r * c;\n        d.position.set(1.5 + Math.cos(a) * r, 0.99 + 0.9 * c - 1.6 * c * c, 2.3 + Math.sin(a) * r); });\n      // side sets\n      heatDots.forEach(d => { d.scale.setScalar(0.7 + 0.5 * kit.pulse(T, 1.6, d.userData.ph)); });\n      dryDots.forEach(d => { const c = (T * 0.5 + d.userData.ph) % 1; d.position.y = 0.4 + c * 1.1; d.scale.setScalar(1 - c); });\n      if (bottleGlow) { bottleGlow.setOn(0.75 + 0.25 * kit.pulse(T, 2.2)); quilt.position.y = 0.74 + 0.012 * Math.sin(T * 1.4); }\n      if (DAWN) sun.position.y = kit.lerp(0.6, 2.6, kit.easeOut(p));\n\n      // ------------------------------------------------------------ cameras\n      if (shot === 'hook') {\n        kit.shots(camera, [{t: 0, pos: [1.3, 1.05, 5.7], target: [-0.25, 0.9, 2.5]}, {t: D, pos: [1.0, 0.95, 5.15], target: [-0.15, 0.82, 2.5]}], t);\n      } else if (shot === 'therm') {\n        kit.shots(camera, [{t: 0, pos: [0.7, 1.5, 5.1], target: [-0.8, 1.25, 2.1]}, {t: D * 0.85, pos: [1.3, 0.85, 4.9], target: [0.3, 0.45, 2.8]}], t);\n      } else if (shot === 'radiate') {\n        kit.shots(camera, [{t: 0, pos: [2.2, 1.5, 7.4], target: [0.0, 2.4, -3.0]}, {t: D, pos: [1.8, 1.6, 6.8], target: [0.0, 3.3, -3.0]}], t);\n      } else if (shot === 'blanket') {\n        kit.shots(camera, [{t: 0, pos: [6.5, 3.0, 13.5], target: [0.3, 3.4, -1]}, {t: D, pos: [5.0, 3.4, 12.0], target: [0.3, 3.6, -1]}], t);\n      } else if (shot === 'zero') {\n        kit.orbit(camera, [HX + 0.12, 0.32, HZ], 1.05, 0.28, 28 + t * 6);\n      } else if (shot === 'frost') {\n        kit.orbit(camera, [HX + 0.1, 0.35, HZ], 0.72, 0.18, 70 - t * 7);\n      } else if (shot === 'farmer') {\n        kit.shots(camera, [{t: 0, pos: [-1.5, 1.7, -14.4], target: [6.0, 0.75, -12.3]}, {t: D, pos: [-0.6, 1.55, -14.0], target: [5.6, 0.7, -12.2]}], t);\n      } else if (shot === 'part2') {\n        kit.shots(camera, [{t: 0, pos: [0.2, 4.4, 17], target: [0, 1.2, -4]}, {t: D, pos: [0.2, 3.4, 12.5], target: [0, 0.9, -4]}], t);\n      } else if (shot === 'water') {\n        kit.shots(camera, [{t: 0, pos: [0, 3.0, 8.8], target: [0, 0.2, -1.2]}, {t: D, pos: [0.3, 2.6, 7.7], target: [0.2, 0.2, -1.2]}], t);\n      } else if (shot === 'soil') {\n        kit.shots(camera, [{t: 0, pos: [SX + 0.35, 1.3, 6.9], target: [SX, 0.55, 0]}, {t: D, pos: [SX - 0.25, 1.2, 6.4], target: [SX, 0.55, 0]}], t);\n      } else if (shot === 'release') {\n        kit.shots(camera, [{t: 0, pos: [3.4, 1.0, 6.6], target: [2.4, 0.4, 2.2]}, {t: D, pos: [3.1, 1.15, 5.9], target: [2.2, 0.5, 1.8]}], t);\n      } else if (shot === 'bottle') {\n        kit.shots(camera, [{t: 0, pos: [SX + 1.9, 2.3, BZ + 5.4], target: [SX + 0.3, 0.6, BZ]}, {t: D, pos: [SX + 1.5, 2.0, BZ + 4.7], target: [SX + 0.4, 0.6, BZ]}], t);\n      } else if (shot === 'sprinkle') {\n        kit.shots(camera, [{t: 0, pos: [1.7, 1.25, 5.3], target: [0.7, 0.45, 2.7]}, {t: D, pos: [1.35, 1.1, 4.8], target: [0.65, 0.42, 2.8]}], t);\n      } else if (shot === 'hold') {\n        kit.orbit(camera, [HX + 0.12, 0.33, HZ], 0.9, 0.22, -10 + t * 7);\n      } else if (shot === 'quilt') {\n        kit.shots(camera, [{t: 0, pos: [0, 2.6, 10.0], target: [0, 0.4, -3]}, {t: D, pos: [0, 4.0, 8.6], target: [0, 0.4, -3]}], t);\n      } else {\n        kit.shots(camera, [{t: 0, pos: [2.6, 1.6, 10.0], target: [4.5, 1.2, -12]}, {t: D, pos: [2.8, 1.9, 8.6], target: [4.5, 1.2, -12]}], t);\n      }\n    },\n  };\n}",
+   "sfx": "stream/trickle",
+   "callouts": [
+    {
+     "anchor": "dry",
+     "title": "Sookha khet",
+     "text": "patton par pala",
+     "at": 1.0,
+     "side": "up"
+    },
+    {
+     "anchor": "wet",
+     "title": "Seencha khet",
+     "text": "patte hare",
+     "at": 2.0,
+     "side": "up"
+    }
+   ]
+  },
+  {
+   "emoji": "🟫",
+   "show": "Geeli mitti, *zyada* garmi",
+   "same_as": 0,
+   "cut": true,
+   "say": "गीली मिट्टी सूखी से ज़्यादा गर्मी जमाती है।",
+   "say_roman": "Geeli mitti sookhi se zyada garmi jamaati hai.",
+   "visual": "Two cut-away blocks of farm soil side by side, one pale dry and crumbly, one dark and moist with a soft warm glow inside, camera slowly gliding",
+   "params": {
+    "shot": "soil"
+   },
+   "callouts": [
+    {
+     "anchor": "dry",
+     "title": "Sookhi mitti",
+     "text": "hawa bhari, garmi kam",
+     "at": 0.6,
+     "side": "up"
+    },
+    {
+     "anchor": "wet",
+     "title": "Geeli mitti",
+     "text": "zyada garmi jama",
+     "at": 1.8,
+     "side": "up"
+    }
+   ]
+  },
+  {
+   "emoji": "♨️",
+   "show": "Raat bhar *garmi* upar",
+   "same_as": 0,
+   "cut": true,
+   "say": "धूप की वो गर्मी, रात भर ऊपर छोड़ती है।",
+   "say_roman": "Dhoop ki woh garmi, raat bhar upar chhodti hai.",
+   "visual": "Close view of wet dark soil between green crop rows at night, faint warm glowing wisps rising slowly from the ground around the leaves",
+   "params": {
+    "shot": "release"
+   }
+  },
+  {
+   "emoji": "🛏️",
+   "show": "Garam paani ki *bottle*",
+   "same_as": 0,
+   "cut": true,
+   "say": "जैसे गर्म पानी की बोतल, रात भर बिस्तर गरम रखे।",
+   "say_roman": "Jaise garam paani ki bottle, raat bhar bistar garam rakhe.",
+   "visual": "A cosy bed with a colourful quilt folded back to reveal a red hot water bottle glowing softly warm, moonlit window behind, camera slowly pushing in",
+   "params": {
+    "shot": "bottle"
+   },
+   "callouts": [
+    {
+     "anchor": "bottle",
+     "title": "Garam bottle",
+     "text": "raat bhar garmi deti",
+     "at": 0.9,
+     "side": "up"
+    }
+   ]
+  },
+  {
+   "emoji": "🚿",
+   "show": "Jamta paani deta *garmi*",
+   "same_as": 0,
+   "cut": true,
+   "say": "[short pause] और स्प्रिंकलर का पानी तो जमते-जमते भी गर्मी छोड़ता है!",
+   "say_roman": "Aur sprinkler ka paani toh jamte-jamte bhi garmi chhodta hai!",
+   "visual": "A field sprinkler spraying glittering arcs of water over young mustard plants on a cold night, the leaves coated in a thin glassy shell of ice",
+   "params": {
+    "shot": "sprinkle"
+   },
+   "callouts": [
+    {
+     "anchor": "leaf",
+     "title": "Jamta paani",
+     "text": "jamte hue garmi chhodta",
+     "at": 1.6,
+     "side": "up"
+    }
+   ]
+  },
+  {
+   "emoji": "🌱",
+   "show": "Patta tika *0°C* par",
+   "same_as": 0,
+   "cut": true,
+   "pace": "slow",
+   "big": "0°C",
+   "say": "इसलिए भीगा पत्ता 0°C के आसपास टिका रहता है।",
+   "say_roman": "Isliye bheega patta 0°C ke aaspaas tika rehta hai.",
+   "visual": "Macro shot of a green crop leaf sealed inside clear ice that glows faintly warm from within, moonlight glinting on it, camera circling slowly",
+   "params": {
+    "shot": "hold"
+   },
+   "callouts": [
+    {
+     "anchor": "leaf",
+     "title": "Patta",
+     "text": "0°C ke aaspaas tika",
+     "at": 0.9,
+     "side": "up"
+    }
+   ]
+  },
+  {
+   "emoji": "🌾",
+   "show": "Paani = fasal ki *razaai*",
+   "same_as": 0,
+   "cut": true,
+   "say": "<breath> यानी पानी, फ़सल की रात भर की रज़ाई है।",
+   "say_roman": "Yaani paani, fasal ki raat bhar ki razaai hai.",
+   "visual": "Wide view of a green farm field just before dawn, a soft warm haze hanging low over water-filled furrows, the sky turning pink, camera slowly rising",
+   "params": {
+    "shot": "quilt"
+   }
+  },
+  {
+   "emoji": "🌅",
+   "show": "Aapke yahan *pala*?",
+   "same_as": 0,
+   "cut": true,
+   "say": "आपके इलाके में इस सर्दी पाला पड़ा है क्या?",
+   "say_roman": "Aapke ilaake mein is sardi pala pada hai kya?",
+   "visual": "Golden sun rising over a fresh green mustard and wheat field with yellow flowers, mist lifting, a farmhouse and trees in the distance, slow push-in",
+   "params": {
+    "shot": "ask"
+   }
+  }
+ ],
+ "hook_options": [
+  {
+   "say": "साफ़ रात में पत्ते जमते हैं, तो किसान खेत क्यों सींचते हैं?",
+   "say_roman": "Saaf raat mein patte jamte hain, toh kisan khet kyun seenchte hain?",
+   "show": "Pale se bachaye *paani*?",
+   "score": 8,
+   "style": "why does"
+  },
+  {
+   "say": "बर्फ़ से बचाने के लिए पानी? सुनने में उल्टा, पर सच है।",
+   "say_roman": "Barf se bachane ke liye paani? Sunne mein ulta, par sach hai.",
+   "show": "Barf se bachaye *paani*?",
+   "score": 8,
+   "style": "myth vs fact"
+  },
+  {
+   "say": "अगर पाले की रात खेत सूखा रहे, तो क्या होगा?",
+   "say_roman": "Agar pale ki raat khet sookha rahe, toh kya hoga?",
+   "show": "Sookha khet, *pala* pakka?",
+   "score": 8,
+   "style": "what if"
+  },
+  {
+   "say": "भीगा पत्ता 0°C पर टिका रहता है, सूखा नीचे क्यों चला जाता है?",
+   "say_roman": "Bheega patta 0°C par tika rehta hai, sookha neeche kyun chala jaata hai?",
+   "show": "Bheega patta *0°C* par",
+   "score": 10,
+   "style": "a striking number"
+  },
+  {
+   "say": "गीली मिट्टी रात भर फ़सल को गरम कैसे रखती है?",
+   "say_roman": "Geeli mitti raat bhar fasal ko garam kaise rakhti hai?",
+   "show": "Geeli mitti *garam* kaise?",
+   "score": 8,
+   "style": "how is it done"
+  },
+  {
+   "say": "पाले से पहले किसान शाम को ही सिंचाई क्यों करते हैं?",
+   "say_roman": "Pale se pehle kisan shaam ko hi sinchai kyun karte hain?",
+   "show": "Shaam ki *sinchai* kyun?",
+   "score": 8,
+   "style": "why does"
+  },
+  {
+   "say": "सर्दी की शाम खेतों में चलता पानी देखा है? वजह मज़ेदार है।",
+   "say_roman": "Sardi ki shaam kheton mein chalta paani dekha hai? Wajah mazedaar hai.",
+   "show": "Shaam ko khet mein *paani*",
+   "score": 8,
+   "style": "something everyone sees but nobody notices"
+  },
+  {
+   "say": "क्या पत्तों पर जमता पानी फ़सल के लिए ख़तरनाक नहीं?",
+   "say_roman": "Kya patton par jamta paani fasal ke liye khatarnaak nahi?",
+   "show": "Jamta paani *khatra?*",
+   "score": 8,
+   "style": "is it dangerous if"
+  },
+  {
+   "say": "जमता हुआ पानी भी गर्मी देता है, कैसे?",
+   "say_roman": "Jamta hua paani bhi garmi deta hai, kaise?",
+   "show": "Jamta paani *garmi* de?",
+   "score": 8,
+   "style": "myth vs fact"
+  },
+  {
+   "say": "खेत के लिए पानी, जैसे हमारे लिए रज़ाई, पर कैसे?",
+   "say_roman": "Khet ke liye paani, jaise hamare liye razaai, par kaise?",
+   "show": "Khet ki *razaai* paani?",
+   "score": 8,
+   "style": "how is it done"
+  }
+ ],
+ "caption": "Part 2/2: Pale se fasal bachane ke liye kisan khet kyun seenchte hain? 🌾💧\nGeeli mitti sookhi mitti se zyada garmi jama karti hai aur raat bhar dheere-dheere upar chhodti hai; jamta hua paani bhi garmi chhodta hai.\n\nPart 1 mein dekha: saaf raat mein patte apni garmi aasmaan ko de kar 0°C se neeche chale jaate hain. IMD bhi kadaake ki thand mein shaam ko halki sinchai ya sprinkler ki salaah deta hai. Sprinkler se bheega patta, jamte paani ki garmi se 0°C ke aaspaas tika rehta hai.\n\nAapke ilaake mein is sardi pala pada hai kya?",
+ "hashtags": [
+  "#pala",
+  "#sinchai",
+  "#kisan",
+  "#farmingscience",
+  "#jaanokyun"
+ ],
+ "sources": [
+  "https://www.bom.gov.au/news-and-media/what-is-frost",
+  "https://weather.metoffice.gov.uk/learn-about/weather/types-of-weather/frost-and-ice/frost",
+  "https://mausam.imd.gov.in/mumbai/mcdata/eng_cwave.pdf",
+  "https://www.fao.org/3/y7223e/y7223e0c.htm"
+ ]
+}
