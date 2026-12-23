@@ -46,7 +46,7 @@
     "page_name": "Its Ai Abhishek"
   },
   "backup_writer": {
-    "enabled": true,
+    "enabled": false,
     "model": null
   },
   "music_library": true,

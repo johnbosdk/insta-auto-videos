@@ -1,0 +1,132 @@
+name: Blender reel (daily)
+
+# Realistic 3D reel: mode=stills checks the pictures; mode=full renders 7 scenes, adds voice and captions. Posts nothing.
+on:
+  workflow_dispatch:
+    inputs:
+      reel:
+        description: "Blender file, e.g. blender/reels/2026-12-24-x.py"
+        required: true
+      script:
+        description: "Script JSON (needed for mode=full)"
+        required: false
+      mode:
+        description: "stills or full"
+        default: stills
+
+permissions:
+  contents: read
+
+jobs:
+  scene:
+    strategy:
+      fail-fast: false
+      max-parallel: 7
+      matrix:
+        i: [0, 1, 2, 3, 4, 5, 6]
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install Blender
+        run: |
+          pip install -q "bpy==4.2.*"
+          sudo apt-get install -y -q libxi6 libxxf86vm1 libxfixes3 libxrender1 libsm6 libxkbcommon0 || true
+          command -v ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
+      - name: Render
+        env:
+          REEL: ${{ inputs.reel }}
+        run: |
+          set -o pipefail
+          mkdir -p frames out
+          python "$REEL" ${{ matrix.i }} ${{ inputs.mode }} "$PWD/frames" | grep -v "^Fra:" | tail -20
+          if [ "${{ inputs.mode }}" = "full" ]; then
+            ffmpeg -v error -y -framerate 12 -i frames/s${{ matrix.i }}-%03d.png \
+              -vf "minterpolate=fps=30:mi_mode=mci:mc_mode=aobmc:vsbmc=1" -c:v libx264 -crf 16 -pix_fmt yuv420p out/s${{ matrix.i }}.mp4
+          else
+            cp frames/*.png out/
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: scene-${{ matrix.i }}
+          path: out/*
+
+  build:
+    needs: scene
+    if: inputs.mode == 'full'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install tools
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q ffmpeg fonts-noto-color-emoji libcairo2 tesseract-ocr tesseract-ocr-hin
+          pip install -q -r requirements.txt
+          pip install -q kaggle six || echo "kaggle tool not installed; scenes keep the 3D world"
+          # sound effects (MIT; sounds made from CC0 models, no audio shipped); pinned to the checked version
+          pip install -q "earshot @ git+https://github.com/Leonxlnx/earshot@7a7f7c5c70d4a763a1eca4b3666af7c77e313f97" \
+            || echo "earshot not installed; videos get no sound effects"
+          # free Chatterbox voices (MIT): CPU build of the torch version it pins, then the package
+          if [ "x" = "y" ]; then
+            pip download -q chatterbox-tts --no-deps -d /tmp/cb
+            pins=$(python - <<'PY'
+          import glob, re, zipfile
+          z = zipfile.ZipFile(glob.glob("/tmp/cb/*.whl")[0])
+          meta = z.read([n for n in z.namelist() if n.endswith("METADATA")][0]).decode()
+          reqs = [l.split(":", 1)[1].split(";")[0].replace(" ", "") for l in meta.splitlines() if l.startswith("Requires-Dist:")]
+          pick = lambda name: next((r for r in reqs if re.match(name + r"(\b|[=<>~!])", r)), name)
+          print(pick("torch"), pick("torchaudio"))
+          PY
+          )
+            pip install -q $pins --index-url https://download.pytorch.org/whl/cpu && pip install -q chatterbox-tts \
+              || echo "Chatterbox not installed; the rotation will skip it"
+          fi
+
+      - name: Voice model cache
+        uses: actions/cache@v4
+        with:
+          path: models
+          key: kokoro-v1.0
+
+      - name: Download voice model
+        run: python pipeline/get_models.py
+
+      - name: Listen-back model cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: hf-voices-v2
+          restore-keys: |
+            hf-whisper-chatterbox-v1
+
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: scene-*
+          merge-multiple: true
+          path: blender-clips
+      - name: Build
+        env:
+          GEMINI_WRITER_KEY: ${{ secrets.GEMINI_WRITER_KEY }}
+          AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
+          AZURE_SPEECH_REGION: ${{ secrets.AZURE_SPEECH_REGION || vars.AZURE_SPEECH_REGION || 'centralindia' }}
+          ASR_CHECK: "1"
+          SCRIPT: ${{ inputs.script }}
+        run: |
+          ls -la blender-clips
+          test $(ls blender-clips/*.mp4 | wc -l) = 7
+          python pipeline/run_due.py --file "$SCRIPT" --dry-run
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reel
+          path: |
+            out/*.mp4
+            out/*.json
