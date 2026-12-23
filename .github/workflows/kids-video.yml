@@ -1,0 +1,76 @@
+name: Kids video (Nanhe Munne Bacche)
+
+# Draws the kids' Short, one job per half scene, and joins it. Posts nothing. Runs only on the "kids" branch.
+on:
+  push:
+    branches: [kids]
+    paths: ["kids/**", ".github/workflows/kids-video.yml"]
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: kids-video
+  cancel-in-progress: true
+
+jobs:
+  scene:
+    strategy:
+      fail-fast: false
+      max-parallel: 14
+      matrix:
+        i: [0, 1, 2, 3, 4, 5, 6]
+        part: [0, 1]
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    defaults: { run: { working-directory: kids } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - name: Install Blender
+        run: |
+          pip install -q "bpy==5.3.1" numpy
+          sudo apt-get update -q && sudo apt-get install -y -q libxi6 libxxf86vm1 libxfixes3 libxrender1 libsm6 libxkbcommon0 libgl1 libegl1
+      - name: Render
+        run: |
+          set -o pipefail
+          python -u film.py render ${{ matrix.i }} ${{ matrix.part }} 2 | grep -E "^F|rror|Trace|line"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frames-${{ matrix.i }}-${{ matrix.part }}
+          path: |
+            kids/fr
+            kids/timeline.json
+          retention-days: 2
+          compression-level: 0
+  join:
+    needs: scene
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults: { run: { working-directory: kids } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - run: |
+          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+          pip install -q numpy pillow opencv-python-headless
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: frames-*
+          merge-multiple: true
+          path: kids
+      - name: Join
+        run: |
+          python asm.py 0 1 2 3 4 5 6
+          python audio.py
+          for i in 0 1 2 3 4 5 6; do echo "file 'sc$i.mp4'"; done > l.txt
+          ffmpeg -v error -y -f concat -i l.txt -i mix.wav -map 0:v -map 1:a -c:v copy -af loudnorm=I=-14:TP=-1.5:LRA=11 -ar 48000 -c:a aac -b:a 192k -shortest -movflags +faststart short.mp4
+          ffprobe -v error -show_entries stream=width,height,duration -of csv short.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kids-short
+          path: kids/short.mp4
+          retention-days: 14
