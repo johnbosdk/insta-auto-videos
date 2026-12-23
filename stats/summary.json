@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-22T21:41:41.323108+00:00",
+  "updated_at": "2026-12-23T00:40:38.831337+00:00",
   "account": {
     "username": "its.ai.abhishek",
     "followers_count": 3,
@@ -17,11 +17,11 @@
   "by_language": {
     "hinglish": {
       "videos": 25,
-      "avg_views": 574.0,
-      "avg_reach": 510.8,
+      "avg_views": 574.4,
+      "avg_reach": 511.3,
       "avg_shares": 0.2,
       "avg_saved": 0.5,
-      "avg_ig_reels_avg_watch_time": 13039.7
+      "avg_ig_reels_avg_watch_time": 13042.4
     },
     "en": {
       "videos": 1,
@@ -33,29 +33,29 @@
     },
     "hi": {
       "videos": 9,
-      "avg_views": 585.1,
-      "avg_reach": 524.6,
+      "avg_views": 585.3,
+      "avg_reach": 524.7,
       "avg_shares": 0.6,
       "avg_saved": 0.6,
-      "avg_ig_reels_avg_watch_time": 14475.8
+      "avg_ig_reels_avg_watch_time": 14466.7
     }
   },
   "by_hour_ist": {
     "21": {
       "videos": 5,
-      "avg_views": 665.6,
+      "avg_views": 665.8,
       "avg_reach": 590.0,
       "avg_shares": 0.0,
       "avg_saved": 0.8,
-      "avg_ig_reels_avg_watch_time": 13009.8
+      "avg_ig_reels_avg_watch_time": 12998.2
     },
     "22": {
       "videos": 3,
-      "avg_views": 900.7,
-      "avg_reach": 781.3,
+      "avg_views": 901.3,
+      "avg_reach": 782.0,
       "avg_shares": 0.3,
       "avg_saved": 1.0,
-      "avg_ig_reels_avg_watch_time": 16777.7
+      "avg_ig_reels_avg_watch_time": 16750.3
     },
     "23": {
       "videos": 2,
@@ -115,11 +115,11 @@
     },
     "16": {
       "videos": 2,
-      "avg_views": 633.0,
-      "avg_reach": 571.5,
+      "avg_views": 638.0,
+      "avg_reach": 577.5,
       "avg_shares": 0.5,
       "avg_saved": 0.0,
-      "avg_ig_reels_avg_watch_time": 12392.0
+      "avg_ig_reels_avg_watch_time": 12455.5
     },
     "18": {
       "videos": 2,
@@ -133,11 +133,11 @@
   "by_label": {
     "Jaano Kyun": {
       "videos": 13,
-      "avg_views": 751.1,
-      "avg_reach": 651.5,
+      "avg_views": 751.8,
+      "avg_reach": 652.4,
       "avg_shares": 0.4,
       "avg_saved": 0.8,
-      "avg_ig_reels_avg_watch_time": 13757.2
+      "avg_ig_reels_avg_watch_time": 13766.9
     },
     "Jaano Kaise": {
       "videos": 7,
@@ -150,18 +150,18 @@
     "Space": {
       "videos": 3,
       "avg_views": 626.7,
-      "avg_reach": 557.7,
+      "avg_reach": 558.0,
       "avg_shares": 0.0,
       "avg_saved": 0.0,
       "avg_ig_reels_avg_watch_time": 14471.3
     },
     "विज्ञान": {
       "videos": 7,
-      "avg_views": 660.6,
-      "avg_reach": 593.4,
+      "avg_views": 660.9,
+      "avg_reach": 593.6,
       "avg_shares": 0.7,
       "avg_saved": 0.7,
-      "avg_ig_reels_avg_watch_time": 14699.7
+      "avg_ig_reels_avg_watch_time": 14688.0
     },
     "जानिए": {
       "videos": 1,
@@ -197,11 +197,11 @@
     },
     "Ganit Diwas": {
       "videos": 1,
-      "avg_views": 133.0,
+      "avg_views": 134.0,
       "avg_reach": 119.0,
       "avg_shares": 0.0,
       "avg_saved": 0.0,
-      "avg_ig_reels_avg_watch_time": 11232.0
+      "avg_ig_reels_avg_watch_time": 11174.0
     }
   },
   "videos": [
@@ -214,15 +214,15 @@
       "hour_ist": 22,
       "duration": 43.97,
       "permalink": "https://www.instagram.com/reel/DhQhXVNMb_1/",
-      "views": 192,
-      "reach": 175,
+      "views": 194,
+      "reach": 176,
       "likes": 3,
       "comments": 1,
       "shares": 1,
       "saved": 0,
       "total_interactions": 5,
-      "ig_reels_avg_watch_time": 8032,
-      "ig_reels_video_view_total_time": 1421776
+      "ig_reels_avg_watch_time": 7950,
+      "ig_reels_video_view_total_time": 1423179
     },
     {
       "id": "2026-12-22-07-ramanujan-1729",
@@ -233,15 +233,15 @@
       "hour_ist": 21,
       "duration": 52.02,
       "permalink": "https://www.instagram.com/reel/DhQadslyAw0/",
-      "views": 133,
+      "views": 134,
       "reach": 119,
       "likes": 0,
       "comments": 0,
       "shares": 0,
       "saved": 0,
       "total_interactions": 0,
-      "ig_reels_avg_watch_time": 11232,
-      "ig_reels_video_view_total_time": 1347903
+      "ig_reels_avg_watch_time": 11174,
+      "ig_reels_video_view_total_time": 1352103
     },
     {
       "id": "2026-12-22-05-gend-hawa-mein-mudti-part-2",
@@ -290,15 +290,15 @@
       "hour_ist": 16,
       "duration": 45.64,
       "permalink": "https://www.instagram.com/reel/DhP4MXkhV7a/",
-      "views": 1134,
-      "reach": 1024,
+      "views": 1144,
+      "reach": 1036,
       "likes": 11,
       "comments": 0,
       "shares": 1,
       "saved": 0,
       "total_interactions": 12,
-      "ig_reels_avg_watch_time": 14941,
-      "ig_reels_video_view_total_time": 15255204
+      "ig_reels_avg_watch_time": 15068,
+      "ig_reels_video_view_total_time": 15535493
     },
     {
       "id": "2026-12-22-02-ankur-trainer-propeller",
@@ -348,7 +348,7 @@
       "duration": 42.73,
       "permalink": "https://www.instagram.com/reel/DhN8it4Fy5s/",
       "views": 1210,
-      "reach": 1095,
+      "reach": 1096,
       "likes": 21,
       "comments": 0,
       "shares": 0,
