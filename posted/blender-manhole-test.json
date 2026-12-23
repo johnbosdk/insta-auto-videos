@@ -1,0 +1,139 @@
+{
+  "id": "blender-manhole-test",
+  "post_at": "2026-12-23T10:30:00+05:30",
+  "lang": "hinglish",
+  "category": "science",
+  "label": "Jaano Kyun",
+  "gemini_voice": "Puck",
+  "title": "Manhole ke dhakkan gol kyun hote hain?",
+  "caption": "Sadak ke dhakkan aksar gol kyun hote hain? 🤔\nGol dhakkan apne hi chhed mein gir nahi sakta, kyunki uski chaudai har taraf se barabar hoti hai.\n\nAapki gali ka dhakkan kaisa hai, gol ya chaukor?",
+  "hashtags": [
+    "#science",
+    "#engineering",
+    "#jaanokyun",
+    "#hindifacts",
+    "#amazingfacts"
+  ],
+  "sources": [
+    "https://en.wikipedia.org/wiki/Manhole_cover",
+    "https://www.sciencenews.org/article/rolling-reuleaux"
+  ],
+  "scenes": [
+    {
+      "show": "Dhakkan *gol* hi kyun?",
+      "say": "सड़क पर लगे ढक्कन, अक्सर गोल क्यों होते हैं?",
+      "say_roman": "Sadak par lage dhakkan, aksar gol kyun hote hain?",
+      "video_query": "manhole cover",
+      "video_file": "blender-clips/s0.mp4"
+    },
+    {
+      "show": "*Chaukor* andar gira",
+      "say": "चौकोर ढक्कन को तिरछा घुमाइए, और वो सीधा अंदर गिर सकता है!",
+      "say_roman": "Chaukor dhakkan ko tircha ghumaiye, aur woh seedha andar gir sakta hai!",
+      "video_query": "manhole cover",
+      "video_file": "blender-clips/s1.mp4"
+    },
+    {
+      "show": "Konaa *lamba* hai",
+      "say": "क्योंकि चौकोर का तिरछा नाप, उसकी सीधी भुजा से लंबा होता है।",
+      "say_roman": "Kyunki chaukor ka tircha naap, uski seedhi bhuja se lamba hota hai.",
+      "video_query": "manhole cover",
+      "video_file": "blender-clips/s2.mp4"
+    },
+    {
+      "show": "Har taraf *barabar*",
+      "say": "<gasp> पर गोले की चौड़ाई, हर तरफ़ से बराबर होती है।",
+      "say_roman": "Par gole ki chaudai, har taraf se barabar hoti hai.",
+      "video_query": "manhole cover",
+      "video_file": "blender-clips/s3.mp4"
+    },
+    {
+      "show": "Andar *gir hi nahi* sakta",
+      "say": "इसलिए गोल ढक्कन को कैसे भी घुमाओ, वो किनारे पर अटक जाता है।",
+      "say_roman": "Isliye gol dhakkan ko kaise bhi ghumao, woh kinare par atak jaata hai.",
+      "video_query": "manhole cover",
+      "video_file": "blender-clips/s4.mp4"
+    },
+    {
+      "show": "Bonus: *ludhkao*",
+      "say": "और इतना भारी ढक्कन, लुढ़का कर आराम से ले जा सकते हैं।",
+      "say_roman": "Aur itna bhaari dhakkan, ludhka kar aaraam se le ja sakte hain.",
+      "video_query": "manhole cover",
+      "video_file": "blender-clips/s5.mp4"
+    },
+    {
+      "show": "Aapki gali mein?",
+      "say": "आपकी गली का ढक्कन कैसा है, गोल या चौकोर?",
+      "say_roman": "Aapki gali ka dhakkan kaisa hai, gol ya chaukor?",
+      "video_query": "manhole cover",
+      "video_file": "blender-clips/s6.mp4"
+    }
+  ],
+  "hook_options": [
+    {
+      "say": "सड़क पर लगे ढक्कन, अक्सर गोल क्यों होते हैं?",
+      "show": "Dhakkan *gol* hi kyun?",
+      "score": 8,
+      "style": "why"
+    },
+    {
+      "say": "चौकोर ढक्कन अपने ही छेद में गिर जाए तो?",
+      "show": "*Chaukor* gir gaya toh?",
+      "score": 8,
+      "style": "what if"
+    },
+    {
+      "say": "रोज़ देखते हो, पर गोल क्यों है, पता है?",
+      "show": "Roz dekhte ho, *pata* hai?",
+      "score": 7,
+      "style": "everyday"
+    },
+    {
+      "say": "एक आकार ऐसा है जो अंदर गिर ही नहीं सकता।",
+      "show": "Jo *gir* hi nahi sakta",
+      "score": 7,
+      "style": "number"
+    },
+    {
+      "say": "ढक्कन का गोल होना सिर्फ़ डिज़ाइन है क्या?",
+      "show": "Sirf *design* hai kya?",
+      "score": 6,
+      "style": "myth"
+    }
+  ],
+  "approved_video": true,
+  "media_id": "18041955797904977",
+  "permalink": "https://www.instagram.com/reel/DhRzvtmTNsO/",
+  "timestamp": "2026-12-23T05:00:04+0000",
+  "trial": false,
+  "facebook": {
+    "video_id": "1205742499096079",
+    "permalink": "https://www.facebook.com/reel/1205742499096079/"
+  },
+  "posted_at": "2026-12-23T05:00:44.408577+00:00",
+  "duration": 27.48,
+  "photo_credits": [],
+  "qa": {
+    "warnings": [
+      "unclear words: ढक्कन"
+    ],
+    "info": {
+      "duration": 27.48,
+      "loudness_lufs": -14.5,
+      "music_below_voice_db": 29.2,
+      "listen_back_worst": 0.92,
+      "headline_read": [
+        1.0
+      ]
+    }
+  },
+  "unclear_words": [
+    {
+      "scene": 4,
+      "words": [
+        "ढक्कन"
+      ],
+      "heard": "इसलिए गोल्ड हकन को कैसे भी घुमाओ, वो केनारे पर अटक जाता है।"
+    }
+  ]
+}
