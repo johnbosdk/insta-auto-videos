@@ -27,8 +27,8 @@
   },
   {
    "show": "Bhaari *wazan*",
-   "say": "ट्रेन का भारी वज़न पटरी से स्लीपर पर आता है।",
-   "say_roman": "Train ka bhaari wazan patri se sleeper par aata hai.",
+   "say": "ट्रेन का भारी वज़न पटरी से स्लीपर तक पहुँचता है।",
+   "say_roman": "Train ka bhaari wazan patri se sleeper tak pahunchta hai.",
    "video_query": "railway track",
    "video_file": "blender-clips/s1.mp4"
   },
@@ -62,8 +62,8 @@
   },
   {
    "show": "Kabhi *dhyaan* se dekha?",
-   "say": "आपने कभी पटरी के पत्थर ध्यान से देखे हैं?",
-   "say_roman": "Aapne kabhi patri ke patthar dhyaan se dekhe hain?",
+   "say": "क्या आपने कभी पटरी के पत्थर ध्यान से देखे?",
+   "say_roman": "Kya aapne kabhi patri ke patthar dhyaan se dekhe?",
    "video_query": "railway track",
    "video_file": "blender-clips/s6.mp4"
   }
