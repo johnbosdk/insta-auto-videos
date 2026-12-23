@@ -68,5 +68,5 @@
   "reply_comments_since": "2026-12-20T14:00:00+05:30",
   "ai_visuals_note": "21 Dec 2026: off. The code-drawn 3D look reached ~1,000 people on 8 of 14 reels (15-18 Dec, 20 Dec 21:30); the AI diorama look reached 105-205 on all 9 of its reels (19-20 Dec).",
   "gemini_voice": true,
-  "youtube_slots": ["12:30", "20:30"]
+  "youtube_slots": ["20:30"]
 }
