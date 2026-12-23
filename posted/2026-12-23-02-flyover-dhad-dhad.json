@@ -1,0 +1,235 @@
+{
+  "id": "2026-12-23-02-flyover-dhad-dhad",
+  "post_at": "2026-12-23T14:30:00+05:30",
+  "lang": "hi",
+  "category": "everyday",
+  "style": "3d",
+  "niche": "Ye kaise banta hai? (engineering marvels)",
+  "pronounce": {},
+  "label": "विज्ञान",
+  "title": "फ़्लाईओवर पर बस धड़-धड़ क्यों करती है? पुल के लोहे के दाँतों का राज़",
+  "hook_options": [
+    {
+      "say": "फ़्लाईओवर पर बस बार-बार धड़-धड़ क्यों करती है?",
+      "show": "फ़्लाईओवर पर *धड़-धड़* क्यों?",
+      "score": 8,
+      "style": "why does"
+    },
+    {
+      "say": "100 मीटर का पुल सर्दी-गर्मी में 5 सेंटीमीटर क्यों बढ़ता-घटता है?",
+      "show": "पुल *5 cm* बढ़ता है?",
+      "score": 10,
+      "style": "a striking number"
+    },
+    {
+      "say": "अगर फ़्लाईओवर में ये लोहे के दाँत न हों, तो क्या होगा?",
+      "show": "दाँत न हों *तो?*",
+      "score": 8,
+      "style": "what if"
+    },
+    {
+      "say": "फ़्लाईओवर पर लोहे के ये दाँत रोज़ देखते हो, पर क्यों हैं?",
+      "show": "सड़क में *लोहे के दाँत?*",
+      "score": 8,
+      "style": "everyone sees, nobody notices"
+    },
+    {
+      "say": "क्या फ़्लाईओवर के बीच ये गैप ख़तरनाक है?",
+      "show": "पुल में *गैप* ख़तरनाक?",
+      "score": 8,
+      "style": "is it dangerous"
+    },
+    {
+      "say": "फ़्लाईओवर के टुकड़े आपस में कैसे जोड़े जाते हैं?",
+      "show": "पुल का *जोड़* कैसे?",
+      "score": 8,
+      "style": "how is it built"
+    },
+    {
+      "say": "लोग सोचते हैं ये टूटी सड़क है, पर ये जानबूझकर बना गैप है।",
+      "show": "टूटी सड़क? *नहीं!*",
+      "score": 8,
+      "style": "myth vs fact"
+    },
+    {
+      "say": "गर्मी में फ़्लाईओवर लंबा क्यों हो जाता है?",
+      "show": "गर्मी में पुल *लंबा?*",
+      "score": 8,
+      "style": "why does"
+    },
+    {
+      "say": "बस के नीचे वो धड़-धड़ पुल की ग़लती है या समझदारी?",
+      "show": "*ग़लती* या समझदारी?",
+      "score": 8,
+      "style": "myth vs fact"
+    },
+    {
+      "say": "हर फ़्लाईओवर पर कुछ मीटर बाद लोहे की कंघी क्यों लगी है?",
+      "show": "पुल पर *लोहे की कंघी?*",
+      "score": 7,
+      "style": "everyone sees, nobody notices"
+    }
+  ],
+  "scenes": [
+    {
+      "emoji": "🚌",
+      "show": "फ़्लाईओवर पर *धड़-धड़* क्यों?",
+      "pace": "fast",
+      "say": "फ़्लाईओवर पर बस बार-बार धड़-धड़ क्यों करती है?",
+      "visual": "Low close shot of a city bus wheel rolling over a steel comb-shaped expansion joint on an elevated concrete flyover in bright morning sun, the bus bouncing slightly",
+      "sfx": "city/distant",
+      "three": "export default function build({THREE, kit, params}) {\n  // A bright low-poly city with an elevated flyover. The deck is made of concrete slabs; between two of them sits a\n  // steel finger expansion joint (interlocking comb teeth). A bus rolls over it with a small bump. Side sets: a glass\n  // pickle jar whose metal lid loosens under warm water (X = 300), and a no-joint deck that pushes and cracks (X = -300).\n  const shot = params.shot || 'hook', D = params.duration || 4, S = params.start || 0;\n  const SUNSET = shot === 'breathe' || shot === 'ask';\n  const {scene, camera, key} = kit.world(SUNSET\n    ? {sky: 'day', top: '#4a63b8', bottom: '#ffc89a', fogDensity: shot === 'ask' ? 0.0016 : 0.003, keyPos: [-45, 26, 25], shadowSize: 70, fov: 40}\n    : {sky: 'day', top: '#4c9df2', bottom: '#dff1ff', fogDensity: 0.0035, keyPos: [22, 40, 28], shadowSize: 34, fov: 42});\n  kit.seed(2312);\n  key.color.set(SUNSET ? 0xffc490 : 0xfff3e0); key.intensity = SUNSET ? 2.1 : 2.5;\n  const hemi = new THREE.HemisphereLight(0xe8f2ff, 0x8a7a5a, 0.35); scene.add(hemi);\n  const H = 6, TOP = H + 0.08;                       // deck top (asphalt surface)\n  const anchors = {};\n  const mark = (name, x, y, z, parent) => { const o = new THREE.Object3D(); o.position.set(x, y, z); (parent || scene).add(o); anchors[name] = o; return o; };\n\n  // ---------------------------------------------------------------- ground, road, city\n  scene.add(kit.ground({color: SUNSET ? 0x9cb56a : 0x9fcf6e}));\n  scene.add(kit.at(kit.box(13, 0.06, 420, 0x5d6372, {cast: false}), 0, 0.03, -40));\n  for (let z = -240; z < 160; z += 7) scene.add(kit.at(kit.box(0.25, 0.07, 3, kit.mat(0xf4f4ee), {cast: false}), 0, 0.05, z));\n  const HC = [0xff8a65, 0x4cc9a6, 0xffd166, 0x7aa7ff, 0xf472b6, 0xa3e635, 0xf4a261, 0xc9a0dc];\n  for (let i = 0; i < 46; i++) for (const sd of [-1, 1]) {\n    const x = sd * kit.rand(11, 46), z = kit.rand(-200, 90), h = kit.rand(2.5, 7), w = kit.rand(3.2, 6);\n    if (Math.abs(x) > 36 && Math.abs(x) < 54) continue;\n    scene.add(kit.at(kit.house({w, d: kit.rand(3.2, 5.5), h, color: HC[(i * 3 + (sd > 0 ? 1 : 0)) % 8], roof: [0xb83b3b, 0x3b6fd1, 0x7a4fd1, 0xd97b29][i % 4], lit: false}), x, 0, z, kit.rand(-0.2, 0.2)));\n  }\n  for (let i = 0; i < 70; i++) {\n    const sd = i % 2 ? 1 : -1, x = sd * kit.rand(7.5, 48), z = kit.rand(-210, 90);\n    scene.add(kit.at(kit.tree({h: kit.rand(2.4, 4.2), color: 0x2f8a52, color2: 0x48b86b}), x, 0, z));\n  }\n  const sun = kit.sun({r: SUNSET ? 7 : 5}); sun.position.set(SUNSET ? -110 : -70, SUNSET ? 20 : 60, -230); scene.add(sun);\n  for (let i = 0; i < 9; i++) { const c = kit.cloud({size: kit.rand(1.4, 2.6), color: SUNSET ? 0xffe0c8 : 0xffffff}); c.position.set(kit.rand(-120, 120), kit.rand(38, 60), kit.rand(-260, -60)); scene.add(c); }\n  // cars on the road below\n  const cars = [];\n  for (let i = 0; i < 8; i++) {\n    const c = kit.car({color: HC[i % 8]}); const dir = i % 2 ? 1 : -1;\n    c.userData = {x: dir > 0 ? 3.2 : -3.2, z0: kit.rand(-200, 100), v: kit.rand(7, 11) * dir};\n    c.rotation.y = dir > 0 ? Math.PI : 0; scene.add(c); cars.push(c);\n  }\n\n  // ---------------------------------------------------------------- the flyover\n  const CONC = 0xe3dccd, ASPH = 0x4b515e, STEEL = 0xc3cad4, PLATE = 0x7c8592;\n  const L = 24;                                       // slab length; joints at every multiple of L\n  const slabMesh = (len) => {\n    const g = new THREE.Group();\n    g.add(kit.at(kit.box(9.4, 0.9, len, CONC), 0, H - 0.45, 0));\n    g.add(kit.at(kit.box(8.6, 0.08, len - 2.6, ASPH, {cast: false}), 0, H + 0.04, 0));\n    for (const s of [-1, 1]) {\n      g.add(kit.at(kit.box(0.4, 0.95, len, 0xf3ede2), s * 4.5, H + 0.47, 0));\n      g.add(kit.at(kit.box(0.42, 0.14, len, 0xf2b134, {cast: false}), s * 4.5, H + 0.2, 0));\n    }\n    for (let z = -len / 2 + 2.5; z < len / 2 - 2.5; z += 4.5) g.add(kit.at(kit.box(0.18, 0.09, 2.2, kit.mat(0xf4f4ee, {rough: 0.6}), {cast: false}), 0, H + 0.06, z));\n    return g;\n  };\n  const pillar = (z) => {\n    const g = new THREE.Group();\n    g.add(kit.at(kit.cyl(0.95, 1.1, H - 0.9, 0xd6cfbf, 14), 0, (H - 0.9) / 2, 0));\n    g.add(kit.at(kit.box(6.5, 0.7, 2.2, 0xd6cfbf), 0, H - 1.25, 0));\n    g.position.z = z; return g;\n  };\n  // static slabs away from the main joint, with simple joint strips that can glow\n  const strips = [];\n  for (let k = -6; k <= 5; k++) {\n    const zc = k * L + L / 2;\n    if (k === -1 || k === 0) continue;\n    const s = slabMesh(L - 0.5); s.position.z = zc; scene.add(s);\n    scene.add(pillar(zc));\n  }\n  for (let k = -6; k <= 6; k++) {\n    if (k === 0) continue;\n    const z = k * L;\n    const st = kit.box(8.6, 0.06, 0.55, kit.glowMat(0x9fe8ff, 0.0), {cast: false}); st.position.set(0, H + 0.06, z); scene.add(st);\n    const dark = kit.box(8.6, 0.05, 0.5, 0x2a2f3a, {cast: false}); dark.position.set(0, H + 0.045, z); scene.add(dark);\n    st.visible = false; strips.push({z, mesh: st});\n  }\n  // the two moving slabs around the main joint at z = 0\n  const slabA = new THREE.Group(), slabB = new THREE.Group();   // A: z > 0, B: z < 0\n  const bodyA = slabMesh(L - 0.6); bodyA.position.z = L / 2; slabA.add(bodyA);\n  const bodyB = slabMesh(L - 0.6); bodyB.position.z = -L / 2; slabB.add(bodyB);\n  scene.add(slabA, slabB, pillar(L / 2), pillar(-L / 2));\n  for (const s of [-1, 1]) { const r = kit.box(9.4, 0.9, 40.6, CONC); r.position.set(0, H / 2 - 0.45, s * 164); r.rotation.x = s * 0.149; scene.add(r);\n    const ra = kit.box(8.6, 0.08, 40.6, ASPH, {cast: false}); ra.position.set(0, H / 2 + 0.04, s * 164); ra.rotation.x = s * 0.149; scene.add(ra); }\n  // end plates and interlocking teeth\n  const teethA = new THREE.Group(), teethB = new THREE.Group();\n  const toothMat = kit.mat(STEEL, {metal: 0.55, rough: 0.35}), plateMat = kit.mat(PLATE, {metal: 0.4, rough: 0.5});\n  const NT = 15, PITCH = 0.56;\n  for (let i = 0; i < NT; i++) {\n    const x = -((NT - 1) / 2) * PITCH + i * PITCH;\n    const t = new THREE.Mesh(new THREE.BoxGeometry(0.27, 0.12, 1.05), toothMat); t.castShadow = true; t.receiveShadow = true;\n    if (i % 2 === 0) { t.position.set(x, TOP + 0.04, -0.12); teethA.add(t); }\n    else { t.position.set(x, TOP + 0.04, 0.12); teethB.add(t); }\n  }\n  const plateA = new THREE.Mesh(new THREE.BoxGeometry(8.6, 0.1, 1.3), plateMat); plateA.position.set(0, H + 0.03, 0.95); plateA.receiveShadow = true;\n  const plateB = new THREE.Mesh(new THREE.BoxGeometry(8.6, 0.1, 1.3), plateMat); plateB.position.set(0, H + 0.03, -0.95); plateB.receiveShadow = true;\n  const sealA = kit.box(8.6, 0.06, 0.32, 0x2a2f3a, {cast: false}); sealA.position.set(0, H + 0.035, 0.5);\n  const sealB = kit.box(8.6, 0.06, 0.32, 0x2a2f3a, {cast: false}); sealB.position.set(0, H + 0.035, -0.5);\n  slabA.add(teethA, plateA, sealA); slabB.add(teethB, plateB, sealB);\n  const slot = kit.box(8.4, 0.85, 1.0, 0x1b1f28, {cast: false}); slot.position.set(0, H - 0.5, 0); scene.add(slot);\n  const gapGlow = kit.box(8.4, 0.05, 0.4, kit.glowMat(0x7fdcff, 0.0), {cast: false}); gapGlow.position.set(0, H + 0.02, 0); scene.add(gapGlow);\n  const ring = new THREE.Mesh(new THREE.RingGeometry(0.5, 0.75, 40), new THREE.MeshBasicMaterial({color: 0xffe08a, transparent: true, opacity: 0, side: THREE.DoubleSide, depthWrite: false}));\n  ring.rotation.x = -Math.PI / 2; scene.add(ring);\n  mark('joint', 0.6, TOP + 0.12, 0);\n  mark('gap', 0, TOP + 0.12, 0);\n  const setGap = (g) => {           // g = distance between slab ends (0.2 .. 1.0)\n    const d = (g - 0.6) / 2;\n    slabA.position.z = d; slabB.position.z = -d;\n    slot.scale.z = Math.max(0.2, g + 0.2);\n  };\n  // heat shimmer sprites over the deck\n  const shimmer = [];\n  for (let i = 0; i < 12; i++) { const h = kit.halo(0xffa040, 3.5, 0); h.position.set(kit.rand(-4, 4), TOP + 0.5, kit.rand(-8, 14)); scene.add(h); shimmer.push(h); }\n\n  // ---------------------------------------------------------------- the bus\n  const bus = new THREE.Group();\n  bus.add(kit.at(kit.box(2.5, 2.4, 10, 0xf26b3a), 0, 1.75, 0));\n  bus.add(kit.at(kit.box(2.52, 0.28, 10.02, 0xffffff, {cast: false}), 0, 1.0, 0));\n  bus.add(kit.at(kit.box(2.3, 0.3, 8.6, 0xe25a2b), 0, 3.1, 0.2));\n  for (const s of [-1, 1]) bus.add(kit.at(kit.box(0.05, 0.85, 8.2, kit.mat(0xbfe3ff, {rough: 0.2, metal: 0.3, emissive: 0x6aa8d8, ei: 0.25}), {cast: false}), s * 1.26, 2.25, 0.3));\n  bus.add(kit.at(kit.box(2.2, 1.1, 0.05, kit.mat(0xbfe3ff, {rough: 0.2, metal: 0.3}), {cast: false}), 0, 2.3, -5.02));\n  const wheels = [];\n  for (const z of [-3.4, 3.4]) for (const s of [-1, 1]) {\n    const w = new THREE.Group();\n    const tyre = kit.cyl(0.58, 0.58, 0.42, 0x23262d, 16); tyre.rotation.z = Math.PI / 2; w.add(tyre);\n    const hub = kit.cyl(0.28, 0.28, 0.44, 0xb8c0cc, 8); hub.rotation.z = Math.PI / 2; w.add(hub);\n    w.position.set(s * 1.12, 0.58, z); w.userData.z = z; bus.add(w); wheels.push(w);\n  }\n  const hl = kit.glowLight(0xfff1c4, {size: 0.2, intensity: 4, halo: 0.7}), hr = kit.glowLight(0xfff1c4, {size: 0.2, intensity: 4, halo: 0.7});\n  hl.position.set(-0.85, 1.05, -5.05); hr.position.set(0.85, 1.05, -5.05); bus.add(hl, hr);\n  bus.position.set(-2.0, TOP, 40); scene.add(bus);\n  const bump = (z) => 0.13 * Math.max(0, 1 - Math.abs(z) / 0.7);\n  const busAt = (zf) => {                               // zf = bus centre z on the deck, lane x = -2\n    const zF = zf - 3.4, zR = zf + 3.4;\n    const bF = bump(zF), bR = bump(zR);\n    bus.position.set(-2.0, TOP + 0.5 * (bF + bR), zf);\n    bus.rotation.x = (bF - bR) * 0.06;\n    wheels.forEach(w => { w.children[0].rotation.x = -zf / 0.58; w.children[1].rotation.x = -zf / 0.58; });\n    return Math.max(bF, bR) / 0.13;                     // 0..1 how hard a wheel is on the joint\n  };\n\n  // ---------------------------------------------------------------- jar set (X = 300)\n  const JX = 300, jar = new THREE.Group();\n  jar.add(kit.at(kit.box(12, 1, 7, 0xe9c99a), JX, 0.5, 0));\n  jar.add(kit.at(kit.box(16, 10, 0.4, 0x9fd8cb), JX, 5, -3.2));\n  for (let i = 0; i < 6; i++) jar.add(kit.at(kit.box(2.5, 2.5, 0.05, 0xc6ece3, {cast: false}), JX - 6.5 + i * 2.6, 6.5, -2.98));\n  const glass = kit.cyl(1.15, 1.15, 2.8, kit.mat(0xd8f3ff, {opacity: 0.38, rough: 0.1, metal: 0.1}), 24); glass.position.set(JX, 2.4, 0); jar.add(glass);\n  jar.add(kit.at(kit.cyl(1.02, 1.02, 1.9, 0xe08a2c, 20), JX, 1.95, 0));\n  for (let i = 0; i < 14; i++) jar.add(kit.at(kit.ball(kit.rand(0.18, 0.3), [0xf2a541, 0xc2491d, 0x9fb03a][i % 3], 0), JX + kit.rand(-0.75, 0.75), kit.rand(1.3, 2.7), kit.rand(-0.75, 0.75)));\n  const lid = new THREE.Group();\n  lid.add(kit.cyl(1.26, 1.26, 0.5, kit.mat(0xd2d8e0, {metal: 0.75, rough: 0.28}), 28));\n  for (let i = 0; i < 18; i++) { const r = kit.box(0.12, 0.42, 0.14, i % 6 === 0 ? 0xff5a4a : 0x9aa3ae); const a = i / 18 * Math.PI * 2; r.position.set(Math.cos(a) * 1.29, 0, Math.sin(a) * 1.29); r.rotation.y = -a; lid.add(r); }\n  lid.position.set(JX, 4.05, 0); jar.add(lid);\n  const tapG = new THREE.Group();\n  tapG.add(kit.at(kit.cyl(0.25, 0.25, 3.2, 0xc8cfd8, 10), JX + 0.6, 7.6, -1.6, 0, Math.PI / 2, 0));\n  tapG.add(kit.at(kit.cyl(0.22, 0.22, 0.9, 0xc8cfd8, 10), JX + 0.6, 7.25, 0));\n  tapG.add(kit.at(kit.box(0.9, 0.2, 0.3, 0xe85d5d), JX + 0.6, 8.0, -0.9));\n  jar.add(tapG);\n  const stream = kit.cyl(0.13, 0.17, 2.4, kit.mat(0x9fdcff, {opacity: 0.75, rough: 0.1, emissive: 0x5fb8ff, ei: 0.25}), 10, {cast: false});\n  stream.position.set(JX + 0.6, 5.55, 0); jar.add(stream);\n  const drops = [];\n  for (let i = 0; i < 12; i++) { const d = kit.ball(0.08, kit.mat(0xbfe8ff, {opacity: 0.85}), 0, {cast: false}); d.userData.ph = i / 12; d.userData.a = i * 2.4; jar.add(d); drops.push(d); }\n  const steam = [];\n  for (let i = 0; i < 7; i++) { const h = kit.halo(0xffffff, 2.2, 0); h.position.set(JX + kit.rand(-0.8, 1.4), 4.6, kit.rand(-0.5, 0.6)); jar.add(h); steam.push(h); }\n  const arrow = new THREE.Group();\n  arrow.add(new THREE.Mesh(new THREE.TorusGeometry(1.75, 0.07, 8, 40, Math.PI * 1.1), kit.glowMat(0xffb020, 1.6)));\n  const head = kit.cone(0.22, 0.5, kit.glowMat(0xffb020, 1.6), 10); head.position.set(1.75, -0.2, 0); head.rotation.z = Math.PI; arrow.add(head);\n  arrow.rotation.x = -Math.PI / 2; arrow.position.set(JX, 4.05, 0); jar.add(arrow);\n  scene.add(jar);\n  mark('lid', JX, 4.3, 0);\n\n  // ---------------------------------------------------------------- crack set (X = -300)\n  const CX = -300, crack = new THREE.Group();\n  const cA = new THREE.Group(), cB = new THREE.Group();\n  const cbA = slabMesh(14); cbA.position.z = -7; cA.add(cbA); cA.position.set(CX, 0, 14);\n  const cbB = slabMesh(14); cbB.position.z = 7; cB.add(cbB); cB.position.set(CX, 0, -14);\n  crack.add(cA, cB);\n  for (const z of [-9, 9]) { const p = pillar(z); p.position.x = CX; crack.add(p); }\n  const pushA = kit.cone(0.9, 2.0, kit.glowMat(0xff7a2a, 1.4), 10), pushB = kit.cone(0.9, 2.0, kit.glowMat(0xff7a2a, 1.4), 10);\n  pushA.rotation.x = -Math.PI / 2; pushB.rotation.x = Math.PI / 2; crack.add(pushA, pushB);\n  const crackSegs = [];\n  let cx = -4.2, cz = 0;\n  for (let i = 0; i < 16; i++) {\n    const nx = cx + 0.56, nz = kit.rand(-0.45, 0.45);\n    const len = Math.hypot(nx - cx, nz - cz);\n    const seg = kit.box(0.32, 0.08, len, kit.glowMat(0xff4a1a, 3.2), {cast: false});\n    seg.position.set(CX + (cx + nx) / 2, TOP + 0.1, (cz + nz) / 2); seg.rotation.y = Math.atan2(nx - cx, nz - cz);\n    seg.visible = false; crack.add(seg); crackSegs.push(seg); cx = nx; cz = nz;\n  }\n  const sideCrack = [];\n  for (let i = 0; i < 5; i++) { const s = kit.box(0.08, 0.32, 0.1, kit.glowMat(0xff5a2a, 2.2), {cast: false}); s.position.set(CX + 4.72, H - 0.2 - i * 0.16, kit.rand(-0.2, 0.2)); s.visible = false; crack.add(s); sideCrack.push(s); }\n  const dust = [];\n  for (let i = 0; i < 8; i++) { const h = kit.halo(0xfff0d8, 2.5, 0); h.position.set(CX + kit.rand(-4, 4), TOP + 0.4, kit.rand(-0.5, 0.5)); crack.add(h); dust.push(h); }\n  scene.add(crack);\n  for (let i = 0; i < 26; i++) { const sd = i % 2 ? 1 : -1, x = CX + sd * kit.rand(9, 30), z = kit.rand(-40, 30);\n    if (i % 3) crack.add(kit.at(kit.house({w: kit.rand(3, 5), d: 4, h: kit.rand(2.5, 5), color: HC[i % 8], roof: [0xb83b3b, 0x3b6fd1, 0x7a4fd1][i % 3], lit: false}), x, 0, z));\n    else crack.add(kit.at(kit.tree({h: kit.rand(2.4, 4), color: 0x2f8a52, color2: 0x48b86b}), x, 0, z)); }\n  crack.add(kit.at(kit.box(13, 0.06, 120, 0x5d6372, {cast: false}), CX, 0.03, 0));\n  mark('crack', CX, TOP + 0.3, 0);\n\n  // ---------------------------------------------------------------- extra flyovers for the closing city shot\n  const extra = new THREE.Group();\n  const mkFly = (x0, z0, len, rotY, h) => {\n    const g = new THREE.Group();\n    g.add(kit.at(kit.box(9, 0.9, len, CONC), 0, h - 0.45, 0));\n    g.add(kit.at(kit.box(8.4, 0.08, len, ASPH, {cast: false}), 0, h + 0.04, 0));\n    for (const s of [-1, 1]) g.add(kit.at(kit.box(0.4, 0.9, len, 0xf3ede2), s * 4.4, h + 0.45, 0));\n    for (let z = -len / 2 + 12; z < len / 2; z += 24) {\n      g.add(kit.at(kit.cyl(0.9, 1.0, h - 0.9, 0xd6cfbf, 12), 0, (h - 0.9) / 2, z));\n      g.add(kit.at(kit.box(8.4, 0.05, 0.5, 0x2a2f3a, {cast: false}), 0, h + 0.05, z + 12));\n    }\n    g.position.set(x0, 0, z0); g.rotation.y = rotY; extra.add(g); return g;\n  };\n  mkFly(0, -150, 180, Math.PI / 2, 11);\n  mkFly(46, -40, 240, 0, 7);\n  mkFly(-46, -40, 240, 0, 7);\n  const topCars = [];\n  for (let i = 0; i < 10; i++) {\n    const c = kit.car({color: HC[(i + 3) % 8]}); c.scale.setScalar(0.9);\n    c.userData = {lane: i % 3, off: kit.rand(0, 1), dir: i % 2 ? 1 : -1};\n    scene.add(c); topCars.push(c);\n  }\n  extra.visible = shot === 'ask' || shot === 'breathe';\n  scene.add(extra);\n\n  const strength = SUNSET ? 0.55 : 0.4;\n  return {\n    scene, camera, anchors,\n    bloom: {strength, radius: 0.5, threshold: 0.86},\n    update(t) {\n      const T = t + S;\n      cars.forEach(c => { const u = c.userData; const z = ((u.z0 + u.v * T) % 300 + 300) % 300 - 210; c.position.set(u.x, 0, z); });\n      topCars.forEach((c, i) => {\n        const u = c.userData, p = ((u.off + T * 0.035 * u.dir) % 1 + 1) % 1;\n        c.visible = extra.visible;\n        if (u.lane === 0) { c.position.set(-120 + 240 * p, 11.08, -150 + (u.dir > 0 ? 2 : -2)); c.rotation.y = u.dir > 0 ? -Math.PI / 2 : Math.PI / 2; }\n        else { const x = u.lane === 1 ? 46 : -46; c.position.set(x + (u.dir > 0 ? 2 : -2), 7.08, -160 + 240 * p); c.rotation.y = u.dir > 0 ? Math.PI : 0; }\n      });\n      setGap(0.6);\n      gapGlow.material.emissiveIntensity = 0; gapGlow.visible = false;\n      ring.material.opacity = 0;\n      shimmer.forEach(h => { h.material.opacity = 0; });\n      strips.forEach(s => { s.mesh.material.emissiveIntensity = 0; s.mesh.visible = false; });\n      slabA.scale.z = 1;\n      key.target.position.set(0, H, 0); key.position.set(22, H + 40, 28);\n      const sky = (warm) => { key.color.setRGB(1, kit.lerp(0.85, 0.97, 1 - warm), kit.lerp(0.7, 1.0, 1 - warm)); hemi.color.setRGB(kit.lerp(0.82, 1, warm), kit.lerp(0.9, 0.9, warm), kit.lerp(1, 0.8, warm)); };\n\n      if (shot === 'hook') {\n        const k = busAt(7.0 - 3.0 * t);\n        ring.position.set(-0.88, TOP + 0.13, 0); ring.scale.setScalar(1 + (1 - k) * 2.5); ring.material.opacity = 0.85 * k;\n        sun.visible = false;\n        kit.shots(camera, [{t: 0, pos: [2.4, TOP + 2.3, -6.4], target: [-0.9, TOP + 0.5, 1.6], fov: 46},\n                           {t: 4, pos: [3.0, TOP + 2.7, -7.6], target: [-0.9, TOP + 0.8, 1.6], fov: 46}], t);\n      } else if (shot === 'joint') {\n        busAt(60); sun.visible = false;\n        setGap(0.6 + 0.08 * Math.sin(T * 1.4));\n        kit.shots(camera, [{t: 0, pos: [1.5, TOP + 7.5, 7.5], target: [0, TOP, 0], fov: 42},\n                           {t: Math.max(2.5, D), pos: [1.3, TOP + 2.0, 2.2], target: [0.2, TOP, -0.2], fov: 42}], t);\n      } else if (shot === 'heat') {\n        busAt(60);\n        const ph = kit.smooth(kit.prog(t, 0.2, D * 0.5)) - kit.smooth(kit.prog(t, D * 0.55, D - 0.1));   // 0 -> 1 -> 0\n        const warm = ph;\n        setGap(0.95 - 0.75 * warm);\n        sky(warm);\n        shimmer.forEach((h, i) => { h.material.opacity = 0.35 * warm * (0.5 + 0.5 * Math.sin(T * 3 + i)); h.position.y = TOP + 0.4 + ((T * 0.7 + i * 0.37) % 2.2); });\n        gapGlow.material.color.setRGB(kit.lerp(0.5, 1, warm), kit.lerp(0.85, 0.55, warm), kit.lerp(1, 0.25, warm));\n        gapGlow.material.emissive.copy(gapGlow.material.color); gapGlow.material.emissiveIntensity = 0.8; gapGlow.visible = true;\n        sun.position.set(-40, kit.lerp(30, 70, warm), -160);\n        kit.orbit(camera, [0, TOP, 1.0], 10.5, 6.2, 40 + t * 5);\n      } else if (shot === 'jar') {\n        busAt(60);\n        key.target.position.set(JX, 2, 0); key.position.set(JX + 14, 26, 18);\n        const loose = kit.easeInOut(kit.prog(t, 0.5, D - 0.3));\n        lid.rotation.y = loose * Math.PI * 1.3; lid.position.y = 4.05 + 0.22 * loose;\n        arrow.rotation.z = -loose * Math.PI * 0.6; arrow.position.y = 4.1 + 0.22 * loose;\n        arrow.visible = t > 0.4;\n        stream.scale.x = stream.scale.z = 1 + 0.08 * Math.sin(T * 20);\n        drops.forEach(d => { const c = (T * 1.6 + d.userData.ph) % 1; const a = d.userData.a; d.position.set(JX + 0.6 + Math.cos(a) * c * 1.3, 4.35 + 0.9 * c - 1.6 * c * c, Math.sin(a) * c * 1.3); });\n        steam.forEach((h, i) => { const c = (T * 0.35 + i / 7) % 1; h.material.opacity = 0.45 * Math.sin(c * Math.PI); h.position.y = 4.5 + c * 3; });\n        kit.shots(camera, [{t: 0, pos: [JX + 4.6, 6.6, 11.5], target: [JX + 0.2, 3.9, 0], fov: 40},\n                           {t: Math.max(2.5, D), pos: [JX + 3.6, 6.0, 9.6], target: [JX + 0.2, 3.9, 0], fov: 40}], t);\n      } else if (shot === 'crack') {\n        busAt(60);\n        key.target.position.set(CX, H, 0); key.position.set(CX + 22, H + 40, 28);\n        const p = kit.prog(t, 0.2, D * 0.85);\n        const push = kit.easeIn(p);\n        pushA.position.set(CX, TOP + 2.2, 9 - 2 * kit.easeOut(kit.prog(t, 0, 1.2)) + 0.25 * Math.sin(T * 9));\n        pushB.position.set(CX, TOP + 2.2, -9 + 2 * kit.easeOut(kit.prog(t, 0, 1.2)) - 0.25 * Math.sin(T * 9));\n        cA.rotation.x = 0.035 * push; cB.rotation.x = -0.035 * push;\n        const shake = p > 0.35 ? 0.03 * Math.sin(T * 60) : 0;\n        cA.position.x = CX + shake; cB.position.x = CX - shake;\n        const n = Math.floor(kit.prog(t, D * 0.25, D * 0.8) * crackSegs.length);\n        crackSegs.forEach((s, i) => { s.visible = i < n; s.position.y = TOP + 0.1 + 0.4 * push; });\n        sideCrack.forEach((s, i) => { s.visible = n > 4 + i * 2; s.position.y = H - 0.2 - i * 0.16 + 0.35 * push; });\n        dust.forEach((h, i) => { h.material.opacity = n > 8 ? 0.4 * (0.5 + 0.5 * Math.sin(T * 4 + i)) : 0; h.position.y = TOP + 0.6 + 0.4 * push + ((T * 0.6 + i * 0.3) % 1.4); });\n        kit.shots(camera, [{t: 0, pos: [CX + 10, H + 9, 22], target: [CX, TOP, -1], fov: 44},\n                           {t: Math.max(2.5, D), pos: [CX + 8, H + 7, 17], target: [CX, TOP + 0.3, -1], fov: 44}], t);\n      } else if (shot === 'gap') {\n        busAt(60); sun.visible = false;\n        const c = 0.5 - 0.5 * Math.cos(T * 2 * Math.PI / 3.2);     // 0 = summer (closed), 1 = winter (open)\n        setGap(0.2 + 0.8 * c);\n        sky(1 - c);\n        gapGlow.material.color.setRGB(kit.lerp(1, 0.5, c), kit.lerp(0.55, 0.85, c), kit.lerp(0.25, 1, c));\n        gapGlow.material.emissive.copy(gapGlow.material.color); gapGlow.material.emissiveIntensity = 1.2; gapGlow.visible = true;\n        kit.shots(camera, [{t: 0, pos: [4.4, TOP + 2.6, 3.2], target: [0.3, TOP, 0], fov: 40},\n                           {t: Math.max(2.5, D), pos: [3.6, TOP + 2.1, 2.5], target: [0.3, TOP, 0], fov: 40}], t);\n      } else if (shot === 'breathe' || shot === 'ask') {\n        const zb = shot === 'breathe' ? 34 - 13 * t : 50 - 13 * t;\n        const k = busAt(zb);\n        ring.position.set(-3.1, TOP + 0.13, 0); ring.scale.setScalar(1.5 + (1 - k) * 3); ring.material.opacity = 0.9 * k;\n        gapGlow.material.color.set(0x9fe8ff); gapGlow.material.emissive.set(0x9fe8ff); gapGlow.material.emissiveIntensity = 2.5 * k; gapGlow.visible = k > 0.02;\n        strips.forEach(s => { const d = Math.min(Math.abs(zb - 3.4 - s.z), Math.abs(zb + 3.4 - s.z)); s.mesh.material.emissiveIntensity = 2.5 * Math.max(0, 1 - d / 1.5); s.mesh.visible = d < 1.5; });\n        key.target.position.set(0, 0, -20); key.position.set(-45, 26, 5);\n        if (shot === 'breathe') {\n          kit.shots(camera, [{t: 0, pos: [24, H + 15, 36], target: [-2, TOP, 0], fov: 38},\n                             {t: Math.max(2.5, D), pos: [20, H + 13, 26], target: [-2, TOP, -8], fov: 38}], t);\n        } else {\n          kit.orbit(camera, [0, 6, -50], 95, 48, 28 + t * 4);\n        }\n      } else {\n        busAt(60);\n        kit.orbit(camera, [0, TOP, 0], 14, 6, 30 + t * 8);\n      }\n    },\n  };\n}",
+      "params": {
+        "shot": "hook"
+      }
+    },
+    {
+      "emoji": "🦷",
+      "show": "पुल के बीच *दाँतों* वाला जोड़",
+      "say": "वहाँ पुल के टुकड़ों के बीच, दाँतों वाला जोड़ है।",
+      "visual": "The camera glides down onto interlocking steel finger teeth bridging a narrow gap between two concrete slabs of a flyover deck in soft sunlight",
+      "callouts": [
+        {
+          "anchor": "joint",
+          "title": "एक्सपैंशन जॉइंट",
+          "text": "लोहे के दाँत आपस में फँसे",
+          "at": 1.0,
+          "side": "up"
+        }
+      ],
+      "same_as": 0,
+      "cut": true,
+      "params": {
+        "shot": "joint"
+      }
+    },
+    {
+      "emoji": "🌡️",
+      "show": "गर्मी में *फैले*, सर्दी में सिकुड़े",
+      "say": "कंक्रीट गर्मी में फैलता, सर्दी में सिकुड़ता है।",
+      "visual": "Heat haze shimmering over a concrete flyover deck under a blazing sun, then the light turning cool blue as the slab ends slowly slide apart",
+      "same_as": 0,
+      "cut": true,
+      "params": {
+        "shot": "heat"
+      }
+    },
+    {
+      "emoji": "🫙",
+      "show": "गर्म पानी से *ढक्कन* ढीला",
+      "say": "जैसे गर्म पानी से जार का कसा ढक्कन ढीला होता है।",
+      "visual": "A glass pickle jar with a metal lid on a kitchen counter under a stream of warm steaming tap water, the lid slowly turning loose",
+      "same_as": 0,
+      "cut": true,
+      "params": {
+        "shot": "jar"
+      }
+    },
+    {
+      "emoji": "💥",
+      "show": "बिना जोड़ के *दरार*",
+      "say": "बिना जोड़ के, पुल खुद को धकेलकर चटक जाता।",
+      "visual": "Two concrete bridge slabs with no gap pressing against each other in harsh sunlight, the deck lifting slightly as a glowing crack spreads across the surface",
+      "sfx": "ice/crack",
+      "same_as": 0,
+      "cut": true,
+      "params": {
+        "shot": "crack"
+      }
+    },
+    {
+      "emoji": "📏",
+      "show": "100 मीटर पर *5 सेंटीमीटर*",
+      "pace": "slow",
+      "big": "5 cm",
+      "say": "100 मीटर का पुल, सर्दी-गर्मी में करीब 5 सेंटीमीटर बढ़-घटता है!",
+      "visual": "Close view of steel expansion joint teeth sliding open and closed between two flyover slabs as warm afternoon light shifts to cool evening light",
+      "callouts": [
+        {
+          "anchor": "gap",
+          "title": "जोड़ का गैप",
+          "text": "सर्दी में खुले, गर्मी में सिमटे",
+          "at": 1.2,
+          "side": "up"
+        }
+      ],
+      "same_as": 0,
+      "cut": true,
+      "params": {
+        "shot": "gap"
+      }
+    },
+    {
+      "emoji": "🌇",
+      "show": "पुल की *साँस* की आवाज़",
+      "say": "<breath> यानी ये धड़-धड़, पुल की साँस की आवाज़ है।",
+      "visual": "Wide sunset view of a long elevated flyover above a colourful city, a bus gliding along it as each joint softly glows when the wheels cross",
+      "same_as": 0,
+      "cut": true,
+      "params": {
+        "shot": "breathe"
+      }
+    },
+    {
+      "emoji": "🏙️",
+      "show": "आपका सबसे लंबा *फ़्लाईओवर?*",
+      "say": "आपके शहर का सबसे लंबा फ़्लाईओवर कौन सा है?",
+      "visual": "Slow aerial orbit over a city at golden hour with several crossing flyovers, small cars moving along them and warm light on the rooftops",
+      "same_as": 0,
+      "cut": true,
+      "params": {
+        "shot": "ask"
+      }
+    }
+  ],
+  "caption": "फ़्लाईओवर पर बस धड़-धड़ क्यों करती है? पुल के एक्सपैंशन जॉइंट का राज़ 🌉\nकंक्रीट गर्मी में फैलता और सर्दी में सिकुड़ता है: 100 मीटर का पुल सर्दी-गर्मी के बीच करीब 5 सेंटीमीटर बढ़-घट सकता है, और लोहे के फँसे हुए दाँत उसे बिना टूटे खिसकने देते हैं।\n\nइसीलिए फ़्लाईओवर एक लंबा टुकड़ा नहीं, कई हिस्सों में बनता है। हर दो हिस्सों के बीच एक्सपैंशन जॉइंट होता है, जिसके दाँत गैप खुलने और सिमटने पर भी पहियों को सहारा देते रहते हैं। जोड़ न हो, तो फैलते हिस्से एक-दूसरे को धकेलकर चटक सकते हैं।\n\nआपके शहर का सबसे लंबा फ़्लाईओवर कौन सा है?",
+  "hashtags": [
+    "#flyover",
+    "#engineering",
+    "#bridge",
+    "#hindifacts",
+    "#vigyan"
+  ],
+  "sources": [
+    "https://www.engr.psu.edu/ce/courses/ce584/concrete/library/cracking/thermalexpansioncontraction/thermalexpcontr.htm",
+    "https://jalopnik.com/2113429/what-highway-bridge-gaps-are-designed-to-do/"
+  ],
+  "media_id": "18087436103547134",
+  "permalink": "https://www.instagram.com/reel/DhSPTNxpyMz/",
+  "timestamp": "2026-12-23T09:00:07+0000",
+  "trial": false,
+  "facebook": {
+    "video_id": "1909209713408036",
+    "permalink": "https://www.facebook.com/reel/1909209713408036/"
+  },
+  "posted_at": "2026-12-23T09:00:36.537124+00:00",
+  "duration": 30.83,
+  "photo_credits": [],
+  "qa": {
+    "warnings": [
+      "unclear words: धड़ धड़",
+      "scene 0: the text reader couldn't read the headline well (0%)",
+      "scene 5: the text reader couldn't read the headline well (20%)"
+    ],
+    "info": {
+      "duration": 30.83,
+      "loudness_lufs": -14.3,
+      "music_below_voice_db": 25.5,
+      "listen_back_worst": 0.8,
+      "headline_read": [
+        0.0,
+        0.2
+      ]
+    }
+  },
+  "unclear_words": [
+    {
+      "scene": 0,
+      "words": [
+        "धड़",
+        "धड़"
+      ],
+      "heard": "फ्लाइ ओवर पर बस बार बार धरधर क्यों करती है?"
+    }
+  ]
+}
