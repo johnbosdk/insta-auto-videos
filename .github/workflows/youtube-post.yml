@@ -1,0 +1,35 @@
+name: YouTube post one reel
+
+on:
+  workflow_dispatch:
+    inputs:
+      video:
+        description: "File name on the approved branch"
+        required: true
+      script:
+        description: "Path of the script JSON"
+        required: true
+
+permissions:
+  contents: read
+
+concurrency: youtube-post
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: |
+          pip install -q requests
+          git fetch -q --depth 1 origin approved
+          git show "FETCH_HEAD:$VIDEO" > /tmp/short.mp4
+          python pipeline/yt_post.py /tmp/short.mp4 "$SCRIPT"
+        env:
+          VIDEO: ${{ inputs.video }}
+          SCRIPT: ${{ inputs.script }}
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
