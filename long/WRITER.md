@@ -1,6 +1,6 @@
-# Daily long video (YouTube, 16:9)
+# Long video (YouTube, 16:9), Monday, Wednesday, Friday
 
-One per day. Keep the work small: one topic, one JSON, one render, one check, one upload.
+Three a week. Keep the work small: one topic, one JSON, one render, one check, one upload.
 
 1. Pick a topic people are searching this week in India (science, space, tech, nature, everyday "why").
    No politics, religion, medical claims, crime, tragedy, or anything not verifiable. Never remake a competitor's
@@ -19,3 +19,14 @@ One per day. Keep the work small: one topic, one JSON, one render, one check, on
    and look at stills.jpg: every picture must match what is being said. Wrong footage -> change the query.
 6. Upload once: dispatch long.yml with inputs[script] and inputs[upload_run]=<render run id>.
    Confirm it is public with https://www.youtube.com/oembed?url=<video url>&format=json . Never upload twice.
+
+## Monetization care (user, 23 Dec 2026: "i really don't want to take any risk")
+
+YouTube does not pay for generic, templated, mass-produced videos. Every video must be clearly its own:
+- An original angle with our own explanation or takeaway, not a list of facts read out.
+- A different story structure and opening from the last three videos in long/.
+- New visuals for this topic: at least half the scenes use pictures not used in the last video (new shot code or new
+  licensed footage), and a thumbnail drawn for this topic.
+- No health, money, legal or political advice, and no AI persona posing as an expert.
+- Keep the AI disclosure and "Voice: AI" line as they are unless the user says otherwise.
+If it would look like a copy of an earlier one with a new topic, rework it or publish nothing.
