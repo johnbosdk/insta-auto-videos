@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23T16:00:11.032751+00:00",
+  "updated_at": "2026-12-23T16:41:07.660929+00:00",
   "account": {
     "username": "its.ai.abhishek",
     "followers_count": 3,
@@ -18,10 +18,10 @@
     "hinglish": {
       "videos": 27,
       "avg_views": 583.3,
-      "avg_reach": 520.3,
+      "avg_reach": 520.4,
       "avg_shares": 0.2,
       "avg_saved": 0.5,
-      "avg_ig_reels_avg_watch_time": 12821.5
+      "avg_ig_reels_avg_watch_time": 12821.8
     },
     "en": {
       "videos": 1,
@@ -33,11 +33,11 @@
     },
     "hi": {
       "videos": 10,
-      "avg_views": 576.7,
-      "avg_reach": 514.7,
+      "avg_views": 580.9,
+      "avg_reach": 517.8,
       "avg_shares": 0.5,
       "avg_saved": 0.5,
-      "avg_ig_reels_avg_watch_time": 14151.6
+      "avg_ig_reels_avg_watch_time": 14160.3
     }
   },
   "by_hour_ist": {
@@ -51,7 +51,7 @@
     },
     "22": {
       "videos": 3,
-      "avg_views": 905.3,
+      "avg_views": 905.7,
       "avg_reach": 786.0,
       "avg_shares": 0.3,
       "avg_saved": 1.0,
@@ -75,11 +75,11 @@
     },
     "14": {
       "videos": 8,
-      "avg_views": 753.2,
-      "avg_reach": 645.1,
+      "avg_views": 758.4,
+      "avg_reach": 649.0,
       "avg_shares": 0.5,
       "avg_saved": 0.2,
-      "avg_ig_reels_avg_watch_time": 12614.4
+      "avg_ig_reels_avg_watch_time": 12625.2
     },
     "20": {
       "videos": 4,
@@ -107,11 +107,11 @@
     },
     "12": {
       "videos": 3,
-      "avg_views": 866.3,
-      "avg_reach": 766.7,
+      "avg_views": 866.7,
+      "avg_reach": 767.3,
       "avg_shares": 1.3,
       "avg_saved": 2.0,
-      "avg_ig_reels_avg_watch_time": 14816.0
+      "avg_ig_reels_avg_watch_time": 14818.7
     },
     "16": {
       "videos": 2,
@@ -132,7 +132,7 @@
     "10": {
       "videos": 1,
       "avg_views": 1217.0,
-      "avg_reach": 1112.0,
+      "avg_reach": 1113.0,
       "avg_shares": 0.0,
       "avg_saved": 0.0,
       "avg_ig_reels_avg_watch_time": 12016.0
@@ -141,11 +141,11 @@
   "by_label": {
     "Jaano Kyun": {
       "videos": 14,
-      "avg_views": 787.2,
-      "avg_reach": 687.2,
+      "avg_views": 787.3,
+      "avg_reach": 687.4,
       "avg_shares": 0.4,
       "avg_saved": 0.7,
-      "avg_ig_reels_avg_watch_time": 13633.0
+      "avg_ig_reels_avg_watch_time": 13633.6
     },
     "Jaano Kaise": {
       "videos": 7,
@@ -165,11 +165,11 @@
     },
     "विज्ञान": {
       "videos": 8,
-      "avg_views": 640.6,
-      "avg_reach": 572.5,
+      "avg_views": 645.9,
+      "avg_reach": 576.4,
       "avg_shares": 0.6,
       "avg_saved": 0.6,
-      "avg_ig_reels_avg_watch_time": 14266.5
+      "avg_ig_reels_avg_watch_time": 14277.4
     },
     "जानिए": {
       "videos": 1,
@@ -222,15 +222,15 @@
       "hour_ist": 14,
       "duration": 30.83,
       "permalink": "https://www.instagram.com/reel/DhSPTNxpyMz/",
-      "views": 484,
-      "reach": 409,
+      "views": 524,
+      "reach": 440,
       "likes": 5,
       "comments": 0,
       "shares": 0,
       "saved": 0,
       "total_interactions": 5,
-      "ig_reels_avg_watch_time": 11625,
-      "ig_reels_video_view_total_time": 5033630
+      "ig_reels_avg_watch_time": 11712,
+      "ig_reels_video_view_total_time": 5399302
     },
     {
       "id": "2026-12-23-01-pehla-transistor",
@@ -261,7 +261,7 @@
       "duration": 27.48,
       "permalink": "https://www.instagram.com/reel/DhRzvtmTNsO/",
       "views": 1217,
-      "reach": 1112,
+      "reach": 1113,
       "likes": 9,
       "comments": 0,
       "shares": 0,
@@ -279,7 +279,7 @@
       "hour_ist": 22,
       "duration": 43.97,
       "permalink": "https://www.instagram.com/reel/DhQhXVNMb_1/",
-      "views": 204,
+      "views": 205,
       "reach": 186,
       "likes": 3,
       "comments": 1,
@@ -374,7 +374,7 @@
       "hour_ist": 14,
       "duration": 46.17,
       "permalink": "https://www.instagram.com/reel/DhPqa2WAEZ0/",
-      "views": 1245,
+      "views": 1246,
       "reach": 1112,
       "likes": 15,
       "comments": 0,
@@ -393,15 +393,15 @@
       "hour_ist": 12,
       "duration": 41.19,
       "permalink": "https://www.instagram.com/reel/DhPcvkuKyNW/",
-      "views": 1238,
-      "reach": 1108,
-      "likes": 19,
+      "views": 1239,
+      "reach": 1110,
+      "likes": 20,
       "comments": 0,
       "shares": 0,
       "saved": 2,
-      "total_interactions": 21,
-      "ig_reels_avg_watch_time": 18823,
-      "ig_reels_video_view_total_time": 20818481
+      "total_interactions": 22,
+      "ig_reels_avg_watch_time": 18831,
+      "ig_reels_video_view_total_time": 20846759
     },
     {
       "id": "2026-12-21-06-dharti-ka-chhota-chaand",
