@@ -52,7 +52,7 @@ def gravel(scale=16):
     mul = nt.nodes.new("ShaderNodeMath"); mul.operation = "MULTIPLY"
     nt.links.new(edge.outputs["Result"], mul.inputs[0]); nt.links.new(cell.outputs["Result"], mul.inputs[1])
     r = nt.nodes.new("ShaderNodeValToRGB")
-    r.color_ramp.elements[0].color = (0.02, 0.02, 0.02, 1)
+    r.color_ramp.elements[0].color = (0.1, 0.095, 0.09, 1)
     r.color_ramp.elements[1].position = 0.75; r.color_ramp.elements[1].color = (0.42, 0.41, 0.39, 1)
     e = r.color_ramp.elements.new(1.0); e.color = (0.55, 0.53, 0.5, 1)
     nt.links.new(mul.outputs["Value"], r.inputs["Fac"]); nt.links.new(r.outputs["Color"], b.inputs["Base Color"])
@@ -221,6 +221,8 @@ def scatter(region, per_m2=760, rr=(0.022, 0.036), cut=None, skip=None, rust=Tru
         k = random.choice((0, 0, 1, 2, 2, 3))
         if rust and abs(abs(x) - RX) < 0.35 and random.random() < 0.55: k = 4
         out.append((x, y, z, r, k))
+        if abs(x) > BH - 0.1:                                 # the side slope has more surface per metre
+            x2 = x + U(-0.04, 0.04); out.append((x2, y + U(-0.04, 0.04), surf(x2) + r * 0.3 - U(0.0, 0.02), r, random.choice((0, 1, 2, 3))))
     return out
 
 
@@ -583,7 +585,7 @@ def s5():
     for i in range(130):
         rp = (U(0.5, 3.9), U(-2.2, -0.15), U(0, 1))
         rain.append((rod(rainm, (0, 0, 0), (0, 0, 0.16), 0.0025), rp))
-    level = box(water, (0.44, 9.0, 0.02), (DR, 4.5, FZ - 0.38), bevel=0)
+    level = box(glow((0.03, 0.3, 0.9), 0.5), (0.44, 9.0, 0.02), (DR, 4.5, FZ - 0.38), bevel=0)
     flow = box(water, (1.0, 0.1, 0.014), (0, -0.05, FZ + 0.012), bevel=0)       # water running out on the formation
     def along(pts, k):
         seg = [(Vector(a) - Vector(b)).length for a, b in zip(pts, pts[1:])]
