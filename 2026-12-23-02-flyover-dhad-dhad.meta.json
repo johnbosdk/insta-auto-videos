@@ -1,0 +1,119 @@
+{
+  "id": "2026-12-23-02-flyover-dhad-dhad",
+  "duration": 30.83,
+  "thumb_offset_ms": 400,
+  "lang": "hi",
+  "video": "2026-12-23-02-flyover-dhad-dhad.mp4",
+  "photo_credits": [],
+  "voice_engine": [
+    "azure",
+    "polly"
+  ],
+  "listen_back": [
+    {
+      "scene": 0,
+      "expected": "फ़्लाईओवर पर बस बार-बार धड़-धड़ क्यों करती है?",
+      "voice_text": "flyover पर बस बार-बार धड़-धड़ क्यों करती है?",
+      "heard": "फ्लाइ ओवर पर बस बार बार धरधर क्यों करती है?",
+      "unclear_words": [
+        "धड़",
+        "धड़"
+      ],
+      "match": 0.8,
+      "tail_cut": null
+    },
+    {
+      "scene": 1,
+      "expected": "वहाँ पुल के टुकड़ों के बीच, दाँतों वाला जोड़ है।",
+      "voice_text": "वहाँ पुल के टुकड़ों के बीच, दाँतों वाला जोड़ है।",
+      "heard": "वहाँ पुल के टुकडों के बीच दान्तों वाला जोड है.",
+      "unclear_words": [],
+      "match": 1.0,
+      "tail_cut": null
+    },
+    {
+      "scene": 2,
+      "expected": "कंक्रीट गर्मी में फैलता, सर्दी में सिकुड़ता है।",
+      "voice_text": "concrete गर्मी में फैलता, सर्दी में सिकुड़ता है।",
+      "heard": "कॉंक्रीट गर्मी में फैलता, सर्दी में सिकुरता है.",
+      "unclear_words": [],
+      "match": 1.0,
+      "tail_cut": null
+    },
+    {
+      "scene": 3,
+      "expected": "जैसे गर्म पानी से जार का कसा ढक्कन ढीला होता है।",
+      "voice_text": "जैसे गर्म पानी से jar का कसा ढक्कन ढीला होता है।",
+      "heard": "जैसे गर्म पानी से जार का कसा धककन धीला होता है।",
+      "unclear_words": [],
+      "match": 1.0,
+      "tail_cut": null
+    },
+    {
+      "scene": 4,
+      "expected": "बिना जोड़ के, पुल खुद को धकेलकर चटक जाता।",
+      "voice_text": "बिना जोड़ के, पुल खुद को धकेलकर चटक जाता।",
+      "heard": "बिना जोड के पुल खुद को धकेल कर चटक जाता",
+      "unclear_words": [],
+      "match": 1.0,
+      "tail_cut": null
+    },
+    {
+      "scene": 5,
+      "expected": "100 मीटर का पुल, सर्दी-गर्मी में करीब 5 सेंटीमीटर बढ़-घटता है!",
+      "voice_text": "सौ metre का पुल, सर्दी-गर्मी में करीब पाँच centimetre बढ़-घटता है!",
+      "heard": "100 मीटर का पुल सर्दी गर्मी में करीब 5 सेंटिमीटर बढ़ खटता है.",
+      "unclear_words": [],
+      "match": 1.0,
+      "tail_cut": null
+    },
+    {
+      "scene": 6,
+      "expected": "<breath> यानी ये धड़-धड़, पुल की साँस की आवाज़ है।",
+      "voice_text": "<breath> यानी ये धड़-धड़, पुल की साँस की आवाज़ है।",
+      "heard": "यानि ये धर-धर पुल की सांस की आवाज है.",
+      "unclear_words": [],
+      "match": 1.0,
+      "tail_cut": null
+    },
+    {
+      "scene": 7,
+      "expected": "ऐसे और दिलचस्प तथ्य जानने के लिए हमें फ़ॉलो करें। [short pause] आपके शहर का सबसे लंबा फ़्लाईओवर कौन सा है?",
+      "voice_text": "ऐसे और दिलचस्प तथ्य जानने के लिए हमें follow करें। [short pause] आपके शहर का सबसे लंबा flyover कौन सा है?",
+      "heard": "ऐसे और दिल्चस्प तत्थित जानने के लिए हमें फॉलो करें। आपके शहर का सबसे लंबा फ्लाय ओवर कौन सा है?",
+      "unclear_words": [],
+      "match": 1.0,
+      "tail_cut": null
+    }
+  ],
+  "layouts": [
+    "3d",
+    "3d",
+    "3d",
+    "3d",
+    "3d",
+    "3d",
+    "3d",
+    "3d"
+  ],
+  "ai_visuals": 0,
+  "qa": {
+    "ok": true,
+    "errors": [],
+    "warnings": [
+      "unclear words: धड़ धड़",
+      "scene 0: the text reader couldn't read the headline well (0%)",
+      "scene 5: the text reader couldn't read the headline well (20%)"
+    ],
+    "info": {
+      "duration": 30.83,
+      "loudness_lufs": -14.3,
+      "music_below_voice_db": 25.5,
+      "listen_back_worst": 0.8,
+      "headline_read": [
+        0.0,
+        0.2
+      ]
+    }
+  }
+}

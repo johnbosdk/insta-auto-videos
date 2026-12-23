@@ -1,0 +1,116 @@
+{
+  "id": "2026-12-23-05-train-ka-tedha-taar",
+  "duration": 31.61,
+  "thumb_offset_ms": 400,
+  "lang": "hi",
+  "video": "2026-12-23-05-train-ka-tedha-taar.mp4",
+  "photo_credits": [],
+  "voice_engine": [
+    "azure",
+    "polly"
+  ],
+  "listen_back": [
+    {
+      "scene": 0,
+      "expected": "ट्रेन के ऊपर वाला तार टेढ़ा-मेढ़ा क्यों लगाया जाता है?",
+      "voice_text": "train के ऊपर वाला तार टेढ़ा-मेढ़ा क्यों लगाया जाता है?",
+      "heard": "ट्रेन के उपर वाला तार टेड़ा मेढा क्यों लगाया जाता है?",
+      "unclear_words": [],
+      "match": 1.0,
+      "tail_cut": null
+    },
+    {
+      "scene": 1,
+      "expected": "पैंटोग्राफ़ की कार्बन पट्टी, तार से रगड़कर बिजली लेती है।",
+      "voice_text": "pantograph की carbon पट्टी, तार से रगड़कर बिजली लेती है।",
+      "heard": "पैंटोग्राफ की कार्बन पट्टी तार से रगड कर बिजली लेती है.",
+      "unclear_words": [],
+      "match": 1.0,
+      "tail_cut": null
+    },
+    {
+      "scene": 2,
+      "expected": "तार सीधा होता, तो पट्टी में एक ही जगह खाँचा बन जाता।",
+      "voice_text": "तार सीधा होता, तो पट्टी में एक ही जगह खाँचा बन जाता।",
+      "heard": "तार सीधा होता, तो पट्टी में एक ही जगा खांचा बन जाता.",
+      "unclear_words": [],
+      "match": 1.0,
+      "tail_cut": null
+    },
+    {
+      "scene": 3,
+      "expected": "इसलिए हर खंभे पर तार बारी-बारी दाएँ-बाएँ बँधता है।",
+      "voice_text": "इसलिए हर खंभे पर तार बारी-बारी दाएँ-बाएँ बँधता है।",
+      "heard": "इसलिए हर खंबे पर तार बारी-बारी दाएं बाएं बंधता है।",
+      "unclear_words": [],
+      "match": 1.0,
+      "tail_cut": null
+    },
+    {
+      "scene": 4,
+      "expected": "जैसे पेंसिल घुमाकर लिखो, तो नोक बराबर घिसती है।",
+      "voice_text": "जैसे pencil घुमाकर लिखो, तो नोक बराबर घिसती है।",
+      "heard": "जैसे पेंसिल घुमाकर लिखो, तो नोप बराबर घिस्ती है.",
+      "unclear_words": [],
+      "match": 1.0,
+      "tail_cut": null
+    },
+    {
+      "scene": 5,
+      "expected": "सीधी पटरी पर तार करीब 20 सेंटीमीटर इधर-उधर जाता है।",
+      "voice_text": "सीधी पटरी पर तार करीब बीस centimetre इधर-उधर जाता है।",
+      "heard": "सीधी पटरी पर तार करीब 20 cm इधर उधर जाता है.",
+      "unclear_words": [],
+      "match": 1.0,
+      "tail_cut": null
+    },
+    {
+      "scene": 6,
+      "expected": "यानी ये टेढ़ापन ग़लती नहीं, समझदारी है।",
+      "voice_text": "यानी ये टेढ़ापन ग़लती नहीं, समझदारी है।",
+      "heard": "यानि ये टेड़ापन गलती नहीं, समझदारी है.",
+      "unclear_words": [],
+      "match": 1.0,
+      "tail_cut": null
+    },
+    {
+      "scene": 7,
+      "expected": "ऐसे और दिलचस्प तथ्य जानने के लिए हमें फ़ॉलो करें। [short pause] आपने खिड़की से ये टेढ़ा तार देखा है?",
+      "voice_text": "ऐसे और दिलचस्प तथ्य जानने के लिए हमें follow करें। [short pause] आपने खिड़की से ये टेढ़ा तार देखा है?",
+      "heard": "ऐसे और दिलचस्प तत्थिज्य जानने के लिए हमें फॉलो करें। आपने खिड़की से ये टेड़ा तार देखा है,",
+      "unclear_words": [],
+      "match": 1.0,
+      "tail_cut": null
+    }
+  ],
+  "layouts": [
+    "3d",
+    "3d",
+    "3d",
+    "3d",
+    "3d",
+    "3d",
+    "3d",
+    "3d"
+  ],
+  "ai_visuals": 0,
+  "qa": {
+    "ok": true,
+    "errors": [],
+    "warnings": [
+      "background music fairly loud: 21.6 dB under the voice",
+      "sound effects left out: they couldn't be quiet enough under this voice",
+      "scene 0: the text reader couldn't read the headline well (35%)"
+    ],
+    "info": {
+      "duration": 31.61,
+      "loudness_lufs": -14.3,
+      "music_below_voice_db": 21.6,
+      "listen_back_worst": 1.0,
+      "headline_read": [
+        0.35,
+        0.73
+      ]
+    }
+  }
+}

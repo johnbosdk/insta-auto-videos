@@ -1,0 +1,118 @@
+{
+  "id": "2026-12-23-04-pale-mein-paani-part-2",
+  "duration": 26.29,
+  "thumb_offset_ms": 400,
+  "lang": "hinglish",
+  "video": "2026-12-23-04-pale-mein-paani-part-2.mp4",
+  "photo_credits": [],
+  "voice_engine": [
+    "gemini"
+  ],
+  "listen_back": [
+    {
+      "scene": 0,
+      "expected": "साफ़ रात में पत्ते जमते हैं, तो किसान खेत क्यों सींचते हैं?",
+      "voice_text": "साफ़ रात में पत्ते जमते हैं, तो किसान खेत क्यों सींचते हैं?",
+      "heard": "साफ रात में पत्ते जमते हैं तो किसान खेत क्यों सीचते हैं",
+      "unclear_words": [],
+      "match": 1.0,
+      "tail_cut": null
+    },
+    {
+      "scene": 1,
+      "expected": "गीली मिट्टी सूखी से ज़्यादा गर्मी जमाती है।",
+      "voice_text": "गीली मिट्टी सूखी से ज़्यादा गर्मी जमाती है।",
+      "heard": "गीली मिट्टी सूखी से ज्यादा गर्मी जमाती है",
+      "unclear_words": [],
+      "match": 1.0,
+      "tail_cut": null
+    },
+    {
+      "scene": 2,
+      "expected": "धूप की वो गर्मी, रात भर ऊपर छोड़ती है।",
+      "voice_text": "धूप की वो गर्मी, रात भर ऊपर छोड़ती है।",
+      "heard": "धूप की वो गर्मी रात भर उपर छोड़ती है",
+      "unclear_words": [],
+      "match": 1.0,
+      "tail_cut": null
+    },
+    {
+      "scene": 3,
+      "expected": "जैसे गर्म पानी की बोतल, रात भर बिस्तर गरम रखे।",
+      "voice_text": "जैसे गर्म पानी की बोतल, रात भर बिस्तर गरम रखे।",
+      "heard": "जैसे गरम पाने की बोतल राद भर बिस्तर गरम रखे",
+      "unclear_words": [],
+      "match": 1.0,
+      "tail_cut": null
+    },
+    {
+      "scene": 4,
+      "expected": "[short pause] और स्प्रिंकलर का पानी तो जमते-जमते भी गर्मी छोड़ता है!",
+      "voice_text": "<short pause> और sprinkler का पानी तो जमते-जमते भी गर्मी छोड़ता है!",
+      "heard": "और sprinkler का पानी तो जमते जमते भी कर्मी छोड़ता है",
+      "unclear_words": [],
+      "match": 1.0,
+      "tail_cut": null
+    },
+    {
+      "scene": 5,
+      "expected": "इसलिए भीगा पत्ता 0°C के आसपास टिका रहता है।",
+      "voice_text": "इसलिए भीगा पत्ता शून्य degree Celsius के आसपास टिका रहता है।",
+      "heard": "इसलिए भीगापत्ता शून्य डिग्री सल्सियस के आसपास टिका रहता है।",
+      "unclear_words": [],
+      "match": 1.0,
+      "tail_cut": null
+    },
+    {
+      "scene": 6,
+      "expected": "<breath> यानी पानी, फ़सल की रात भर की रज़ाई है।",
+      "voice_text": "<breath> यानी पानी, फ़सल की रात भर की रज़ाई है।",
+      "heard": "यानि पानी फसल की राद भर की रजाई है",
+      "unclear_words": [],
+      "match": 1.0,
+      "tail_cut": null
+    },
+    {
+      "scene": 7,
+      "expected": "ऐसे और facts के लिए follow या subscribe करें। [short pause] आपके इलाके में इस सर्दी पाला पड़ा है क्या?",
+      "voice_text": "ऐसे और facts के लिए follow या subscribe करें। <short pause> आपके इलाके में इस सर्दी पाला पड़ा है क्या?",
+      "heard": "ऐसे और फैक्ट्स के लिए फालो या सब्सक्राइब करें आपके इलागे में इस सर्दी पाला पड़ा है क्या?",
+      "unclear_words": [
+        "subscribe"
+      ],
+      "match": 0.94,
+      "tail_cut": null
+    }
+  ],
+  "layouts": [
+    "3d",
+    "3d",
+    "3d",
+    "3d",
+    "3d",
+    "3d",
+    "3d",
+    "3d"
+  ],
+  "ai_visuals": 0,
+  "qa": {
+    "ok": true,
+    "errors": [],
+    "warnings": [
+      "background music fairly loud: 21.5 dB under the voice",
+      "unclear words: subscribe",
+      "sound effects left out: they couldn't be quiet enough under this voice",
+      "scene 5: the text reader couldn't read the headline well (0%)"
+    ],
+    "info": {
+      "duration": 26.29,
+      "loudness_lufs": -14.8,
+      "music_below_voice_db": 21.5,
+      "listen_back_worst": 0.94,
+      "headline_read": [
+        0.73,
+        0.0
+      ]
+    }
+  }
+}

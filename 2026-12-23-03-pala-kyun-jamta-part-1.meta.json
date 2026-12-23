@@ -1,0 +1,114 @@
+{
+  "id": "2026-12-23-03-pala-kyun-jamta-part-1",
+  "duration": 32.29,
+  "thumb_offset_ms": 400,
+  "lang": "hinglish",
+  "video": "2026-12-23-03-pala-kyun-jamta-part-1.mp4",
+  "photo_credits": [],
+  "voice_engine": [
+    "gemini"
+  ],
+  "listen_back": [
+    {
+      "scene": 0,
+      "expected": "किसान दिवस पर सवाल: हवा 3°C, फिर भी पत्तों पर बर्फ़?",
+      "voice_text": "किसान दिवस पर सवाल: हवा तीन degree Celsius, फिर भी पत्तों पर बर्फ़?",
+      "heard": "किसान दिवस पर सवाल, हवा तीन डिग्री सल्सियस, फिर भी पत्तो पर बर्फ,",
+      "unclear_words": [],
+      "match": 1.0,
+      "tail_cut": null
+    },
+    {
+      "scene": 1,
+      "expected": "थर्मामीटर ऊपर की हवा नापता है, पत्ते नहीं।",
+      "voice_text": "thermometer ऊपर की हवा नापता है, पत्ते नहीं।",
+      "heard": "थमामेटर उपर की हवा नापता है, पत्ते नहीं",
+      "unclear_words": [],
+      "match": 1.0,
+      "tail_cut": null
+    },
+    {
+      "scene": 2,
+      "expected": "साफ़ रात में पत्ते गर्मी आसमान में छोड़ते हैं।",
+      "voice_text": "साफ़ रात में पत्ते गर्मी आसमान में छोड़ते हैं।",
+      "heard": "साफ रात में पत्ते गर्मी आसमान में छोड़ते हैं.",
+      "unclear_words": [],
+      "match": 1.0,
+      "tail_cut": null
+    },
+    {
+      "scene": 3,
+      "expected": "बादल होते, तो कंबल बनकर गर्मी लौटाते।",
+      "voice_text": "बादल होते, तो कंबल बनकर गर्मी लौटाते।",
+      "heard": "बादल होते तो कंबल बनकर गर्मी लोटाते",
+      "unclear_words": [],
+      "match": 1.0,
+      "tail_cut": null
+    },
+    {
+      "scene": 4,
+      "expected": "इसलिए पत्ते 0°C से नीचे चले जाते हैं।",
+      "voice_text": "इसलिए पत्ते शून्य degree Celsius से नीचे चले जाते हैं।",
+      "heard": "इसलिए पत्ते 0 degree Celsius से नीचे चले जाते हैं।",
+      "unclear_words": [],
+      "match": 1.0,
+      "tail_cut": null
+    },
+    {
+      "scene": 5,
+      "expected": "तब नमी उन पर जमती है, यही पाला है।",
+      "voice_text": "तब नमी उन पर जमती है, यही पाला है।",
+      "heard": "तब नमी उन पर जमती है, यही पाला है",
+      "unclear_words": [],
+      "match": 1.0,
+      "tail_cut": null
+    },
+    {
+      "scene": 6,
+      "expected": "किसान शाम को खेत सींचकर बचाते हैं, पर पानी क्यों?",
+      "voice_text": "किसान शाम को खेत सींचकर बचाते हैं, पर पानी क्यों?",
+      "heard": "किसान शाम को खेत सींच कर बचाते हैं, पर पानी क्यों?",
+      "unclear_words": [],
+      "match": 1.0,
+      "tail_cut": null
+    },
+    {
+      "scene": 7,
+      "expected": "ऐसे और इंटरेस्टिंग फ़ैक्ट्स जानने के लिए हमें फ़ॉलो करें। [short pause] जवाब पार्ट टू में, आज रात साढ़े आठ बजे। आपका अंदाज़ा क्या है?",
+      "voice_text": "ऐसे और interesting facts जानने के लिए हमें follow करें। <short pause> जवाब part two में, आज रात साढ़े आठ बजे। आपका अंदाज़ा क्या है?",
+      "heard": "ऐसे और इंट्रिस्टिंग फैक्स जानने के लिए हमें फॉलो करें जवाब पार्ट टू में आज रात साढ़े आट बजे आपका अंदाज़ा क्या है",
+      "unclear_words": [],
+      "match": 1.0,
+      "tail_cut": null
+    }
+  ],
+  "layouts": [
+    "3d",
+    "3d",
+    "3d",
+    "3d",
+    "3d",
+    "3d",
+    "3d",
+    "3d"
+  ],
+  "ai_visuals": 0,
+  "qa": {
+    "ok": true,
+    "errors": [],
+    "warnings": [
+      "scene 4: the text reader couldn't read the headline well (12%)"
+    ],
+    "info": {
+      "duration": 32.29,
+      "loudness_lufs": -14.9,
+      "music_below_voice_db": 25.4,
+      "listen_back_worst": 1.0,
+      "headline_read": [
+        0.83,
+        0.12,
+        0.58
+      ]
+    }
+  }
+}

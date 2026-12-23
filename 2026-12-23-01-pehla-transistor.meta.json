@@ -1,0 +1,115 @@
+{
+  "id": "2026-12-23-01-pehla-transistor",
+  "duration": 25.22,
+  "thumb_offset_ms": 400,
+  "lang": "hinglish",
+  "video": "2026-12-23-01-pehla-transistor.mp4",
+  "photo_credits": [],
+  "voice_engine": [
+    "gemini"
+  ],
+  "listen_back": [
+    {
+      "scene": 0,
+      "expected": "फ़ोन में अरबों स्विच हैं… पहला आज के दिन 1947 में दिखा।",
+      "voice_text": "phone में अरबों switch हैं… पहला आज के दिन उन्नीस सौ सैंतालीस में दिखा।",
+      "heard": "फोन में अर्बो स्पिच है, पहला आज के दिन 1947 में दिखा",
+      "unclear_words": [],
+      "match": 1.0,
+      "tail_cut": null
+    },
+    {
+      "scene": 1,
+      "expected": "नाम है ट्रांज़िस्टर, जिसने गरम ट्यूबों की जगह ली।",
+      "voice_text": "नाम है transistor, जिसने गरम tubes की जगह ली।",
+      "heard": "नाम है transistor जिसने गरम ट्यूब्स की जगे ली.",
+      "unclear_words": [],
+      "match": 1.0,
+      "tail_cut": null
+    },
+    {
+      "scene": 2,
+      "expected": "उस दिन जर्मेनियम पर सोने की दो नोकें थीं।",
+      "voice_text": "उस दिन germanium पर सोने की दो नोकें थीं।",
+      "heard": "उस दिन जमेनियम पर सोने की दो नौके थी",
+      "unclear_words": [],
+      "match": 1.0,
+      "tail_cut": null
+    },
+    {
+      "scene": 3,
+      "expected": "एक नोक का हल्का सिग्नल, दूसरी का बड़ा करंट चलाता है।",
+      "voice_text": "एक नोक का हल्का signal, दूसरी का बड़ा current चलाता है।",
+      "heard": "एक नोक का हलका सिगनल दूसरी का बड़ा करण चलाता है।",
+      "unclear_words": [],
+      "match": 1.0,
+      "tail_cut": null
+    },
+    {
+      "scene": 4,
+      "expected": "जैसे नल की टोंटी, ज़रा घुमाओ तो पानी चल पड़े।",
+      "voice_text": "जैसे नल की टोंटी, ज़रा घुमाओ तो पानी चल पड़े।",
+      "heard": "जैसे नल की टोटी, जड़ा घुमाओ तो पानी चल पड़े",
+      "unclear_words": [],
+      "match": 1.0,
+      "tail_cut": null
+    },
+    {
+      "scene": 5,
+      "expected": "आज नाख़ून जितनी चिप में अरबों ऐसे स्विच हैं।",
+      "voice_text": "आज नाख़ून जितनी chip में अरबों ऐसे switch हैं।",
+      "heard": "आज नाखून जितनी चिप में अर्बो ऐसे स्विच है।",
+      "unclear_words": [],
+      "match": 1.0,
+      "tail_cut": null
+    },
+    {
+      "scene": 6,
+      "expected": "<breath> यानी आपकी हर रील, इन्हीं स्विचों का खेल है।",
+      "voice_text": "<breath> यानी आपकी हर रील, इन्हीं switches का खेल है।",
+      "heard": "यानि आपकी हर रील इन्ही स्विचस का खेल है",
+      "unclear_words": [],
+      "match": 1.0,
+      "tail_cut": null
+    },
+    {
+      "scene": 7,
+      "expected": "ऐसे और इंटरेस्टिंग फ़ैक्ट्स जानने के लिए हमें फ़ॉलो करें। [short pause] आपका पहला फ़ोन कौन सा था?",
+      "voice_text": "ऐसे और interesting facts जानने के लिए हमें follow करें। <short pause> आपका पहला phone कौन सा था?",
+      "heard": "ऐसे और interesting facts जानने के लिए हमें follow करें आपका पहला phone कौन साथा",
+      "unclear_words": [
+        "सा",
+        "था"
+      ],
+      "match": 0.88,
+      "tail_cut": null
+    }
+  ],
+  "layouts": [
+    "3d",
+    "3d",
+    "3d",
+    "3d",
+    "3d",
+    "3d",
+    "3d",
+    "3d"
+  ],
+  "ai_visuals": 0,
+  "qa": {
+    "ok": true,
+    "errors": [],
+    "warnings": [
+      "unclear words: सा था"
+    ],
+    "info": {
+      "duration": 25.22,
+      "loudness_lufs": -14.8,
+      "music_below_voice_db": 26.6,
+      "listen_back_worst": 0.88,
+      "headline_read": [
+        0.67
+      ]
+    }
+  }
+}
