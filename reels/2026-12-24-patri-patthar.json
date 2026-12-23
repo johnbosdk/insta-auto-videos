@@ -74,6 +74,30 @@
    "show": "Patri pe *patthar* kyun?",
    "score": 8,
    "style": "why"
+  },
+  {
+   "say": "ट्रेन की पटरी पत्थरों पर ही क्यों बिछाई जाती है?",
+   "show": "Patthar hi *kyun*?",
+   "score": 8,
+   "style": "why"
+  },
+  {
+   "say": "ये पत्थर ना हों, तो पटरी खिसक जाएगी!",
+   "show": "Patthar *hatao* toh?",
+   "score": 8,
+   "style": "what-if"
+  },
+  {
+   "say": "पटरी के ये पत्थर यूँ ही नहीं डाले जाते।",
+   "show": "Ye *patthar* khaas hain",
+   "score": 5,
+   "style": "secret"
+  },
+  {
+   "say": "हर पटरी के नीचे पत्थर, आखिर क्यों?",
+   "show": "Har patri pe *patthar*",
+   "score": 8,
+   "style": "why"
   }
  ]
 }
