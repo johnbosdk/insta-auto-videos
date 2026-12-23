@@ -332,9 +332,9 @@ def voice(script):
         return c
 
     fallback = vc["azure"].get("fallback", "hi-IN-MadhurNeural")
-    for name in (None, fallback):                      # one voice for the whole video
-        if name:
-            tts.AZURE_VOICE = name
+    first = vc["azure"]["voices"][lang][0]             # the expressive Arjun the user picked
+    for name in (first, fallback):                     # one voice for the whole video
+        tts.AZURE_VOICE = name
         clips, report = [], []
         for i, sc in enumerate(scenes):
             for take in range(3):
@@ -350,7 +350,7 @@ def voice(script):
             report.append(r)
         if not any(bad(r) for r in report):
             break
-    return clips, report, tts.AZURE_VOICE or vc["azure"].get(lang)
+    return clips, report, tts.AZURE_VOICE
 
 
 def music(total):
