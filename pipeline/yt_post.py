@@ -6,8 +6,7 @@ import sys
 import time
 import requests
 
-KEY = os.environ["BUFFER_API_KEY"].strip()
-AUTH = {"Authorization": f"Bearer {KEY}"}
+AUTH = {}
 
 
 def ask(q, v=None):
@@ -18,42 +17,49 @@ def ask(q, v=None):
     return body["data"]
 
 
-video, script = sys.argv[1], json.load(open(sys.argv[2], encoding="utf-8"))
-org = ask("query { account { organizations { id } } }")["account"]["organizations"][0]["id"]
-chans = ask('query { channels(input: {organizationId: "%s"}) { id service } }' % org)["channels"]
-channel = next(c["id"] for c in chans if c["service"] == "youtube")
+def upload(video, script):
+    AUTH["Authorization"] = f"Bearer {os.environ['BUFFER_API_KEY'].strip()}"
+    org = ask("query { account { organizations { id } } }")["account"]["organizations"][0]["id"]
+    chans = ask('query { channels(input: {organizationId: "%s"}) { id service } }' % org)["channels"]
+    channel = next(c["id"] for c in chans if c["service"] == "youtube")
 
-data = open(video, "rb").read()
-b64 = lambda s: base64.b64encode(s.encode()).decode()
-up = requests.post("https://uploads.buffer.com/uploads", data=data, timeout=600, headers={
-    **AUTH, "Tus-Resumable": "1.0.0", "Content-Type": "application/offset+octet-stream",
-    "Upload-Length": str(len(data)), "Upload-Metadata": f"filename {b64('short.mp4')},organizationId {b64(org)}"})
-print("upload:", up.status_code, up.text[:400])
-up.raise_for_status()
-asset = up.json()["id"]
+    data = open(video, "rb").read()
+    b64 = lambda s: base64.b64encode(s.encode()).decode()
+    up = requests.post("https://uploads.buffer.com/uploads", data=data, timeout=600, headers={
+        **AUTH, "Tus-Resumable": "1.0.0", "Content-Type": "application/offset+octet-stream",
+        "Upload-Length": str(len(data)), "Upload-Metadata": f"filename {b64('short.mp4')},organizationId {b64(org)}"})
+    print("upload:", up.status_code, up.text[:400])
+    up.raise_for_status()
+    asset = up.json()["id"]
 
-text = script["caption"] + "\n\n" + " ".join(script["hashtags"] + ["#Shorts"])
-q = """mutation($input: CreatePostInput!) { createPost(input: $input) {
-  ... on PostActionSuccess { post { id status } } ... on MutationError { message } } }"""
-inp = {"channelId": channel, "text": text, "schedulingType": "automatic", "mode": "shareNow",
-       "assets": [{"video": {"id": asset}}],
-       "metadata": {"youtube": {"title": script["title"][:100], "categoryId": "27", "privacy": "public",
-                                "type": "short", "madeForKids": False, "isAiGenerated": True}}}
-for n in range(10):
-    res = ask(q, {"input": inp})["createPost"]
-    if "post" in res:
-        break
-    if "ready" not in res.get("message", "").lower() and "process" not in res.get("message", "").lower():
-        raise SystemExit("not posted: " + res.get("message", "")[:400])
-    time.sleep(20)
-else:
-    raise SystemExit("not posted: the upload never became ready")
-pid = res["post"]["id"]
-print("created", pid)
-for n in range(40):
-    time.sleep(15)
-    p = ask('query { post(input: {id: "%s"}) { status externalLink error { message } } }' % pid)["post"]
-    print("status:", p["status"], p.get("externalLink"), (p.get("error") or {}).get("message"))
-    if p["status"] in ("sent", "error"):
-        break
-sys.exit(0 if p["status"] == "sent" else 1)
+    text = script["caption"] + "\n\n" + " ".join(script["hashtags"] + ["#Shorts"])
+    q = """mutation($input: CreatePostInput!) { createPost(input: $input) {
+      ... on PostActionSuccess { post { id status } } ... on MutationError { message } } }"""
+    inp = {"channelId": channel, "text": text, "schedulingType": "automatic", "mode": "shareNow",
+           "assets": [{"video": {"id": asset}}],
+           "metadata": {"youtube": {"title": script["title"][:100], "categoryId": "27", "privacy": "public",
+                                    "type": "short", "madeForKids": False, "isAiGenerated": True}}}
+    for n in range(10):
+        res = ask(q, {"input": inp})["createPost"]
+        if "post" in res:
+            break
+        if "ready" not in res.get("message", "").lower() and "process" not in res.get("message", "").lower():
+            raise SystemExit("not posted: " + res.get("message", "")[:400])
+        time.sleep(20)
+    else:
+        raise SystemExit("not posted: the upload never became ready")
+    pid = res["post"]["id"]
+    print("created", pid)
+    for n in range(40):
+        time.sleep(15)
+        p = ask('query { post(input: {id: "%s"}) { status externalLink error { message } } }' % pid)["post"]
+        print("status:", p["status"], p.get("externalLink"), (p.get("error") or {}).get("message"))
+        if p["status"] in ("sent", "error"):
+            break
+    if p["status"] == "error":
+        raise SystemExit("YouTube refused it: " + str((p.get("error") or {}).get("message"))[:300])
+    return p.get("externalLink") or f"buffer post {pid} ({p['status']})"
+
+
+if __name__ == "__main__":
+    print(upload(sys.argv[1], json.load(open(sys.argv[2], encoding="utf-8"))))

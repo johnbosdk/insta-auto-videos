@@ -789,6 +789,13 @@ FOLLOW_LINE = {
 }
 
 
+BOTH_FOLLOW = {
+    "hinglish": ("Aise aur facts ke liye follow ya subscribe karein",
+                 "ऐसे और facts के लिए follow या subscribe करें।"),
+    "hi": ("ऐसे और तथ्यों के लिए follow या subscribe करें", "ऐसे और तथ्यों के लिए follow या subscribe करें।"),
+}
+
+
 def follow_line(lang, n_posted, cfg=None):
     """This video's follow line as (on screen, spoken): the next wording in turn for its language."""
     pool = {**FOLLOW_LINE, **((cfg or {}).get("follow_line") or {})}.get(lang) or FOLLOW_LINE["en"]
@@ -1340,6 +1347,9 @@ def render(script_path, out_dir, crf=18):
     global SOLEMN
     SOLEMN = bool(script.get("solemn"))
     follow = follow_line(lang, turn_count(), cfg) if handle and not SOLEMN else None   # no follow ask on a tragedy
+    # 23 Dec 2026: these reels also go to YouTube, so their line has to work on both
+    if follow and lang in ("hi", "hinglish") and str(script.get("post_at", ""))[11:16] in (cfg.get("youtube_slots") or []):
+        follow = BOTH_FOLLOW[lang]
     scenes = with_spoken_follow(scenes, follow)
 
     import tts

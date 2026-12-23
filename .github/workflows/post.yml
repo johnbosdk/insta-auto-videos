@@ -163,6 +163,14 @@ jobs:
           if [ "${{ inputs.prerender }}" = "true" ]; then python pipeline/run_due.py --prerender; exit 0; fi
           python pipeline/run_due.py ${{ inputs.dry_run && '--dry-run' || '' }}
 
+      - name: Also post to YouTube
+        if: steps.check.outputs.due == 'true' && inputs.test_file == '' && !inputs.dry_run && !inputs.prerender && !inputs.pron_lab
+        continue-on-error: true
+        timeout-minutes: 20
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+        run: python pipeline/yt_daily.py
+
       - name: Save state
         if: always() && steps.check.outputs.due == 'true'
         run: |
