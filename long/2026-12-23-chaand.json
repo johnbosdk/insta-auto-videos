@@ -1,0 +1,185 @@
+{
+ "id": "2026-12-23-chaand",
+ "title": "आज Supermoon! पर चाँद हमसे दूर क्यों जा रहा है? | Chaand ka Rahasya",
+ "description": "आज का पूरा चाँद 2018 के बाद धरती के सबसे पास है। फिर भी चाँद हर साल हमसे दूर जा रहा है। क्यों? जानिए सुपरमून, लेज़र से दूरी का नाप, ज्वार भाटा, लंबे होते दिन और चाँद के जन्म की कहानी।\n\nVisuals: animation made with NASA public domain textures (Blue Marble, LRO). Voice: AI.\n\n#supermoon #chaand #space #sciencefactshindi",
+ "tags": [
+  "supermoon",
+  "chaand",
+  "moon in hindi",
+  "space facts in hindi",
+  "science in hindi",
+  "cold moon 2026"
+ ],
+ "thumb": [
+  "CHAAND",
+  "DOOR JA",
+  "RAHA HAI?"
+ ],
+ "scenes": [
+  {
+   "shot": "hero",
+   "tag": "AAJ KA SUPERMOON",
+   "big": "DECEMBER 2026",
+   "say": "आज शाम आसमान की तरफ़ ज़रूर देखना। दो हज़ार अठारह के बाद, पूरा चाँद धरती के इतना पास नहीं आया। लेकिन इसके पीछे एक ऐसा सच छिपा है, जो सुनकर आप चौंक जाएँगे।",
+   "say_roman": "Aaj shaam aasman ki taraf zaroor dekhna. 2018 ke baad, poora chaand dharti ke itna paas nahi aaya. Lekin iske peeche ek aisa sach chhipa hai, jo sunkar aap chaunk jayenge."
+  },
+  {
+   "shot": "hero",
+   "tag": "PAR CHAAND DOOR JA RAHA HAI",
+   "big": "",
+   "say": "ये चाँद, जो आज इतना पास दिख रहा है, असल में हर साल हमसे थोड़ा और दूर जा रहा है। हाँ, सच में। और इसका असर आपके दिन के चौबीस घंटों पर भी पड़ रहा है।",
+   "say_roman": "Ye chaand, jo aaj itna paas dikh raha hai, asal mein har saal humse thoda aur door ja raha hai. Haan, sach mein. Aur iska asar aapke din ke 24 ghanton par bhi pad raha hai."
+  },
+  {
+   "shot": "orbit",
+   "tag": "SUPERMOON KYA HAI?",
+   "big": "",
+   "say": "पहले समझिए कि सुपरमून होता क्या है। चाँद धरती के चारों ओर बिल्कुल गोल रास्ते पर नहीं घूमता। उसका रास्ता थोड़ा अंडे जैसा है। इसलिए वो कभी पास आता है, और कभी दूर चला जाता है।",
+   "say_roman": "Pehle samajhiye ki supermoon hota kya hai. Chaand dharti ke chaaron or bilkul gol raaste par nahi ghoomta. Uska raasta thoda ande jaisa hai. Isliye wo kabhi paas aata hai, aur kabhi door chala jata hai."
+  },
+  {
+   "shot": "orbit",
+   "tag": "SUPERMOON KYA HAI?",
+   "big": "3,57,000 km",
+   "say": "जब पूरा चाँद उसी समय पड़े, जब वो सबसे पास वाले हिस्से में हो, तो उसे सुपरमून कहते हैं। इस बार दूरी होगी लगभग तीन लाख सत्तावन हज़ार किलोमीटर।",
+   "say_roman": "Jab poora chaand usi samay pade, jab wo sabse paas wale hisse mein ho, to use supermoon kehte hain. Is baar doori hogi lagbhag 3 lakh 57 hazaar kilometer."
+  },
+  {
+   "shot": "compare",
+   "tag": "KITNA BADA?",
+   "big": "14% BADA, 30% ZYADA CHAMAK",
+   "say": "सबसे दूर वाले पूरे चाँद के मुकाबले, ये करीब चौदह प्रतिशत बड़ा और तीस प्रतिशत तक ज़्यादा चमकीला दिखता है। आँखों से फ़र्क़ हल्का सा लगता है, पर कैमरे में साफ़ पकड़ा जाता है।",
+   "say_roman": "Sabse door wale poore chaand ke mukable, ye kareeb 14% bada aur 30% tak zyada chamkeela dikhta hai. Aankhon se farq halka sa lagta hai, par camera mein saaf pakda jata hai."
+  },
+  {
+   "shot": "laser",
+   "tag": "PATA KAISE CHALA?",
+   "big": "APOLLO 11, 1969",
+   "say": "अब आते हैं उस रहस्य पर। हमें कैसे पता कि चाँद दूर जा रहा है? साल उन्नीस सौ उनहत्तर में अपोलो ग्यारह के अंतरिक्ष यात्री चाँद पर एक खास शीशा छोड़कर आए थे।",
+   "say_roman": "Ab aate hain us rahasya par. Humein kaise pata ki chaand door ja raha hai? Saal 1969 mein Apollo 11 ke antariksh yatri chaand par ek khaas sheesha chhodkar aaye the."
+  },
+  {
+   "shot": "laser",
+   "tag": "LASER SE NAAP",
+   "big": "",
+   "say": "वैज्ञानिक धरती से उस शीशे पर लेज़र की रोशनी मारते हैं। रोशनी जाती है, टकराती है, और करीब ढाई सेकंड में वापस आ जाती है। इस समय को नापकर दूरी पता चलती है।",
+   "say_roman": "Vaigyanik dharti se us sheeshe par laser ki roshni maarte hain. Roshni jaati hai, takrati hai, aur kareeb dhai second mein wapas aa jati hai. Is samay ko naapkar doori pata chalti hai."
+  },
+  {
+   "shot": "recede",
+   "tag": "HAR SAAL DOOR",
+   "big": "+3.8 cm HAR SAAL",
+   "say": "और सालों के नाप से सामने आया कि चाँद हर साल लगभग तीन दशमलव आठ सेंटीमीटर दूर खिसक रहा है। करीब उतना ही, जितनी तेज़ी से आपके नाखून बढ़ते हैं।",
+   "say_roman": "Aur saalon ke naap se saamne aaya ki chaand har saal lagbhag 3.8 centimeter door khisak raha hai. Kareeb utna hi, jitni tezi se aapke nakhoon badhte hain."
+  },
+  {
+   "shot": "tides",
+   "tag": "WAJAH: SAMUDRA",
+   "big": "",
+   "say": "लेकिन क्यों? इसकी वजह है समुद्र। चाँद की खिंचाव शक्ति समुद्र के पानी को अपनी तरफ़ उठाती है, और ज्वार भाटा बनता है।",
+   "say_roman": "Lekin kyun? Iski wajah hai samudra. Chaand ki khinchaav shakti samudra ke paani ko apni taraf uthati hai, aur jwaar bhata banta hai."
+  },
+  {
+   "shot": "tides",
+   "tag": "WAJAH: SAMUDRA",
+   "big": "",
+   "say": "धरती चाँद से कहीं ज़्यादा तेज़ घूमती है। इसलिए पानी का ये उभार चाँद से थोड़ा आगे निकल जाता है। और वही आगे निकला उभार, चाँद को आगे की ओर खींचता रहता है।",
+   "say_roman": "Dharti chaand se kahin zyada tez ghoomti hai. Isliye paani ka ye ubhaar chaand se thoda aage nikal jata hai. Aur wahi aage nikla ubhaar, chaand ko aage ki or kheenchta rehta hai."
+  },
+  {
+   "shot": "tides",
+   "tag": "DHARTI DHEEMI HO RAHI HAI",
+   "big": "",
+   "say": "आगे खींचे जाने से चाँद को ऊर्जा मिलती है, और वो धीरे धीरे ऊँचे रास्ते पर पहुँचता जाता है। बदले में धरती की घूमने की रफ़्तार थोड़ी कम होती जाती है।",
+   "say_roman": "Aage kheenche jaane se chaand ko oorja milti hai, aur wo dheere dheere oonche raaste par pahunchta jata hai. Badle mein dharti ki ghoomne ki raftaar thodi kam hoti jati hai."
+  },
+  {
+   "shot": "day",
+   "tag": "DIN LAMBA HO RAHA HAI",
+   "big": "",
+   "say": "मतलब आपका दिन लंबा हो रहा है। हर सौ साल में करीब दो मिलीसेकंड। सुनने में कुछ भी नहीं, लेकिन करोड़ों सालों में यही छोटा सा फ़र्क़ घंटों में बदल जाता है।",
+   "say_roman": "Matlab aapka din lamba ho raha hai. Har 100 saal mein kareeb 2 millisecond. Sunne mein kuch bhi nahi, lekin karodon saalon mein yahi chhota sa farq ghanton mein badal jata hai.",
+   "hours": [
+    23.9,
+    24
+   ]
+  },
+  {
+   "shot": "day",
+   "tag": "40 KAROD SAAL PEHLE",
+   "big": "1 SAAL = 400 DIN",
+   "say": "पुराने कोरल, यानी मूँगे के जीवाश्म बताते हैं कि करीब चालीस करोड़ साल पहले, एक साल में लगभग चार सौ दिन होते थे। तब एक दिन करीब बाईस घंटे का था।",
+   "say_roman": "Purane coral, yaani moonge ke jeevashm batate hain ki kareeb 40 karod saal pehle, ek saal mein lagbhag 400 din hote the. Tab ek din kareeb 22 ghante ka tha.",
+   "hours": [
+    24,
+    22
+   ]
+  },
+  {
+   "shot": "day",
+   "tag": "140 KAROD SAAL PEHLE",
+   "big": "",
+   "say": "और एक अध्ययन के अनुसार, लगभग एक सौ चालीस करोड़ साल पहले, दिन सिर्फ़ करीब अठारह उन्नीस घंटे का होता था। उस समय चाँद आज से काफ़ी पास था।",
+   "say_roman": "Aur ek adhyayan ke anusaar, lagbhag 140 karod saal pehle, din sirf kareeb 18-19 ghante ka hota tha. Us samay chaand aaj se kaafi paas tha.",
+   "hours": [
+    22,
+    18.6
+   ]
+  },
+  {
+   "shot": "birth",
+   "tag": "CHAAND KA JANAM",
+   "big": "450 KAROD SAAL PEHLE",
+   "say": "तो शुरुआत में चाँद कहाँ था? सबसे मज़बूत सिद्धांत कहता है कि करीब साढ़े चार सौ करोड़ साल पहले, मंगल जितना बड़ा एक पिंड धरती से जा टकराया। वैज्ञानिक उसे थेया कहते हैं।",
+   "say_roman": "To shuruaat mein chaand kahan tha? Sabse mazboot siddhant kehta hai ki kareeb 450 karod saal pehle, Mangal jitna bada ek pind dharti se ja takraya. Vaigyanik use Theia kehte hain."
+  },
+  {
+   "shot": "birth",
+   "tag": "CHAAND KA JANAM",
+   "big": "",
+   "say": "उस भयानक टक्कर से ढेर सारा पिघला हुआ मलबा अंतरिक्ष में बिखर गया। वही मलबा धरती के चारों ओर घूमते घूमते इकट्ठा हुआ, और चाँद बन गया। तब वो आज से दस गुना से भी ज़्यादा पास था।",
+   "say_roman": "Us bhayanak takkar se dher saara pighla hua malba antariksh mein bikhar gaya. Wahi malba dharti ke chaaron or ghoomte ghoomte ikattha hua, aur chaand ban gaya. Tab wo aaj se 10 guna se bhi zyada paas tha."
+  },
+  {
+   "shot": "eclipse",
+   "tag": "GAZAB KA SANYOG",
+   "big": "400 GUNA BADA, 400 GUNA DOOR",
+   "say": "अब एक गज़ब का संयोग देखिए। सूरज चाँद से करीब चार सौ गुना बड़ा है, और करीब चार सौ गुना ही दूर भी। इसीलिए आसमान में दोनों लगभग एक बराबर दिखते हैं, और पूर्ण सूर्य ग्रहण होता है।",
+   "say_roman": "Ab ek gazab ka sanyog dekhiye. Sooraj chaand se kareeb 400 guna bada hai, aur kareeb 400 guna hi door bhi. Isiliye aasman mein dono lagbhag ek barabar dikhte hain, aur poorn surya grahan hota hai."
+  },
+  {
+   "shot": "eclipse",
+   "tag": "AAKHRI GRAHAN?",
+   "big": "60 KAROD SAAL BAAD",
+   "say": "लेकिन चाँद दूर जाता रहा, तो वो आसमान में छोटा दिखने लगेगा। अनुमान है कि करीब साठ करोड़ साल बाद, धरती से पूर्ण सूर्य ग्रहण कभी नहीं दिखेगा।",
+   "say_roman": "Lekin chaand door jata raha, to wo aasman mein chhota dikhne lagega. Anumaan hai ki kareeb 60 karod saal baad, dharti se poorn surya grahan kabhi nahi dikhega.",
+   "future": true
+  },
+  {
+   "shot": "lock",
+   "tag": "KYA CHAAND CHALA JAYEGA?",
+   "big": "NAHI!",
+   "say": "तो क्या एक दिन चाँद हमें छोड़कर चला जाएगा? जवाब है, नहीं। धरती धीमी होते होते ऐसी हालत में पहुँच सकती है, जहाँ एक दिन और एक महीना बराबर हो जाए। करीब आज के सैंतालीस दिनों जितना।",
+   "say_roman": "To kya ek din chaand humein chhodkar chala jayega? Jawab hai, nahi. Dharti dheemi hote hote aisi haalat mein pahunch sakti hai, jahan ek din aur ek mahina barabar ho jaye. Kareeb aaj ke 47 dinon jitna."
+  },
+  {
+   "shot": "lock",
+   "tag": "1 DIN = 1 MAHINA",
+   "big": "ARBON SAAL BAAD",
+   "say": "तब चाँद दूर खिसकना बंद कर देगा। पर इसमें इतना लंबा समय लगेगा कि उससे बहुत पहले ही सूरज बूढ़ा होकर बदल चुका होगा। तो घबराने की कोई बात नहीं है।",
+   "say_roman": "Tab chaand door khisakna band kar dega. Par ismein itna lamba samay lagega ki usse bahut pehle hi sooraj boodha hokar badal chuka hoga. To ghabrane ki koi baat nahi hai."
+  },
+  {
+   "shot": "question",
+   "tag": "",
+   "big": "",
+   "say": "तो आज जब आप चाँद को देखें, तो याद रखिए, वो कल के मुकाबले आपसे ज़रा सा दूर जा रहा है। अगर आपने कुछ नया सीखा, तो लाइक कीजिए, सब्सक्राइब कीजिए, और कमेंट में बताइए, आपके शहर से सुपरमून कैसा दिखा।",
+   "say_roman": "To aaj jab aap chaand ko dekhen, to yaad rakhiye, wo kal ke mukable aapse zara sa door ja raha hai. Agar aapne kuch naya seekha, to like kijiye, subscribe kijiye, aur comment mein bataiye, aapke sheher se supermoon kaisa dikha.",
+   "lines": [
+    "LIKE",
+    "SUBSCRIBE",
+    "COMMENT"
+   ]
+  }
+ ]
+}
