@@ -43,11 +43,12 @@ def upload(video, script):
         res = ask(q, {"input": inp})["createPost"]
         if "post" in res:
             break
+        print("buffer said:", res.get("message", "")[:400])
         if "ready" not in res.get("message", "").lower() and "process" not in res.get("message", "").lower():
             raise SystemExit("not posted: " + res.get("message", "")[:400])
         time.sleep(20)
     else:
-        raise SystemExit("not posted: the upload never became ready")
+        raise SystemExit("not posted after 10 tries: " + res.get("message", "")[:400])
     pid = res["post"]["id"]
     print("created", pid)
     for n in range(40):
