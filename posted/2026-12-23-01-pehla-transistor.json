@@ -1,0 +1,285 @@
+{
+  "id": "2026-12-23-01-pehla-transistor",
+  "post_at": "2026-12-23T12:30:00+05:30",
+  "lang": "hinglish",
+  "category": "tech",
+  "style": "3d",
+  "niche": "Inventions ki kahani",
+  "pronounce": {},
+  "label": "Aaj Ka Din",
+  "title": "Aaj hi ke din 1947 mein dikha pehla transistor: phone mein arbon switch kaise?",
+  "hook_options": [
+    {
+      "say": "फ़ोन में अरबों स्विच हैं… पहला आज के दिन 1947 में दिखा।",
+      "say_roman": "Phone mein arbon switch hain… pehla aaj ke din 1947 mein dikha.",
+      "show": "Phone mein *arbon* switch?",
+      "score": 10,
+      "style": "a striking number"
+    },
+    {
+      "say": "आपके फ़ोन का दिमाग़ किस छोटे से स्विच से बना है?",
+      "say_roman": "Aapke phone ka dimaag kis chhote se switch se bana hai?",
+      "show": "Phone ka *dimaag* kya?",
+      "score": 8,
+      "style": "how is it built"
+    },
+    {
+      "say": "1947 में आज ही दिखा वो स्विच, जिसके बिना फ़ोन नहीं चलता।",
+      "say_roman": "1947 mein aaj hi dikha woh switch, jiske bina phone nahi chalta.",
+      "show": "*1947* ka switch",
+      "score": 7,
+      "style": "a striking number"
+    },
+    {
+      "say": "रोज़ हाथ में रखते हो, पर फ़ोन के अंदर के अरबों स्विच देखे?",
+      "say_roman": "Roz haath mein rakhte ho, par phone ke andar ke arbon switch dekhe?",
+      "show": "Andar *arbon* switch",
+      "score": 8,
+      "style": "everyone sees, nobody notices"
+    },
+    {
+      "say": "बिना हिलते पुर्ज़े के, फ़ोन अरबों बार ऑन-ऑफ़ कैसे होता है?",
+      "say_roman": "Bina hilte purze ke, phone arbon baar on-off kaise hota hai?",
+      "show": "Arbon baar *on-off*?",
+      "score": 8,
+      "style": "how is it done"
+    },
+    {
+      "say": "क्या फ़ोन की चिप सच में अरबों स्विच से बनी है?",
+      "say_roman": "Kya phone ki chip sach mein arbon switch se bani hai?",
+      "show": "Sach mein *arbon*?",
+      "score": 8,
+      "style": "myth vs fact"
+    },
+    {
+      "say": "पहला ट्रांज़िस्टर सोने की दो नोकों से क्यों बना था?",
+      "say_roman": "Pehla transistor sone ki do nokon se kyun bana tha?",
+      "show": "Sone ki *do nokein*?",
+      "score": 8,
+      "style": "why does"
+    },
+    {
+      "say": "नाख़ून जितनी चिप में अरबों स्विच कैसे समा जाते हैं?",
+      "say_roman": "Naakhoon jitni chip mein arbon switch kaise sama jaate hain?",
+      "show": "Naakhoon jitni *chip*",
+      "score": 8,
+      "style": "a striking number"
+    },
+    {
+      "say": "अगर ट्रांज़िस्टर न होता, तो फ़ोन किससे चलता?",
+      "say_roman": "Agar transistor na hota, toh phone kisse chalta?",
+      "show": "Transistor na hota *toh?*",
+      "score": 8,
+      "style": "what if"
+    },
+    {
+      "say": "गरम ट्यूबों वाले कंप्यूटर से जेब वाले फ़ोन तक, कैसे?",
+      "say_roman": "Garam tubon wale computer se jeb wale phone tak, kaise?",
+      "show": "Kamre se *jeb* tak",
+      "score": 8,
+      "style": "how is it done"
+    }
+  ],
+  "scenes": [
+    {
+      "emoji": "📱",
+      "three": "export default function build({THREE, kit, params}) {\n  // A bright desk diorama in five little sets along X:\n  //   x=0    a phone on a stand and its chip, magnified, whose grid of tiny switches blinks\n  //   x=60   a rack of hot, bulb-like vacuum tubes that flicker and burn out\n  //   x=120  the 1947 point-contact transistor: a germanium slab, a plastic wedge and two gold tips\n  //   x=180  a water tap: a small turn of the handle lets a big stream run\n  //   x=240  old phones lined up on a shelf for the closing question\n  const shot = params.shot || 'hook', D = params.duration || 4;\n  const {scene, camera, key} = kit.world({sky: 'day', top: '#8cc8ff', bottom: '#ffe8cc', fogDensity: 0.0035, stars: false,\n    keyPos: [18, 40, 30], shadowSize: 45, fov: 36});\n  kit.seed(2312);\n  key.intensity = 2.3;\n  scene.add(new THREE.HemisphereLight(0xfff4e6, 0x8a7a66, 0.35));\n  const anchors = {};\n  const mark = (name, x, y, z, parent) => { const o = new THREE.Object3D(); o.position.set(x, y, z); (parent || scene).add(o); anchors[name] = o; return o; };\n  const ticks = [];\n  const hash = (a, b) => { const s = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return s - Math.floor(s); };\n\n  // the desk and a soft back wall running behind all the sets\n  scene.add(kit.at(kit.box(700, 1, 120, 0xe7c39a), 120, -0.5, -10));\n  for (let x = -100; x < 400; x += 6) scene.add(kit.at(kit.box(0.08, 0.02, 120, 0xd6ad80, {cast: false}), x, 0.01, -10));\n  scene.add(kit.at(kit.box(700, 90, 1, 0xf7e9d8), 120, 45, -26));\n\n  // ------------------------------------------------------------- set P: the phone and its chip\n  const phone = new THREE.Group();\n  phone.add(kit.at(kit.box(3.4, 6.8, 0.36, 0x1e2433), 0, 0, 0));\n  const screen = kit.box(3.1, 6.4, 0.05, new THREE.MeshBasicMaterial({color: 0x101828}), {cast: false});\n  screen.position.z = 0.2; phone.add(screen);\n  // the \"reel\" playing on the screen: colourful tiles scrolling up\n  const tileCols = [0xff7a59, 0x4cc9a6, 0xffc94a, 0x7aa7ff, 0xf472b6, 0xa3e635];\n  const tiles = [];\n  for (let i = 0; i < 6; i++) {\n    const t = kit.box(2.8, 1.9, 0.04, new THREE.MeshBasicMaterial({color: tileCols[i]}), {cast: false});\n    t.position.set(0, 0, 0.24); phone.add(t); tiles.push(t);\n  }\n  phone.add(kit.at(kit.box(0.9, 0.12, 0.06, 0x0b0f1a), 0, 3.15, 0.25));\n  phone.position.set(0, 4.3, -3.6); phone.rotation.x = -0.12;\n  scene.add(phone);\n  scene.add(kit.at(kit.box(2.4, 0.3, 2.2, 0x9aa4b2), 0, 0.15, -3.2), kit.at(kit.box(2.0, 2.8, 0.3, 0x9aa4b2), 0, 1.5, -4.2, 0, -0.35));\n  mark('phone', 0, 6.9, -3.3);\n\n  // the chip, magnified, on a green board\n  const CX = 0, CZ = 2.6;\n  scene.add(kit.at(kit.box(7.2, 0.35, 7.2, 0x1f8a5b), CX, 0.18, CZ));\n  for (let i = 0; i < 14; i++) {                    // copper traces on the board\n    const a = i * Math.PI / 7;\n    const tr = kit.box(2.6, 0.04, 0.08, 0xd9a45a, {cast: false}); tr.position.set(CX + Math.cos(a) * 2.9, 0.38, CZ + Math.sin(a) * 2.9); tr.rotation.y = -a; scene.add(tr);\n  }\n  scene.add(kit.at(kit.box(4.4, 0.5, 4.4, 0x2a2f3a), CX, 0.6, CZ));\n  for (let k = 0; k < 10; k++) for (const s of [-1, 1]) {     // gold pins on all four sides\n    scene.add(kit.at(kit.box(0.18, 0.12, 0.5, 0xf2c14e), CX - 1.9 + k * 0.42, 0.42, CZ + s * 2.4));\n    scene.add(kit.at(kit.box(0.5, 0.12, 0.18, 0xf2c14e), CX + s * 2.4, 0.42, CZ - 1.9 + k * 0.42));\n  }\n  // the grid of switches on top of the chip: each cell blinks on (1) or off (0)\n  const N = 22, cell = 3.8 / N;\n  const cells = new THREE.InstancedMesh(new THREE.BoxGeometry(cell * 0.72, 0.06, cell * 0.72), new THREE.MeshBasicMaterial({color: 0xffffff}), N * N);\n  const m4 = new THREE.Matrix4(), cOn = new THREE.Color(0x4ff2ff), cOn2 = new THREE.Color(0xffd34d), cOff = new THREE.Color(0x203048);\n  for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) {\n    m4.makeTranslation(CX - 1.9 + cell * (i + 0.5), 0.88, CZ - 1.9 + cell * (j + 0.5)); cells.setMatrixAt(i * N + j, m4); cells.setColorAt(i * N + j, cOff);\n  }\n  scene.add(cells);\n  mark('chip', CX, 1.0, CZ);\n  // a dotted beam from the phone to the chip: \"this is inside your phone\"\n  const beam = [];\n  for (let i = 0; i < 14; i++) { const b = kit.ball(0.09, kit.glowMat(0x7fe8ff, 2.5), 1, {cast: false}); scene.add(b); beam.push(b); }\n  ticks.push((t, T) => {\n    for (let i = 0; i < N * N; i++) {\n      const on = hash(i, Math.floor(T * 6 + (i % 7) * 0.37)) > 0.55;\n      cells.setColorAt(i, on ? (hash(i, 3) > 0.8 ? cOn2 : cOn) : cOff);\n    }\n    cells.instanceColor.needsUpdate = true;\n    tiles.forEach((tl, i) => {\n      const y = 3.1 - (((T * 0.9 + i * 2.1) % 12.6) - 1.0);\n      tl.position.y = y; tl.visible = y < 2.3 && y > -2.3;\n    });\n    beam.forEach((b, i) => {\n      const p = ((i / beam.length) + T * 0.35) % 1;\n      b.position.set(kit.lerp(1.0, CX + 0.6, p) + Math.sin(p * Math.PI) * 1.6, kit.lerp(1.2, 1.1, p) + Math.sin(p * Math.PI) * 0.9, kit.lerp(-3.3, CZ - 0.6, p));\n    });\n  });\n\n  // ------------------------------------------------------------- set T: vacuum tubes (before 1947)\n  const TX = 60;\n  scene.add(kit.at(kit.box(16, 11, 2.2, 0x4b5563), TX, 5.5, -3.5));\n  const tubes = [];\n  const glass = kit.mat(0xcfe8ff, {opacity: 0.32, rough: 0.1});\n  for (let r = 0; r < 3; r++) {\n    scene.add(kit.at(kit.box(15, 0.35, 2.6, 0x374151), TX, 1.2 + r * 3.3, -2.2));\n    for (let c = 0; c < 7; c++) {\n      const x = TX - 6.3 + c * 2.1, y = 1.4 + r * 3.3;\n      const g = new THREE.Group();\n      g.add(kit.at(kit.cyl(0.5, 0.5, 0.45, 0x1f2937, 12), 0, 0.22, 0));\n      const tb = kit.cyl(0.42, 0.45, 1.9, glass, 14, {cast: false}); tb.position.y = 1.4; g.add(tb);\n      g.add(kit.at(kit.ball(0.43, glass, 2, {cast: false}), 0, 2.35, 0));\n      const fil = kit.glowLight(0xffa046, {size: 0.55, cast: false, halo: 1.1}); fil.position.y = 1.35; g.add(fil);\n      g.add(kit.at(kit.box(0.5, 0.9, 0.05, 0x9ca3af), 0, 1.3, 0));\n      g.position.set(x, y, -1.6); scene.add(g);\n      tubes.push({fil, x, y, dead: hash(r, c) < 0.22 ? 0.6 + hash(c, r) * 2.4 : 99});\n    }\n  }\n  mark('tube', TX - 2.1, 1.4 + 3.3 + 1.6, -1.2);\n  const puffs = [];\n  for (let i = 0; i < 6; i++) { const p = kit.halo(0xb0b6c2, 1.4, 0); scene.add(p); puffs.push(p); }\n  ticks.push((t, T) => {\n    let k = 0;\n    tubes.forEach((tb, i) => {\n      const flick = 0.75 + 0.25 * Math.sin(T * 13 + i * 2.7) * Math.sin(T * 7.3 + i);\n      const dead = t > tb.dead;\n      tb.fil.setOn(dead ? 0 : flick);\n      if (dead && k < puffs.length) {\n        const a = kit.clamp((t - tb.dead) / 1.2);\n        puffs[k].position.set(tb.x, tb.y + 2.6 + a * 1.5, -1.4); puffs[k].material.opacity = 0.55 * (1 - a); k++;\n      }\n    });\n  });\n\n  // ------------------------------------------------------------- set G: the first transistor (1947)\n  const GX = 120;\n  const G = new THREE.Group(); G.position.set(GX, 0, 0); scene.add(G);\n  G.add(kit.at(kit.cyl(3.2, 3.4, 0.6, 0xb8863b, 24), 0, 0.3, 0));                 // brass base\n  const slab = kit.box(2.6, 0.7, 2.0, kit.mat(0x8d97a6, {metal: 0.6, rough: 0.35}));  // germanium slab\n  slab.position.y = 0.95; G.add(slab);\n  const wedge = kit.extrude([[-0.75, 0], [0.75, 0], [0, 1.5]], 0.5, kit.mat(0xbfe3ff, {opacity: 0.8, rough: 0.2}));\n  wedge.rotation.x = Math.PI; wedge.position.set(0, 2.95, 0.25); G.add(wedge);      // a clear plastic triangle, point down\n  const tipL = kit.cone(0.16, 1.3, 0xf2c14e, 8), tipR = kit.cone(0.16, 1.3, 0xf2c14e, 8);\n  tipL.rotation.z = Math.PI + 0.35; tipL.position.set(-0.42, 1.9, 0.5); tipR.rotation.z = Math.PI - 0.35; tipR.position.set(0.42, 1.9, 0.5);\n  G.add(tipL, tipR);\n  // spring arm holding the wedge\n  G.add(kit.at(kit.box(0.25, 3.2, 0.25, 0x6b7280), 2.2, 1.9, -0.3), kit.at(kit.box(2.3, 0.22, 0.22, 0x6b7280), 1.1, 3.45, -0.3), kit.at(kit.box(0.2, 0.6, 0.2, 0x6b7280), 0, 3.2, -0.3));\n  // wires: one from a small battery (signal in), one to a lamp (big current out)\n  const wireL = kit.curve([[-0.35, 1.4, 0], [-1.6, 2.2, 0.6], [-3.5, 1.6, 1.2], [-5.0, 0.9, 1.6]]);\n  const wireR = kit.curve([[0.35, 1.4, 0], [1.6, 2.2, 0.6], [3.6, 1.8, 1.2], [5.2, 1.6, 1.6]]);\n  for (const [cv, colr] of [[wireL, 0x60a5fa], [wireR, 0xf97316]]) {\n    const tube = new THREE.Mesh(new THREE.TubeGeometry(cv, 40, 0.07, 6, false), kit.mat(colr)); G.add(tube);\n  }\n  G.add(kit.at(kit.box(1.2, 0.8, 0.8, 0x2563eb), -5.4, 0.4, 1.7), kit.at(kit.box(0.3, 0.25, 0.3, 0xe5e7eb), -5.1, 0.9, 1.7));\n  const lampBase = kit.at(kit.cyl(0.6, 0.7, 0.5, 0x374151, 12), 5.6, 0.25, 1.7); G.add(lampBase);\n  const lamp = kit.glowLight(0xffd27a, {size: 0.8, intensity: 6, distance: 10, halo: 0.7}); lamp.position.set(5.6, 1.6, 1.7); G.add(lamp);\n  const small = [], big = [];\n  for (let i = 0; i < 6; i++) { const b = kit.ball(0.1, kit.glowMat(0x7cc4ff, 3), 1, {cast: false}); G.add(b); small.push(b); }\n  for (let i = 0; i < 22; i++) { const b = kit.ball(0.15, kit.glowMat(0xffa23a, 3), 1, {cast: false}); G.add(b); big.push(b); }\n  mark('tips', 0, 1.55, 0.3, G); mark('slab', -0.8, 1.0, 0.9, G); mark('lamp', 5.6, 1.8, 1.7, G);\n  { const o = new THREE.Object3D(); o.position.copy(wireR.getPoint(0.45)); G.add(o); anchors.out = o; }\n  const SIG = ['signal', 'contact'].includes(shot);\n  ticks.push((t, T) => {\n    const on = shot === 'signal' ? kit.smooth((t - 0.5) / 1.2) : (shot === 'contact' ? 0.35 : 0.6);\n    small.forEach((b, i) => { const p = ((i / small.length) + T * 0.5) % 1; b.position.copy(wireL.getPoint(1 - p)); b.visible = SIG || shot === 'hook'; });\n    big.forEach((b, i) => { const p = ((i / big.length) + T * 0.8) % 1; b.position.copy(wireR.getPoint(p)); b.visible = on > 0.05 && i / big.length < on + 0.05; });\n    lamp.setOn(0.12 + 0.6 * on);\n  });\n\n  // ------------------------------------------------------------- set W: the tap\n  const WX = 180;\n  scene.add(kit.at(kit.box(10, 12, 1, 0xdbeafe), WX, 6, -6));\n  for (let i = 0; i < 5; i++) for (let j = 0; j < 6; j++) scene.add(kit.at(kit.box(1.85, 1.85, 0.1, 0xeff6ff, {cast: false}), WX - 4 + i * 2, 1.2 + j * 2, -5.45));\n  const basin = kit.cyl(3.4, 2.6, 1.6, 0xf8fafc, 24); basin.position.set(WX, 3.2, -1.5); scene.add(basin);\n  scene.add(kit.at(kit.cyl(2.9, 2.9, 0.08, 0x93c5fd, 24, {receive: false, cast: false}), WX, 4.06, -1.5));\n  scene.add(kit.at(kit.cyl(0.9, 1.1, 3.2, 0xf8fafc, 12), WX, 1.6, -1.5));\n  scene.add(kit.at(kit.cyl(0.32, 0.32, 4.2, 0xcbd5e1, 12), WX, 7.6, -4.6, 0, Math.PI / 2));   // pipe from the wall\n  const spout = kit.cyl(0.3, 0.3, 1.6, 0xcbd5e1, 12); spout.position.set(WX, 7.0, -2.5); scene.add(spout);\n  const handle = new THREE.Group();\n  handle.add(kit.at(kit.cyl(0.35, 0.35, 0.8, 0x94a3b8, 10), 0, 0.4, 0), kit.at(kit.box(2.2, 0.25, 0.35, 0xef4444), 0, 0.9, 0));\n  handle.position.set(WX, 8.0, -4.6); scene.add(handle);\n  const stream = kit.cyl(0.22, 0.28, 1, kit.mat(0x7cc8ff, {opacity: 0.75, rough: 0.1}), 10, {cast: false});\n  scene.add(stream);\n  const drops = [];\n  for (let i = 0; i < 14; i++) { const d = kit.ball(0.12, kit.mat(0x9bd5ff, {opacity: 0.85}), 1, {cast: false}); scene.add(d); drops.push(d); }\n  mark('handle', WX, 9.0, -4.4); mark('stream', WX, 5.6, -2.5);\n  ticks.push((t, T) => {\n    const turn = shot === 'tap' ? kit.smooth((t - 0.4) / 1.0) : 1;\n    handle.rotation.y = turn * 0.6;                            // only a small turn of the handle...\n    const flow = turn;                                         // ...and the whole stream runs\n    stream.visible = flow > 0.03;\n    stream.scale.set(0.3 + flow * 1.4, 2.9, 0.3 + flow * 1.4); stream.position.set(WX, 6.2 - 1.45, -2.5);\n    drops.forEach((d, i) => { const c = (T * 1.6 + i / drops.length) % 1; d.visible = flow > 0.1; d.position.set(WX + Math.sin(i * 7) * 0.9 * flow, 4.2 + c * 0.6, -2.5 + Math.cos(i * 5) * 0.9 * flow); });\n  });\n\n  // ------------------------------------------------------------- set S: phones through the years (closing question)\n  const SX = 240;\n  scene.add(kit.at(kit.box(18, 0.5, 4.5, 0xc08457), SX, 1.2, -1));\n  const olds = [];\n  const mkPhone = (w, h, d, body, scr, keys) => {\n    const g = new THREE.Group();\n    g.add(kit.at(kit.box(w, h, d, body), 0, h / 2, 0));\n    const s = kit.box(w * 0.8, keys ? h * 0.32 : h * 0.86, 0.05, new THREE.MeshBasicMaterial({color: scr}), {cast: false});\n    s.position.set(0, keys ? h * 0.74 : h * 0.5, d / 2 + 0.03); g.add(s);\n    if (keys) for (let i = 0; i < 4; i++) for (let j = 0; j < 3; j++) g.add(kit.at(kit.box(w * 0.2, h * 0.07, 0.06, 0xe5e7eb), (j - 1) * w * 0.27, h * 0.1 + i * h * 0.1, d / 2 + 0.03));\n    g.screen = s; return g;\n  };\n  const p1 = mkPhone(1.6, 4.0, 0.7, 0x2b3445, 0x9ad17a, true);\n  const p2 = mkPhone(1.9, 4.4, 0.5, 0xc0c7d1, 0x7fb3ff, true);\n  const p3 = mkPhone(2.4, 4.8, 0.35, 0x111827, 0x2b6cb0, false);\n  const p4 = mkPhone(2.8, 5.6, 0.3, 0x1e2433, 0xf472b6, false);\n  [p1, p2, p3, p4].forEach((p, i) => { p.position.set(SX - 4.5 + i * 3, 1.45, -1); p.rotation.y = 0.12 - i * 0.05; scene.add(p); olds.push(p); });\n  mark('first', SX - 4.5, 5.8, -0.6);\n  ticks.push((t, T) => { olds.forEach((p, i) => { p.position.y = 1.45 + Math.max(0, Math.sin(T * 2.2 - i * 0.9)) * 0.35; }); });\n\n  const lamp2 = kit.glowLight(0xffe0a8, {size: 0.9, intensity: 8, distance: 30, halo: 0.9}); lamp2.position.set(SX + 9, 11, 3); scene.add(lamp2);\n\n  return {\n    scene, camera,\n    anchors,\n    bloom: {strength: 0.55, radius: 0.5, threshold: 0.82},\n    update(t) {\n      const T = t + (params.start || 0);\n      ticks.forEach(f => f(t, T));\n      const p = kit.clamp(t / Math.max(1, D));\n      if (shot === 'hook') {\n        // phone and chip together, then glide down onto the blinking grid\n        kit.shots(camera, [{t: 0, pos: [0.8, 8.5, 19], target: [0, 3.6, -0.6]},\n                           {t: Math.max(1.2, D * 0.95), pos: [CX + 0.6, 6.2, CZ + 7.0], target: [CX, 0.6, CZ - 0.2]}], t);\n      } else if (shot === 'name') {\n        kit.shots(camera, [{t: 0, pos: [TX + 6, 7.5, 13], target: [TX, 4.6, -1.5]},\n                           {t: D, pos: [TX - 4, 6.5, 10], target: [TX - 1, 4.8, -1.5]}], t);\n      } else if (shot === 'contact') {\n        kit.orbit(camera, [GX, 2.0, 0.3], 10.5 - p * 2.0, 2.4, -20 + p * 40);\n      } else if (shot === 'signal') {\n        kit.shots(camera, [{t: 0, pos: [GX + 0.5, 7.5, 17], target: [GX + 0.3, 2.2, 0.8]},\n                           {t: D, pos: [GX + 2.0, 6.5, 15], target: [GX + 1.5, 2.0, 0.8]}], t);\n      } else if (shot === 'tap') {\n        kit.shots(camera, [{t: 0, pos: [WX + 5, 9.5, 11], target: [WX, 6.2, -2.5]},\n                           {t: D, pos: [WX + 3, 8.0, 9], target: [WX, 5.8, -2.5]}], t);\n      } else if (shot === 'chip') {\n        // from the whole chip down to the grid of switches, closer and closer\n        kit.shots(camera, [{t: 0, pos: [CX + 2, 7.5, CZ + 8], target: [CX, 0.6, CZ]},\n                           {t: D, pos: [CX + 0.4, 2.6, CZ + 1.9], target: [CX - 0.2, 0.85, CZ - 0.4]}], t);\n      } else if (shot === 'reel') {\n        kit.shots(camera, [{t: 0, pos: [0, 5.6, 9], target: [0, 4.4, -3.6]},\n                           {t: D, pos: [1.2, 8.0, 18], target: [0, 3.2, -0.8]}], t);\n      } else {\n        kit.shots(camera, [{t: 0, pos: [SX - 4, 6.0, 15], target: [SX - 3, 4.0, -1]},\n                           {t: D, pos: [SX + 3.5, 6.0, 15], target: [SX + 3, 4.0, -1]}], t);\n      }\n    },\n  };\n}",
+      "params": {
+        "shot": "hook"
+      },
+      "pace": "fast",
+      "big": "23 Dec 1947",
+      "show": "Phone mein *arbon* switch?",
+      "say": "फ़ोन में अरबों स्विच हैं… पहला आज के दिन 1947 में दिखा।",
+      "say_roman": "Phone mein arbon switch hain… pehla aaj ke din 1947 mein dikha.",
+      "visual": "A smartphone standing on a warm wooden desk beside a magnified computer chip whose tiny cells blink cyan and gold, the camera gliding down over the chip",
+      "callouts": [
+        {
+          "anchor": "chip",
+          "title": "Chip",
+          "text": "har chamakta khana ek switch",
+          "at": 2.2,
+          "side": "up"
+        }
+      ]
+    },
+    {
+      "emoji": "💡",
+      "show": "Naam: *transistor*",
+      "say": "नाम है ट्रांज़िस्टर, जिसने गरम ट्यूबों की जगह ली।",
+      "say_roman": "Naam hai transistor, jisne garam tubon ki jagah li.",
+      "visual": "A metal rack of glowing glass vacuum tubes with orange filaments flickering in a warm workshop, a few tubes going dark with a small puff of smoke",
+      "callouts": [
+        {
+          "anchor": "tube",
+          "title": "Vacuum tube",
+          "text": "garam, bhaari, jaldi fuse",
+          "at": 1.0,
+          "side": "up"
+        }
+      ],
+      "same_as": 0,
+      "cut": true,
+      "params": {
+        "shot": "name"
+      }
+    },
+    {
+      "emoji": "🔬",
+      "show": "Sone ki *do nokein*",
+      "say": "उस दिन जर्मेनियम पर सोने की दो नोकें थीं।",
+      "say_roman": "Us din germanium par sone ki do nokein thin.",
+      "visual": "Close orbit around a small grey germanium crystal on a brass base, a clear plastic wedge pressing two fine gold points onto it under soft lab light",
+      "callouts": [
+        {
+          "anchor": "tips",
+          "title": "Sone ki 2 nokein",
+          "text": "germanium ke tukde par",
+          "at": 0.8,
+          "side": "up"
+        }
+      ],
+      "same_as": 0,
+      "cut": true,
+      "params": {
+        "shot": "contact"
+      }
+    },
+    {
+      "emoji": "⚡",
+      "show": "Halka signal, *bada* current",
+      "say": "एक नोक का हल्का सिग्नल, दूसरी का बड़ा करंट चलाता है।",
+      "say_roman": "Ek nok ka halka signal, doosri ka bada current chalata hai.",
+      "visual": "Tiny blue sparks of current flowing into a gold contact while a much brighter orange stream flows out along a wire and lights a warm lamp",
+      "callouts": [
+        {
+          "anchor": "out",
+          "title": "Bada current",
+          "text": "halke signal se chalu",
+          "at": 1.6,
+          "side": "up"
+        }
+      ],
+      "same_as": 0,
+      "cut": true,
+      "params": {
+        "shot": "signal"
+      }
+    },
+    {
+      "emoji": "🚰",
+      "show": "Zara ghumao, *paani* chalu",
+      "say": "जैसे नल की टोंटी, ज़रा घुमाओ तो पानी चल पड़े।",
+      "say_roman": "Jaise nal ki tonti, zara ghumao toh paani chal pade.",
+      "visual": "A chrome kitchen tap over a white basin, its red handle turning just slightly as a full clear stream of water starts pouring down",
+      "callouts": [
+        {
+          "anchor": "handle",
+          "title": "Chhota sa ghumaav",
+          "text": "aur poora paani chalu",
+          "at": 1.2,
+          "side": "up"
+        }
+      ],
+      "same_as": 0,
+      "cut": true,
+      "params": {
+        "shot": "tap"
+      }
+    },
+    {
+      "emoji": "🔲",
+      "show": "Naakhoon jitni chip, *arbon* switch",
+      "pace": "slow",
+      "say": "आज नाख़ून जितनी चिप में अरबों ऐसे स्विच हैं।",
+      "say_roman": "Aaj naakhoon jitni chip mein arbon aise switch hain.",
+      "visual": "The camera dives closer and closer into a computer chip until a vast glowing grid of tiny cells blinking on and off fills the frame",
+      "callouts": [
+        {
+          "anchor": "chip",
+          "title": "Arbon transistor",
+          "text": "naakhoon jitni jagah mein",
+          "at": 1.0,
+          "side": "up"
+        }
+      ],
+      "same_as": 0,
+      "cut": true,
+      "params": {
+        "shot": "chip"
+      }
+    },
+    {
+      "emoji": "🎞️",
+      "show": "Har reel, *switch* ka khel",
+      "say": "<breath> यानी आपकी हर रील, इन्हीं स्विचों का खेल है।",
+      "say_roman": "Yaani aapki har reel, inhi switchon ka khel hai.",
+      "visual": "A smartphone on a wooden stand glowing with colourful light while a stream of tiny cyan sparks flows from it down into a blinking chip beside it",
+      "same_as": 0,
+      "cut": true,
+      "params": {
+        "shot": "reel"
+      }
+    },
+    {
+      "emoji": "🤔",
+      "show": "Aapka *pehla* phone?",
+      "say": "आपका पहला फ़ोन कौन सा था?",
+      "say_roman": "Aapka pehla phone kaun sa tha?",
+      "visual": "A row of old and new mobile phones standing on a wooden shelf in warm lamp light, each gently lifting in turn, the camera sliding past",
+      "same_as": 0,
+      "cut": true,
+      "params": {
+        "shot": "ask"
+      }
+    }
+  ],
+  "caption": "Pehla transistor aaj hi ke din 1947 mein dikhaya gaya tha: phone ki chip mein arbon switch kaise? 📱\nTransistor bina hilne wale purze ka switch hai: ek halka signal bade current ko chalata ya rokta hai, aur aaj ki phone chips mein aise arbon switch hote hain.\n\n23 December 1947 ko Bell Labs mein Bardeen aur Brattain ne germanium ke tukde par sone ki do nokon wala device afsaron ko dikhaya, jo signal ko kareeb 100 guna bada kar deta tha. Isi ne garam, bhaari vacuum tubes ki jagah li. 2023 ki ek flagship phone chip mein hi lagbhag 1,900 crore transistor hain.\n\nAapka pehla phone kaun sa tha?",
+  "hashtags": [
+    "#transistor",
+    "#techfacts",
+    "#smartphone",
+    "#inventions",
+    "#jaanokyun"
+  ],
+  "sources": [
+    "https://www.computerhistory.org/siliconengine/invention-of-the-point-contact-transistor/",
+    "https://ethw.org/Bell_Demonstrates_Transistor",
+    "https://tomshardware.com/news/apple-a17-pro-3nm-iphone-15-pro"
+  ],
+  "media_id": "18122781604823876",
+  "permalink": "https://www.instagram.com/reel/DhSBdVtBDtl/",
+  "timestamp": "2026-12-23T07:00:06+0000",
+  "trial": false,
+  "facebook": {
+    "video_id": "1835252451022669",
+    "permalink": "https://www.facebook.com/reel/1835252451022669/"
+  },
+  "posted_at": "2026-12-23T07:00:53.904449+00:00",
+  "duration": 25.22,
+  "photo_credits": [],
+  "qa": {
+    "warnings": [
+      "unclear words: सा था"
+    ],
+    "info": {
+      "duration": 25.22,
+      "loudness_lufs": -14.8,
+      "music_below_voice_db": 26.6,
+      "listen_back_worst": 0.88,
+      "headline_read": [
+        0.67
+      ]
+    }
+  },
+  "unclear_words": [
+    {
+      "scene": 7,
+      "words": [
+        "सा",
+        "था"
+      ],
+      "heard": "ऐसे और interesting facts जानने के लिए हमें follow करें आपका पहला phone कौन साथा"
+    }
+  ]
+}
