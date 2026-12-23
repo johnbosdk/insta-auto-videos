@@ -2,6 +2,7 @@
 
 Only this style gets posted. Never queue the old code-drawn reels.
 
+0. If reels/ already has a JSON for today, use that script (the user has seen it) and go to step 2.
 1. Pick one trending or everyday "why" topic that can be SHOWN with solid objects (engineering, everyday things,
    nature). No maps, faces, people, politics, medical or money. Don't repeat posted/ topics. Check facts.
 2. Write `blender/reels/<YYYY-MM-DD>-<slug>.py`: exactly 7 scenes using blender/kit.py (see reels/_example.py and
