@@ -36,7 +36,9 @@ def main(script_path, folder):
         with open(f, "rb") as fh:
             requests.put(p["uploadUrl"], data=fh, headers={"Content-Type": mime}, timeout=900).raise_for_status()
         urls[kind] = p["publicUrl"]
-    body = {"content": script["description"], "tags": script["tags"], "publishNow": True,
+    credits = json.loads((folder / "info.json").read_text(encoding="utf-8")).get("credits") or []
+    description = script["description"] + ("\n\nFootage:\n" + "\n".join(credits) if credits else "")
+    body = {"content": description[:4900], "tags": script["tags"], "publishNow": True,
             "mediaItems": [{"type": "video", "url": urls["video"], "thumbnail": urls["thumb"]}],
             "platforms": [{"platform": "youtube", "accountId": acc[0]["_id"], "platformSpecificData": {
                 "title": script["title"], "visibility": "public", "categoryId": "28", "madeForKids": False,

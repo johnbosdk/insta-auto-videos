@@ -294,6 +294,26 @@ def shot_question(img, S, t, p, sc):
         text(img, line, 560, 450 + 130 * k, 76, YELLOW if k == 0 else WHITE)
 
 
+def shot_card(img, S, t, p, sc):
+    """Any topic: a few big words, appearing one after another."""
+    glow(img, 960, 580, 520, (110, 70, 40), 0.7)
+    lines = sc.get("lines", [])
+    for k, line in enumerate(lines):
+        if p * (len(lines) + 1) >= k:
+            text(img, line, 960, 590 - 75 * (len(lines) - 1) + 150 * k, 92, YELLOW if k == 0 else WHITE)
+
+
+def shot_clip(img, S, t, p, sc):
+    """Any topic: licensed, muted footage (footage.py); falls back to the card if none was found."""
+    clip = sc.get("_clip")
+    f = clip.frame(t) if clip else None
+    if f is None:
+        return shot_card(img, S, t, p, sc)
+    h, w = min(H, f.shape[0]), min(W, f.shape[1])
+    y, x = (H - h) // 2, (W - w) // 2
+    img[y:y + h, x:x + w] = f[:h, :w]
+
+
 SHOTS = {n[5:]: f for n, f in globals().items() if n.startswith("shot_")}
 
 
@@ -331,25 +351,20 @@ def voice(script):
             c[-1440:] *= np.linspace(1, 0, 1440, dtype=np.float32)
         return c
 
-    fallback = vc["azure"].get("fallback", "hi-IN-MadhurNeural")
-    first = vc["azure"]["voices"][lang][0]             # the expressive Arjun the user picked
-    for name in (first, fallback):                     # one voice for the whole video
-        tts.AZURE_VOICE = name
-        clips, report = [], []
-        for i, sc in enumerate(scenes):
-            for take in range(3):
-                c = trim(np.asarray(tts.azure_tts(spoken[i], lang, vc), dtype=np.float32))
-                r = check([c], [sc], lang, [spoken[i]])
-                if r is None:
-                    raise SystemExit("speech recognition model did not load: nothing is published unchecked")
-                r = r[0]
-                if not bad(r):
-                    break
-            r["scene"] = i
-            clips.append(cut(c, r))
-            report.append(r)
-        if not any(bad(r) for r in report):
-            break
+    tts.AZURE_VOICE = vc["azure"].get("fallback", "hi-IN-MadhurNeural")   # Arjun repeats words in long narration
+    clips, report = [], []
+    for i, sc in enumerate(scenes):
+        for take in range(3):
+            c = trim(np.asarray(tts.azure_tts(spoken[i], lang, vc), dtype=np.float32))
+            r = check([c], [sc], lang, [spoken[i]])
+            if r is None:
+                raise SystemExit("speech recognition model did not load: nothing is published unchecked")
+            r = r[0]
+            if not bad(r):
+                break
+        r["scene"] = i
+        clips.append(cut(c, r))
+        report.append(r)
     return clips, report, tts.AZURE_VOICE
 
 
@@ -430,6 +445,23 @@ def main(script_path, out_dir, silent=False):
             for x in left:
                 print("STILL UNCLEAR:", x)
             raise SystemExit(f"{len(left)} scene(s) still unclear with {name}: no video made")
+    credits = []
+    if any(sc["shot"] == "clip" for sc in scenes):
+        import footage
+        used = []
+        for sc, c in zip(scenes, clips):
+            if sc["shot"] != "clip":
+                continue
+            got = footage.find(sc["query"], sc.get("exact"), len(c) / SR + 0.6, out / "footage", 1920, 1080,
+                               lambda w, h: (min(1600, int(760 * w / h)) // 2 * 2, min(760, int(1600 * h / w)) // 2 * 2),
+                               sc.get("category", "space"), used)
+            if got:
+                used.append(got["id"])
+                sc["_clip"] = footage.Clip(got["path"])
+                k = got["credit"]
+                credits.append(f"{k.get('file')} | {k.get('artist')} | {k.get('license')} | {k.get('page')}")
+            else:
+                print(f"no footage for '{sc['query']}': showing the card instead")
     gap = int(0.45 * SR)
     starts, durs, at = [], [], 0.3
     for c in clips:
@@ -474,7 +506,7 @@ def main(script_path, out_dir, silent=False):
     while len(stills) % 3:
         stills.append(np.zeros_like(stills[0]))
     cv2.imwrite(str(out / "stills.jpg"), np.vstack([np.hstack(stills[k:k + 3]) for k in range(0, len(stills), 3)]))
-    (out / "info.json").write_text(json.dumps({"seconds": total, "voice": name, "starts": starts}), encoding="utf-8")
+    (out / "info.json").write_text(json.dumps({"seconds": total, "voice": name, "starts": starts, "credits": credits}), encoding="utf-8")
     print(f"done: {video} ({total:.0f} s)")
 
 
