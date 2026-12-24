@@ -19,15 +19,15 @@ def s2():                                                              # two lon
     def up(t):
         c2=TL[1]['cues']['2n']; e=c2[0]+c2[1]; r=sm(.25,.75,t); dn=sm(e+.95,e+1.2,t); bag(b,t,.25*(1-r)+.12+.5*dn,0,(0,-.55,0))
         z=-1.02+.47*r+.05*S(t*3)*r-.5*dn; bunny(c,b,z,t,head=(0,.13*S(t*3.4),.35*S(t*1.7)),bl=blink(t,1.1))
-        act(k,'think',t,KA,-.95,bl=blink(t,.3),head=(-.05,.06*S(t*2),-.35),face='think')
-        act(t_,'stand',t,TA,.95,bl=blink(t,1.7),head=(-.05,.05*S(t*2.2),.35),face='think',armL=(-.55,-.3,1.15),armR=(.4,-.5,1.2))
+        act(k,'think',t,(-1.16,.12,0),-.62,bl=blink(t,.3),head=(-.05,.06*S(t*2),-.22),face='think')
+        act(t_,'stand',t,(1.16,.12,0),.62,bl=blink(t,1.7),head=(-.05,.05*S(t*2.2),.22),face='think',armL=(-.55,-.3,1.15),armR=(.4,-.5,1.2))
     return up
 def s3():                                                              # they turn round: gone!
     b=sack(); k=dress('aarav','santa'); t_=dress('tara','winter'); cam((0,-9.4,1.75),(.02,0,1.58),50,3)
     def up(t):
         tr=sm(0,.35,t); c=TL[2]['cues']['3t']; bag(b,t,.10,0,(0,-.55,0)); o=talk('3t',2,t); sh=S((t-c[0])*7)*sm(c[0]+.5,c[0]+.7,t)*(1-sm(c[0]+c[1],c[0]+c[1]+.3,t))
-        act(t_,'stand',t,(1.12,.1,0),.95*(1-tr)-.35*tr,op=o,bl=blink(t,.5),face='surprised' if t<c[0]+.45 else None,armL=mix((-.55,-.15,.95),(-.78,-.42,1.28),tr),armR=mix((.55,-.15,.95),(.78,-.42,1.28),tr),head=(.08,0,.22*sh))
-        act(k,'stand',t,KA,-.95*(1-tr)+.45*tr,bl=blink(t,1.4),face='surprised',head=(.22*tr,.05*S(t*2),.1),bend=.10*tr,armR=(.5,-.42,1.12),armL=(-.5,-.3,1.05))
+        act(t_,'stand',t,(1.12,.1,0),.62*(1-tr)-.35*tr,op=o,bl=blink(t,.5),face='surprised' if t<c[0]+.45 else None,armL=mix((-.55,-.15,.95),(-.78,-.42,1.28),tr),armR=mix((.55,-.15,.95),(.78,-.42,1.28),tr),head=(.08,0,.22*sh))
+        act(k,'stand',t,KA,-.62*(1-tr)+.45*tr,bl=blink(t,1.4),face='surprised',head=(.22*tr,.05*S(t*2),.1),bend=.10*tr,armR=(.5,-.42,1.12),armL=(-.5,-.3,1.05))
     return up
 def s4():                                                              # count together; the bag swells each time
     b=sack(); k=dress('aarav','santa'); t_=dress('tara','winter'); cam((0,-9.7,1.95),(0,0,1.78),50,3.2)
@@ -37,7 +37,7 @@ def s4():                                                              # count t
         bag(b,t,.15+.35*sm(T[0],T[2],t),0,(0,-.55,0)); b.scale=(1+g+.05*pu,1+g+.05*pu,1+g-.09*pu)
         n=sum(t>=x-.03 for x in T); hop=sum(.09*S(math.pi*min(1,max(0,(t-x)/.3))) for x in T); hand=sm(T[0]-.25,T[0],t); beat=sum(math.exp(-6*(t-x))*(t>x) for x in T)
         for i,q in enumerate(N):
-            x=T[i]; a=sm(x-.03,x+.12,t); f=1 if i==2 or t<T[i+1]-.03 else 0; z=max(.001,a*f*(1.05*1.15+.25*math.exp(-8*max(0,t-x))*S(max(0,t-x)*16))); q.location=(.05,-.2,2.84+.03*S(t*5)) if a*f>0 else(0,0,-9); q.scale=(z,)*3; q.rotation_euler=(0,.06*S(t*6),0)
+            x=T[i]; a=sm(x-.03,x+.12,t); f=1 if i==2 or t<T[i+1]-.03 else 0; z=max(.001,a*f*(1.0+.25*math.exp(-8*max(0,t-x))*S(max(0,t-x)*16))); q.location=(.05,-.2,2.66+.03*S(t*5)) if a*f>0 else(0,0,-9); q.scale=(z,)*3; q.rotation_euler=(0,.06*S(t*6),0)
         act(k,'stand',t,(KA[0],KA[1],hop),.3,op=max(talk(x,3,t) for x in('4k','4a','4b','4c')),bl=blink(t,.5),face='happy',armL=mix((-.5,-.3,1.05),(-.6,-.15,1.62+.12*beat),hand),armR=mix((.8,-.42,1.3),(.5,-.45,1.35+.1*beat),hand),head=(-.05,.06*S(t*3),0))
         act(t_,'stand',t,(TA[0],TA[1],hop),-.3,op=.75*beat,bl=blink(t,1.6),face='happy',armR=mix((.5,-.3,1.05),(.6,-.15,1.62+.12*beat),hand),armL=mix((-.5,-.3,1.05),(-.5,-.45,1.35+.1*beat),hand),head=(-.05,-.06*S(t*3),0))
     return up

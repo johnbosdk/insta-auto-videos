@@ -31,7 +31,7 @@ The **parent** picks the video, the **child** decides whether to stay. Before th
 
 ## Library
 See it: `python catalogue.py [place..]`, `python faces.py [a,b,c]`, `python thing_sheet.py [name,name]` draw into cat/.
-- **42 places.** places.py: meadow, beach, snow, night, bedroom, bathroom, classroom, jungle, farm, space, underwater, rainbow. places2.py: village, city, market, river, harbour, park, station, desert, mountain, kitchen, autumn, palace, rainy, living. places3.py: reading (library), checkup (doctor's room), playground (football), sunflowers, falls, isle, camp, mela (fair), polar, candy, dinoland, rooftop (kites), toyroom, stage_show, fairywood, works (building site). In story.py write `PLACE='river'`, or a list with one name a scene.
+- **43 places.** places4.py: xmas (snowy evening, lit tree, houses, string of lights). places.py: meadow, beach, snow, night, bedroom, bathroom, classroom, jungle, farm, space, underwater, rainbow. places2.py: village, city, market, river, harbour, park, station, desert, mountain, kitchen, autumn, palace, rainy, living. places3.py: reading (library), checkup (doctor's room), playground (football), sunflowers, falls, isle, camp, mela (fair), polar, candy, dinoland, rooftop (kites), toyroom, stage_show, fairywood, works (building site). In story.py write `PLACE='river'`, or a list with one name a scene.
 - **Friends** (friends.py): `p=friend('sheru')`, posed with `setk(p,loc,rz=,armL=,armR=,head=,op=,mood=,bl=,s=)`; use `s=SIZE.get(name,1)`.
   children: chintu, tara, riya, aarav, zoya, kabir. Grown-ups: maa, papa, dada, dadi, teacher, doctor, kisan (farmer), halwai (sweet-maker).
   animals: sheru lion, chunmun rabbit, mini cat, golu panda, natkhat monkey, chatur fox, gauri calf, rui sheep, bholu bear, moti dog, bagha tiger, chuhu mouse, zebu (white, black stripes), pinku pig, koko koala, hiru deer, totu frog. Birds: pipu penguin, batku duckling, ullu owl, murgi hen.
@@ -60,10 +60,14 @@ See it: `python catalogue.py [place..]`, `python faces.py [a,b,c]`, `python thin
 7. Send the video to the user with the title and description. Wait for a clear yes.
 8. After the yes: add `kids_post/<date>-<id>.json` (copy the last one: title up to 100 letters, caption, hashtags, `run` = the film run's id, `sha256` of short.mp4), commit only that file, push once. `.github/workflows/kids-post.yml` posts it to Nanhe Munne Bacche only, public, Made for Kids, AI label on. Check it on YouTube, add it to the log.
 
+## Check before sending (the user asked for this, 24 Dec 2026: no small mistakes)
+Look at 6 full-size frames, one a scene, and at the edges: anything cut off, hands or feet through things, mouths loose from the face in side view (turn people at most .65 plus head .22), gaps behind hats, corners on round things, a line on the ground, text or numbers touching something. Listen-back on the FINISHED film: no effect may cover the end of a word. Numbers and other one-word lines: record them together ("एक... दो... तीन!") and cut the pieces apart. `SAMPLES=12` in story.py gives cleaner faces; `"snow":1` in lines.json adds falling snow; `MUSIC` and `START` in sound.py choose the music; `sack()` is a big bag.
+
 ## Log
 | Date | Story (friends; place) | Idea | Link |
 |---|---|---|---|
 | 24 Dec 2026 | meetha_aam (Pihu, Gappu, Mithu; meadow) | Sharing | https://youtube.com/shorts/-jN2CUzsf6k |
+| made 24 Dec, waiting for the user's yes, to post 25 Dec morning | xmas_thaila (Aarav, Tara, Chunmun; xmas) | Christmas surprise, counting to 3 | |
 | next, for 26 Dec | sheru_brush (Chintu, Sheru, Dadi; bathroom) | Brushing morning and night | lines and voices done and checked 24 Dec (saved in voice/); story.py and sound.py still to write. Title idea: बच्चा ब्रश नहीं करता? शेरू की कहानी दिखाइए 🦁. Opening: sleepy Sheru yawns and tiptoes past the brush |
 
 Ideas: आसमान नीला क्यों है?; मिट्ठू की गिनती (1-5); colours of a rainbow; saying धन्यवाद; washing hands; helping a friend who fell; day and night; अ आ इ ई.

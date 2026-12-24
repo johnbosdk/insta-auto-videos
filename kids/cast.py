@@ -140,7 +140,7 @@ def lathe(m,pr,parent,n=56):
     for j in range(len(pr)-1):
         for i in range(n): a=j*n+i;b=j*n+(i+1)%n; f.append((a,b,b+n,a+n))
     me=bpy.data.meshes.new("l"); me.from_pydata(v,[],f); o=bpy.data.objects.new("l",me); C.collection.objects.link(o)
-    s=o.modifiers.new("s","SUBSURF"); s.levels=s.render_levels=1; return fin(o,m,parent)
+    s=o.modifiers.new("s","SUBSURF"); s.levels=s.render_levels=2; return fin(o,m,parent)
 
 def gappu_trunk(H,T):
     sk=M('#8FB4DC',.6); inn=M('#F5A9B8',.65); n=len(T); tube(sk,T,[.17-.085*i/(n-1) for i in range(n)],H); ell(inn,Vector(T[-1]),(.06,.06,.03),parent=H,seg=20)

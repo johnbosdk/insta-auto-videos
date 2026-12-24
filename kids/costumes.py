@@ -12,7 +12,7 @@ def buttons(R,c,n=3,y=-.325): [ell(M(c,.3,.6),(0,y,1.2-.15*k),.03,parent=R,seg=1
 def pads(R,c): [box(M(c,.4,.4),(x*.26,0,1.44),(.12,.12,.025),(0,x*.45,0),parent=R,bev=.02) for x in(-1,1)]
 def badge(R,x=.16,c='#FFD23B'): star(x,-.32,1.18,.075,c).parent=R
 def beads(R,c='#FFD23B',q=.23,z=1.36): [ell(M(c,.25,.7),(q*math.cos(a),q*math.sin(a)-.03,z-.08*max(0,-math.sin(a))),.032,parent=R,seg=8) for a in [k/16*2*math.pi for k in range(16)]]
-def boots(R,c): [(cyl(M(c,.4,.4),.14,.3,(x,0,.05),R),ell(M(c,.4,.4),(x,-.1,.09),(.15,.22,.1),parent=R)) for x in(-.18,.18)]
+def boots(R,c): [(cyl(M(c,.4,.4),.158,.3,(x,0,.05),R),ell(M(c,.4,.4),(x,-.1,.09),(.15,.22,.1),parent=R)) for x in(-.18,.18)]
 def king(p): beads(p['R'],z=1.4); wear(p,'cape','#C9203F'); wear(p,'crown')
 def queen(p): beads(p['R']); wear(p,'crown')
 def groom(p): turban(p['H'],'#E0407A','#FFD23B'); beads(p['R'],'#F4F0E6'); buttons(p['R'],'#FFD23B')
@@ -31,7 +31,7 @@ def night_(p): H=p['H']; tube(M('#5B8DEF',.85),[(0,0,.98),(.05,.05,1.38),(.45,.1
 def cricket(p): hat_soft(p['H'],'#2F6FE0','#1F4FB0','#1F4FB0'); q=letter_('7',p['R'],(0,-.33,.93),.28,W_)
 def letter_(t,R,loc,s,c):
     from things2 import letter; return letter(t,loc,s,c,.04,R)
-def santa(p): H,R=p['H'],p['R']; tube(M('#E0302F',.85),[(0,0,.98),(.0,.05,1.38),(.38,.1,1.66),(.8,.05,1.4)],[.7,.52,.25,.08],H); ell(M(W_,.95),(.84,.05,1.28),.15,parent=H); lathe(M(W_,.95),[(.63,.9),(.77,.93),(.76,1.08),(.63,1.1)],H); [lathe(M(W_,.95),[(q-.03,z-.05),(q+.05,z-.04),(q+.05,z+.04),(q-.03,z+.05)],R) for q,z in((.33,.68),(.2,1.42))]; belt(R,'#2A2A33',.88); boots(R,'#2A2A33')
+def santa(p): H,R=p['H'],p['R']; q_=(tube(M('#E0302F',.85),[(0,0,.98),(.0,.05,1.38),(.38,.1,1.66),(.8,.05,1.4)],[.7,.52,.25,.08],H),ell(M(W_,.95),(.84,.05,1.28),.15,parent=H),ell(M('#E0302F',.85),(0,.02,1.1),(.70,.70,.2),parent=H)); [setattr(o,'visible_shadow',False) for o in q_]; lathe(M(W_,.95),[(.63,.9),(.77,.93),(.76,1.08),(.63,1.1)],H); [lathe(M(W_,.95),[(q-.03,z-.05),(q+.05,z-.04),(q+.05,z+.04),(q-.03,z+.05)],R) for q,z in((.33,.68),(.2,1.42))]; belt(R,'#2A2A33',.88); boots(R,'#2A2A33')
 def fairy(p): wear(p,'wings','#E6D8FF'); wear(p,'flowers'); star(0,-.29,1.2,.08).parent=p['R']
 def magician(p): H,R=p['H'],p['R']; lathe(M('#2A2340',.5,.3),[(0,1.72),(.5,1.72),(.52,1.68),(.5,1.08),(.88,1.04),(.88,.98),(0,1.0)],H); lathe(M('#E0407A',.5),[(.505,1.08),(.53,1.08),(.535,1.2),(.51,1.2)],H); bow(R,'#E0407A'); wear(p,'cape','#4A2F8A'); buttons(R,'#FFD23B')
 def dancer(p): H,R=p['H'],p['R']; beads(R); beads(R,q=.28,z=1.26); wear(p,'flowers'); belt(R,'#FFD23B',1.02,.27); [poly(M(c,.6),[(0,0),(q*math.sin(-.75),-q*math.cos(.75)),(q*math.sin(-.35),-q*math.cos(.35)),(0,-q),(q*math.sin(.35),-q*math.cos(.35)),(q*math.sin(.75),-q*math.cos(.75))],.03,R,(0,-.33-.1*k,1.0),(.42,0,0)) for k,(q,c) in enumerate(((.78,'#FFD23B'),(.7,'#E8402F')))]; ell(M('#FFD23B',.25,.7),(0,-.56,.98),(.05,.03,.06),parent=H,seg=12)

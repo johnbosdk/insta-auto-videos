@@ -20,7 +20,15 @@ def over(fr,im,cx,cy,s=1):
     if s!=1: im=cv2.resize(im,None,fx=s,fy=s,interpolation=cv2.INTER_AREA if s<1 else cv2.INTER_LINEAR)
     h,w=im.shape[:2]; x,y=int(cx-w/2),int(cy-h/2); x0,y0=max(0,x),max(0,y); x1,y1=min(W,x+w),min(H,y+h); im=im[y0-y:y1-y,x0-x:x1-x]; a=im[...,3:].astype(np.float32)/255; r=fr[y0:y1,x0:x1]; r[:]=(r*(1-a)+im[...,2::-1]*a).astype(np.uint8)
 def comp(p,pl):
-    im=cv2.imread(p,-1).astype(np.float32); a=(im[...,3]>250).astype(np.uint8); a=np.pad(a,20,mode='edge'); a=cv2.GaussianBlur(cv2.erode(a,np.ones((13,13))).astype(np.float32),(0,0),3)[20:-20,20:-20,None]; return (pl*(1-a)+im[...,:3]*a).astype(np.uint8)
+    im=cv2.imread(p,-1).astype(np.float32); a=(im[...,3]>250).astype(np.uint8); a=np.pad(a,20,mode='edge'); a=cv2.GaussianBlur(cv2.erode(a,np.ones((25,25))).astype(np.float32),(0,0),3)[20:-20,20:-20,None]
+    ys=np.where((im[...,3]>250).any(1))[0]; xs=np.where((im[...,3]>250).any(0))[0]; D=np.zeros_like(pl)      # light and shade around the friends fade out beyond the drawn part instead of stopping at a line
+    if len(ys):
+        y0,y1,x0,x1=ys[0],ys[-1],xs[0],xs[-1]; d=im[...,:3]-pl; soft=lambda r:cv2.GaussianBlur(r,(0,0),30,borderType=cv2.BORDER_REPLICATE)
+        fall=lambda n:(lambda q:1-q*q*(3-2*q))(np.minimum(1,np.arange(n)/max(120.,min(n,320))))
+        if x0>8: e=soft(np.median(d[y0:y1+1,x0+8:x0+28],1)[None])[0]; D[y0:y1+1,:x0+20]=e[:,None]*fall(x0+20)[::-1][None,:,None]
+        if x1<W-9: e=soft(np.median(d[y0:y1+1,x1-27:x1-7],1)[None])[0]; D[y0:y1+1,x1-19:]=e[:,None]*fall(W-x1+19)[None,:,None]
+        if y1<H-9: e=np.median(d[y1-27:y1-7],0); e[:x0]=e[x0+20]; e[x1+1:]=e[x1-20]; D[y1-19:]=soft(e[None])[0][None]*fall(H-y1+19)[:,None,None]
+    return np.clip((pl+D)*(1-a)+im[...,:3]*a+.5,0,255).astype(np.uint8)
 RS=np.random.default_rng(7); FL=[(RS.uniform(0,W),RS.uniform(0,H),RS.uniform(.5,1),RS.uniform(0,6.3)) for _ in range(75)]
 def snow(fr,t):
     """soft falling flakes over the picture ("snow":1 in lines.json); t counts through the whole film"""
