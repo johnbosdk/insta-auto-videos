@@ -1,0 +1,30 @@
+name: Kids YouTube post
+
+# Posts one approved Short to Nanhe Munne Bacche. Runs once, when its details file is added on the "kids" branch.
+on:
+  push:
+    branches: [kids]
+    paths: ["kids_post/*.json"]
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency: kids-youtube-post
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: |
+          pip install -q requests
+          S=kids_post/2026-12-24-meetha-aam.json
+          gh run download "$(python -c "import json;print(json.load(open('$S'))['run'])")" -n kids-short -D /tmp/v
+          python kids_post/post.py /tmp/v/short.mp4 "$S"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
