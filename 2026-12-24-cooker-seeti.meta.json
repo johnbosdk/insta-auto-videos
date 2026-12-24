@@ -1,0 +1,134 @@
+{
+  "id": "2026-12-24-cooker-seeti",
+  "duration": 40.29,
+  "thumb_offset_ms": 400,
+  "lang": "hinglish",
+  "video": "2026-12-24-cooker-seeti.mp4",
+  "photo_credits": [],
+  "voice_engine": [
+    "gemini"
+  ],
+  "listen_back": [
+    {
+      "scene": 0,
+      "expected": "सीटी का छेद बंद हो जाए, तो क्या कुकर फट जाएगा?",
+      "voice_text": "सीटी का छेद बंद हो जाए, तो क्या कुकर फट जाएगा?",
+      "heard": "CT का छेद बंद हो जाए, तो क्या कोकर फट जाएगा?",
+      "unclear_words": [],
+      "match": 1.0,
+      "tail_cut": null
+    },
+    {
+      "scene": 1,
+      "expected": "ढक्कन लगते ही भाप क़ैद होती है, और दबाव बनता है।",
+      "voice_text": "ढक्कन लगते ही भाप क़ैद होती है, और दबाव बनता है।",
+      "heard": "ढकन लगते ही भाब कैद होती है और दबाव बनता है।",
+      "unclear_words": [],
+      "match": 1.0,
+      "tail_cut": null
+    },
+    {
+      "scene": 2,
+      "expected": "दबाव में पानी करीब एक सौ बीस डिग्री तक जाता है, [short pause] दाल जल्दी गलती है।",
+      "voice_text": "दबाव में पानी करीब एक सौ बीस degree तक जाता है, <short pause> दाल जल्दी गलती है।",
+      "heard": "दबाव में पानी करीब 120 दिग्री तक जाता है, डाल जल्दी गलती है.",
+      "unclear_words": [],
+      "match": 1.0,
+      "tail_cut": null
+    },
+    {
+      "scene": 3,
+      "expected": "सीटी एक वज़न है। [short pause] दबाव बढ़ा, तो भाप उसे उठाकर निकलती है।",
+      "voice_text": "सीटी एक वज़न है। <short pause> दबाव बढ़ा, तो भाप उसे उठाकर निकलती है।",
+      "heard": "सीटी एक वजन है, दबाव बढ़ा तो भाप उसे उठा कर निकलती है.",
+      "unclear_words": [],
+      "match": 1.0,
+      "tail_cut": null
+    },
+    {
+      "scene": 4,
+      "expected": "पर उबलती दाल इस छेद में फँस जाए, [short pause] तो रास्ता बंद।",
+      "voice_text": "पर उबलती दाल इस छेद में फँस जाए, <short pause> तो रास्ता बंद।",
+      "heard": "पर उबलती दाल इस छेद में फस जाए, तो रास्ता बंद.",
+      "unclear_words": [],
+      "match": 1.0,
+      "tail_cut": null
+    },
+    {
+      "scene": 5,
+      "expected": "आँच पर दबाव बढ़ता जाता है। [short pause] पर एक दूसरा रास्ता भी है।",
+      "voice_text": "आँच पर दबाव बढ़ता जाता है। <short pause> पर एक दूसरा रास्ता भी है।",
+      "heard": "आज पर दमाव बढ़ता जाता है, पर एक दूसरा रास्ता भी है.",
+      "unclear_words": [],
+      "match": 1.0,
+      "tail_cut": null
+    },
+    {
+      "scene": 6,
+      "expected": "सेफ़्टी वाल्व! [short pause] दबाव बहुत बढ़ जाए, तो ये खुद खुल जाता है।",
+      "voice_text": "safety valve! <short pause> दबाव बहुत बढ़् जाए, तो ये खुद खुल जाता है।",
+      "heard": "safety valve दबाव बहुत बढ़ जाए तो ये खुद खुल जाता है",
+      "unclear_words": [],
+      "match": 1.0,
+      "tail_cut": null
+    },
+    {
+      "scene": 7,
+      "expected": "ये सीटी से ज़्यादा दबाव में खुलता है, रोज़ नहीं।",
+      "voice_text": "ये सीटी से ज़्यादा दबाव में खुलता है, रोज़ नहीं।",
+      "heard": "ये CT से जादा दवाब में खुलता है रोज नहीं",
+      "unclear_words": [
+        "दबाव"
+      ],
+      "match": 0.9,
+      "tail_cut": null
+    },
+    {
+      "scene": 8,
+      "expected": "आम तौर पर कुकर सुरक्षित रहता है, [short pause] बस ये पुर्ज़ा बदलना पड़ता है।",
+      "voice_text": "आम तौर पर कुकर सुरक्षित रहता है, <short pause> बस ये पुर्ज़ा बदलना पड़ता है।",
+      "heard": "आम दोर पर कुकर सुरक्षित रहता है, बस ये पुर्जा बदलना पड़ता है।",
+      "unclear_words": [],
+      "match": 1.0,
+      "tail_cut": null
+    },
+    {
+      "scene": 9,
+      "expected": "अगली reel: लिफ़्ट की रस्सी टूट जाए तो? देखने के लिए follow करें। [short pause] सीटी का छेद साफ़ रखिए। [short pause] आपके घर दाल कितनी सीटी में पकती है?",
+      "voice_text": "अगली reel: lift की रस्सी टूट जाए तो? देखने के लिए follow करें। <short pause> सीटी का छेद साफ़ रखिए। <short pause> आपके घर दाल कितनी सीटी में पकती है?",
+      "heard": "अगली रील, लिफ्ट की रसी तूट जाये तो, देखने के लिए फॉलो करें। सीटी का छेट साफ रखिये, आपके घर दाल कितनी सीटी में पकती है।",
+      "unclear_words": [],
+      "match": 1.0,
+      "tail_cut": null
+    }
+  ],
+  "layouts": [
+    "full",
+    "full",
+    "full",
+    "full",
+    "full",
+    "full",
+    "full",
+    "full",
+    "full",
+    "full"
+  ],
+  "ai_visuals": 0,
+  "qa": {
+    "ok": true,
+    "errors": [],
+    "warnings": [
+      "unclear words: दबाव"
+    ],
+    "info": {
+      "duration": 40.29,
+      "loudness_lufs": -14.7,
+      "music_below_voice_db": 25.3,
+      "listen_back_worst": 0.9,
+      "headline_read": [
+        1.0
+      ]
+    }
+  }
+}
