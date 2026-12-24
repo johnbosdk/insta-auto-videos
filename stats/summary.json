@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24T15:56:12.438377+00:00",
+  "updated_at": "2026-12-24T16:40:47.498629+00:00",
   "account": {
     "username": "its.ai.abhishek",
     "followers_count": 3,
@@ -21,7 +21,7 @@
       "avg_reach": 492.9,
       "avg_shares": 0.2,
       "avg_saved": 0.4,
-      "avg_ig_reels_avg_watch_time": 12446.3
+      "avg_ig_reels_avg_watch_time": 12461.0
     },
     "en": {
       "videos": 1,
@@ -33,11 +33,11 @@
     },
     "hi": {
       "videos": 10,
-      "avg_views": 639.1,
-      "avg_reach": 573.8,
+      "avg_views": 639.3,
+      "avg_reach": 573.9,
       "avg_shares": 0.5,
       "avg_saved": 0.5,
-      "avg_ig_reels_avg_watch_time": 14223.2
+      "avg_ig_reels_avg_watch_time": 14220.9
     }
   },
   "by_hour_ist": {
@@ -75,19 +75,19 @@
     },
     "14": {
       "videos": 8,
-      "avg_views": 830.9,
-      "avg_reach": 718.9,
+      "avg_views": 831.1,
+      "avg_reach": 719.0,
       "avg_shares": 0.5,
       "avg_saved": 0.2,
-      "avg_ig_reels_avg_watch_time": 12711.1
+      "avg_ig_reels_avg_watch_time": 12708.2
     },
     "20": {
       "videos": 5,
       "avg_views": 491.0,
-      "avg_reach": 496.4,
+      "avg_reach": 496.8,
       "avg_shares": 0.2,
       "avg_saved": 0.2,
-      "avg_ig_reels_avg_watch_time": 14879.2
+      "avg_ig_reels_avg_watch_time": 14964.6
     },
     "17": {
       "videos": 3,
@@ -142,10 +142,10 @@
     "Jaano Kyun": {
       "videos": 16,
       "avg_views": 705.2,
-      "avg_reach": 616.5,
+      "avg_reach": 616.6,
       "avg_shares": 0.3,
       "avg_saved": 0.6,
-      "avg_ig_reels_avg_watch_time": 12851.4
+      "avg_ig_reels_avg_watch_time": 12864.8
     },
     "Jaano Kaise": {
       "videos": 7,
@@ -153,7 +153,7 @@
       "avg_reach": 256.0,
       "avg_shares": 0.0,
       "avg_saved": 0.4,
-      "avg_ig_reels_avg_watch_time": 12133.7
+      "avg_ig_reels_avg_watch_time": 12164.1
     },
     "Space": {
       "videos": 3,
@@ -165,11 +165,11 @@
     },
     "विज्ञान": {
       "videos": 8,
-      "avg_views": 718.6,
-      "avg_reach": 646.4,
+      "avg_views": 718.9,
+      "avg_reach": 646.5,
       "avg_shares": 0.6,
       "avg_saved": 0.6,
-      "avg_ig_reels_avg_watch_time": 14356.0
+      "avg_ig_reels_avg_watch_time": 14353.1
     },
     "जानिए": {
       "videos": 1,
@@ -223,14 +223,14 @@
       "duration": 40.29,
       "permalink": "https://www.instagram.com/reel/DhVc1gevYMy/",
       "views": 125,
-      "reach": 114,
+      "reach": 116,
       "likes": 0,
       "comments": 0,
       "shares": 0,
       "saved": 0,
       "total_interactions": 0,
-      "ig_reels_avg_watch_time": 8872,
-      "ig_reels_video_view_total_time": 1029160
+      "ig_reels_avg_watch_time": 9086,
+      "ig_reels_video_view_total_time": 1072259
     },
     {
       "id": "2026-12-24-patri-patthar",
@@ -260,15 +260,15 @@
       "hour_ist": 14,
       "duration": 30.83,
       "permalink": "https://www.instagram.com/reel/DhSPTNxpyMz/",
-      "views": 1102,
+      "views": 1104,
       "reach": 998,
       "likes": 7,
       "comments": 0,
       "shares": 0,
       "saved": 0,
       "total_interactions": 7,
-      "ig_reels_avg_watch_time": 12397,
-      "ig_reels_video_view_total_time": 12483867
+      "ig_reels_avg_watch_time": 12389,
+      "ig_reels_video_view_total_time": 12488696
     },
     {
       "id": "2026-12-23-01-pehla-transistor",
@@ -362,8 +362,8 @@
       "shares": 0,
       "saved": 0,
       "total_interactions": 1,
-      "ig_reels_avg_watch_time": 9682,
-      "ig_reels_video_view_total_time": 1181222
+      "ig_reels_avg_watch_time": 9895,
+      "ig_reels_video_view_total_time": 1217090
     },
     {
       "id": "2026-12-22-04-chatgpt-agla-shabd",
@@ -527,14 +527,14 @@
       "duration": 42.04,
       "permalink": "https://www.instagram.com/reel/DhNFo8KNnDn/",
       "views": 1227,
-      "reach": 1140,
+      "reach": 1141,
       "likes": 4,
       "comments": 0,
       "shares": 0,
       "saved": 0,
       "total_interactions": 4,
-      "ig_reels_avg_watch_time": 17695,
-      "ig_reels_video_view_total_time": 19890290
+      "ig_reels_avg_watch_time": 17680,
+      "ig_reels_video_view_total_time": 19890765
     },
     {
       "id": "2026-12-21-01-ek-ghadi-do-shaam",
