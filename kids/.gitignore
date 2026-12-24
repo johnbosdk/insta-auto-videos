@@ -1,7 +1,9 @@
 fr/
 st/
+out/
 *.mp4
 mix.wav
 timeline.json
 l.txt
+short.*
 __pycache__/

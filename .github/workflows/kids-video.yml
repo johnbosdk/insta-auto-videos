@@ -1,10 +1,11 @@
 name: Kids video (Nanhe Munne Bacche)
 
-# Draws the kids' Short, one job per half scene, and joins it. Posts nothing. Runs only on the "kids" branch.
+# Runs on the "kids" branch when kids/build.json changes: {"story": "...", "stage": "voice" | "stills" | "film"}.
+# voice = record and listen back; stills = 3 check pictures a scene; film = the finished Short. Posts nothing.
 on:
   push:
     branches: [kids]
-    paths: ["kids/**", ".github/workflows/kids-video.yml"]
+    paths: ["kids/build.json"]
 
 permissions:
   contents: read
@@ -14,17 +15,54 @@ concurrency:
   group: kids-video
   cancel-in-progress: true
 
+defaults: { run: { working-directory: kids } }
+
 jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      story: ${{ steps.p.outputs.story }}
+      stage: ${{ steps.p.outputs.stage }}
+      scenes: ${{ steps.p.outputs.scenes }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: |
+          python3 - >> "$GITHUB_OUTPUT" <<'P'
+          import json,re
+          b=json.load(open('build.json')); assert re.fullmatch(r'[a-z0-9_]+',b['story']) and b['stage'] in('voice','stills','film')
+          n=len(json.load(open(f"stories/{b['story']}/lines.json"))['scenes'])
+          print('story='+b['story']); print('stage='+b['stage']); print('scenes='+json.dumps(list(range(n))))
+          P
+  voice:
+    needs: plan
+    if: needs.plan.outputs.stage == 'voice'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: |
+          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+          pip install -q boto3 faster-whisper numpy
+          python tts.py "${{ needs.plan.outputs.story }}"
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+      - uses: actions/upload-artifact@v4
+        with: { name: kids-voice, path: kids/out, retention-days: 7 }
   scene:
+    needs: plan
+    if: needs.plan.outputs.stage != 'voice'
     strategy:
       fail-fast: false
       max-parallel: 14
       matrix:
-        i: [0, 1, 2, 3, 4, 5, 6]
+        i: ${{ fromJSON(needs.plan.outputs.scenes) }}
         part: [0, 1]
     runs-on: ubuntu-latest
-    timeout-minutes: 60
-    defaults: { run: { working-directory: kids } }
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -34,22 +72,31 @@ jobs:
           pip install -q "bpy==5.3.1" numpy
           sudo apt-get update -q && sudo apt-get install -y -q libxi6 libxxf86vm1 libxfixes3 libxrender1 libsm6 libxkbcommon0 libgl1 libegl1
       - name: Render
+        env: { STORY: "${{ needs.plan.outputs.story }}", STAGE: "${{ needs.plan.outputs.stage }}" }
         run: |
           set -o pipefail
-          python -u film.py render ${{ matrix.i }} ${{ matrix.part }} 2 | grep -E "^F|rror|Trace|line"
+          mkdir -p st fr
+          if [ "$STAGE" = film ]; then
+            python -u film.py "$STORY" render ${{ matrix.i }} ${{ matrix.part }} 2 | grep -E "^F|rror|Trace|line"
+          elif [ "${{ matrix.part }}" = 0 ]; then
+            python -u film.py "$STORY" stills ${{ matrix.i }} | grep -E "Saved|rror|Trace|line"
+          fi
       - uses: actions/upload-artifact@v4
         with:
           name: frames-${{ matrix.i }}-${{ matrix.part }}
           path: |
             kids/fr
+            kids/st
             kids/timeline.json
+          if-no-files-found: ignore
           retention-days: 2
           compression-level: 0
   join:
-    needs: scene
+    needs: [plan, scene]
+    if: needs.plan.outputs.stage != 'voice'
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    defaults: { run: { working-directory: kids } }
+    env: { STORY: "${{ needs.plan.outputs.story }}" }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -58,19 +105,22 @@ jobs:
           sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
           pip install -q numpy pillow opencv-python-headless
       - uses: actions/download-artifact@v4
-        with:
-          pattern: frames-*
-          merge-multiple: true
-          path: kids
-      - name: Join
+        with: { pattern: "frames-*", merge-multiple: true, path: kids }
+      - if: needs.plan.outputs.stage == 'stills'
         run: |
-          python asm.py 0 1 2 3 4 5 6
-          python audio.py
-          for i in 0 1 2 3 4 5 6; do echo "file 'sc$i.mp4'"; done > l.txt
+          python - <<'P'
+          import glob
+          from PIL import Image
+          f=sorted(glob.glob('st/*.png')); n=max(int(x[3:].split('-')[0]) for x in f)+1; S=Image.new('RGB',(n*270,3*480))
+          for x in f: a,b=map(int,x[3:-4].split('-')); S.paste(Image.open(x).convert('RGB').resize((270,480)),(a*270,b*480))
+          S.save('short.jpg',quality=90)
+          P
+      - if: needs.plan.outputs.stage == 'film'
+        run: |
+          python asm.py "$STORY"
+          python audio.py "$STORY"
+          for f in $(ls sc*.mp4 | sort -V); do echo "file '$f'"; done > l.txt
           ffmpeg -v error -y -f concat -i l.txt -i mix.wav -map 0:v -map 1:a -c:v copy -af loudnorm=I=-14:TP=-1.5:LRA=11 -ar 48000 -c:a aac -b:a 192k -shortest -movflags +faststart short.mp4
           ffprobe -v error -show_entries stream=width,height,duration -of csv short.mp4
       - uses: actions/upload-artifact@v4
-        with:
-          name: kids-short
-          path: kids/short.mp4
-          retention-days: 14
+        with: { name: kids-short, path: "kids/short.*", retention-days: 14 }

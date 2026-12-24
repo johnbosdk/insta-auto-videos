@@ -18,11 +18,13 @@ jobs:
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
+        with: { fetch-depth: 2 }
       - uses: actions/setup-python@v5
         with: { python-version: "3.11" }
       - run: |
           pip install -q requests
-          S=kids_post/2026-12-24-meetha-aam.json
+          S=$(git diff --name-only --diff-filter=A HEAD^ HEAD -- 'kids_post/*.json')
+          [ "$(printf '%s\n' "$S" | grep -c .)" = 1 ] || { echo "not posted: need exactly one new details file"; exit 1; }
           gh run download "$(python -c "import json;print(json.load(open('$S'))['run'])")" -n kids-short -D /tmp/v
           python kids_post/post.py /tmp/v/short.mp4 "$S"
         env:
