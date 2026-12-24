@@ -8,6 +8,8 @@ Three a week. Keep the work small: one topic, one JSON, one render, one check, o
 2. Write `long/<YYYY-MM-DD>-<slug>.json` (see 2026-12-23-chaand.json): id, title (<=100 chars), description,
    tags, thumb (3 short Roman lines), scenes (18-24, about 650-750 spoken words, 4-6 minutes).
    Scene: shot, tag (Roman headline), big (optional), say (Devanagari, numbers as words), say_roman.
+   First write 8 fears, mistakes, lived moments and wrong beliefs the viewer has about the topic (user, 24 Dec 2026);
+   build the title and the first line on the strongest one, not on an exam-style "why". Honest, no invented stories.
    Hook in scene 1, the twist promised there and paid off late, a question to comment at the end.
 3. Shots for any topic: `clip` (needs "query": plain English search for licensed footage; optional "category";
    "lines" as fallback card) and `card` ("lines": 1-3 short Roman lines). Space topics may also use the shots in

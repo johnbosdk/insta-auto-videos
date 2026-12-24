@@ -3,8 +3,8 @@
 Only this style gets posted. Never queue the old code-drawn reels.
 
 0. If reels/ already has a JSON for today, use that script (the user has seen it) and go to step 2.
-1. Pick one trending or everyday "why" topic that can be SHOWN with solid objects (engineering, everyday things,
-   nature). No maps, faces, people, politics, medical or money. Don't repeat posted/ topics. Check facts.
+1. If "Next topic" (last line of this file) names one, make that. Otherwise pick one trending or everyday "why" topic that can be SHOWN with solid objects (engineering, everyday things,
+   nature). No maps, faces, people, politics, medical or money. Don't repeat posted/ topics. Check facts. Then do "Audience first" below.
 2. Write `blender/reels/<YYYY-MM-DD>-<slug>.py`: exactly 7 scenes using blender/kit.py (see reels/_example.py and
    blender/manhole.py for the quality expected: textured materials, a full surrounding set, moving objects and
    camera that show what each line says; keep the subject above the captions).
@@ -14,14 +14,41 @@ Only this style gets posted. Never queue the old code-drawn reels.
 5. Dispatch mode=full with script=reels/<id>.json (up to ~3 h; wait with long sleeps). Download the "reel"
    artifact; check the listen-back report has no unclear words and view frames. Not clean: don't post, say why.
 6. Publish: add <id>.mp4 and <id>.meta.json to the `approved` branch, put the JSON in queue/ with
-   "approved_video": true, push. The normal timer posts it (Instagram, Facebook, YouTube Short at 10:30).
+   "approved_video": true, push. Update the "Next topic" line in the same push. The normal timer posts it (Instagram, Facebook, YouTube Short at 10:30).
 
 ## Script and sound (from two videos the user sent, 24 Dec 2026)
-- Start from the viewer: write down the common mistake, doubt or question people have about the topic, and open
-  on the one that makes them curious (not a textbook "why"). Never exaggerate or promise what the reel lacks.
+- Start from the viewer: do "Audience first" below before writing a line.
 - Structure: hook (0-3 s), why it matters to the viewer, one surprise held back until scene 5 or 6, then ONE
-  clear ask (a question to comment on, or who to send it to).
+  easy question about the viewer's own life (never "comment X", "share this" or "tag": Instagram shows such reels to fewer people).
 - Two hooks that differ: the on-screen text ("show", 2-5 words) adds to the spoken line instead of repeating it.
 - Sound effects: 2-3 per reel, only where they match the picture, as scene "sfx": "<id>" from
   assets/sfx-catalogue.txt (riser before the surprise, whoosh/impact on a reveal, the real sound of the object).
   After the full render, check the log says they were added.
+
+## Audience first (user said yes, 24 Dec 2026)
+Why: the first 38 reels got 22,054 views but 1 comment, 11 shares and 3 followers, and the weaker 23 were watched for
+only 26% of their length (the better 15: 41%). Most titles read like exam questions. Same topic, angithi: our "why is
+it dangerous" title got 180 views; a bigger account's line about a family who never woke up got 40 lakh.
+Do this before you write the script or build a scene, and save it in the reel's JSON as `"audience"` (a list of short strings):
+1. Viewer: an ordinary Hindi-speaking person in India, on a phone, on the way to work or in bed. Not a student.
+2. Write 8 things about THIS topic from their life: 2 fears, 2 mistakes they make, 2 moments they have lived ("20%
+   battery thi, phir bhi phone band ho gaya"), 2 questions or wrong beliefs, in the words they would use. These are
+   your own ideas, not research: never present one as a fact or a survey.
+3. Pick the ONE they would feel most. Build the hook, the title and the caption's first line on it.
+4. Hooks: a moment, a danger or a "what if", then the reason. A bare "X kyun hota hai?" is the last choice.
+   - Weak: "Thand mein phone battery bachi hone par bhi band kyun hota hai?"  Better: "20% battery thi, phir bhi phone band ho gaya?"
+   - Weak: "Sone ke gehne par 916 kyun likha hota hai?"  Better: "Aapke gehne mein asli sona kitna hai? Ye 3 number dekho."
+   - Weak: "Manhole ke dhakkan gol kyun hote hain?"  Better: "Agar ye dhakkan chaukor hota, to khud gadhe mein gir sakta tha."
+5. Useful at the end: one thing they can check, do or tell somebody at home today.
+6. Still honest: no invented people or stories, no false danger, no "shocking"; the reel must fully answer its hook.
+
+**A real reason to follow.** Choose the NEXT reel's topic now (one that needs no news), write it in the last line of
+this file, and tease it with `"follow": {"show": "...", "say": "..."}` in the JSON, 14 words or fewer, said as
+"agli reel", never a day or time. Example: show "Agli reel: lift ki rassi toot jaaye to? Follow ya subscribe karein",
+say "अगली reel: लिफ़्ट की रस्सी टूट जाए तो? देखने के लिए follow या subscribe करें।" It replaces the usual follow line. The next run
+MUST make that topic. No good next topic, or a sad subject: leave "follow" out.
+
+**Learn from it.** From 25 Dec note in state/lessons.md, one line a day: the hook type used (fear, mistake, moment, what
+if), views, share of the length watched, comments, shares. After 7 reels, use the best two types more.
+
+Next topic (promised in the last reel): none yet

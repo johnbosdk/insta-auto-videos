@@ -1350,6 +1350,10 @@ def render(script_path, out_dir, crf=18):
     # 23 Dec 2026: these reels also go to YouTube, so their line has to work on both
     if follow and lang in ("hi", "hinglish") and str(script.get("post_at", ""))[11:16] in (cfg.get("youtube_slots") or []):
         follow = BOTH_FOLLOW[lang]
+    # 24 Dec 2026: a reel can name its own reason to follow (the next reel's topic): "follow": {"show": "...", "say": "..."}
+    own = script.get("follow")
+    if follow and isinstance(own, dict) and own.get("show") and own.get("say"):
+        follow = (own["show"], own["say"])
     scenes = with_spoken_follow(scenes, follow)
 
     import tts
