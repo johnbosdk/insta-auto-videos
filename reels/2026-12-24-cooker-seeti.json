@@ -6,7 +6,7 @@
  "label": "Jaano Kyun",
  "gemini_voice": "Puck",
  "title": "Seeti ka chhed band ho jaaye, to kya cooker phat jaayega?",
- "caption": "Seeti ka chhed band ho jaaye, to kya cooker phat jaayega? 🤔\nAam taur par nahi: dhakkan par ek doosra raasta hota hai, safety valve, jo zyada dabaav par khud khul jaata hai.\nPhir bhi cooker chadhane se pehle seeti ka chhed saaf dekh lijiye.\n\nAapke ghar dal kitni seeti mein pakti hai?",
+ "caption": "Seeti ka chhed band ho jaaye, to kya cooker phat jaayega? 🤔\nAam taur par nahi: dhakkan par ek doosra raasta hota hai, safety valve. Wo seeti se zyada dabaav par khud khul jaata hai, aur phir use badalna padta hai.\nIsliye seeti ka chhed saaf rakhiye, aur safety valve se chhedchhaad mat kijiye.\n\nAapke ghar dal kitni seeti mein pakti hai?",
  "hashtags": [
   "#science",
   "#engineering",
@@ -38,47 +38,68 @@
    "sfx": "room_tone/quiet"
   },
   {
-   "show": "Andar *120°C*",
-   "say": "अंदर भाप दबी रहती है, इसलिए दाल जल्दी गलती है।",
-   "say_roman": "Andar bhaap dabi rehti hai, isliye dal jaldi galti hai.",
+   "show": "Bhaap *qaid*",
+   "say": "बंद कुकर में भाप क़ैद रहती है, और दबाव बनता है।",
+   "say_roman": "Band cooker mein bhaap qaid rehti hai, aur dabaav banta hai.",
    "video_query": "pressure cooker",
    "video_file": "blender-clips/s1.mp4"
   },
   {
-   "show": "Seeti = *wazan*",
-   "say": "सीटी एक वज़न है, भाप उसे उठाकर बाहर निकलती है।",
-   "say_roman": "Seeti ek wazan hai, bhaap use uthakar bahar nikalti hai.",
+   "show": "Andar *120°C*",
+   "say": "दबाव में पानी करीब एक सौ बीस डिग्री तक जाता है, दाल जल्दी गलती है।",
+   "say_roman": "Dabaav mein paani kareeb ek sau bees degree tak jaata hai, dal jaldi galti hai.",
    "video_query": "pressure cooker",
    "video_file": "blender-clips/s2.mp4"
   },
   {
-   "show": "Raasta *band*",
-   "say": "पर उबलती दाल छेद में फँस जाए, तो रास्ता बंद।",
-   "say_roman": "Par ubalti dal chhed mein phans jaaye, toh raasta band.",
+   "show": "Seeti = *wazan*",
+   "say": "सीटी एक वज़न है। दबाव बढ़ा, तो भाप उसे उठाकर निकलती है।",
+   "say_roman": "Seeti ek wazan hai. Dabaav badha, toh bhaap use uthakar nikalti hai.",
    "video_query": "pressure cooker",
    "video_file": "blender-clips/s3.mp4"
   },
   {
-   "show": "Dabaav *badhta* gaya",
-   "say": "अब अंदर दबाव बढ़ता ही जाता है।",
-   "say_roman": "Ab andar dabaav badhta hi jaata hai.",
+   "show": "Raasta *band*",
+   "say": "पर उबलती दाल इस छेद में फँस जाए, तो रास्ता बंद।",
+   "say_roman": "Par ubalti dal is chhed mein phans jaaye, toh raasta band.",
    "video_query": "pressure cooker",
    "video_file": "blender-clips/s4.mp4"
   },
   {
-   "show": "*Safety valve* khula",
-   "say": "पर ढक्कन पर दूसरा रास्ता है, सेफ़्टी वाल्व, जो खुद खुल जाता है।",
-   "say_roman": "Par dhakkan par doosra raasta hai, safety valve, jo khud khul jaata hai.",
+   "show": "Dabaav *badhta* gaya",
+   "say": "आँच पर दबाव बढ़ता ही जाता है। पर एक दूसरा रास्ता भी है।",
+   "say_roman": "Aanch par dabaav badhta hi jaata hai. Par ek doosra raasta bhi hai.",
    "video_query": "pressure cooker",
-   "video_file": "blender-clips/s5.mp4",
+   "video_file": "blender-clips/s5.mp4"
+  },
+  {
+   "show": "*Safety valve* khula",
+   "say": "सेफ़्टी वाल्व! हद से ज़्यादा दबाव पर ये खुद खुल जाता है।",
+   "say_roman": "Safety valve! Hadd se zyada dabaav par ye khud khul jaata hai.",
+   "video_query": "pressure cooker",
+   "video_file": "blender-clips/s6.mp4",
    "sfx": "swell/air"
+  },
+  {
+   "show": "Sirf *zaroorat* par",
+   "say": "ये सीटी से ज़्यादा दबाव पर ही खुलता है, रोज़ नहीं।",
+   "say_roman": "Ye seeti se zyada dabaav par hi khulta hai, roz nahin.",
+   "video_query": "pressure cooker",
+   "video_file": "blender-clips/s7.mp4"
+  },
+  {
+   "show": "Bas *valve* badlo",
+   "say": "यानी कुकर आम तौर पर नहीं फटता, बस वाल्व बदलना पड़ता है।",
+   "say_roman": "Yaani cooker aam taur par nahin phatta, bas valve badalna padta hai.",
+   "video_query": "pressure cooker",
+   "video_file": "blender-clips/s8.mp4"
   },
   {
    "show": "Aapke ghar *kitni* seeti?",
    "say": "सीटी का छेद साफ़ रखिए। आपके घर दाल कितनी सीटी में पकती है?",
    "say_roman": "Seeti ka chhed saaf rakhiye. Aapke ghar dal kitni seeti mein pakti hai?",
    "video_query": "pressure cooker",
-   "video_file": "blender-clips/s6.mp4"
+   "video_file": "blender-clips/s9.mp4"
   }
  ],
  "follow": {

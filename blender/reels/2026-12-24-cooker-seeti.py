@@ -1,7 +1,7 @@
 """24 Dec 2026 (20:30) reel: what if the pressure cooker's whistle hole gets blocked? (the safety valve)
 One scene per run:  python blender/reels/2026-12-24-cooker-seeti.py SCENE stills|full OUTDIR
 Everything is modelled here (glass-top gas stove, cooker, whistle, Indian kitchen); no outside assets.
-Units: 1 = 10 cm, so the cooker is 22 cm wide."""
+Ten scenes. Units: 1 = 10 cm, so the cooker is 22 cm wide."""
 import sys, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 from kit import *
@@ -169,7 +169,7 @@ def mats():
         tiles=tiles((0.035, 0.10, 0.115), (0.045, 0.12, 0.135), "x"),
         tiles_y=tiles((0.035, 0.10, 0.115), (0.045, 0.12, 0.135), "y"),
         flame=flame_mat())
-    lq = mat("liquid", (0.85, 0.55, 0.12), rough=0.05)
+    lq = mat("liquid", (0.92, 0.62, 0.10), rough=0.05)
     b = lq.node_tree.nodes["Principled BSDF"]
     b.inputs["Transmission Weight"].default_value = 0.75; b.inputs["IOR"].default_value = 1.33
     bb = mat("bubble", (0.95, 0.95, 0.95), rough=0.03)
@@ -353,7 +353,7 @@ def insides(M, fill_mat):
                      (0.5, Z0 + 0.105), (0.08, Z0 + 0.12), (0, Z0 + 0.12)], 0, True)
     random.seed(8)
     bub, grains, domes = [], [], []
-    for _ in range(34):
+    for _ in range(60):
         bpy.ops.mesh.primitive_ico_sphere_add(radius=1, subdivisions=2)
         o = put(bpy.context.object, M["bubble"]); s = U(0.015, 0.045); o.scale = (s, s, s)
         bub.append((o, U(-0.95, 0.95), U(0.02, 0.12), U(0, 1), U(0.9, 1.6)))
@@ -361,9 +361,10 @@ def insides(M, fill_mat):
         bpy.ops.mesh.primitive_uv_sphere_add(radius=1, segments=12, ring_count=8)
         o = put(bpy.context.object, M["dal"]); o.scale = (0.04, 0.026, 0.026)
         grains.append((o, U(0.3, 0.6) * random.choice((-1, 1)), U(0.03, 0.3), U(0, TAU), U(0.15, 0.3)))
-    for _ in range(10):
+    for _ in range(24):
         bpy.ops.mesh.primitive_uv_sphere_add(radius=1, segments=16, ring_count=8)
-        o = put(bpy.context.object, M["bubble"]); domes.append((o, U(-0.9, 0.9), U(0.02, 0.35), U(0, 1)))
+        o = put(bpy.context.object, M["bubble"]); a, r = U(0.05, math.pi - 0.05), U(0.05, 0.95)
+        domes.append((o, r * math.cos(a), r * math.sin(a), U(0, 1)))
 
     def up(t, boil=1.0):
         h = LIQ - ZB - 0.16
@@ -375,7 +376,7 @@ def insides(M, fill_mat):
             o.location = (cx + r * math.cos(a), y, ZB + 0.45 + 0.6 * r * math.sin(a))
             o.rotation_euler = (a * 2, a, ph)
         for o, x, y, ph in domes:
-            f = (ph + t * 2.2 * boil) % 1.0; s = 0.06 * math.sin(math.pi * f)
+            f = (ph + t * 2.2 * boil) % 1.0; s = 0.08 * math.sin(math.pi * f)
             o.scale = (s, s, s * 0.7); o.location = (x, y, LIQ - 0.01)
     return up
 
@@ -394,7 +395,7 @@ def strength(m, v):
     m.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = v
 
 
-# ------------------------------------------------------------------ the seven scenes
+# ------------------------------------------------------------------ the ten scenes
 
 def s0():
     """Seeti ka chhed band ho jaaye, toh kya cooker phat jaayega?  -- slow push in on a silent whistle"""
@@ -406,14 +407,29 @@ def s0():
 
 
 def s1():
-    """Andar bhaap dabi rehti hai, isliye dal jaldi galti hai.  -- cutaway: dal boiling, steam held under the lid"""
+    """Band cooker mein bhaap qaid rehti hai, aur dabaav banta hai.  -- cutaway: steam fills the space under the lid"""
     M = mats(); tick = kitchen(M); cooker(M, cut=True)
     fm, nz = steam(2.6, ball=False); inside = insides(M, fm)
-    random.seed(3)
+    am = glow((1.0, 0.38, 0.05), 1.5)
+    arrows = [arrow(am, (x, 0.02, Z0 - 0.42), (0, 0, 1), 0.36, 0.022) for x in (-0.6, 0.0, 0.6)]
     def up(t):
         tick(t); inside(t); nz.inputs["W"].default_value = 0.6 * t
-        a = math.radians(-78 - 14 * t); d = 6.0 - 0.6 * smooth(0, 1, t)
-        camera((d * math.cos(a), d * math.sin(a), 2.8), (0.0, 0.0, 1.0), 38)
+        fm.node_tree.nodes["dens"].inputs[1].default_value = 0.3 + 2.3 * smooth(0.0, 0.6, t)
+        for a in arrows:
+            s = max(0.001, 0.7 * smooth(0.3, 0.6, t)); a.scale = (s, s, s)
+        a_ = math.radians(-78 - 14 * t); d = 6.0 - 0.6 * smooth(0, 1, t)
+        camera((d * math.cos(a_), d * math.sin(a_), 2.8), (0.0, 0.0, 1.0), 38)
+    return up
+
+
+def s2():
+    """Dabaav mein paani kareeb 120 degree tak jaata hai, dal jaldi galti hai.  -- close on the boiling dal"""
+    M = mats(); tick = kitchen(M); cooker(M, cut=True)
+    fm, nz = steam(2.6, ball=False); inside = insides(M, fm)
+    def up(t):
+        tick(t); inside(t, 1.5); nz.inputs["W"].default_value = 0.8 * t
+        k = smooth(0, 1, t)
+        camera((1.1 - 0.4 * k, -2.6 + 0.3 * k, 2.6 - 0.1 * k), (0.1, 0.2, 0.75), 40)
     return up
 
 
@@ -426,8 +442,8 @@ def close_cut(M):
     return P, inside, nz, out, flow
 
 
-def s2():
-    """Seeti ek wazan hai, bhaap use uthakar bahar nikalti hai.  -- the weight lifts, steam escapes under it"""
+def s3():
+    """Seeti ek wazan hai. Dabaav badha, to bhaap use uthakar nikalti hai.  -- the weight lifts, steam escapes"""
     M = mats(); tick = kitchen(M)
     P, inside, nz, out, flow = close_cut(M)
     up_a = arrow(glow((0.3, 0.75, 1.0), 1.6), (0.0, -0.02, Z0 - 0.25), (0, 0, 1), 0.36, 0.018)
@@ -445,8 +461,8 @@ def s2():
     return up
 
 
-def s3():
-    """Par ubalti dal chhed mein phans jaaye, toh raasta band.  -- froth climbs, a lump of dal plugs the bore"""
+def s4():
+    """Par ubalti dal is chhed mein phans jaaye, to raasta band.  -- froth climbs, a lump of dal plugs the bore"""
     M = mats(); tick = kitchen(M)
     P, inside, nz, out, flow = close_cut(M)
     bpy.ops.mesh.primitive_ico_sphere_add(radius=1, subdivisions=3)
@@ -473,8 +489,8 @@ def s3():
     return up
 
 
-def s4():
-    """Ab andar dabaav badhta hi jaata hai.  -- the cut cooker; arrows of pressure grow against lid and walls"""
+def s5():
+    """Aanch par dabaav badhta hi jaata hai. Par ek doosra raasta bhi hai.  -- pressure arrows grow; the valve lights up"""
     M = mats(); tick = kitchen(M); P = cooker(M, cut=True)
     fm, nz = steam(2.6, ball=False); inside = insides(M, fm)
     bpy.ops.mesh.primitive_ico_sphere_add(radius=1, subdivisions=3, location=(0, 0, Z0 + 0.25))
@@ -485,8 +501,12 @@ def s4():
     for sgn in (-1, 1):
         for z in (ZB + 0.95, ZB + 1.3):
             arrows.append(arrow(am, (sgn * 0.55, 0.02, z), (sgn, 0, 0), 0.36, 0.022))
+    ring = glow((1.0, 0.8, 0.1), 0.0)
+    bpy.ops.mesh.primitive_torus_add(major_radius=0.14, minor_radius=0.012, location=tuple(P["sv"]))
+    put(bpy.context.object, ring)
     def up(t):
         tick(t); inside(t, 1.3); k = smooth(0.0, 0.7, t)
+        strength(ring, 4.0 * smooth(0.5, 0.6, t) * (0.8 + 0.2 * math.sin(t * 25)))
         nz.inputs["W"].default_value = 1.2 * t
         fm.node_tree.nodes["dens"].inputs[1].default_value = 2.6 + 4.0 * k
         for a in arrows:
@@ -498,8 +518,8 @@ def s4():
     return up
 
 
-def s5():
-    """Par dhakkan par doosra raasta hai, safety valve, jo khud khul jaata hai.  -- the plug pops, steam blasts out"""
+def s6():
+    """Safety valve! Hadd se zyada dabaav par ye khud khul jaata hai.  -- the plug pops, steam blasts out"""
     M = mats(); tick = kitchen(M); P = cooker(M); crust(M)
     jet = Jet(steam(18.0)[0], 28, 4.0)
     sv = P["sv"]; plug = P["plug"]; p0 = Vector(plug.location)
@@ -519,7 +539,47 @@ def s5():
     return up
 
 
-def s6():
+def s7():
+    """Ye seeti se zyada dabaav par hi khulta hai, roz nahin.  -- a normal day: the whistle works, the valve stays shut"""
+    M = mats(); tick = kitchen(M)
+    P, inside, nz, out, flow = close_cut(M)
+    lock = glow((0.3, 1.0, 0.45), 0.0)
+    bpy.ops.mesh.primitive_torus_add(major_radius=0.13, minor_radius=0.01, location=tuple(P["sv"]))
+    put(bpy.context.object, lock)
+    def lift(t):
+        return 0.07 * smooth(0.1, 0.18, t) * (1 - smooth(0.6, 0.68, t)) + 0.012 * math.sin(t * 70) * smooth(0.15, 0.25, t)
+    def up(t):
+        tick(t); inside(t); nz.inputs["W"].default_value = 0.6 * t
+        L_ = lift(t); P["whistle"].location.z = Z0 + L_
+        flow.update(t, bore_path(Z0 - 0.1, TIP + L_ - 0.02))
+        out.update(t, whistle_path(L_), on=lambda u: smooth(0.1, 0.16, u) * (1 - smooth(0.6, 0.66, u)))
+        strength(lock, 2.0 * smooth(0.2, 0.35, t))
+        k = smooth(0, 1, t)
+        camera((-0.15 - 0.3 * k, -3.0, 2.8), (-0.26 - 0.08 * k, 0.12, 2.0), 40)
+    return up
+
+
+def s8():
+    """Yaani cooker aam taur par nahin phatta, bas valve badalna padta hai.  -- flame off; a new plug goes into the hole"""
+    M = mats(); kitchen(M, flame=False); P = cooker(M)
+    plug = P["plug"]; seat = Vector(plug.location); sv = P["sv"]
+    old = lathe(M["steel"], [(0, 0), (0.05, 0), (0.055, 0.04), (0.04, 0.07), (0, 0.08)], 0, False)
+    old.location = (-1.5, -1.7, 0.056); old.rotation_euler = (math.pi / 2, 0, 0.6)
+    jet = Jet(steam(8.0)[0], 16, 2.2)
+    def path(a, sd):
+        th = sd * TAU
+        return (sv + Vector((0.08 * a * math.cos(th) - 0.1 * a, 0.08 * a * math.sin(th), 1.2 * a)),
+                0.04 + 0.25 * a, (1 - a) ** 1.5 * smooth(0, 0.1, a))
+    def up(t):
+        k = smooth(0.2, 0.65, t)
+        plug.location = seat + Vector((0, 0, 0.9 * (1 - k)))
+        plug.rotation_euler = (0, 0, 2.0 * (1 - k))
+        jet.update(t, path, on=lambda u: 0.7 * (1 - smooth(0.15, 0.55, u)))
+        camera((-1.9 + 0.3 * t, -3.3, 3.2), (-0.45, 0.0, 1.8), 40)
+    return up
+
+
+def s9():
     """Seeti ka chhed saaf rakhiye. Aapke ghar dal kitni seeti mein pakti hai?  -- normal whistle, wide kitchen"""
     M = mats(); tick = kitchen(M); P = cooker(M)
     out = Jet(steam(14.0)[0], 26, 3.5)
@@ -533,4 +593,4 @@ def s6():
     return up
 
 
-run([s0, s1, s2, s3, s4, s5, s6], world=world)
+run([s0, s1, s2, s3, s4, s5, s6, s7, s8, s9], world=world)
