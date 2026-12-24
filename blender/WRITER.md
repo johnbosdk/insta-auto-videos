@@ -9,23 +9,23 @@ Only this style gets posted. Never queue the old code-drawn reels.
 0. If reels/ has a JSON for this slot that is not yet queued or posted, use that script (the user has seen it) and go to step 2.
 1. If "Next topic" (last line of this file) names one, make that. Otherwise pick one trending or everyday "why" topic that can be SHOWN with solid objects (engineering, everyday things,
    nature). No maps, faces, people, politics, medical or money. Don't repeat posted/ topics. Check facts. Then do "Audience first" below.
-2. Write `blender/reels/<YYYY-MM-DD>-<slug>.py`: exactly 10 scenes using blender/kit.py (see reels/_example.py and
+2. Write `blender/reels/<YYYY-MM-DD>-<slug>.py`: exactly 13 scenes using blender/kit.py (see reels/_example.py and
    blender/manhole.py for the quality expected: textured materials, a full surrounding set, moving objects and
    camera that show what each line says; keep the subject above the captions).
-3. Write `reels/<id>.json` like samples/blender-manhole-test.json (10 scenes, video_file blender-clips/s0..s9.mp4,
-   100-120 words, hook first, question last), post_at = this run's slot, +05:30. "category": one that neither of
+3. Write `reels/<id>.json` like samples/blender-manhole-test.json (13 scenes, video_file blender-clips/s0..s12.mp4,
+   140-160 words, hook first, question last), post_at = this run's slot, +05:30. "category": one that neither of
    the last two posted/queued reels has (user, 24 Dec 2026), then run `python pipeline/validate.py reels/<id>.json`
    and fix everything it lists before rendering.
-4. Dispatch .github/workflows/blender-daily.yml mode=stills count=10; look at every still. Fix what is wrong or plain.
-5. Dispatch mode=full count=10 with script=reels/<id>.json (up to ~3 h; wait with long sleeps). Download the "reel"
+4. Dispatch .github/workflows/blender-daily.yml mode=stills count=13; look at every still. Fix what is wrong or plain.
+5. Dispatch mode=full count=13 with script=reels/<id>.json (up to ~3 h; wait with long sleeps). Download the "reel"
    artifact; check the listen-back report has no unclear words and view frames; ffprobe
-   the length, it must be 35-45 seconds (shorter: add explanation and render again). Not clean: don't post, say why.
+   the length, it must be 45-60 seconds (shorter: add explanation and render again). Not clean: don't post, say why.
 6. Publish: add <id>.mp4 and <id>.meta.json to the `approved` branch, put the JSON in queue/ with
    "approved_video": true, push. Update the "Next topic" line in the same push. The normal timer posts it (Instagram, Facebook, YouTube Short only for the 10:30 one: Buffer allows one
    YouTube post a day).
 
-## Length and completeness (user, 24 Dec 2026)
-35-45 seconds, never shorter. The reel must fully explain its question: what happens, WHY (the mechanism, step by
+## Length and completeness (user, 25 Dec 2026: longer reels do better on Facebook)
+45-60 seconds, never shorter. The reel must fully explain its question: what happens, WHY (the mechanism, step by
 step, shown in the pictures), one concrete example, and the answer's last step before the closing question. A viewer
 who knows nothing about the topic should need no other source.
 
