@@ -89,8 +89,8 @@
   },
   {
    "show": "Bas *valve* badlo",
-   "say": "यानी आम तौर पर कुकर सुरक्षित रहता है, [short pause] बस ये पुर्ज़ा बदलना पड़ता है।",
-   "say_roman": "Yaani aam taur par cooker surakshit rehta hai, bas ye purza badalna padta hai.",
+   "say": "आम तौर पर कुकर सुरक्षित रहता है, [short pause] बस ये पुर्ज़ा बदलना पड़ता है।",
+   "say_roman": "Aam taur par cooker surakshit rehta hai, bas ye purza badalna padta hai.",
    "video_query": "pressure cooker",
    "video_file": "blender-clips/s8.mp4"
   },
