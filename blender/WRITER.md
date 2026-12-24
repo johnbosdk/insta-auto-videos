@@ -13,7 +13,9 @@ Only this style gets posted. Never queue the old code-drawn reels.
    blender/manhole.py for the quality expected: textured materials, a full surrounding set, moving objects and
    camera that show what each line says; keep the subject above the captions).
 3. Write `reels/<id>.json` like samples/blender-manhole-test.json (10 scenes, video_file blender-clips/s0..s9.mp4,
-   100-120 words, hook first, question last), post_at = this run's slot, +05:30.
+   100-120 words, hook first, question last), post_at = this run's slot, +05:30. "category": one that neither of
+   the last two posted/queued reels has (user, 24 Dec 2026), then run `python pipeline/validate.py reels/<id>.json`
+   and fix everything it lists before rendering.
 4. Dispatch .github/workflows/blender-daily.yml mode=stills count=10; look at every still. Fix what is wrong or plain.
 5. Dispatch mode=full count=10 with script=reels/<id>.json (up to ~3 h; wait with long sleeps). Download the "reel"
    artifact; check the listen-back report has no unclear words and view frames; ffprobe
