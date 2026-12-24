@@ -2,7 +2,7 @@
 import sys,json,wave,os,numpy as np
 from cast import *
 from friends import *
-from places import *
+from places2 import *
 from bpy_extras.object_utils import world_to_camera_view as w2c
 FPS=24; W,H_=1080,1920; HERE=os.getcwd()
 DIR=[None]; TL=[]

@@ -1,7 +1,8 @@
-"""catalogue.py [place..]: one picture of every place with two different friends -> cat/*.png"""
-import sys,os; from stage import *
-os.makedirs('cat',exist_ok=True); P=list(PLACES); N=NAMES; pick=sys.argv[1:] or P
-for n in pick:
-    i=P.index(n); setup(360,640,14); PLACES[n](); a=friend(N[(2*i)%len(N)]); b=friend(N[(2*i+1)%len(N)])
-    setk(a,(-.82,-.1,0),rz=.12,armL=(-.62,-.1,1.7),armR=(.5,-.25,1.0),op=.8); setk(b,(.82,-.1,0),rz=-.12,op=.8,s=.96)
-    cam((0,-9.5,1.75),(0,0,1.62),50,3.5); shot(os.path.abspath(f'cat/{n}.png')); print('OK',n,N[(2*i)%len(N)],N[(2*i+1)%len(N)],flush=True)
+"""catalogue.py [place..]: one picture of every place with one or two friends -> cat/<place>.png"""
+from stage import *
+CAST=dict(meadow='chintu tara',beach='riya dadi',snow='sheru chunmun',night='mini golu',bedroom='natkhat chatur',bathroom='gauri rui',classroom='teacher kabir',jungle='bagha totu',farm='kisan murgi',space='chunmun mini',underwater='pipu batku',rainbow='chatur gauri',
+ village='maa hiru',city='papa aarav',market='halwai zoya',river='dada moti',harbour='pipu koko',park='kabir pinku',station='aarav bholu',desert='zebu chuhu',mountain='ullu moti',kitchen='maa halwai',autumn='hiru ullu',palace='zoya chunmun',rainy='batku totu',living='papa tara')
+os.makedirs('cat',exist_ok=True)
+for n in (sys.argv[1:] or list(PLACES)):
+    a,b=CAST[n].split(); setup(360,640,14); PLACES[n](); A_=friend(a); B_=friend(b); setk(A_,(-.85,-.1,0),rz=.12,armL=(-.62,-.1,1.7),op=.8,s=SIZE.get(a,1)*.92); setk(B_,(.85,-.1,0),rz=-.12,op=.8,s=SIZE.get(b,1)*.92)
+    cam((0,-9.8,1.75),(0,0,1.75),50,4); shot(os.path.abspath(f'cat/{n}.png')); print('OK',n,flush=True)

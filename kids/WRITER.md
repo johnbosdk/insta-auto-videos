@@ -12,11 +12,14 @@ Everything lives on the **`kids` branch**. Never touch `main` (it runs the Its A
 - Made for Kids: comments are off, so never ask to comment, like, share, follow or subscribe.
 - **Never post without the user's clear yes for that exact video.**
 
-## Library (see it: `python catalogue.py` draws every place into cat/)
-- **Places** (`places.py`): meadow, beach, snow, night, bedroom, bathroom, classroom, jungle, farm, space, underwater, rainbow. In story.py write `PLACE='beach'`, or a list with one name a scene.
-- **Friends** (`friends.py`), made with `p=friend('sheru')`, posed with `setk(p,loc,rz=,armL=,armR=,head=,op=,mood=,bl=,s=)`:
-  children chintu (boy, blue striped shirt), tara (glasses, purple frock), riya (bun, coral frock), dadi (grandmother, the grown-up; s=1.12);
-  animals sheru (lion cub), chunmun (rabbit), mini (cat), golu (panda), natkhat (monkey), chatur (fox), gauri (calf), rui (sheep), bholu (bear).
+## Library
+See it: `python catalogue.py [place..]`, `python faces.py [a,b,c]`, `python thing_sheet.py [name,name]` draw into cat/.
+- **26 places.** places.py: meadow, beach, snow, night, bedroom, bathroom, classroom, jungle, farm, space, underwater, rainbow. places2.py: village, city, market, river, harbour, park, station, desert, mountain, kitchen, autumn, palace, rainy, living. In story.py write `PLACE='river'`, or a list with one name a scene.
+- **Friends** (friends.py): `p=friend('sheru')`, posed with `setk(p,loc,rz=,armL=,armR=,head=,op=,mood=,bl=,s=)`; use `s=SIZE.get(name,1)`.
+  children: chintu, tara, riya, aarav, zoya, kabir. Grown-ups: maa, papa, dada, dadi, teacher, doctor, kisan (farmer), halwai (sweet-maker).
+  animals: sheru lion, chunmun rabbit, mini cat, golu panda, natkhat monkey, chatur fox, gauri calf, rui sheep, bholu bear, moti dog, bagha tiger, chuhu mouse, zebu (white, black stripes), pinku pig, koko koala, hiru deer, totu frog. Birds: pipu penguin, batku duckling, ullu owl, murgi hen.
+- **55 things** (things.py), each `name((x,y,z),s=1)`, returning a group to move or turn: home, hut, tower, shop(kind= fruit, toys, sweets, books, flowers, icecream), school, clinic, castle, lighthouse, windmill, well, bridge; boat, sailboat, ship, pirate (sun-sail ship), submarine; car, bus, auto, train, tractor, plane, balloon, helicopter, kite; slide, swing, bench, table, chair, sofa, lamp_post, signal(on=0 red/1/2 green), fence, bus_stop; apple, banana, melon, carrot, icecream, cake, gift, ball, book, pencil, flower, umbrella, bucket, toothbrush, soap. Colours are arguments: change them so that no two videos have the same house or car.
+- Friends hide what stands right behind them (x -1.9 to 1.9): move them aside or put the thing in front when the story is about it.
 - **First friends** (cast.py): pihu, gappu, mithu with `setp`, `setg`, `setm`. They are the channel picture; use them now and then.
 - **Faces (the user asked, 24 Dec 2026):** no painted red circles on cheeks. Animals have none; people get only the soft `blush`. Each friend has its own eye style in `EYES`; give every new friend a different one. `python faces.py` shows all faces.
 - Each has a voice in tts.py: use the name as `who` in lines.json (n = narrator, p/g/m = Pihu, Gappu, Mithu).
