@@ -36,11 +36,12 @@ def setp(p,loc,rz=0,tilt=0,armL=(-.5,-.18,.92),armR=(.5,-.18,.92),head=(0,0,0),o
     p['R'].location=loc; p['R'].rotation_euler=(0,tilt,rz); p['R'].scale=(1-sq*.5,1-sq*.5,1+sq); p['H'].rotation_euler=head
     clear(p['arms']); pihu_arms(p['arms'],armL,armR); clear(p['mouth']); grin(p['mouth'],(0,-.05,.42),(.5,.52,.4),.36 if mood>0 else .39,.17 if mood>0 else .12,op if op>.1 else 0,mood=mood)
     for e in p['eyes']: lid(e,bl)
-def setk(p,loc,rz=0,tilt=0,armL=(-.55,-.15,.95),armR=(.55,-.15,.95),head=(0,0,0),op=0,mood=1,bl=1,sq=0,s=1):
+def setk(p,loc,rz=0,tilt=0,bend=0,face=None,ft=0,armL=(-.55,-.15,.95),armR=(.55,-.15,.95),head=(0,0,0),op=0,mood=1,bl=1,sq=0,s=1):
     """pose any friend('...') from friends.py; s = size (dadi 1.12, small animals .9)"""
-    p['R'].location=loc; p['R'].rotation_euler=(0,tilt,rz); p['R'].scale=(s*(1-sq*.5),s*(1-sq*.5),s*(1+sq)); p['H'].rotation_euler=head
+    p['R'].location=loc; p['R'].rotation_euler=(bend,tilt,rz); p['R'].scale=(s*(1-sq*.5),s*(1-sq*.5),s*(1+sq)); p['H'].rotation_euler=head
     p['armf'](armL,armR); p['mouthf'](op,mood)
     for e in p['eyes']: lid(e,bl)
+    if face or 'faced' in p: from acts import look; look(p,face,op,bl,ft)
 REST=[(0,-.38,.24),(0,-.62,.2),(0,-.8,.0),(0,-.9,-.2),(.02,-1.0,-.32),(.05,-1.14,-.28)]
 UP=[(0,-.38,.24),(0,-.62,.2),(.05,-.82,.1),(.2,-.98,.06),(.42,-1.0,.16),(.5,-.98,.36)]
 SAD=[(0,-.38,.24),(0,-.58,.14),(0,-.68,-.08),(0,-.7,-.3),(0,-.7,-.48),(0,-.72,-.62)]

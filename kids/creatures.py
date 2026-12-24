@@ -4,7 +4,7 @@ import friends as _f
 EYES.update(machhli=('round',.15,.24,.75),octo=('almond',.15,.21,1.15),whalu=('dot',.1,.42,.75),kekda=('round',.15,.27,1.3),titli=('dot',.09,.13,1.32),bhanwra=('round',.12,.18,1.25),lali=('dot',.1,.17,.62),ghongha=('round',.12,.17,1.22),kachhua=('dot',.095,.17,1.0),illi=('tall',.12,.17,1.0),
  suraj=('almond',.15,.24,1.2),chanda=('sleepy',.13,.2,1.2),badal=('dot',.1,.24,1.05),robo=('round',.14,.21,1.72),aalu=('tall',.17,.0,1.72),jinni=('almond',.13,.2,1.6),taara=('tall',.12,.17,1.12),boond=('dot',.11,.18,.85))
 def mk(R,H,E,c,s,z,w,arms=None,col='#6A2A33'):
-    MG=empty('mouth',(0,0,0),H); AG=empty('arms',(0,0,0),R); p=dict(R=R,H=H,eyes=E,mouth=MG,arms=AG); p['mouthf']=lambda op,mood:(clear(MG),grin(MG,c,s,z if mood>0 else z+.03,w,op*.75 if op>.1 else 0,col,mood))
+    MG=empty('mouth',(0,0,0),H); AG=empty('arms',(0,0,0),R); p=dict(R=R,H=H,eyes=E,mouth=MG,arms=AG,mspec=(c,s,z-.02,w)); p['mouthf']=lambda op,mood:(clear(MG),grin(MG,c,s,z if mood>0 else z+.03,w,op*.75 if op>.1 else 0,col,mood))
     p['armf']=(lambda l,r:(clear(AG),limbs(AG,l,r,*arms))) if arms else (lambda l,r:None); p['armf']((-.6,-.15,.95),(.6,-.15,.95)); p['mouthf'](.8,1); return p
 def eyes(H,n,c,s,yaw,iris,skin,xs=(-1,1)):
     k,r,x,z=EYES[n]; return [eye2(H,n,sx,on(c,s,x*sx,z)[1]-.02,yaw,iris,skin) for sx in xs]

@@ -92,7 +92,7 @@ def kid(name):
     if style=='bob': ell(trim,(.5,-.3,.98),(.1,.08,.1),parent=H); [ell(trim,(.5+a*.11,-.31,1.0),(.085,.05,.075),(0,a*.5,0),H) for a in(-1,1)]
     for sx in(-1,1):
         E.append(eye2(H,name,sx,-.535,.32,'#6B3A1E' if name!='tara' else '#4A3324',sk))
-        tube(hair if name!='dadi' else M('#BDB9C2',.6),[(sx*.14,-.585,.86),(sx*.23,-.6,.905),(sx*.34,-.53,.845)],[.012,.022,.01],H); blush(H,(sx*.37,-.435,.43),(.15,.035,.11),(0,0,sx*.62),{'tara':'#B5533F','dadi':'#C9654F'}.get(name,'#E0785A'),.3)
+        tube(hair if name!='dadi' else M('#BDB9C2',.6),[(sx*.14,-.585,.86),(sx*.23,-.6,.905),(sx*.34,-.53,.845)],[.012,.022,.01],H).name='brow'; blush(H,(sx*.37,-.435,.43),(.15,.035,.11),(0,0,sx*.62),{'tara':'#B5533F','dadi':'#C9654F'}.get(name,'#E0785A'),.3)
         if gl: gm=M('#3A2A55',.3,.5); tube(gm,[(sx*.23+.19*math.cos(a),-.69-.0*math.sin(a)+.11*abs(math.cos(a))*(1 if sx*math.cos(a)>0 else .3),.63+.185*math.sin(a)) for a in [i/18*TAU_ for i in range(19)]],[.018]*19,H)
     if gl: tube(gm,[(-.05,-.68,.66),(0,-.7,.69),(.05,-.68,.66)],[.016]*3,H)
     ell(M('#B97850',.5) if sk<'#D' else M('#D08C5E',.5),(0,-.575,.5),(.052,.045,.04),parent=H)
@@ -169,7 +169,7 @@ def animal(name):
         if ears=='cow': ell(f,(sx*.62,.02,.78),(.22,.07,.11),(0,-sx*.15,0),H); ell(pk,(sx*.64,-.045,.78),(.14,.04,.06),(0,-sx*.15,0),H); tube(M('#F2DDB0',.4),[(sx*.25,.02,1.05),(sx*.34,.0,1.2),(sx*.29,-.02,1.33)],[.08,.06,.02],H)
         if ex=='panda': ell(d,(sx*.23,-.43,.66),(.18,.1,.2),(0,-sx*.35,sx*.3),H)
         E.append(eye2(H,name,sx,-.36 if ex=='frog' else -.485 if ex not in('panda','monkey') else -.525,.34 if ex!='frog' else .2,iris,fc))
-        if ex!='frog': tube(d if ex not in('panda','wool','deer','tiger') else M('#3A2A33',.6),[(sx*.14,-.5,.9),(sx*.23,-.52,.945),(sx*.34,-.44,.89)],[.012,.022,.01],H)
+        if ex!='frog': tube(d if ex not in('panda','wool','deer','tiger') else M('#3A2A33',.6),[(sx*.14,-.5,.9),(sx*.23,-.52,.945),(sx*.34,-.44,.89)],[.012,.022,.01],H).name='brow'
         if ex in('stripes','fluff','sheru'): [tube(M('#FFFFFF' if ex=='stripes' else '#C9BFC8',.5),[(sx*.26,-.5,.42+k*.05),(sx*.6,-.5,.44+k*.12)],[.009,.005],H) for k in(-1,0,1)]
     if ex=='stripes': [tube(d,[(x,-.36+abs(x)*.25,1.0+.02),(x*.9,-.45+abs(x)*.2,.9)],[.035,.015],H) for x in(-.17,0,.17)]
     if ex=='tiger':
@@ -200,7 +200,8 @@ def animal(name):
     elif ex=='koala': ell(M('#2A2A33',.35,.5),(0,-.6,.58),(.11,.08,.17),parent=H)
     elif ex=='frog': [ell(M('#3E8F2E',.6),(a*.06,-.555,.62),.018,parent=H,seg=10) for a in(-1,1)]
     else: ell(M('#F27C97',.35,.4) if ex in('fluff','stripes','cow','mouse') else M('#2A1B1B',.3,.6),(0,-.6,.525),(.085,.055,.06),parent=H)
-    return pack(R,H,E,limb,None,lambda g,op,mood:grin(g,mc,ms,.385 if mood>0 else .4,.15 if ex!='frog' else .26,(op*.75 if op>.1 else 0),'#5A2A28',mood),limb)
+    p=pack(R,H,E,limb,None,lambda g,op,mood:grin(g,mc,ms,.385 if mood>0 else .4,.15 if ex!='frog' else .26,(op*.75 if op>.1 else 0),'#5A2A28',mood),limb)
+    p['mspec']=(mc,ms,.36,.15 if ex!='frog' else .24); return p
 LONG=[False]   # dress() turns this on for outfits with long sleeves
 MORE={}   # filled by creatures.py
 BIRDS={ # body, front, wing, beak, comb/tuft, iris
@@ -224,13 +225,23 @@ def bird(name):
     for sx in(-1,1): E.append(eye2(H,name,sx,-.5 if name!='ullu' else -.52,.3,iris,b))
     def beak(g,op,mood): ell(K,(0,-.53,.475-.07*op),(w*.85,.13,.045),(.15+.5*op,0,0),g); op>.15 and ell(M('#8A2A30',.6),(0,-.52,.5-.03*op),(w*.6,.1,.03+.03*op),parent=g)
     return pack(R,H,E,W,None,beak,W)
-def friend(name,**new):
+def _friend(name,**new):
     """friend('chintu',top='#E8402F',bottom='#2F6FB0',hair=..,skin=..,trim=..,shoes=..) or friend('sheru',fur=..,light=..,dark=..,scarf=..) gives the same friend new colours"""
     T,ks=(KIDS,('skin','hair','style','top','bottom','trim','outfit','glasses','shoes')) if name in KIDS else (ANIMALS,('fur','light','dark','ears','iris','scarf','extra')) if name in ANIMALS else (None,())
     if new and T:
         old=T[name]; T[name]=tuple(new.get(k,v) for k,v in zip(ks,old))
-        try: return friend(name)
+        try: return _friend(name)
         finally: T[name]=old
     if name in MORE: return MORE[name](name)
     return kid(name) if name in KIDS else bird(name) if name in BIRDS else animal(name)
+FACE_SKIN={'golu':'#2A2A33','natkhat':'#F3CDA0','pipu':'#FFFFFF','ullu':'#F3D9B0','robo':'#EAF6FF','titli':'#F0C9A0','lali':'#F3CDA0','ghongha':'#F2C98A','suraj':'#FFC92E','chanda':'#FFF0B8','badal':'#FFFFFF','taara':'#FFD23B','boond':'#4FB8F0','aalu':'#FF9F7A','jinni':'#C9A6F2',
+ 'machhli':'#35C4B5','octo':'#A66BE0','whalu':'#4F8FD8','kekda':'#F0533A','bhanwra':'#FFC92E','kachhua':'#7CC46A','illi':'#8CD04A','pihu':'#D99A6C'}
+def friend(name,**new):
+    """any friend by name; children, grown-ups and four-legged animals also take new colours: top, bottom, trim, shoes, hair, skin / fur, light, dark, scarf"""
+    p=_friend(name,**new); p['name']=name; p['skin']=new.get('skin') or new.get('fur') or FACE_SKIN.get(name) or (KIDS.get(name) or ANIMALS.get(name) or BIRDS.get(name) or ['#FFFFFF'])[0]
+    if 'mspec' not in p: p['mspec']=((0,-.05,.42),(.5,.52,.4),.36,.17) if name in KIDS or name=='pihu' else None
+    return p
+def _pihu(n):
+    p=pihu(); p['armf']=lambda l,r:(clear(p['arms']),pihu_arms(p['arms'],l,r)); p['mouthf']=lambda op,mood:(clear(p['mouth']),grin(p['mouth'],(0,-.05,.42),(.5,.52,.4),.36 if mood>0 else .39,.17 if mood>0 else .12,op if op>.1 else 0,mood=mood)); return p
+MORE['pihu']=_pihu
 NAMES=list(KIDS)+list(ANIMALS)+list(BIRDS)
