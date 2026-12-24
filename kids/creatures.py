@@ -71,7 +71,13 @@ def wear(p,what,c=None):
     if what=='muffler': G.parent=R; tube(M(c or '#E8402F',.9),[(.3*math.cos(a),.28*math.sin(a),1.36) for a in [i/14*2*math.pi for i in range(15)]],[.1]*15,G); tube(M(c or '#E8402F',.9),[(.15,-.33,1.3),(.2,-.4,1.05),(.18,-.42,.85)],[.09,.1,.09],G)
     if what=='bag': G.parent=R; ell(M(c or '#F0592B',.7),(0,.42,.98),(.34,.2,.38),parent=G); [tube(M(c or '#F0592B',.7),[(sx*.2,.3,1.3),(sx*.24,-.1,1.42),(sx*.24,-.32,1.15),(sx*.27,.1,.75)],[.04]*4,G) for sx in(-1,1)]
     if what=='wings': G.parent=R; [(ell(M(c or '#FFFFFF',.5,.3),(sx*.6,.35,1.25),(.45,.04,.3),(0,-sx*.6,0),G),ell(M(c or '#FFFFFF',.5,.3),(sx*.5,.35,.85),(.32,.04,.2),(0,sx*.4,0),G)) for sx in(-1,1)]
-    if what=='cape': G.parent=R; lathe(M(c or '#E8302F',.7),[(.24,1.38),(.36,1.1),(.5,.6),(.58,.25)],G).scale=(1,1,1); o=[x for x in G.children][-1]; o.location=(0,.12,0); m=o.modifiers.new('s','SOLIDIFY'); m.thickness=.02
+    if what=='cape':
+        G.parent=R; V=[];F2=[];n=18; P=((.25,1.4),(.36,1.2),(.46,.85),(.56,.5),(.64,.22))
+        for q,z in P: V+=[((q+.02*math.sin(k*2.1))*math.cos(a),(q+.02*math.sin(k*2.1))*math.sin(a)+.04,z) for k,a in enumerate([math.pi*(-.04+1.08*i/n) for i in range(n+1)])]
+        for u in range(len(P)-1):
+            for k in range(n): v=u*(n+1)+k; F2.append((v,v+1,v+n+2,v+n+1))
+        me=bpy.data.meshes.new('cape'); me.from_pydata(V,[],F2); o=bpy.data.objects.new('cape',me); _f.cast.C.collection.objects.link(o); fin(o,M(c or '#E8302F',.7),G); o.modifiers.new('s','SOLIDIFY').thickness=.03; q=o.modifiers.new('b','SUBSURF'); q.levels=q.render_levels=1
+        tube(M('#FFD23B',.3,.6),[(-.2,-.17,1.4),(0,-.3,1.36),(.2,-.17,1.4)],[.03]*3,G)
     if what=='flowers': [ell(M(['#FF7FA8','#FFD23B','#FFFFFF','#B98CF0'][i%4],.6),(.5*math.cos(a),.46*math.sin(a)-.02,t-.1),.1,parent=G,seg=14) for i,a in enumerate([k/13*2*math.pi for k in range(13)])]
     if what=='headphones': tube(M(c or '#2F8FE0',.4,.4),[(-.62,.02,.7),(-.55,.02,t),(0,.02,t+.17),(.55,.02,t),(.62,.02,.7)],[.05]*5,G); [ell(M(c or '#2F8FE0',.4,.4),(sx*.64,.02,.62),(.1,.17,.19),parent=G) for sx in(-1,1)]
     return G

@@ -53,7 +53,15 @@ KIDS={ # skin, hair, style, top, bottom, trim, outfit, glasses, shoes
 }
 def kid(name):
     sk,hc,style,top,bot,tr,fit,gl,sh=KIDS[name]; R=empty(name); skin=M(sk,.55); hair=M(hc,.45,.2); t=M(top,.7); b=M(bot,.7); trim=M(tr,.65); E=[]
-    if fit=='pants':
+    if fit in('kurta','lehenga'):
+        if fit=='kurta':
+            for q in(-.17,.17): tube(b,[(q,0,.7),(q*1.05,0,.4),(q*1.05,0,.12)],[.15,.14,.12],R); ell(M(sh,.45,.2),(q,-.07,.07),(.135,.21,.09),parent=R)
+            lathe(t,[(0,1.43),(.18,1.42),(.27,1.33),(.3,1.12),(.32,.85),(.38,.5),(.36,.47),(0,.5)],R); lathe(trim,[(.365,.46),(.4,.48),(.385,.56),(.36,.56)],R); tube(trim,[(0,-.2,1.42),(0,-.31,1.2),(0,-.325,.95)],[.045]*3,R); lathe(trim,[(.15,1.4),(.2,1.41),(.2,1.47),(.15,1.47)],R)
+        else:
+            for q in(-.17,.17): ell(M(sh,.45,.2),(q,-.2,.06),(.12,.2,.08),parent=R)
+            lathe(t,[(0,1.42),(.17,1.42),(.24,1.33),(.26,1.18),(.27,1.02),(0,1.0)],R); lathe(b,[(0,1.05),(.27,1.03),(.4,.8),(.56,.45),(.66,.1),(.62,.07),(0,.1)],R); [lathe(trim,[(q-.015,z-.03),(q+.02,z-.025),(q+.005,z+.03),(q-.025,z+.03)],R) for q,z in((.652,.13),(.625,.25),(.29,1.0))]; [ell(trim,(q*math.cos(a),q*math.sin(a),.52),.03,parent=R,seg=8) for q in(.545,) for a in [k/14*TAU_ for k in range(14)]]
+            tube(trim,[(.18,-.16,1.38),(.02,-.3,1.2),(-.2,-.24,1.02),(-.3,.05,.98)],[.05,.065,.06,.04],R)
+    elif fit=='pants':
         for q in(-.17,.17): tube(b,[(q,0,.8),(q*1.05,0,.45),(q*1.05,0,.12)],[.17,.15,.135],R); ell(M(sh,.45,.2),(q,-.07,.07),(.135,.21,.09),parent=R)
         lathe(t,[(0,1.43),(.18,1.42),(.27,1.33),(.3,1.15),(.32,.9),(.33,.7),(.3,.68),(0,.72)],R); [ell(trim,(0,-.31,z),.025,parent=R,seg=12) for z in(1.18,1.02,.86)]
     elif fit=='frock':
@@ -71,8 +79,8 @@ def kid(name):
     H=empty(name+'Head',(0,0,1.42),R); c=(0,0,.62); s=(.6,.53,.56)
     blob(skin,[(c,s),((-.27,-.17,.42),(.3,.3,.25)),((.27,-.17,.42),(.3,.3,.25)),((0,-.12,.25),(.24,.26,.17)),((-.6,.02,.55),(.09,.07,.13)),((.6,.02,.55),(.09,.07,.13))],H)
     cap=blob(hair,[((0,.11,.72),(.67,.57,.6)),((0,.28,.48),(.58,.38,.42))]+([((sx*.5,.08,.42),(.2,.36,.36)) for sx in(-1,1)] if style in('bob','long') else [])+([((0,.33,.2),(.52,.24,.62))] if style=='long' else []),H,.03,20)
-    cut=ell(hair,(0,-.62,.40 if style!='short' else .44),(.6,.62,.53 if style!='short' else .56),parent=H); bo=cap.modifiers.new('b','BOOLEAN'); bo.object=cut; bo.operation='DIFFERENCE'; cut.hide_render=True; cut.display_type='WIRE'
-    if name=='kisan': pass
+    cut=ell(hair,(0,-.62,.40 if style not in('short','flat') else .44),(.6,.62,.53 if style not in('short','flat') else .56),parent=H); bo=cap.modifiers.new('b','BOOLEAN'); bo.object=cut; bo.operation='DIFFERENCE'; cut.hide_render=True; cut.display_type='WIRE'
+    if name=='kisan' or style=='flat': pass
     elif style=='short':
         for x,z,r in((-.34,1.13,.3),(-.12,1.22,.1),(.1,1.24,-.1),(.32,1.15,-.3)): tube(hair,[(x*.9,-.3,z-.06),(x,-.5,z-.04),(x+.12,-.56,z-.17)],[.13,.1,.02],H)
         tube(hair,[(0,.05,1.28),(.05,.03,1.42),(.16,-.02,1.46)],[.07,.05,.012],H)
@@ -89,10 +97,10 @@ def kid(name):
     if gl: tube(gm,[(-.05,-.68,.66),(0,-.7,.69),(.05,-.68,.66)],[.016]*3,H)
     ell(M('#B97850',.5) if sk<'#D' else M('#D08C5E',.5),(0,-.575,.5),(.052,.045,.04),parent=H)
     if name in('papa','dada','kisan','halwai'): [tube(hair,[(0,-.575,.455),(sx*.1,-.575,.45),(sx*.21,-.535,.475 if name!='kisan' else .43)],[.03,.036,.008],H) for sx in(-1,1)]
-    if name=='kisan': lathe(M('#E9C46A',.9),[(0,1.5),(.3,1.46),(.42,1.12),(.95,1.0),(.95,.95),(.4,1.0),(0,1.05)],H); lathe(M('#E8402F',.8),[(.4,1.13),(.44,1.12),(.45,1.22),(.4,1.24)],H)
-    if name=='halwai': lathe(M('#FFFFFF',.8),[(0,1.62),(.4,1.6),(.52,1.45),(.46,1.3),(.44,1.05),(0,1.05)],H); lathe(M('#FFFFFF',.8),[(.33,.62),(.36,.64),(.34,1.0),(.31,1.02)],R)
-    if name=='doctor': tube(M('#3A4A5A',.4),[(-.16,-.2,1.42),(-.17,-.32,1.2),(0,-.35,1.02),(.17,-.32,1.2),(.16,-.2,1.42)],[.022]*5,R); ell(M('#C7CED8',.2,.8),(0,-.37,.99),(.06,.03,.06),parent=R,seg=16)
-    return pack(R,H,E,skin,t,lambda g,op,mood:grin(g,(0,-.05,.42),(.5,.52,.4),.36 if mood>0 else .39,.17 if mood>0 else .12,op if op>.1 else 0,mood=mood))
+    if name=='kisan' and style!='flat': lathe(M('#E9C46A',.9),[(0,1.5),(.3,1.46),(.42,1.12),(.95,1.0),(.95,.95),(.4,1.0),(0,1.05)],H); lathe(M('#E8402F',.8),[(.4,1.13),(.44,1.12),(.45,1.22),(.4,1.24)],H)
+    if name=='halwai' and style!='flat': lathe(M('#FFFFFF',.8),[(0,1.62),(.4,1.6),(.52,1.45),(.46,1.3),(.44,1.05),(0,1.05)],H); lathe(M('#FFFFFF',.8),[(.33,.62),(.36,.64),(.34,1.0),(.31,1.02)],R)
+    if name=='doctor' and style!='flat': tube(M('#3A4A5A',.4),[(-.16,-.2,1.42),(-.17,-.32,1.2),(0,-.35,1.02),(.17,-.32,1.2),(.16,-.2,1.42)],[.022]*5,R); ell(M('#C7CED8',.2,.8),(0,-.37,.99),(.06,.03,.06),parent=R,seg=16)
+    return pack(R,H,E,t if LONG[0] else skin,t,lambda g,op,mood:grin(g,(0,-.05,.42),(.5,.52,.4),.36 if mood>0 else .39,.17 if mood>0 else .12,op if op>.1 else 0,mood=mood),skin)
 TAU_=2*math.pi
 SIZE=dict(dadi=1.12,dada=1.14,maa=1.2,papa=1.25,teacher=1.2,doctor=1.22,kisan=1.22,halwai=1.2,chuhu=.72,pipu=.85,batku=.7,murgi=.75,ullu=.8,totu=.8,mini=.9,chunmun=.9)   # use as s= in setk
 ANIMALS={ # fur, light, dark, ears, iris, clothes(colour of a scarf/bow), extra
@@ -193,6 +201,7 @@ def animal(name):
     elif ex=='frog': [ell(M('#3E8F2E',.6),(a*.06,-.555,.62),.018,parent=H,seg=10) for a in(-1,1)]
     else: ell(M('#F27C97',.35,.4) if ex in('fluff','stripes','cow','mouse') else M('#2A1B1B',.3,.6),(0,-.6,.525),(.085,.055,.06),parent=H)
     return pack(R,H,E,limb,None,lambda g,op,mood:grin(g,mc,ms,.385 if mood>0 else .4,.15 if ex!='frog' else .26,(op*.75 if op>.1 else 0),'#5A2A28',mood),limb)
+LONG=[False]   # dress() turns this on for outfits with long sleeves
 MORE={}   # filled by creatures.py
 BIRDS={ # body, front, wing, beak, comb/tuft, iris
  'pipu':('#2C3550','#FFFFFF','#2C3550','#FF9A2E','#FFD23B','#3A2A1A'),'batku':('#FFD84A','#FFF0A8','#FFC21F','#FF8A2E','#FFB01F','#2A1712'),

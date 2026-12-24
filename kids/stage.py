@@ -1,7 +1,7 @@
 """Shared stage for every Nanhe Munne Bacche story: timing from the voices, and poses for Pihu, Gappu, Mithu."""
 import sys,json,wave,os,numpy as np
 from cast import *
-from creatures import *
+from costumes import *
 from places2 import *
 from places3 import *
 from bpy_extras.object_utils import world_to_camera_view as w2c

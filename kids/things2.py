@@ -1,10 +1,24 @@
 """Another set: letters and numbers, food, toys, music, sport, more vehicles and buildings, nature."""
 from things import *
-FONT=[None]
+FONT={}
+def _glyph(t,c,d,par,x=0):
+    """one letter as a mesh on a common baseline (z 0); returns (object, left, right, bottom)"""
+    import os; f='Poppins-Bold.ttf' if t.isascii() else 'NotoSansDevanagari-ExtraBold.ttf'
+    if FONT.get(f,'') not in bpy.data.fonts: FONT[f]=bpy.data.fonts.load(os.path.abspath('../assets/fonts/'+f)).name
+    cu=bpy.data.curves.new('t','FONT'); cu.body=t; cu.font=bpy.data.fonts[FONT[f]]; cu.size=1.35; cu.extrude=d; cu.bevel_depth=.014 if t.isascii() else 0; cu.offset=-.014 if t.isascii() else 0; cu.bevel_resolution=2; cu.resolution_u=16; o=bpy.data.objects.new('t',cu); cast.C.collection.objects.link(o); cu.materials.append(M(c,.35,.4)); cast.C.view_layer.update(); me=bpy.data.meshes.new_from_object(o.evaluated_get(cast.C.evaluated_depsgraph_get())); bpy.data.objects.remove(o)
+    X=[v.co.x for v in me.vertices]; lo=min(v.co.y for v in me.vertices); o=bpy.data.objects.new('letter',me); cast.C.collection.objects.link(o); o.parent=par; o.rotation_euler=(math.pi/2,0,0); o.location=(x,0,0); return o,min(X),max(X),lo
+ABC=['#E8402F','#2F8FE0','#35B44A','#FF9A3D','#8E5BD6','#E0407A']
 def letter(t,loc=(0,0,0),s=1,c='#E8402F',d=.12,par=None):
-    """letter('अ'), letter('क'), letter('5'), letter('A'): a chunky 3D sign about 1 high, standing on its base. Give one letter or number at a time."""
-    if FONT[0] is None or FONT[0] not in bpy.data.fonts: import os; FONT[0]=bpy.data.fonts.load(os.path.abspath('../assets/fonts/NotoSansDevanagari-ExtraBold.ttf')).name
-    p=G('letter',loc,s); p.parent=par; cu=bpy.data.curves.new('t','FONT'); cu.body=t; cu.font=bpy.data.fonts[FONT[0]]; cu.size=1.35; cu.extrude=d; cu.bevel_depth=.014; cu.offset=-.014; cu.bevel_resolution=2; cu.resolution_u=16; cu.align_x='CENTER'; o=bpy.data.objects.new('t',cu); cast.C.collection.objects.link(o); cu.materials.append(M(c,.35,.4)); cast.C.view_layer.update(); me=bpy.data.meshes.new_from_object(o.evaluated_get(cast.C.evaluated_depsgraph_get())); bpy.data.objects.remove(o); lo=min(v.co.y for v in me.vertices); o=bpy.data.objects.new('letter',me); cast.C.collection.objects.link(o); o.parent=p; o.rotation_euler=(math.pi/2,0,0); o.location=(0,0,-lo); return p
+    """letter('अ'), letter('A'), letter('a'), letter('5'): one chunky 3D letter about 1 high, standing on the floor"""
+    p=G('letter',loc,s); p.parent=par; o,a,b,lo=_glyph(t,c,d,p); o.location=(-(a+b)/2,0,-lo); return p
+def word(t,loc=(0,0,0),s=1,cols=None,d=.12,par=None,gap=.09):
+    """word('CAT') or word('Aa'): English letters side by side on one line, each in its own colour. Not for Hindi words, whose letters join."""
+    p=G('word',loc,s); p.parent=par; x=0; L=[]; low=0
+    for k,q in enumerate(t):
+        if q==' ': x+=.4; continue
+        o,a,b,lo=_glyph(q,(cols or ABC)[k%len(cols or ABC)],d,p); o.location.x=x-a; x+=b-a+gap; low=min(low,lo); L.append(o)
+    for o in L: o.location.x-=(x-gap)/2; o.location.z=-low
+    return p
 def _b(n,loc,s,par): return small(n,loc,s,par)
 # food
 def orange(loc,s=1,par=None): p=_b('orange',loc,s,par); ell(M('#FF9A2E',.5,.2),(0,0,.25),.25,parent=p); ell(M('#4DB84A',.5),(.08,0,.52),(.1,.04,.03),(0,-.3,0),p,14); return p
@@ -77,5 +91,7 @@ def fruit_tree(loc,s=1,c='#E8302F',leaf=('#3FA64B','#4DB84A','#58C355')): p=G('f
 T2={k:globals()[k] for k in 'orange grapes strawberry pineapple corn tomato brinjal potato pumpkin roti samosa laddu milk egg bread pizza tiffin schoolbag clock globe crayons teddy blocks drum guitar tabla flute bat cricketball stumps football balloons pinwheel cycle scooter truck firetruck ambulance police digger rocket ufo treehouse mushroom_house igloo tent circus giant_wheel carousel fountain waterfall island postbox nest rocks sunflower'.split()}
 T2.update({'diya':lamp_,'trophy':medal,'ice cart':hand_cart,'fruit cart':lambda l,s=1:hand_cart(l,s,'fruit'),'apple tree':fruit_tree,'orange tree':lambda l,s=1:fruit_tree(l,s,'#FF9A2E')})
 diya=lamp_; trophy=medal
-for _t in 'अ आ इ ई उ ऊ ए ऐ ओ औ क ख ग घ च छ ज झ ट ठ ड ढ त थ द ध न प फ ब भ म य र ल व श ष स ह १ २ ३ ४ ५ ६ ७ ८ ९ ० 1 2 3 4 5 6 7 8 9 0 A B C D E'.split(): T2['letter '+_t]=(lambda q:lambda l,s=1:letter(q,l,s,['#E8402F','#2F8FE0','#35B44A','#FF9A3D','#8E5BD6'][ord(q)%5]))(_t)
+AZ='ABCDEFGHIJKLMNOPQRSTUVWXYZ'; HINDI='अ आ इ ई उ ऊ ऋ ए ऐ ओ औ क ख ग घ ङ च छ ज झ ञ ट ठ ड ढ ण त थ द ध न प फ ब भ म य र ल व श ष स ह'.split()
+for _i,_t in enumerate([*AZ,*AZ.lower(),*'0123456789',*'०१२३४५६७८९',*HINDI]): T2['letter '+_t]=(lambda q,c:lambda l,s=1:letter(q,l,s,c))(_t,ABC[_i%len(ABC)])
+for _t in AZ: T2['pair '+_t]=(lambda q:lambda l,s=1:word(q+q.lower(),l,s,[ABC[ord(q)%6],ABC[(ord(q)+2)%6]]))(_t)
 THINGS.update(T2)
