@@ -67,8 +67,8 @@
   },
   {
    "show": "Dabaav *badhta* gaya",
-   "say": "आँच पर दबाव बढ़ता ही जाता है। पर एक दूसरा रास्ता भी है।",
-   "say_roman": "Aanch par dabaav badhta hi jaata hai. Par ek doosra raasta bhi hai.",
+   "say": "आँच पर दबाव बढ़ता जाता है। पर एक दूसरा रास्ता भी है।",
+   "say_roman": "Aanch par dabaav badhta jaata hai. Par ek doosra raasta bhi hai.",
    "video_query": "pressure cooker",
    "video_file": "blender-clips/s5.mp4"
   },
@@ -82,8 +82,8 @@
   },
   {
    "show": "Sirf *zaroorat* par",
-   "say": "ये सीटी से ज़्यादा दबाव पर ही खुलता है, रोज़ नहीं।",
-   "say_roman": "Ye seeti se zyada dabaav par hi khulta hai, roz nahin.",
+   "say": "ये सीटी से ज़्यादा दबाव पर खुलता है, रोज़ नहीं।",
+   "say_roman": "Ye seeti se zyada dabaav par khulta hai, roz nahin.",
    "video_query": "pressure cooker",
    "video_file": "blender-clips/s7.mp4"
   },

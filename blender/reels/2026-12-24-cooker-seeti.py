@@ -490,7 +490,7 @@ def s4():
 
 
 def s5():
-    """Aanch par dabaav badhta hi jaata hai. Par ek doosra raasta bhi hai.  -- pressure arrows grow; the valve lights up"""
+    """Aanch par dabaav badhta jaata hai. Par ek doosra raasta bhi hai.  -- pressure arrows grow; the valve lights up"""
     M = mats(); tick = kitchen(M); P = cooker(M, cut=True)
     fm, nz = steam(2.6, ball=False); inside = insides(M, fm)
     bpy.ops.mesh.primitive_ico_sphere_add(radius=1, subdivisions=3, location=(0, 0, Z0 + 0.25))
@@ -540,7 +540,7 @@ def s6():
 
 
 def s7():
-    """Ye seeti se zyada dabaav par hi khulta hai, roz nahin.  -- a normal day: the whistle works, the valve stays shut"""
+    """Ye seeti se zyada dabaav par khulta hai, roz nahin.  -- a normal day: the whistle works, the valve stays shut"""
     M = mats(); tick = kitchen(M)
     P, inside, nz, out, flow = close_cut(M)
     lock = glow((0.3, 1.0, 0.45), 0.0)
