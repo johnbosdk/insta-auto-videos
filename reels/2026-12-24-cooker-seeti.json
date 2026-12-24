@@ -39,8 +39,8 @@
   },
   {
    "show": "Bhaap *qaid*",
-   "say": "बंद कुकर में भाप क़ैद रहती है, और दबाव बनता है।",
-   "say_roman": "Band cooker mein bhaap qaid rehti hai, aur dabaav banta hai.",
+   "say": "ढक्कन लगते ही भाप क़ैद होती है, और दबाव बनता है।",
+   "say_roman": "Dhakkan lagte hi bhaap qaid hoti hai, aur dabaav banta hai.",
    "video_query": "pressure cooker",
    "video_file": "blender-clips/s1.mp4"
   },
@@ -89,8 +89,8 @@
   },
   {
    "show": "Bas *valve* badlo",
-   "say": "यानी कुकर आम तौर पर नहीं फटता, बस वाल्व बदलना पड़ता है।",
-   "say_roman": "Yaani cooker aam taur par nahin phatta, bas valve badalna padta hai.",
+   "say": "यानी कुकर आम तौर पर नहीं फटता, बस ये पुर्ज़ा बदलना पड़ता है।",
+   "say_roman": "Yaani cooker aam taur par nahin phatta, bas ye purza badalna padta hai.",
    "video_query": "pressure cooker",
    "video_file": "blender-clips/s8.mp4"
   },

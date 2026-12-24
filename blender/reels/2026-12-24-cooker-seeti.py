@@ -407,7 +407,7 @@ def s0():
 
 
 def s1():
-    """Band cooker mein bhaap qaid rehti hai, aur dabaav banta hai.  -- cutaway: steam fills the space under the lid"""
+    """Dhakkan lagte hi bhaap qaid hoti hai, aur dabaav banta hai.  -- cutaway: steam fills the space under the lid"""
     M = mats(); tick = kitchen(M); cooker(M, cut=True)
     fm, nz = steam(2.6, ball=False); inside = insides(M, fm)
     am = glow((1.0, 0.38, 0.05), 1.5)
@@ -560,7 +560,7 @@ def s7():
 
 
 def s8():
-    """Yaani cooker aam taur par nahin phatta, bas valve badalna padta hai.  -- flame off; a new plug goes into the hole"""
+    """Yaani cooker aam taur par nahin phatta, bas ye purza badalna padta hai.  -- flame off; a new plug goes into the hole"""
     M = mats(); kitchen(M, flame=False); P = cooker(M)
     plug = P["plug"]; seat = Vector(plug.location); sv = P["sv"]
     old = lathe(M["steel"], [(0, 0), (0.05, 0), (0.055, 0.04), (0.04, 0.07), (0, 0.08)], 0, False)

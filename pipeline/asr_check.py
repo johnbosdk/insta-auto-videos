@@ -200,6 +200,10 @@ def unclear(expected, heard, spoken=None, lang=None):
             base = min(alts[i], key=len)
             if len(base) <= 1:
                 continue
+            joined = {a + fold(exp[i + 1]) for a in alts[i]} if i + 1 < len(exp) else set()
+            joined |= {fold(exp[i - 1]) + a for a in alts[i]} if i > 0 else set()
+            if any(c in joined for c in span):              # two script words written as one ("रास्ताबंद")
+                continue
             best = max((difflib.SequenceMatcher(None, a, c).ratio() for a in alts[i] for c in cands), default=0)
             extra_vowel = any(c == a + v for a in alts[i] for c in span for v in END_VOWELS) and \
                 not any(c in alts[i] for c in span)                         # उड़ → "उड़ा": the voice added a vowel
