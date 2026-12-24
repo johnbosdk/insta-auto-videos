@@ -10,4 +10,4 @@ def scene():
         camera((-3 + t, -5, 3.5), (0, 0, 0.2), 55, 2.0)
     return up
 
-run([scene] * 7)
+run([scene] * 13)
