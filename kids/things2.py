@@ -95,3 +95,8 @@ AZ='ABCDEFGHIJKLMNOPQRSTUVWXYZ'; HINDI='अ आ इ ई उ ऊ ऋ ए ऐ ओ 
 for _i,_t in enumerate([*AZ,*AZ.lower(),*'0123456789',*'०१२३४५६७८९',*HINDI]): T2['letter '+_t]=(lambda q,c:lambda l,s=1:letter(q,l,s,c))(_t,ABC[_i%len(ABC)])
 for _t in AZ: T2['pair '+_t]=(lambda q:lambda l,s=1:word(q+q.lower(),l,s,[ABC[ord(q)%6],ABC[(ord(q)+2)%6]]))(_t)
 THINGS.update(T2)
+def sack(loc=(0,0,0),s=1,c='#2E9E6B',cuff='#FFF8EE',patch='#FFD23B',r=.78,h=1.18):
+    """big soft bag, open at the top so that a small friend can pop out; stands on the floor, so scale it to squash or stretch"""
+    p=G('sack',loc,s); lathe(M(c,.92),[(0,.02),(r*.55,.0),(r*.93,.09),(r*1.08,.34),(r*1.05,.62),(r*.94,.9),(r*.86,h)],p,56); lathe(M('#1C5A41',.95),[(r*.82,h),(r*.86,.8),(r*.9,.4),(r*.5,.1),(0,.09)],p,48)
+    k=22; tube(M(cuff,.98),[(r*.88*math.cos(a),r*.88*math.sin(a),h+.012*math.sin(a*5)) for a in [i/k*TP for i in range(k+1)]],[.115]*(k+1),p)
+    q=[(math.cos(math.pi/2+i/10*TP)*(.23 if i%2==0 else .11),math.sin(math.pi/2+i/10*TP)*(.23 if i%2==0 else .11)) for i in range(10)]; o=poly(M(patch,.6),q,.05,p,(0,-r*1.1,.5)); return p
