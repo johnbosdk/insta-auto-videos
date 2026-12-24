@@ -1,0 +1,104 @@
+{
+ "id": "2026-12-24-patri-patthar",
+ "post_at": "2026-12-24T10:30:00+05:30",
+ "lang": "hinglish",
+ "category": "everyday",
+ "label": "Jaano Kyun",
+ "gemini_voice": "Puck",
+ "title": "Patri ke neeche patthar kyun hote hain?",
+ "caption": "Railway patri ke neeche itne patthar kyun? 🤔\nYe wazan baantte hain, sleeper ko pakad kar rakhte hain aur paani nikalne dete hain.\n\nAapne kabhi dhyaan diya tha?",
+ "hashtags": [
+  "#science",
+  "#engineering",
+  "#railway",
+  "#jaanokyun",
+  "#hindifacts"
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Track_ballast"
+ ],
+ "scenes": [
+  {
+   "show": "Patri pe *patthar* kyun?",
+   "say": "पटरी के नीचे इतने सारे पत्थर क्यों होते हैं?",
+   "say_roman": "Patri ke neeche itne saare patthar kyun hote hain?",
+   "video_query": "railway track",
+   "video_file": "blender-clips/s0.mp4"
+  },
+  {
+   "show": "Bhaari *wazan*",
+   "say": "ट्रेन का भारी वज़न पटरी से स्लीपर तक पहुँचता है।",
+   "say_roman": "Train ka bhaari wazan patri se sleeper tak pahunchta hai.",
+   "video_query": "railway track",
+   "video_file": "blender-clips/s1.mp4"
+  },
+  {
+   "show": "Wazan *baant* dete hain",
+   "say": "पत्थर इस वज़न को चौड़ी ज़मीन पर बाँट देते हैं।",
+   "say_roman": "Patthar is wazan ko chaudi zameen par baant dete hain.",
+   "video_query": "railway track",
+   "video_file": "blender-clips/s2.mp4"
+  },
+  {
+   "show": "Nukile *kinare*",
+   "say": "नुकीले किनारे आपस में फँसकर स्लीपर को जकड़े रखते हैं।",
+   "say_roman": "Nukile kinare aapas mein phanskar sleeper ko jakde rakhte hain.",
+   "video_query": "railway track",
+   "video_file": "blender-clips/s3.mp4"
+  },
+  {
+   "show": "Gol hote toh *khisak* jaate",
+   "say": "गोल कंकड़ होते, तो खिसक जाते।",
+   "say_roman": "Gol kankad hote, toh khisak jaate.",
+   "video_query": "railway track",
+   "video_file": "blender-clips/s4.mp4"
+  },
+  {
+   "show": "Paani *bahar*",
+   "say": "बारिश का पानी बीच की जगह से निकल जाता है, कीचड़ नहीं बनता।",
+   "say_roman": "Baarish ka paani beech ki jagah se nikal jaata hai, keechad nahin banta.",
+   "video_query": "railway track",
+   "video_file": "blender-clips/s5.mp4"
+  },
+  {
+   "show": "Kabhi *dhyaan* se dekha?",
+   "say": "क्या आपने कभी पटरी के पत्थर ध्यान से देखे?",
+   "say_roman": "Kya aapne kabhi patri ke patthar dhyaan se dekhe?",
+   "video_query": "railway track",
+   "video_file": "blender-clips/s6.mp4"
+  }
+ ],
+ "hook_options": [
+  {
+   "say": "पटरी के नीचे इतने सारे पत्थर क्यों होते हैं?",
+   "show": "Patri pe *patthar* kyun?",
+   "score": 8,
+   "style": "why"
+  },
+  {
+   "say": "ट्रेन की पटरी पत्थरों पर ही क्यों बिछाई जाती है?",
+   "show": "Patthar hi *kyun*?",
+   "score": 8,
+   "style": "why"
+  },
+  {
+   "say": "ये पत्थर ना हों, तो पटरी खिसक जाएगी!",
+   "show": "Patthar *hatao* toh?",
+   "score": 8,
+   "style": "what-if"
+  },
+  {
+   "say": "पटरी के ये पत्थर यूँ ही नहीं डाले जाते।",
+   "show": "Ye *patthar* khaas hain",
+   "score": 5,
+   "style": "secret"
+  },
+  {
+   "say": "हर पटरी के नीचे पत्थर, आखिर क्यों?",
+   "show": "Har patri pe *patthar*",
+   "score": 8,
+   "style": "why"
+  }
+ ],
+ "approved_video": true
+}
