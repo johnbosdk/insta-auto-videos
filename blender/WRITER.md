@@ -72,3 +72,7 @@ if), views, share of the length watched, comments, shares. After 7 reels, use th
 - What fails is removed from this file. Posted videos are never deleted or changed.
 
 Next topic (promised in the last reel): lift ki rassi toot jaaye to? (lift safety brakes: overspeed governor and safety gear)
+
+## Hashtags (user, 25 Dec 2026: use viral hashtags)
+Instagram allows 5. Use: #facts #amazingfacts #hindifacts + 2 tags people would search for this exact topic
+(e.g. #indianrailways #science). Never unrelated trending tags.
