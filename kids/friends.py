@@ -13,7 +13,7 @@ EYES={ # kind, size, how far apart, height
  'chatur':('slit',.115,.235,.67),'gauri':('dot',.115,.285,.68),'rui':('sleepy',.125,.225,.66),'bholu':('dot',.09,.2,.67),
  'aarav':('round',.13,.23,.63),'zoya':('almond',.145,.24,.63),'kabir':('dot',.1,.22,.63),'maa':('almond',.13,.225,.63),'papa':('tall',.105,.2,.62),'dada':('dot',.075,.22,.61),'teacher':('round',.11,.225,.62),
  'doctor':('almond',.115,.22,.62),'kisan':('dot',.09,.215,.62),'halwai':('round',.105,.215,.62),'moti':('dot',.115,.23,.69),'bagha':('slit',.13,.235,.68),'chuhu':('dot',.11,.2,.68),'zebu':('tall',.11,.23,.7),'pinku':('round',.105,.24,.7),
- 'koko':('dot',.085,.25,.7),'hiru':('almond',.14,.27,.68),'totu':('round',.15,.27,1.08),'pipu':('round',.095,.19,.68),'batku':('dot',.09,.22,.7),'ullu':('round',.19,.21,.66),'murgi':('dot',.075,.2,.7)}
+ 'koko':('dot',.085,.25,.7),'hiru':('almond',.14,.27,.68),'gilly':('dot',.12,.22,.68),'hippo':('round',.1,.22,.76),'jirafi':('almond',.13,.24,.68),'ghodu':('tall',.105,.23,.74),'bakri':('slit',.11,.25,.7),'dino':('round',.135,.23,.7),'dragu':('slit',.13,.235,.7),'pari':('almond',.145,.245,.68),'totu':('round',.15,.27,1.08),'pipu':('round',.095,.19,.68),'batku':('dot',.09,.22,.7),'ullu':('round',.19,.21,.66),'murgi':('dot',.075,.2,.7),'kaua':('round',.1,.2,.7),'chidiya':('dot',.095,.21,.7),'mor':('almond',.11,.21,.7),'gulabo':('tall',.09,.2,.7)}
 def eye2(H,name,sx,y,yaw,iris,skin):
     k,r,x,z=EYES[name]; g=empty('eye',(sx*x,y,z),H); g.rotation_euler=(0,0,sx*yaw); W=glow('#FFFFFF'); blk=M('#1A1010',.15,1)
     if k=='dot':
@@ -112,6 +112,14 @@ ANIMALS={ # fur, light, dark, ears, iris, clothes(colour of a scarf/bow), extra
  'koko':('#98A2B3','#E6EAF0','#5E6675','fluffy','#5A3A22','#35B4A0','koala'),
  'hiru':('#C68647','#FFF0D8','#FFF6E6','cow','#4A2A15','#B05BD0','deer'),
  'totu':('#63BF45','#DDF2A0','#3E8F2E','none','#C98A12','#FF7043','frog'),
+ 'gilly':('#B5673A','#FFE9CF','#8A4726','round','#3A2416','#8E5BD6','squirrel'),
+ 'hippo':('#9C8FB8','#C9BEDC','#7A6D98','round','#3A2A44','#FFC21F','hippo'),
+ 'jirafi':('#FFCB4F','#FFF0C9','#B5673A','cow','#4A2A15','#2FA7E0','giraffe'),
+ 'ghodu':('#B9733F','#F0CDA0','#4B2C1B','point','#3A2416','#E8402F','horse'),
+ 'bakri':('#EDE6DC','#FFFFFF','#8A7A6A','cow','#A8741A','#35B44A','goat'),
+ 'dino':('#5CC9A0','#E3F7C0','#FF9A3D','none','#7A3A12','#FFFFFF','dino'),
+ 'dragu':('#E8607A','#FFE0B0','#FFC21F','none','#2F7A4A','#5B8DEF','dragon'),
+ 'pari':('#FFF7FC','#FFE3F0','#FFD23B','point','#7A4AC9','#FF8FC0','unicorn'),
  'bholu':('#7B4B2E','#E9C08F','#4B2C1B','round','#3A2416','#35B44A','bear'),
 }
 def animal(name):
@@ -133,6 +141,7 @@ def animal(name):
     blob(f,[((0,0,.6),(.58,.52,.52)),((-.25,-.15,.42),(.28,.28,.24)),((.25,-.15,.42),(.28,.28,.24))],H)
     mc,ms=(0,-.33,.4),(.3,.28,.2)
     if ex=='monkey': blob(l,[((-.2,-.34,.66),(.24,.19,.23)),((.2,-.34,.66),(.24,.19,.23)),(mc,(.36,.27,.23))],H,.03,6)
+    elif ex in('hippo','horse'): mc,ms=(0,-.34,.38),((.42,.33,.27) if ex=='hippo' else (.32,.34,.25)); ell(l,mc,ms,parent=H)
     elif ex=='frog': mc,ms=(0,-.2,.42),(.46,.36,.26); ell(l,mc,ms,parent=H)
     else: ell(l,mc,ms,parent=H)
     for sx in(-1,1):
@@ -161,14 +170,34 @@ def animal(name):
             for z in(.5,.68): tube(d,[(sx*.57,-.12,z+.03),(sx*.47,-.35,z)],[.035,.01],H)
             for z in(.6,.8,1.0): tube(d,[(sx*(.4-.12*(z-.6)),.0,z+.02),(sx*(.33-.1*(z-.6)),-.22,z)],[.035,.01],R)
     if ex=='cow': ell(d,(.3,-.2,.93),(.24,.24,.2),parent=H); ell(d,(-.22,-.2,1.0),(.16,.14,.12),parent=R)
+    if ex=='squirrel': blob(f,[((.2,.42,.45),(.2,.18,.25)),((.55,.5,.75),(.27,.22,.33)),((.8,.48,1.2),(.3,.22,.36)),((.72,.42,1.62),(.22,.18,.22))],R,.04,5)
+    if ex=='giraffe':
+        for sx in(-1,1): tube(f,[(sx*.17,.02,1.05),(sx*.19,.02,1.35)],[.05,.045],H); ell(d,(sx*.19,.02,1.4),.08,parent=H,seg=16)
+        for x,z in((.36,.95),(-.4,.85),(.1,1.08),(-.15,1.06)): ell(d,(x,-.42+abs(x)*.45,z),(.09,.04,.075),parent=H,seg=16)
+        for x,z in((.33,.95),(-.34,.7),(.36,.55),(-.27,1.12)): ell(d,(x,-.13,z),(.07,.09,.08),parent=R,seg=16)
+    if ex in('horse','unicorn'):
+        cs=['#FF7FA8','#FFC94A','#6FD0B0','#6FA8F5','#B08CF0'] if ex=='unicorn' else [dc]*5
+        for k,cc in enumerate(cs): tube(M(cc,.6,.2),[(0,-.42+.17*k,1.1),(.12-.24*(k%2),-.46+.2*k,1.24-.02*k),(.3-.6*(k%2),-.42+.22*k,1.02-.05*k)],[.09,.11,.02],H); tube(M(cc,.6,.2),[(-.1+.05*k,.33,.6),(-.05+.06*k,.62,.55),(.0+.08*k,.66,.15)],[.05,.07,.015],R)
+        if ex=='unicorn': tube(M('#FFD23B',.3,.6),[(0,-.4,1.08),(0,-.5,1.34),(0,-.57,1.58)],[.085,.05,.008],H)
+    if ex=='goat': tube(M('#FFFFFF',.8),[(0,-.5,.24),(0,-.52,.08),(0,-.48,-.06)],[.09,.06,.01],H)
+    if ex in('dino','dragon'):
+        for k in range(5): a=.25+k*.42; tube(d,[(0,.02+.5*math.sin(a-.25)*.9,.62+.5*math.cos(a-.25)),(0,.04+.78*math.sin(a-.25)*.9,.62+.74*math.cos(a-.25))],[.12,.01],H)
+        for z in(1.1,.8,.5): tube(d,[(0,.3,z),(0,.56,z+.06)],[.11,.01],R)
+        tube(f,[(0,.25,.45),(.25,.55,.25),(.6,.6,.15),(.85,.45,.25)],[.22,.17,.1,.02],R)
+        if ex=='dragon':
+            for sx in(-1,1): ell(M('#FFB03D',.6),(sx*.62,.3,1.05),(.4,.05,.26),(0,-sx*.5,0),R); tube(M('#FFF3D0',.4),[(sx*.24,-.05,1.05),(sx*.34,.0,1.25),(sx*.38,.03,1.42)],[.08,.05,.01],H)
+    if ex=='hippo': [ell(d,(a*.1,-.62,.55),(.03,.02,.035),parent=H,seg=10) for a in(-1,1)]
     if ex=='pig': ell(M('#E8849A',.6),(0,-.6,.52),(.17,.08,.13),parent=H); [ell(M('#A84A62',.6),(a*.06,-.68,.52),(.026,.02,.045),parent=H,seg=12) for a in(-1,1)]
+    elif ex in('hippo','dino','dragon'): [ell(M(dc if ex=='hippo' else '#3A5A4A' if ex=='dino' else '#8A2A44',.6),(a*.08,-.6,.52),.022,parent=H,seg=10) for a in(-1,1)]
     elif ex=='koala': ell(M('#2A2A33',.35,.5),(0,-.6,.58),(.11,.08,.17),parent=H)
     elif ex=='frog': [ell(M('#3E8F2E',.6),(a*.06,-.555,.62),.018,parent=H,seg=10) for a in(-1,1)]
     else: ell(M('#F27C97',.35,.4) if ex in('fluff','stripes','cow','mouse') else M('#2A1B1B',.3,.6),(0,-.6,.525),(.085,.055,.06),parent=H)
     return pack(R,H,E,limb,None,lambda g,op,mood:grin(g,mc,ms,.385 if mood>0 else .4,.15 if ex!='frog' else .26,(op*.75 if op>.1 else 0),'#5A2A28',mood),limb)
+MORE={}   # filled by creatures.py
 BIRDS={ # body, front, wing, beak, comb/tuft, iris
  'pipu':('#2C3550','#FFFFFF','#2C3550','#FF9A2E','#FFD23B','#3A2A1A'),'batku':('#FFD84A','#FFF0A8','#FFC21F','#FF8A2E','#FFB01F','#2A1712'),
- 'ullu':('#9A6B4A','#F3D9B0','#7A5038','#F2A93B','#7A5038','#E8A81E'),'murgi':('#FFFFFF','#FFF3E0','#F3E3D0','#FFB02E','#E8402F','#2A1712')}
+ 'ullu':('#9A6B4A','#F3D9B0','#7A5038','#F2A93B','#7A5038','#E8A81E'),'murgi':('#FFFFFF','#FFF3E0','#F3E3D0','#FFB02E','#E8402F','#2A1712'),
+ 'kaua':('#33343F','#5A5C6C','#25262F','#FFB02E','#33343F','#2A1712'),'chidiya':('#5FB8F0','#FFF3E0','#3A8FD0','#FFA02E','#FFD23B','#2A1712'),'mor':('#1F86C9','#5FD0C0','#17699F','#E8B04A','#3FD08A','#2A1712'),'gulabo':('#FF9FBE','#FFD0DE','#FF7FA8','#3A3A44','#FF7FA8','#2A1712')}
 def bird(name):
     b,fr,wg,bk,tf,iris=BIRDS[name]; R=empty(name); B=M(b,.75); F_=M(fr,.75); W=M(wg,.75); K=M(bk,.4,.3); E=[]
     blob(B,[((0,0,.72),(.44,.4,.52)),((0,.05,1.15),(.32,.3,.3))],R); ell(F_,(0,-.13,.72),(.35,.31,.44),parent=R)
@@ -179,10 +208,20 @@ def bird(name):
     if name=='pipu': [ell(F_,(sx*.19,-.2,.6),(.27,.32,.33),parent=H) for sx in(-1,1)]
     elif name=='ullu': [ell(F_,(sx*.21,-.3,.66),(.27,.21,.28),parent=H) for sx in(-1,1)]; [tube(W,[(sx*.25,-.1,1.0),(sx*.42,-.12,1.2),(sx*.5,-.1,1.38)],[.12,.09,.01],H) for sx in(-1,1)]
     elif name=='murgi': [ell(M(tf,.5,.2),(0,y,z),(.07,.13,.13),parent=H) for y,z in((-.22,1.08),(-.02,1.16),(.16,1.1))]; ell(M(tf,.5,.2),(0,-.5,.28),(.07,.05,.12),parent=H)
-    if name in('pipu','batku'): [tube(M(tf,.7),[(0,-.02,1.07),(a,-.04,1.2),(a*2.2,-.1,1.25)],[.04,.035,.01],H) for a in(-.08,0,.08)]
+    if name=='mor':
+        for k in range(11): a=math.pi*(.08+.84*k/10); x,z=1.45*math.cos(a),.75+1.6*math.sin(a); tube(M('#2FA88A',.7),[(0,.3,.8),(x*.6,.42,.8+(z-.8)*.6),(x,.45,z)],[.05,.08,.09],R); ell(M('#35C98A',.6),(x,.42,z),(.19,.05,.19),parent=R,seg=20); ell(M('#FFC94A',.5),(x,.37,z),(.13,.04,.13),parent=R,seg=16); ell(M('#2438A8',.4,.3),(x,.33,z),(.075,.04,.075),parent=R,seg=14)
+    if name in('pipu','batku','chidiya','mor','kaua','gulabo'): [tube(M(tf,.7),[(0,-.02,1.07),(a,-.04,1.2),(a*2.2,-.1,1.25)],[.04,.035,.01],H) for a in(-.08,0,.08)]
     w=.17 if name=='batku' else .1; ell(K,(0,-.56,.53),(w,.17,.065),(.15,0,0),H)
     for sx in(-1,1): E.append(eye2(H,name,sx,-.5 if name!='ullu' else -.52,.3,iris,b))
     def beak(g,op,mood): ell(K,(0,-.53,.475-.07*op),(w*.85,.13,.045),(.15+.5*op,0,0),g); op>.15 and ell(M('#8A2A30',.6),(0,-.52,.5-.03*op),(w*.6,.1,.03+.03*op),parent=g)
     return pack(R,H,E,W,None,beak,W)
-def friend(name): return kid(name) if name in KIDS else bird(name) if name in BIRDS else animal(name)
+def friend(name,**new):
+    """friend('chintu',top='#E8402F',bottom='#2F6FB0',hair=..,skin=..,trim=..,shoes=..) or friend('sheru',fur=..,light=..,dark=..,scarf=..) gives the same friend new colours"""
+    T,ks=(KIDS,('skin','hair','style','top','bottom','trim','outfit','glasses','shoes')) if name in KIDS else (ANIMALS,('fur','light','dark','ears','iris','scarf','extra')) if name in ANIMALS else (None,())
+    if new and T:
+        old=T[name]; T[name]=tuple(new.get(k,v) for k,v in zip(ks,old))
+        try: return friend(name)
+        finally: T[name]=old
+    if name in MORE: return MORE[name](name)
+    return kid(name) if name in KIDS else bird(name) if name in BIRDS else animal(name)
 NAMES=list(KIDS)+list(ANIMALS)+list(BIRDS)
