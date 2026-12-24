@@ -12,6 +12,12 @@ Everything lives on the **`kids` branch**. Never touch `main` (it runs the Its A
 - Made for Kids: comments are off, so never ask to comment, like, share, follow or subscribe.
 - **Never post without the user's clear yes for that exact video.**
 
+## Two audiences (user said yes, 24 Dec 2026)
+The **parent** picks the video, the **child** decides whether to stay. Before the story, write 6 things parents of 3-7 year olds deal with on this subject (a daily fight, a worry, a question the child keeps asking) in their own words, and 3 things that make the child look (a funny mistake, a favourite friend in trouble, a surprise). These are your own ideas, not facts. Pick one of each.
+- **Title and first line of the description: for the parent.** The daily moment, then what the video is: "बच्चा ब्रश नहीं करता? शेरू की कहानी दिखाइए 🦁". Up to about 60 letters, so that it is not cut on a phone. No fear, no blame, no promise that the child will change.
+- **The video itself: for the child.** Never a lecture: the friend makes the funny mistake in the first 2 seconds, sees why it matters, tries, and wins. Something moves or makes a sound in every scene, and the child has one thing to do along with it (count, copy a move, say the last line).
+- Still no asking to comment, like, share, follow or subscribe. The reason to come back is the friends: end with a line children want to repeat.
+
 ## Library
 See it: `python catalogue.py [place..]`, `python faces.py [a,b,c]`, `python thing_sheet.py [name,name]` draw into cat/.
 - **42 places.** places.py: meadow, beach, snow, night, bedroom, bathroom, classroom, jungle, farm, space, underwater, rainbow. places2.py: village, city, market, river, harbour, park, station, desert, mountain, kitchen, autumn, palace, rainy, living. places3.py: reading (library), checkup (doctor's room), playground (football), sunflowers, falls, isle, camp, mela (fair), polar, candy, dinoland, rooftop (kites), toyroom, stage_show, fairywood, works (building site). In story.py write `PLACE='river'`, or a list with one name a scene.
@@ -47,6 +53,6 @@ See it: `python catalogue.py [place..]`, `python faces.py [a,b,c]`, `python thin
 | Date | Story (friends; place) | Idea | Link |
 |---|---|---|---|
 | 24 Dec 2026 | meetha_aam (Pihu, Gappu, Mithu; meadow) | Sharing | https://youtube.com/shorts/-jN2CUzsf6k |
-| next, for 26 Dec | sheru_brush (Chintu, Sheru, Dadi; bathroom) | Brushing morning and night | lines and voices done and checked 24 Dec (saved in voice/); story.py and sound.py still to write |
+| next, for 26 Dec | sheru_brush (Chintu, Sheru, Dadi; bathroom) | Brushing morning and night | lines and voices done and checked 24 Dec (saved in voice/); story.py and sound.py still to write. Title idea: बच्चा ब्रश नहीं करता? शेरू की कहानी दिखाइए 🦁. Opening: sleepy Sheru yawns and tiptoes past the brush |
 
 Ideas: आसमान नीला क्यों है?; मिट्ठू की गिनती (1-5); colours of a rainbow; saying धन्यवाद; washing hands; helping a friend who fell; day and night; अ आ इ ई.
