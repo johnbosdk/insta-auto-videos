@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23T21:35:37.611872+00:00",
+  "updated_at": "2026-12-24T00:40:52.325027+00:00",
   "account": {
     "username": "its.ai.abhishek",
     "followers_count": 3,
@@ -33,11 +33,11 @@
     },
     "hi": {
       "videos": 10,
-      "avg_views": 612.9,
-      "avg_reach": 549.2,
+      "avg_views": 614.8,
+      "avg_reach": 550.3,
       "avg_shares": 0.5,
       "avg_saved": 0.5,
-      "avg_ig_reels_avg_watch_time": 14147.2
+      "avg_ig_reels_avg_watch_time": 14145.9
     }
   },
   "by_hour_ist": {
@@ -75,11 +75,11 @@
     },
     "14": {
       "videos": 8,
-      "avg_views": 798.4,
-      "avg_reach": 688.1,
+      "avg_views": 800.8,
+      "avg_reach": 689.5,
       "avg_shares": 0.5,
       "avg_saved": 0.2,
-      "avg_ig_reels_avg_watch_time": 12612.0
+      "avg_ig_reels_avg_watch_time": 12610.4
     },
     "20": {
       "videos": 4,
@@ -165,11 +165,11 @@
     },
     "विज्ञान": {
       "videos": 8,
-      "avg_views": 685.9,
-      "avg_reach": 615.6,
+      "avg_views": 688.2,
+      "avg_reach": 617.0,
       "avg_shares": 0.6,
       "avg_saved": 0.6,
-      "avg_ig_reels_avg_watch_time": 14261.0
+      "avg_ig_reels_avg_watch_time": 14259.4
     },
     "जानिए": {
       "videos": 1,
@@ -222,15 +222,15 @@
       "hour_ist": 14,
       "duration": 30.83,
       "permalink": "https://www.instagram.com/reel/DhSPTNxpyMz/",
-      "views": 844,
-      "reach": 753,
+      "views": 863,
+      "reach": 764,
       "likes": 7,
       "comments": 0,
       "shares": 0,
       "saved": 0,
       "total_interactions": 7,
-      "ig_reels_avg_watch_time": 11590,
-      "ig_reels_video_view_total_time": 8925018
+      "ig_reels_avg_watch_time": 11577,
+      "ig_reels_video_view_total_time": 9053649
     },
     {
       "id": "2026-12-23-01-pehla-transistor",
