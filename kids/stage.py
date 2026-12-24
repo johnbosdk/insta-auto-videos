@@ -1,6 +1,8 @@
 """Shared stage for every Nanhe Munne Bacche story: timing from the voices, and poses for Pihu, Gappu, Mithu."""
 import sys,json,wave,os,numpy as np
 from cast import *
+from friends import *
+from places import *
 from bpy_extras.object_utils import world_to_camera_view as w2c
 FPS=24; W,H_=1080,1920; HERE=os.getcwd()
 DIR=[None]; TL=[]
@@ -32,6 +34,11 @@ def talk(k,i,t): c=TL[i]['cues'].get(k); return env(k,t-c[0]) if c else 0
 def setp(p,loc,rz=0,tilt=0,armL=(-.5,-.18,.92),armR=(.5,-.18,.92),head=(0,0,0),op=0,mood=1,bl=1,sq=0):
     p['R'].location=loc; p['R'].rotation_euler=(0,tilt,rz); p['R'].scale=(1-sq*.5,1-sq*.5,1+sq); p['H'].rotation_euler=head
     clear(p['arms']); pihu_arms(p['arms'],armL,armR); clear(p['mouth']); grin(p['mouth'],(0,-.05,.42),(.5,.52,.4),.36 if mood>0 else .39,.17 if mood>0 else .12,op if op>.1 else 0,mood=mood)
+    for e in p['eyes']: lid(e,bl)
+def setk(p,loc,rz=0,tilt=0,armL=(-.55,-.15,.95),armR=(.55,-.15,.95),head=(0,0,0),op=0,mood=1,bl=1,sq=0,s=1):
+    """pose any friend('...') from friends.py; s = size (dadi 1.12, small animals .9)"""
+    p['R'].location=loc; p['R'].rotation_euler=(0,tilt,rz); p['R'].scale=(s*(1-sq*.5),s*(1-sq*.5),s*(1+sq)); p['H'].rotation_euler=head
+    p['armf'](armL,armR); p['mouthf'](op,mood)
     for e in p['eyes']: lid(e,bl)
 REST=[(0,-.38,.24),(0,-.62,.2),(0,-.8,.0),(0,-.9,-.2),(.02,-1.0,-.32),(.05,-1.14,-.28)]
 UP=[(0,-.38,.24),(0,-.62,.2),(.05,-.82,.1),(.2,-.98,.06),(.42,-1.0,.16),(.5,-.98,.36)]

@@ -1,9 +1,10 @@
 """film.py STORY stills [scene..] | film.py STORY render SCENE PART PARTS (run inside kids/)"""
 import importlib
 from stage import *
-load(sys.argv[1]); SCN=importlib.import_module(f'stories.{sys.argv[1]}.story').SCN
+load(sys.argv[1]); _s=importlib.import_module(f'stories.{sys.argv[1]}.story'); SCN=_s.SCN
+PLACE=lambda i:PLACES[_s.PLACE[i] if isinstance(getattr(_s,'PLACE','meadow'),(list,tuple)) else getattr(_s,'PLACE','meadow')]()
 def build(i,samples):
-    sc=setup(W,H_,samples); world(); base=set(bpy.data.objects); up=SCN[i](); sc.render.use_persistent_data=True
+    sc=setup(W,H_,samples); PLACE(i); base=set(bpy.data.objects); up=SCN[i](); sc.render.use_persistent_data=True
     sc.cycles.max_bounces=3; sc.cycles.diffuse_bounces=1; sc.cycles.denoising_quality="BALANCED"; return sc,base,up
 if __name__=="__main__":
     mode=sys.argv[2]

@@ -2,7 +2,9 @@
 import json,os,subprocess,sys,wave,numpy as np,boto3
 from faster_whisper import WhisperModel
 # who: Polly voice, pitch up in semitones, speed
-V={'n':('Kiara',0,.95),'p':('Kajal',2.5,.97),'g':('Arjun',5,.97),'m':('Kajal',4,.97)}
+V={'n':('Kiara',0,.95),'p':('Kajal',2.5,.97),'g':('Arjun',5,.97),'m':('Kajal',4,.97),
+ 'chintu':('Kajal',3.5,.98),'tara':('Kiara',3,.97),'riya':('Kajal',1.5,.98),'dadi':('Kiara',-1.5,.9),'sheru':('Arjun',4,.97),'chunmun':('Kiara',5,1),'mini':('Kajal',4.5,.97),
+ 'golu':('Arjun',2,.94),'natkhat':('Arjun',6,1),'chatur':('Kiara',2,.98),'gauri':('Kajal',.5,.94),'rui':('Kiara',4,.95),'bholu':('Arjun',.5,.92)}
 L=json.load(open(f'stories/{sys.argv[1]}/lines.json',encoding='utf-8'))['lines']; os.makedirs('out',exist_ok=True)
 p=boto3.client('polly',region_name='us-east-1'); m=WhisperModel('large-v3-turbo',device='cpu',compute_type='int8'); R=[]
 for k,l in L.items():

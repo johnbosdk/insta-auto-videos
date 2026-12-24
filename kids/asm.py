@@ -3,7 +3,7 @@ from PIL import Image,ImageDraw,ImageFont,features
 assert features.check('raqm'); TL=json.load(open('timeline.json')); F='../assets/fonts/NotoSansDevanagari-ExtraBold.ttf'
 W,H=1080,1920
 LJ=json.load(open(f'stories/{sys.argv[1]}/lines.json',encoding='utf-8')); TX={k:v['caption'] for k,v in LJ['lines'].items()}; WHO={k:v['who'] for k,v in LJ['lines'].items()}; BIG=LJ['big']
-COL={'n':'#FFFFFF','p':'#FFE14D','g':'#9ED8FF','m':'#B9F56B'}
+PAL=['#FFE14D','#9ED8FF','#B9F56B','#FFB3D1','#FFC38A']; COL={'n':'#FFFFFF','p':'#FFE14D','g':'#9ED8FF','m':'#B9F56B'}
 def cap(k):
     sz=104 if k==BIG else 80
     while True:
@@ -12,7 +12,7 @@ def cap(k):
         sz-=4
     im=Image.new('RGBA',(W,420),(0,0,0,0)); d=ImageDraw.Draw(im); h=int(sz*1.42); y=210-h*len(L)//2+h//2
     for l in L:
-        d.text((W//2,y+5),l,font=f,anchor='mm',fill=(30,20,60,150),stroke_width=15,stroke_fill=(30,20,60,110)); d.text((W//2,y),l,font=f,anchor='mm',fill=COL[WHO[k]] if k!=BIG else '#FFE14D',stroke_width=12,stroke_fill='#3B2470'); y+=h
+        d.text((W//2,y+5),l,font=f,anchor='mm',fill=(30,20,60,150),stroke_width=15,stroke_fill=(30,20,60,110)); d.text((W//2,y),l,font=f,anchor='mm',fill=COL.get(WHO[k],PAL[sum(map(ord,WHO[k]))%len(PAL)]) if k!=BIG else '#FFE14D',stroke_width=12,stroke_fill='#3B2470'); y+=h
     return np.array(im)
 def brand():
     f=ImageFont.truetype(F,46,layout_engine=ImageFont.Layout.RAQM); im=Image.new('RGBA',(W,90),(0,0,0,0)); d=ImageDraw.Draw(im); d.text((W//2,45),"नन्हे मुन्ने बच्चे",font=f,anchor='mm',fill='#FFFFFF',stroke_width=7,stroke_fill='#EC3F7A'); return np.array(im)

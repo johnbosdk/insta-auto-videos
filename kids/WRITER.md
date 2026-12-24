@@ -4,15 +4,25 @@ Hindi cartoon Shorts (30-45 s, 1080x1920) for children aged 3-7, YouTube @NanheM
 Everything lives on the **`kids` branch**. Never touch `main` (it runs the Its Ai Abhishek reels).
 
 ## Rules
-- Only our own characters: **Pihu** (girl, yellow frock), **Gappu** (baby elephant), **Mithu** (wise, funny parrot). No known characters, songs, rhymes or brands. Music only from `assets/music`.
+- **A new look every time (the user asked for this, 24 Dec 2026):** never the same place, main characters or colours as any of the last 4 videos in the log. Pick from the library below.
+- Only our own characters, never known ones, and no known songs, rhymes or brands. Music only from `assets/music`; change the track too (it is set in audio.py).
 - One small idea a story: a moral, a good habit, a simple "why", counting, colours, letters. Rotate; see the log below. Facts must be right.
 - Kind and calm. Nothing scary, violent or sad at the end. Nothing unsafe a child might copy (heights, fire, water, plugs, medicine, sharp things, going off alone, strangers). Brushing, crossing roads and the like: a grown-up is there or mentioned.
 - 7 scenes or so, 8-12 short spoken lines, simple words. Start with action or a question in the first 2 seconds. End on a short, catchy line (`big` in lines.json).
 - Made for Kids: comments are off, so never ask to comment, like, share, follow or subscribe.
 - **Never post without the user's clear yes for that exact video.**
 
+## Library (see it: `python catalogue.py` draws every place into cat/)
+- **Places** (`places.py`): meadow, beach, snow, night, bedroom, bathroom, classroom, jungle, farm, space, underwater, rainbow. In story.py write `PLACE='beach'`, or a list with one name a scene.
+- **Friends** (`friends.py`), made with `p=friend('sheru')`, posed with `setk(p,loc,rz=,armL=,armR=,head=,op=,mood=,bl=,s=)`:
+  children chintu (boy, blue striped shirt), tara (glasses, purple frock), riya (bun, coral frock), dadi (grandmother, the grown-up; s=1.12);
+  animals sheru (lion cub), chunmun (rabbit), mini (cat), golu (panda), natkhat (monkey), chatur (fox), gauri (calf), rui (sheep), bholu (bear).
+- **First friends** (cast.py): pihu, gappu, mithu with `setp`, `setg`, `setm`. They are the channel picture; use them now and then.
+- Each has a voice in tts.py: use the name as `who` in lines.json (n = narrator, p/g/m = Pihu, Gappu, Mithu).
+- When a story needs something new, add it to the library so that later stories can use it. Friends stand about as tall as Pihu; the same x and camera work.
+
 ## Steps
-1. `stories/<id>/lines.json`: `scenes` = `lead` seconds, then `[line, pause after]`; `lines` = `who` (n narrator, p Pihu, g Gappu, m Mithu), `say`, `caption` (use \n; about 14 letters a row). Copy an old one.
+1. `stories/<id>/lines.json`: `scenes` = `lead` seconds, then `[line, pause after]`; `lines` = `who` (see Library), `say`, `caption` (use \n; about 14 letters a row). Copy an old one.
 2. Set `build.json` to `{"story":"<id>","stage":"voice"}`, commit, push. Download artifact `kids-voice`, read `report.txt` (wrote / heard). Small spelling differences are fine; if a word could be taken for another word (बाँटकर was heard as बात कर), reword and run again. Then commit the .wav files to `stories/<id>/voice/`.
 3. `stories/<id>/story.py`: `from stage import *`, one function a scene that builds characters, props and a camera, and returns `up(t)`, which poses them at second t; list them in `SCN`. Read `meetha_aam/story.py` first. Poses: `setp`, `setg`, `setm` (stage.py). Props: build from `ell`, `tube`, `blob`, `lathe` (cast.py).
    - x = right, z = up, characters face -y. Pihu's face z 1.4-2.7, Gappu's 0.9-1.9; Mithu stands on Gappu's head at z 1.80. Two characters: x about -0.85 and 0.82, camera `cam((0,-9.5,1.75),(0,0,1.5),50,3)`.
@@ -25,9 +35,9 @@ Everything lives on the **`kids` branch**. Never touch `main` (it runs the Its A
 8. After the yes: add `kids_post/<date>-<id>.json` (copy the last one: title up to 100 letters, caption, hashtags, `run` = the film run's id, `sha256` of short.mp4), commit only that file, push once. `.github/workflows/kids-post.yml` posts it to Nanhe Munne Bacche only, public, Made for Kids, AI label on. Check it on YouTube, add it to the log.
 
 ## Log
-| Date | Story | Idea | Link |
+| Date | Story (friends; place) | Idea | Link |
 |---|---|---|---|
-| 24 Dec 2026 | meetha_aam | Sharing | https://youtube.com/shorts/-jN2CUzsf6k |
-| next | gappu_brush | Brushing morning and night | lines and voices started 24 Dec |
+| 24 Dec 2026 | meetha_aam (Pihu, Gappu, Mithu; meadow) | Sharing | https://youtube.com/shorts/-jN2CUzsf6k |
+| next, for 26 Dec | sheru_brush (Chintu, Sheru, Dadi; bathroom) | Brushing morning and night | lines and voices made 24 Dec; story.py and sound.py still to write |
 
 Ideas: आसमान नीला क्यों है?; मिट्ठू की गिनती (1-5); colours of a rainbow; saying धन्यवाद; washing hands; helping a friend who fell; day and night; अ आ इ ई.
