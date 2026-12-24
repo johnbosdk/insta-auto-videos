@@ -1,0 +1,100 @@
+{
+  "id": "2026-12-24-patri-patthar",
+  "duration": 19.55,
+  "thumb_offset_ms": 400,
+  "lang": "hinglish",
+  "video": "2026-12-24-patri-patthar.mp4",
+  "photo_credits": [],
+  "voice_engine": [
+    "gemini"
+  ],
+  "listen_back": [
+    {
+      "scene": 0,
+      "expected": "पटरी के नीचे इतने सारे पत्थर क्यों होते हैं?",
+      "voice_text": "पटरी के नीचे इतने सारे पत्थर क्यों होते हैं?",
+      "heard": "पट्री के नीचे इतने सारे पत्थर क्यूं होते हैं?",
+      "unclear_words": [],
+      "match": 1.0,
+      "tail_cut": null
+    },
+    {
+      "scene": 1,
+      "expected": "ट्रेन का भारी वज़न पटरी से स्लीपर तक पहुँचता है।",
+      "voice_text": "train का भारी वज़न पटरी से स्लीपर तक पहुँचता है।",
+      "heard": "ट्रेन का भारी वजन पटरी से स्लीपर तक पहुँचता है",
+      "unclear_words": [],
+      "match": 1.0,
+      "tail_cut": null
+    },
+    {
+      "scene": 2,
+      "expected": "पत्थर इस वज़न को चौड़ी ज़मीन पर बाँट देते हैं।",
+      "voice_text": "पत्थर इस वज़न को चौड़ी ज़मीन पर बाँट देते हैं।",
+      "heard": "पत्थर इस वजन को चौड़ी जमीन पर बाट देते हैं।",
+      "unclear_words": [],
+      "match": 1.0,
+      "tail_cut": null
+    },
+    {
+      "scene": 3,
+      "expected": "नुकीले किनारे आपस में फँसकर स्लीपर को जकड़े रखते हैं।",
+      "voice_text": "नुकीले किनारे आपस में फँसकर स्लीपर को जकड़े रखते हैं।",
+      "heard": "नुकीले किनारे आपस में फंसकर स्लीपर को जखड़े रखते हैं।",
+      "unclear_words": [],
+      "match": 1.0,
+      "tail_cut": null
+    },
+    {
+      "scene": 4,
+      "expected": "गोल कंकड़ होते, तो खिसक जाते।",
+      "voice_text": "गोल कंकड़ होते, तो खिसक जाते।",
+      "heard": "गोल गंकर होते तो खिजग जाते",
+      "unclear_words": [],
+      "match": 1.0,
+      "tail_cut": null
+    },
+    {
+      "scene": 5,
+      "expected": "बारिश का पानी बीच की जगह से निकल जाता है, कीचड़ नहीं बनता।",
+      "voice_text": "बारिश का पानी बीच की जगह से निकल जाता है, कीचड़ नहीं बनता।",
+      "heard": "बारिश का पानी बीच की जगह से निकल जाता है, कीचर नहीं बनता.",
+      "unclear_words": [],
+      "match": 1.0,
+      "tail_cut": null
+    },
+    {
+      "scene": 6,
+      "expected": "ऐसे और facts के लिए follow या subscribe करें। [short pause] क्या आपने कभी पटरी के पत्थर ध्यान से देखे?",
+      "voice_text": "ऐसे और facts के लिए follow या subscribe करें। <short pause> क्या आपने कभी पटरी के पत्थर ध्यान से देखे?",
+      "heard": "ऐसे और facts के लिए follow या subscribe करें क्या आपने कभी पट्री के पत्थर ध्यान से देखें?",
+      "unclear_words": [],
+      "match": 1.0,
+      "tail_cut": null
+    }
+  ],
+  "layouts": [
+    "full",
+    "full",
+    "full",
+    "full",
+    "full",
+    "full",
+    "full"
+  ],
+  "ai_visuals": 0,
+  "qa": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "info": {
+      "duration": 19.55,
+      "loudness_lufs": -14.5,
+      "music_below_voice_db": 24.7,
+      "listen_back_worst": 1.0,
+      "headline_read": [
+        1.0
+      ]
+    }
+  }
+}
