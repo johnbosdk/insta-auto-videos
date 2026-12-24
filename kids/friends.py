@@ -77,7 +77,7 @@ def kid(name):
         for s in(-.17,.17): tube(b,[(s,0,.74),(s*1.05,0,.6),(s*1.08,0,.46)],[.15,.155,.16],R)
     tube(skin,[(0,0,1.36),(0,0,1.6)],[.13,.13],R)
     H=empty(name+'Head',(0,0,1.42),R); c=(0,0,.62); s=(.6,.53,.56)
-    blob(skin,[(c,s),((-.27,-.17,.42),(.3,.3,.25)),((.27,-.17,.42),(.3,.3,.25)),((0,-.12,.25),(.24,.26,.17)),((-.6,.02,.55),(.09,.07,.13)),((.6,.02,.55),(.09,.07,.13))],H)
+    blob(skin,[(c,s),((-.27,-.17,.42),(.3,.3,.25)),((.27,-.17,.42),(.3,.3,.25)),((0,-.12,.25),(.24,.26,.17)),*[((sx*(.53 if style in('bob','long') else .6),.02,.55),(.09,.07,.13)) for sx in(-1,1)]],H)
     cap=blob(hair,[((0,.11,.72),(.67,.57,.6)),((0,.28,.48),(.58,.38,.42))]+([((sx*.5,.08,.42),(.2,.36,.36)) for sx in(-1,1)] if style in('bob','long') else [])+([((0,.33,.2),(.52,.24,.62))] if style=='long' else []),H,.03,20)
     cut=ell(hair,(0,-.62,.40 if style not in('short','flat') else .44),(.6,.62,.53 if style not in('short','flat') else .56),parent=H); bo=cap.modifiers.new('b','BOOLEAN'); bo.object=cut; bo.operation='DIFFERENCE'; cut.hide_render=True; cut.display_type='WIRE'
     if name=='kisan' or style=='flat': pass
@@ -93,7 +93,7 @@ def kid(name):
     for sx in(-1,1):
         E.append(eye2(H,name,sx,-.535,.32,'#6B3A1E' if name!='tara' else '#4A3324',sk))
         tube(hair if name!='dadi' else M('#BDB9C2',.6),[(sx*.14,-.585,.86),(sx*.23,-.6,.905),(sx*.34,-.53,.845)],[.012,.022,.01],H).name='brow'; blush(H,(sx*.37,-.435,.43),(.15,.035,.11),(0,0,sx*.62),{'tara':'#B5533F','dadi':'#C9654F'}.get(name,'#E0785A'),.3)
-        if gl: gm=M('#3A2A55',.3,.5); tube(gm,[(sx*.23+.19*math.cos(a),-.69-.0*math.sin(a)+.11*abs(math.cos(a))*(1 if sx*math.cos(a)>0 else .3),.63+.185*math.sin(a)) for a in [i/18*TAU_ for i in range(19)]],[.018]*19,H)
+        if gl: gm=M('#3A2A55',.3,.5); g_=tube(gm,[(sx*.23+.19*math.cos(a),-.69-.0*math.sin(a)+.11*abs(math.cos(a))*(1 if sx*math.cos(a)>0 else .3),.63+.185*math.sin(a)) for a in [i/18*TAU_ for i in range(19)]],[.018]*19,H); g_.visible_shadow=False
     if gl: tube(gm,[(-.05,-.68,.66),(0,-.7,.69),(.05,-.68,.66)],[.016]*3,H)
     ell(M('#B97850',.5) if sk<'#D' else M('#D08C5E',.5),(0,-.575,.5),(.052,.045,.04),parent=H)
     if name in('papa','dada','kisan','halwai'): [tube(hair,[(0,-.575,.455),(sx*.1,-.575,.45),(sx*.21,-.535,.475 if name!='kisan' else .43)],[.03,.036,.008],H) for sx in(-1,1)]

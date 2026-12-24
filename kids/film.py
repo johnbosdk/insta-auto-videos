@@ -11,7 +11,7 @@ if __name__=="__main__":
     if mode=="stills":
         for i in (map(int,sys.argv[3:]) if sys.argv[3:] else range(len(TL))):
             sc,_,up=build(i,8); sc.render.resolution_percentage=50
-            for n,f in enumerate((.12,.45,.85)): up(TL[i]['dur']*f); shot(f'{HERE}/st/{i}-{n}.png')
+            for n,f in enumerate((.12,.45,.88)): up(TL[i]['dur']*f); shot(f'{HERE}/st/{i}-{n}.png')
     else:
         import time
         i,part,parts=map(int,sys.argv[3:6]); d=f'{HERE}/fr/{i}'; os.makedirs(d,exist_ok=True); N=round(TL[i]['dur']*FPS)
@@ -19,7 +19,7 @@ if __name__=="__main__":
         if part==0:
             for o in hid: o.hide_render=True
             shot(f'{d}/plate.png')
-        sc,base,up=build(i,8)
+        sc,base,up=build(i,getattr(_s,'SAMPLES',8))
         for n in range(part,N,parts):
             t0=time.time(); up(n/FPS); bpy.context.view_layer.update(); xs=[];ys=[]
             for o in bpy.data.objects:

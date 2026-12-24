@@ -57,10 +57,10 @@ jobs:
     if: needs.plan.outputs.stage != 'voice'
     strategy:
       fail-fast: false
-      max-parallel: 14
+      max-parallel: 18
       matrix:
         i: ${{ fromJSON(needs.plan.outputs.scenes) }}
-        part: [0, 1]
+        part: [0, 1, 2]
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
@@ -77,7 +77,7 @@ jobs:
           set -o pipefail
           mkdir -p st fr
           if [ "$STAGE" = film ]; then
-            python -u film.py "$STORY" render ${{ matrix.i }} ${{ matrix.part }} 2 | grep -E "^F|rror|Trace|line"
+            python -u film.py "$STORY" render ${{ matrix.i }} ${{ matrix.part }} 3 | grep -E "^F|rror|Trace|line"
           elif [ "${{ matrix.part }}" = 0 ]; then
             python -u film.py "$STORY" stills ${{ matrix.i }} | grep -E "Saved|rror|Trace|line"
           fi
