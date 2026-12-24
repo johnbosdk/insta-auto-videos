@@ -7,6 +7,22 @@ def limbs(G,armL,armR,skin,sleeve=None,hand=None):
         tube(skin,[sh,mid,h],[.095,.085,.075],G)
         if sleeve: ell(sleeve,(sx*.26,0,1.31),(.15,.145,.14),parent=G)
         hv=Vector(h); d=(hv-Vector(mid)).normalized(); ell(hand or skin,hv+d*.05,(.105,.095,.105),parent=G); ell(hand or skin,hv+d*.05+Vector((-sx*.07,-.05,.03)),(.042,.042,.055),parent=G)
+EYES={ # kind, size, how far apart, height
+ 'chintu':('tall',.125,.205,.63),'tara':('round',.115,.23,.63),'riya':('almond',.14,.235,.62),'dadi':('dot',.085,.225,.62),
+ 'sheru':('almond',.14,.235,.68),'chunmun':('tall',.125,.24,.68),'mini':('slit',.135,.24,.68),'golu':('round',.1,.225,.67),'natkhat':('round',.105,.165,.68),
+ 'chatur':('slit',.115,.235,.67),'gauri':('dot',.115,.285,.68),'rui':('sleepy',.125,.225,.66),'bholu':('dot',.09,.2,.67)}
+def eye2(H,name,sx,y,yaw,iris,skin):
+    k,r,x,z=EYES[name]; g=empty('eye',(sx*x,y,z),H); g.rotation_euler=(0,0,sx*yaw); W=glow('#FFFFFF'); blk=M('#1A1010',.15,1)
+    if k=='dot':
+        ell(M('#2A1712' if name!='gauri' else '#3A2018',.12,1),(0,0,0),(r,r*.5,r*1.2),parent=g); ell(W,(-r*.3,-r*.42,r*.42),(r*.3,r*.12,r*.34),parent=g,seg=16); ell(W,(r*.3,-r*.42,-r*.4),(r*.13,r*.08,r*.14),parent=g,seg=16)
+    else:
+        a,b=dict(round=(1,1.1),tall=(.86,1.4),almond=(1.1,.92),slit=(1.08,1),sleepy=(1.05,1.05))[k]; q={'tall':(.68,.95),'slit':(.86,.88),'almond':(.7,.76)}.get(k,(.68,.74)); pu={'slit':(.2,.66),'tall':(.46,.66)}.get(k,(.46,.5))
+        ell(M('#FFFFFF',.25,.6),(0,0,0),(r*a,r*.42,r*b),parent=g); ell(M(iris,.25,.8),(0,-r*.2,-r*.03),(r*q[0],r*.32,r*q[1]),parent=g); ell(blk,(0,-r*.3,-r*.03),(r*pu[0],r*.27,r*pu[1]),parent=g)
+        ell(W,(-r*.24,-r*.53,r*.27),(r*.2,r*.08,r*.23),parent=g,seg=16); ell(W,(r*.22,-r*.52,-r*.27),(r*.09,r*.05,r*.1),parent=g,seg=16)
+        if k=='sleepy': ell(M(skin,.7),(0,-r*.06,r*.62),(r*1.12,r*.56,r*.62),parent=g)
+    if name in('riya','gauri'):
+        for i in range(3): tube(M('#2B1A16',.42,.25),[(sx*r*(.7+.12*i),-r*.28,r*(.72-.26*i)),(sx*r*(1.2+.06*i),-r*.3,r*(1.02-.3*i))],[r*.09,r*.03],g)
+    return g
 def pack(R,H,E,skin,sleeve,mouth,hand=None):
     AG=empty('arms',(0,0,0),R); MG=empty('mouth',(0,0,0),H); p=dict(R=R,H=H,arms=AG,mouth=MG,eyes=E)
     p['armf']=lambda l,r:(clear(AG),limbs(AG,l,r,skin,sleeve,hand)); p['mouthf']=lambda op,mood:(clear(MG),mouth(MG,op,mood))
@@ -48,8 +64,8 @@ def kid(name):
     if style=='bun': ell(hair,(0,.1,1.42),(.26,.25,.22),parent=H); lathe(trim,[(.17,1.24),(.215,1.255),(.215,1.29),(.17,1.3)],H).location=(0,.1,0)
     if style=='bob': ell(trim,(.5,-.3,.98),(.1,.08,.1),parent=H); [ell(trim,(.5+a*.11,-.31,1.0),(.085,.05,.075),(0,a*.5,0),H) for a in(-1,1)]
     for sx in(-1,1):
-        E.append(eye(H,(sx*.225,-.535,.63),.135,sx*.32,'#6B3A1E' if name!='tara' else '#4A3324'))
-        tube(hair if name!='dadi' else M('#BDB9C2',.6),[(sx*.14,-.585,.86),(sx*.23,-.6,.905),(sx*.34,-.53,.845)],[.012,.022,.01],H); ell(M('#EE8468',.7),(sx*.38,-.44,.42),(.085,.03,.058),(0,0,sx*.62),H)
+        E.append(eye2(H,name,sx,-.535,.32,'#6B3A1E' if name!='tara' else '#4A3324',sk))
+        tube(hair if name!='dadi' else M('#BDB9C2',.6),[(sx*.14,-.585,.86),(sx*.23,-.6,.905),(sx*.34,-.53,.845)],[.012,.022,.01],H); blush(H,(sx*.37,-.435,.43),(.15,.035,.11),(0,0,sx*.62),{'tara':'#B5533F','dadi':'#C9654F'}.get(name,'#E0785A'),.3)
         if gl: gm=M('#3A2A55',.3,.5); tube(gm,[(sx*.23+.19*math.cos(a),-.69-.0*math.sin(a)+.11*abs(math.cos(a))*(1 if sx*math.cos(a)>0 else .3),.63+.185*math.sin(a)) for a in [i/18*TAU_ for i in range(19)]],[.018]*19,H)
     if gl: tube(gm,[(-.05,-.68,.66),(0,-.7,.69),(.05,-.68,.66)],[.016]*3,H)
     ell(M('#B97850',.5) if sk<'#D' else M('#D08C5E',.5),(0,-.575,.5),(.052,.045,.04),parent=H)
@@ -96,8 +112,8 @@ def animal(name):
             if ex=='fox': ell(d,(sx*.465,.02,1.3),(.05,.05,.07),parent=H)
         if ears=='cow': ell(f,(sx*.62,.02,.78),(.22,.07,.11),(0,-sx*.15,0),H); ell(pk,(sx*.64,-.045,.78),(.14,.04,.06),(0,-sx*.15,0),H); tube(M('#F2DDB0',.4),[(sx*.25,.02,1.05),(sx*.34,.0,1.2),(sx*.29,-.02,1.33)],[.08,.06,.02],H)
         if ex=='panda': ell(d,(sx*.23,-.43,.66),(.18,.1,.2),(0,-sx*.35,sx*.3),H)
-        E.append(eye(H,(sx*.225,-.485 if ex not in('panda','monkey') else -.525,.68),.125,sx*.34,iris))
-        tube(d if ex not in('panda','wool') else M('#3A2A33',.6),[(sx*.14,-.5,.9),(sx*.23,-.52,.945),(sx*.34,-.44,.89)],[.012,.022,.01],H); ell(M('#F2848A',.7),(sx*.41,-.36,.45),(.08,.03,.055),(0,0,sx*.7),H)
+        E.append(eye2(H,name,sx,-.485 if ex not in('panda','monkey') else -.525,.34,iris,fc))
+        tube(d if ex not in('panda','wool') else M('#3A2A33',.6),[(sx*.14,-.5,.9),(sx*.23,-.52,.945),(sx*.34,-.44,.89)],[.012,.022,.01],H)
         if ex in('stripes','fluff','sheru'): [tube(M('#FFFFFF' if ex=='stripes' else '#C9BFC8',.5),[(sx*.26,-.5,.42+k*.05),(sx*.6,-.5,.44+k*.12)],[.009,.005],H) for k in(-1,0,1)]
     if ex=='stripes': [tube(d,[(x,-.36+abs(x)*.25,1.0+.02),(x*.9,-.45+abs(x)*.2,.9)],[.035,.015],H) for x in(-.17,0,.17)]
     if ex=='cow': ell(d,(.3,-.2,.93),(.24,.24,.2),parent=H); ell(d,(-.22,-.2,1.0),(.16,.14,.12),parent=R)

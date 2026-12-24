@@ -18,6 +18,7 @@ Everything lives on the **`kids` branch**. Never touch `main` (it runs the Its A
   children chintu (boy, blue striped shirt), tara (glasses, purple frock), riya (bun, coral frock), dadi (grandmother, the grown-up; s=1.12);
   animals sheru (lion cub), chunmun (rabbit), mini (cat), golu (panda), natkhat (monkey), chatur (fox), gauri (calf), rui (sheep), bholu (bear).
 - **First friends** (cast.py): pihu, gappu, mithu with `setp`, `setg`, `setm`. They are the channel picture; use them now and then.
+- **Faces (the user asked, 24 Dec 2026):** no painted red circles on cheeks. Animals have none; people get only the soft `blush`. Each friend has its own eye style in `EYES`; give every new friend a different one. `python faces.py` shows all faces.
 - Each has a voice in tts.py: use the name as `who` in lines.json (n = narrator, p/g/m = Pihu, Gappu, Mithu).
 - When a story needs something new, add it to the library so that later stories can use it. Friends stand about as tall as Pihu; the same x and camera work.
 

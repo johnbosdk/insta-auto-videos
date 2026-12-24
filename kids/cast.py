@@ -54,6 +54,15 @@ def eye(par,p,r,yaw,iris):
     W=glow('#FFFFFF')
     ell(W,(-r*.22,-r*.53,r*.28),(r*.19,r*.08,r*.22),parent=g,seg=16); ell(W,(r*.2,-r*.52,-r*.28),(r*.09,r*.05,r*.1),parent=g,seg=16)
     return g
+def blush(par,loc,s,rot,col,k=.38):
+    """a soft tint that fades out at its edge, not a painted circle"""
+    key='blush'+col+str(k)
+    if key not in MATS:
+        m=bpy.data.materials.new(key); m.use_nodes=True; nt=m.node_tree; b=nt.nodes["Principled BSDF"]; b.inputs["Base Color"].default_value=(*lin(col),1); b.inputs["Roughness"].default_value=.7
+        tc=nt.nodes.new("ShaderNodeTexCoord"); mp=nt.nodes.new("ShaderNodeVectorMath"); mp.operation="MULTIPLY"; mp.inputs[1].default_value=(1,0,1); ln=nt.nodes.new("ShaderNodeVectorMath"); ln.operation="LENGTH"; r=nt.nodes.new("ShaderNodeMapRange"); r.interpolation_type="SMOOTHSTEP"
+        r.inputs["From Min"].default_value=.95; r.inputs["From Max"].default_value=.0; r.inputs["To Min"].default_value=0; r.inputs["To Max"].default_value=k
+        nt.links.new(tc.outputs["Object"],mp.inputs[0]); nt.links.new(mp.outputs[0],ln.inputs[0]); nt.links.new(ln.outputs["Value"],r.inputs["Value"]); nt.links.new(r.outputs[0],b.inputs["Alpha"]); MATS[key]=m
+    return ell(MATS[key],loc,s,rot,par)
 def glow(h):
     if h+'g' in MATS: return MATS[h+'g']
     m=M(h+'',.31).copy(); b=m.node_tree.nodes["Principled BSDF"]; b.inputs["Emission Color"].default_value=(*lin(h),1); b.inputs["Emission Strength"].default_value=.9
@@ -121,7 +130,7 @@ def pihu(loc=(0,0,0),open_=0,armL=(-.62,-.12,1.02),armR=(.62,-.12,1.02),head=(0,
         E_.append(eye(H,(sx*.225,-.535,.63),.135,sx*.32,'#6B3A1E'))
         tube(hair,[(sx*.14,-.585,.86),(sx*.23,-.6,.905),(sx*.34,-.53,.845)],[.012,.02,.01],H)
         for k,dz in((0,.03),(1,.09)): tube(hair,[(sx*(.33+.01*k),-.515,.68+dz),(sx*(.385+.01*k),-.49,.705+dz*1.2),(sx*(.41+.01*k),-.475,.74+dz*1.2)],[.016,.012,.004],H)
-        ell(M('#EE8468',.7),(sx*.38,-.44,.42),(.085,.03,.058),(0,0,sx*.62),H)
+        blush(H,(sx*.37,-.435,.43),(.15,.035,.11),(0,0,sx*.62),'#E0785A')
     ell(M('#D08C5E',.5),(0,-.575,.5),(.052,.045,.04),parent=H)
     MG=empty('mouth',(0,0,0),H); grin(MG,(0,-.05,.42),(.5,.52,.4),.36,.17,open_)
     return dict(R=R,H=H,arms=AG,mouth=MG,eyes=E_)
@@ -152,7 +161,7 @@ def gappu(loc=(0,0,0),open_=1,trunk=None,ears=0,head=(0,0,0)):
         blob(inn,[((sx*.37,-.055,.05),(.31,.05,.31)),((sx*.31,-.05,-.18),(.2,.05,.21))],E,.018,25)
         E_.append(eye(H,(sx*.235,-.425,.36),.125,sx*.36,'#3E6FB5'))
         tube(M('#5678A8',.6),[(sx*.16,-.415,.6),(sx*.24,-.425,.65),(sx*.34,-.35,.585)],[.012,.024,.012],H)
-        ell(M('#F59DB0',.7),(sx*.385,-.37,.13),(.085,.03,.058),(0,0,sx*.75),H)
+        blush(H,(sx*.38,-.365,.14),(.14,.035,.1),(0,0,sx*.75),'#C9A0D0')
     T=trunk or [(0,-.38,.24),(0,-.62,.2),(.05,-.82,.1),(.2,-.98,.06),(.42,-1.0,.16),(.5,-.98,.36)]
     TG=empty('trunk',(0,0,0),H); gappu_trunk(TG,T)
     MG=empty('mouth',(0,0,0),H); grin(MG,(0,-.1,.12),(.5,.36,.3),.0,.22,open_*.6,'#5678A8')
