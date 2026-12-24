@@ -519,7 +519,7 @@ def s5():
 
 
 def s6():
-    """Safety valve! Bahut zyada dabaav ho, toh ye khud khul jaata hai.  -- the plug pops, steam blasts out"""
+    """Safety valve! Dabaav bahut badh jaaye, toh ye khud khul jaata hai.  -- the plug pops, steam blasts out"""
     M = mats(); tick = kitchen(M); P = cooker(M); crust(M)
     jet = Jet(steam(18.0)[0], 28, 4.0)
     sv = P["sv"]; plug = P["plug"]; p0 = Vector(plug.location)
@@ -560,7 +560,7 @@ def s7():
 
 
 def s8():
-    """Yaani cooker aam taur par nahin phatta, bas ye purza badalna padta hai.  -- flame off; a new plug goes into the hole"""
+    """Yaani aam taur par cooker surakshit rehta hai, bas ye purza badalna padta hai.  -- flame off; a new plug goes into the hole"""
     M = mats(); kitchen(M, flame=False); P = cooker(M)
     plug = P["plug"]; seat = Vector(plug.location); sv = P["sv"]
     old = lathe(M["steel"], [(0, 0), (0.05, 0), (0.055, 0.04), (0.04, 0.07), (0, 0.08)], 0, False)

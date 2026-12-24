@@ -46,36 +46,36 @@
   },
   {
    "show": "Andar *120°C*",
-   "say": "दबाव में पानी करीब एक सौ बीस डिग्री तक जाता है, दाल जल्दी गलती है।",
+   "say": "दबाव में पानी करीब एक सौ बीस डिग्री तक जाता है, [short pause] दाल जल्दी गलती है।",
    "say_roman": "Dabaav mein paani kareeb ek sau bees degree tak jaata hai, dal jaldi galti hai.",
    "video_query": "pressure cooker",
    "video_file": "blender-clips/s2.mp4"
   },
   {
    "show": "Seeti = *wazan*",
-   "say": "सीटी एक वज़न है। दबाव बढ़ा, तो भाप उसे उठाकर निकलती है।",
+   "say": "सीटी एक वज़न है। [short pause] दबाव बढ़ा, तो भाप उसे उठाकर निकलती है।",
    "say_roman": "Seeti ek wazan hai. Dabaav badha, toh bhaap use uthakar nikalti hai.",
    "video_query": "pressure cooker",
    "video_file": "blender-clips/s3.mp4"
   },
   {
    "show": "Raasta *band*",
-   "say": "पर उबलती दाल इस छेद में फँस जाए, तो रास्ता बंद।",
+   "say": "पर उबलती दाल इस छेद में फँस जाए, [short pause] तो रास्ता बंद।",
    "say_roman": "Par ubalti dal is chhed mein phans jaaye, toh raasta band.",
    "video_query": "pressure cooker",
    "video_file": "blender-clips/s4.mp4"
   },
   {
    "show": "Dabaav *badhta* gaya",
-   "say": "आँच पर दबाव बढ़ता जाता है। पर एक दूसरा रास्ता भी है।",
+   "say": "आँच पर दबाव बढ़ता जाता है। [short pause] पर एक दूसरा रास्ता भी है।",
    "say_roman": "Aanch par dabaav badhta jaata hai. Par ek doosra raasta bhi hai.",
    "video_query": "pressure cooker",
    "video_file": "blender-clips/s5.mp4"
   },
   {
    "show": "*Safety valve* khula",
-   "say": "सेफ़्टी वाल्व! बहुत ज़्यादा दबाव हो, तो ये खुद खुल जाता है।",
-   "say_roman": "Safety valve! Bahut zyada dabaav ho, toh ye khud khul jaata hai.",
+   "say": "सेफ़्टी वाल्व! [short pause] दबाव बहुत बढ़ जाए, तो ये खुद खुल जाता है।",
+   "say_roman": "Safety valve! Dabaav bahut badh jaaye, toh ye khud khul jaata hai.",
    "video_query": "pressure cooker",
    "video_file": "blender-clips/s6.mp4",
    "sfx": "swell/air"
@@ -89,14 +89,14 @@
   },
   {
    "show": "Bas *valve* badlo",
-   "say": "यानी कुकर आम तौर पर नहीं फटता, बस ये पुर्ज़ा बदलना पड़ता है।",
-   "say_roman": "Yaani cooker aam taur par nahin phatta, bas ye purza badalna padta hai.",
+   "say": "यानी आम तौर पर कुकर सुरक्षित रहता है, [short pause] बस ये पुर्ज़ा बदलना पड़ता है।",
+   "say_roman": "Yaani aam taur par cooker surakshit rehta hai, bas ye purza badalna padta hai.",
    "video_query": "pressure cooker",
    "video_file": "blender-clips/s8.mp4"
   },
   {
    "show": "Aapke ghar *kitni* seeti?",
-   "say": "सीटी का छेद साफ़ रखिए। आपके घर दाल कितनी सीटी में पकती है?",
+   "say": "सीटी का छेद साफ़ रखिए। [short pause] आपके घर दाल कितनी सीटी में पकती है?",
    "say_roman": "Seeti ka chhed saaf rakhiye. Aapke ghar dal kitni seeti mein pakti hai?",
    "video_query": "pressure cooker",
    "video_file": "blender-clips/s9.mp4"
