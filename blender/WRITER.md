@@ -51,4 +51,11 @@ MUST make that topic. No good next topic, or a sad subject: leave "follow" out.
 **Learn from it.** From 25 Dec note in state/lessons.md, one line a day: the hook type used (fear, mistake, moment, what
 if), views, share of the length watched, comments, shares. After 7 reels, use the best two types more.
 
+**Keep or remove (user, 24 Dec 2026: keep what works, remove what does not).** Checked on 1 Jan 2027 with the reels of
+25-31 Dec; until then follow the rules as they are. Compare middle values (medians), because one lucky reel hides the rest.
+- Hook rules stay if people watch more than 41% of the length (manhole 44%, flyover 38% before the rules), or if likes +
+  comments + shares + saves are above 14 for every 1,000 people reached (the first 38 reels: 13.7).
+- The "next reel" line stays if followers grow by more than 3 in those 7 days (3 in total on 24 Dec).
+- What fails is removed from this file. Posted videos are never deleted or changed.
+
 Next topic (promised in the last reel): none yet
