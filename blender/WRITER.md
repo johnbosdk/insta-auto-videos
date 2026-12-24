@@ -73,6 +73,8 @@ if), views, share of the length watched, comments, shares. After 7 reels, use th
 
 Next topic (promised in the last reel): lift ki rassi toot jaaye to? (lift safety brakes: overspeed governor and safety gear)
 
+Caption: at most 220 characters before the hashtags (Facebook wants the whole caption under 400).
+
 ## Hashtags (user, 25 Dec 2026: use viral hashtags)
 Instagram allows 5. Use: #viralreels #trending (general) + #hindifacts + 2 tags people would search for this exact
 topic (e.g. #indianrailways #science). No unrelated event, film or people tags.

@@ -318,6 +318,8 @@ def process(path, cfg, dry_run=False):
     # Instagram allows 5 hashtags; Facebook takes the extra ones too
     extra = [t for t in cfg.get("wide_hashtags", []) if t not in script["hashtags"]]
     tags = " ".join(script["hashtags"])
+    while extra and len(caption) + len(" ".join(extra)) + 1 > 399:     # Facebook asks for under 400 characters
+        extra.pop()
     fb_caption = caption.replace(tags, " ".join([tags] + extra), 1)
     fb = facebook.maybe_finish(cfg, fb_prep, fb_caption)
     rec = dict(script)
