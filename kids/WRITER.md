@@ -56,6 +56,7 @@ See it: `python catalogue.py [place..]`, `python faces.py [a,b,c]`, `python thin
    - Captions cover the area about 78% down the picture; the channel name is at the top.
 4. `stories/<id>/sound.py`: a few soft effects, no loud or sudden ones. Use real ones: `from sfx import sfx`, then `add(sfx('jump/spring'),st[0]+1.2,.3)`. Names are in `../assets/sfx-catalogue.txt`; good for children: pop/mouth, jump/spring, sparkle/magic (secs=2), whoosh/soft, laugh/person, yawn/person, snore/person, kiss/lips, apple/bite, straw/bubbles, splash/small, step/grass, step/tile, clap/group, party_popper/pop, whistle/person, bell/desk, toy/squeak, duck/quack, frog/croak, dog/bark, cat/meow, train/horn, bicycle_bell/ring, drum/roll, water/pour, rain/umbrella. At most one a line of speech, quieter than the voice.
 5. Test in place first: `pip install bpy==5.3.1` (Python 3.13), `cd kids; python film.py <id> stills 3` (add scene numbers to limit it). Then stage `stills`, look at `short.jpg` in artifact `kids-short`. Check faces, hands, held props, cropping, floating feet.
+   **To change only part of a finished film** (its pictures are kept 2 days): `{"story":..,"stage":"film","reuse":<film run id>,"only":[3,4]}` draws scenes 3 and 4 again and takes the rest from that run; `"only":[]` = new sound or captions, no drawing (about 3 minutes).
 6. Stage `film` (about 30-40 min; wait in long sleeps, no tight polling). Download `short.mp4`: look at a sheet of frames and the fastest moments, and run a listen-back on the final sound.
 7. Send the video to the user with the title and description. Wait for a clear yes.
 8. After the yes: add `kids_post/<date>-<id>.json` (copy the last one: title up to 100 letters, caption, hashtags, `run` = the film run's id, `sha256` of short.mp4), commit only that file, push once. `.github/workflows/kids-post.yml` posts it to Nanhe Munne Bacche only, public, Made for Kids, AI label on. Check it on YouTube, add it to the log.
@@ -67,7 +68,7 @@ Look at 6 full-size frames, one a scene, and at the edges: anything cut off, han
 | Date | Story (friends; place) | Idea | Link |
 |---|---|---|---|
 | 24 Dec 2026 | meetha_aam (Pihu, Gappu, Mithu; meadow) | Sharing | https://youtube.com/shorts/-jN2CUzsf6k |
-| made 24 Dec, waiting for the user's yes, to post 25 Dec morning | xmas_thaila (Aarav, Tara, Chunmun; xmas) | Christmas surprise, counting to 3 | |
+| EXTRA festival video, made 24 Dec, for 25 Dec morning; handled in the user's own chat. It does not count for the alternate-day rule: still make sheru_brush on 25 Dec | xmas_thaila (Aarav, Tara, Chunmun; xmas) | Christmas surprise, counting to 3 | |
 | next, for 26 Dec | sheru_brush (Chintu, Sheru, Dadi; bathroom) | Brushing morning and night | lines and voices done and checked 24 Dec (saved in voice/); story.py and sound.py still to write. Title idea: बच्चा ब्रश नहीं करता? शेरू की कहानी दिखाइए 🦁. Opening: sleepy Sheru yawns and tiptoes past the brush |
 
 Ideas: आसमान नीला क्यों है?; मिट्ठू की गिनती (1-5); colours of a rainbow; saying धन्यवाद; washing hands; helping a friend who fell; day and night; अ आ इ ई.

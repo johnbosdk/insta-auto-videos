@@ -8,6 +8,6 @@ def sounds(add,tone,bell,flap,st,TL):
     add(sfx('whoosh/soft'),st[2]+.02,.25)
     for k,f in(('4a',523),('4b',659),('4c',784)): add(bell(f,.8),c(3,k)-.02,.07)
     add(tone(300,900,.5,1.0,.1),e(3,'4c')+.0,.07)
-    add(sfx('party_popper/pop'),st[4]+.2,.42); add(sfx('jump/spring'),st[4]+.24,.22); add(sfx('sparkle/magic',2),st[4]+.4,.22)
+    add(sfx('party_popper/pop',.5),st[4]+.2,.36); add(sfx('sparkle/magic',2),e(4,'5c')-.9,.08)
     s6=e(5,'6n')+.12; add(sfx('clap/group'),e(5,'6n')+.06,.12)
     for j in range(2): add(sfx('jump/spring'),s6+.02+j*.909,(.30,.14)[j])

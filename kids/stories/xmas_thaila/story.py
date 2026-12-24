@@ -37,7 +37,7 @@ def s4():                                                              # count t
         bag(b,t,.15+.35*sm(T[0],T[2],t),0,(0,-.55,0)); b.scale=(1+g+.05*pu,1+g+.05*pu,1+g-.09*pu)
         n=sum(t>=x-.03 for x in T); hop=sum(.09*S(math.pi*min(1,max(0,(t-x)/.3))) for x in T); hand=sm(T[0]-.25,T[0],t); beat=sum(math.exp(-6*(t-x))*(t>x) for x in T)
         for i,q in enumerate(N):
-            x=T[i]; a=sm(x-.03,x+.12,t); f=1 if i==2 or t<T[i+1]-.03 else 0; z=max(.001,a*f*(1.0+.25*math.exp(-8*max(0,t-x))*S(max(0,t-x)*16))); q.location=(.05,-.2,2.66+.03*S(t*5)) if a*f>0 else(0,0,-9); q.scale=(z,)*3; q.rotation_euler=(0,.06*S(t*6),0)
+            x=T[i]; a=sm(x-.03,x+.12,t); f=1 if i==2 or t<T[i+1]-.03 else 0; z=max(.001,a*f*(1.0+.25*math.exp(-8*max(0,t-x))*S(max(0,t-x)*16))); q.location=(.15,-.2,2.66+.03*S(t*5)) if a*f>0 else(0,0,-9); q.scale=(z,)*3; q.rotation_euler=(0,.06*S(t*6),0)
         act(k,'stand',t,(KA[0],KA[1],hop),.3,op=max(talk(x,3,t) for x in('4k','4a','4b','4c')),bl=blink(t,.5),face='happy',armL=mix((-.5,-.3,1.05),(-.6,-.15,1.62+.12*beat),hand),armR=mix((.8,-.42,1.3),(.5,-.45,1.35+.1*beat),hand),head=(-.05,.06*S(t*3),0))
         act(t_,'stand',t,(TA[0],TA[1],hop),-.3,op=.75*beat,bl=blink(t,1.6),face='happy',armR=mix((.5,-.3,1.05),(.6,-.15,1.62+.12*beat),hand),armL=mix((-.5,-.3,1.05),(-.5,-.45,1.35+.1*beat),hand),head=(-.05,-.06*S(t*3),0))
     return up

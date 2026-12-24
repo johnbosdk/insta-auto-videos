@@ -24,6 +24,7 @@ jobs:
       story: ${{ steps.p.outputs.story }}
       stage: ${{ steps.p.outputs.stage }}
       scenes: ${{ steps.p.outputs.scenes }}
+      reuse: ${{ steps.p.outputs.reuse }}
     steps:
       - uses: actions/checkout@v4
       - id: p
@@ -32,7 +33,7 @@ jobs:
           import json,re
           b=json.load(open('build.json')); assert re.fullmatch(r'[a-z0-9_]+',b['story']) and b['stage'] in('voice','stills','film')
           n=len(json.load(open(f"stories/{b['story']}/lines.json"))['scenes'])
-          print('story='+b['story']); print('stage='+b['stage']); print('scenes='+json.dumps(list(range(n))))
+          print('story='+b['story']); print('stage='+b['stage']); o=b.get('only'); r=str(b.get('reuse','')); assert re.fullmatch(r'[0-9]*',r) and (o is None or (r and all(isinstance(i,int) and 0<=i<n for i in o))); print('scenes='+json.dumps(list(range(n)) if o is None else o,separators=(',',':'))); print('reuse='+r)
           P
   voice:
     needs: plan
@@ -54,7 +55,7 @@ jobs:
         with: { name: kids-voice, path: kids/out, retention-days: 7 }
   scene:
     needs: plan
-    if: needs.plan.outputs.stage != 'voice'
+    if: needs.plan.outputs.stage != 'voice' && needs.plan.outputs.scenes != '[]'
     strategy:
       fail-fast: false
       max-parallel: 18
@@ -93,7 +94,7 @@ jobs:
           compression-level: 0
   join:
     needs: [plan, scene]
-    if: needs.plan.outputs.stage != 'voice'
+    if: always() && needs.plan.result == 'success' && needs.plan.outputs.stage != 'voice' && (needs.scene.result == 'success' || needs.scene.result == 'skipped')
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env: { STORY: "${{ needs.plan.outputs.story }}" }
@@ -105,7 +106,11 @@ jobs:
           sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
           pip install -q numpy pillow opencv-python-headless
           pip install -q "earshot @ git+https://github.com/Leonxlnx/earshot@7a7f7c5c70d4a763a1eca4b3666af7c77e313f97"
-      - uses: actions/download-artifact@v4
+      - if: needs.plan.outputs.reuse != ''
+        uses: actions/download-artifact@v4
+        with: { pattern: "frames-*", merge-multiple: true, path: kids, run-id: "${{ needs.plan.outputs.reuse }}", github-token: "${{ github.token }}" }
+      - if: needs.scene.result == 'success'
+        uses: actions/download-artifact@v4
         with: { pattern: "frames-*", merge-multiple: true, path: kids }
       - if: needs.plan.outputs.stage == 'stills'
         run: |
@@ -118,6 +123,7 @@ jobs:
           P
       - if: needs.plan.outputs.stage == 'film'
         run: |
+          python timing_check.py "$STORY"
           python asm.py "$STORY"
           python audio.py "$STORY"
           for f in $(ls sc*.mp4 | sort -V); do echo "file '$f'"; done > l.txt
