@@ -74,16 +74,16 @@
   },
   {
    "show": "*Safety valve* khula",
-   "say": "सेफ़्टी वाल्व! हद से ज़्यादा दबाव पर ये खुद खुल जाता है।",
-   "say_roman": "Safety valve! Hadd se zyada dabaav par ye khud khul jaata hai.",
+   "say": "सेफ़्टी वाल्व! बहुत ज़्यादा दबाव हो, तो ये खुद खुल जाता है।",
+   "say_roman": "Safety valve! Bahut zyada dabaav ho, toh ye khud khul jaata hai.",
    "video_query": "pressure cooker",
    "video_file": "blender-clips/s6.mp4",
    "sfx": "swell/air"
   },
   {
    "show": "Sirf *zaroorat* par",
-   "say": "ये सीटी से ज़्यादा दबाव पर खुलता है, रोज़ नहीं।",
-   "say_roman": "Ye seeti se zyada dabaav par khulta hai, roz nahin.",
+   "say": "ये सीटी से ज़्यादा दबाव में खुलता है, रोज़ नहीं।",
+   "say_roman": "Ye seeti se zyada dabaav mein khulta hai, roz nahin.",
    "video_query": "pressure cooker",
    "video_file": "blender-clips/s7.mp4"
   },

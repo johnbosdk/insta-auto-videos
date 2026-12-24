@@ -519,7 +519,7 @@ def s5():
 
 
 def s6():
-    """Safety valve! Hadd se zyada dabaav par ye khud khul jaata hai.  -- the plug pops, steam blasts out"""
+    """Safety valve! Bahut zyada dabaav ho, toh ye khud khul jaata hai.  -- the plug pops, steam blasts out"""
     M = mats(); tick = kitchen(M); P = cooker(M); crust(M)
     jet = Jet(steam(18.0)[0], 28, 4.0)
     sv = P["sv"]; plug = P["plug"]; p0 = Vector(plug.location)
@@ -540,7 +540,7 @@ def s6():
 
 
 def s7():
-    """Ye seeti se zyada dabaav par khulta hai, roz nahin.  -- a normal day: the whistle works, the valve stays shut"""
+    """Ye seeti se zyada dabaav mein khulta hai, roz nahin.  -- a normal day: the whistle works, the valve stays shut"""
     M = mats(); tick = kitchen(M)
     P, inside, nz, out, flow = close_cut(M)
     lock = glow((0.3, 1.0, 0.45), 0.0)

@@ -149,6 +149,19 @@ def acronyms(expected, heard):
     return expected, heard
 
 
+HI_LETTER = {v: k for k, v in LETTERS.items() if "\u093C" not in k}     # c -> सी
+
+
+def letter_words(expected, heard):
+    """A Hindi word that sounds like letter names (सीटी = 'see-tee') often comes back from the recogniser in
+    capitals ('CT'); when the script has that very word, read the capitals back as it."""
+    want = set(_words(expected))
+    def back(m):
+        w = "".join(HI_LETTER.get(c, "?") for c in m.group(0).lower())
+        return w if w in want else m.group(0)
+    return re.sub(r"\b[A-Z]{2,4}\b", back, heard)
+
+
 def english_numbers(heard):
     """Numbers the voice said in English inside a Hindi line ('twenty seven', 'ट्वेंटी सेवन')."""
     return sorted({m.group(0) for m in EN_NUMBER.finditer(heard)})
@@ -161,6 +174,7 @@ def unclear(expected, heard, spoken=None, lang=None):
         import hindi_numbers                 # 27 / सत्ताईस / "twenty seven": only the Hindi words match
         expected, heard = hindi_numbers.spell(expected, lang), hindi_numbers.spell(heard, lang)
         expected, heard = acronyms(expected, heard)
+        heard = letter_words(expected, heard)
     exp = _words(expected)
     got = [fold(_num(g)) for g in _words(heard)]
     alts = []

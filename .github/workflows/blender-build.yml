@@ -7,6 +7,12 @@ on:
       run_id:
         description: "Blender reel test run with the scene clips"
         required: true
+      script:
+        description: "Script JSON"
+        default: samples/blender-manhole-test.json
+      count:
+        description: "number of scene clips in that run"
+        default: "7"
 
 permissions:
   contents: read
@@ -78,10 +84,12 @@ jobs:
           AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
           AZURE_SPEECH_REGION: ${{ secrets.AZURE_SPEECH_REGION || vars.AZURE_SPEECH_REGION || 'centralindia' }}
           ASR_CHECK: "1"
+          SCRIPT: ${{ inputs.script }}
+          COUNT: ${{ inputs.count }}
         run: |
           ls -la blender-clips
-          test $(ls blender-clips/*.mp4 | wc -l) = 7
-          python pipeline/run_due.py --file samples/blender-manhole-test.json --dry-run
+          test $(ls blender-clips/*.mp4 | wc -l) = "$COUNT"
+          python pipeline/run_due.py --file "$SCRIPT" --dry-run
       - uses: actions/upload-artifact@v4
         with:
           name: reel
