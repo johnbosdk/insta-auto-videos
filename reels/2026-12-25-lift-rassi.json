@@ -1,0 +1,145 @@
+{
+ "id": "2026-12-25-lift-rassi",
+ "post_at": "2026-12-25T10:30:00+05:30",
+ "lang": "hinglish",
+ "category": "everyday",
+ "label": "Jaano Kyun",
+ "gemini_voice": "Puck",
+ "title": "Lift ki rassi toot jaaye, to kya aap neeche girenge?",
+ "caption": "Lift ki rassi toot jaaye, to kya aap seedhe neeche girenge? 🤔\nNahi. Lift 4-8 steel rassiyon par latki hoti hai, aur har rassi akele poora wazan sambhaal sakti hai. Sab toot bhi jaayein, to upar laga governor zyada raftaar pakad leta hai, aur safety brake ke jabde patri ko jakad lete hain.\n1854 mein Elisha Otis ne sabke saamne rassi katwakar yahi dikhaya tha.\nLift atak jaaye, to alarm dabaiye aur darwaza zabardasti mat kholiye.\n\nAap roz lift lete hain, ya seedhiyan?",
+ "hashtags": [
+  "#science",
+  "#engineering",
+  "#lift",
+  "#jaanokyun",
+  "#hindifacts"
+ ],
+ "sources": [
+  "https://science.howstuffworks.com/transport/engines-equipment/elevator4.htm",
+  "https://science.howstuffworks.com/transport/engines-equipment/elevator5.htm",
+  "https://www.tkelevator.com/us-en/tools/classroom-on-demand/governor-module.html",
+  "https://www.asme.org/topics-resources/content/elisha-graves-otis"
+ ],
+ "audience": [
+  "Darr: rassi toot gayi to lift seedhi neeche gir jaayegi",
+  "Darr: lift beech mein atak jaaye aur light chali jaaye",
+  "Galti: overload ki ghanti bajne par bhi ek aur aadmi ghus jaana",
+  "Galti: band hote darwaze ko haath se rokna",
+  "Pal: lift jhatke se ruki, dil dhak se reh gaya",
+  "Pal: purani building ki lift mein khad-khad ki awaaz sun kar darr",
+  "Galat soch: lift sirf ek rassi par latki hoti hai",
+  "Galat soch: girti lift mein aakhri pal kood jaao to bach jaaoge",
+  "Chuna (darr + what if): lift ki rassi toot jaaye to kya hum seedhe girenge?"
+ ],
+ "scenes": [
+  {
+   "show": "Sirf *rassi* ke bharose?",
+   "say": "लिफ़्ट की रस्सी टूट जाए, तो क्या आप सीधे नीचे गिरेंगे?",
+   "say_roman": "Lift ki rassi toot jaaye, toh kya aap seedhe neeche girenge?",
+   "video_query": "elevator",
+   "video_file": "blender-clips/s0.mp4",
+   "sfx": "room_tone/quiet"
+  },
+  {
+   "show": "Andar ka *shaft*",
+   "say": "रोज़ लिफ़्ट लेते हैं, पर सुरक्षा दीवार के पीछे छिपी है।",
+   "say_roman": "Roz lift lete hain, par suraksha deewar ke peeche chhipi hai.",
+   "video_query": "elevator",
+   "video_file": "blender-clips/s1.mp4"
+  },
+  {
+   "show": "Is lift mein *6*",
+   "say": "लिफ़्ट चार से आठ स्टील रस्सियों पर लटकी होती है।",
+   "say_roman": "Lift chaar se aath steel rassiyon par latki hoti hai.",
+   "video_query": "elevator",
+   "video_file": "blender-clips/s2.mp4"
+  },
+  {
+   "show": "*Ek* rassi bhi kaafi",
+   "say": "और हर रस्सी अकेले पूरी लिफ़्ट का वज़न सँभाल सकती है।",
+   "say_roman": "Aur har rassi akele poori lift ka wazan sambhaal sakti hai.",
+   "video_query": "elevator",
+   "video_file": "blender-clips/s3.mp4"
+  },
+  {
+   "show": "*Free fall?*",
+   "say": "मान लीजिए, सारी रस्सियाँ टूट गईं। [short pause] लिफ़्ट गिरने लगी!",
+   "say_roman": "Maan lijiye, saari rassiyan toot gayin. Lift girne lagi!",
+   "video_query": "elevator",
+   "video_file": "blender-clips/s4.mp4"
+  },
+  {
+   "show": "Upar *machine room*",
+   "say": "पर ऊपर लगा ये पहिया, गवर्नर, लिफ़्ट की रफ़्तार से घूमता है।",
+   "say_roman": "Par upar laga ye pahiya, governor, lift ki raftaar se ghoomta hai.",
+   "video_query": "elevator",
+   "video_file": "blender-clips/s5.mp4",
+   "sfx": "fridge/hum"
+  },
+  {
+   "show": "Tez ghooma, to *atka*",
+   "say": "रफ़्तार बढ़ी, तो भारी टुकड़े बाहर फैलकर पहिया रोक देते हैं।",
+   "say_roman": "Raftaar badhi, toh bhaari tukde bahar phailkar pahiya rok dete hain.",
+   "video_query": "elevator",
+   "video_file": "blender-clips/s6.mp4"
+  },
+  {
+   "show": "Rail par *ragad*",
+   "say": "रुकी रस्सी लिफ़्ट का लीवर खींचती है, [short pause] और ब्रेक पटरी को जकड़ लेते हैं।",
+   "say_roman": "Ruki rassi lift ka lever kheenchti hai, aur brake patri ko jakad lete hain.",
+   "video_query": "elevator",
+   "video_file": "blender-clips/s7.mp4",
+   "sfx": "brake_drum/hit"
+  },
+  {
+   "show": "*1854*, New York",
+   "say": "लिफ़्ट जल्दी रुक जाती है। [short pause] अठारह सौ चौवन में ओटिस ने रस्सी कटवाकर यही दिखाया था।",
+   "say_roman": "Lift jaldi ruk jaati hai. 1854 mein Otis ne rassi katwakar yahi dikhaya tha.",
+   "video_query": "elevator",
+   "video_file": "blender-clips/s8.mp4"
+  },
+  {
+   "show": "*Peela* alarm button",
+   "say": "अटक जाए, तो अलार्म दबाइए, दरवाज़ा मत खोलिए। [short pause] आप लिफ़्ट लेते हैं, या सीढ़ियाँ?",
+   "say_roman": "Atak jaaye, toh alarm dabaiye, darwaza mat kholiye. Aap lift lete hain, ya seedhiyan?",
+   "video_query": "elevator",
+   "video_file": "blender-clips/s9.mp4"
+  }
+ ],
+ "follow": {
+  "show": "Agli reel: building par bijli gire to? Follow ya subscribe karein",
+  "say": "अगली reel: बिल्डिंग पर बिजली गिरे तो? देखने के लिए follow या subscribe करें।"
+ },
+ "hook_options": [
+  {
+   "say": "लिफ़्ट की रस्सी टूट जाए, तो क्या आप सीधे नीचे गिरेंगे?",
+   "show": "Sirf *rassi* ke bharose?",
+   "score": 8,
+   "style": "what if"
+  },
+  {
+   "say": "बारहवीं मंज़िल पर लिफ़्ट की रस्सी टूटी, फिर क्या होगा?",
+   "show": "*12vi* manzil",
+   "score": 10,
+   "style": "what if"
+  },
+  {
+   "say": "लिफ़्ट एक रस्सी पर नहीं लटकी होती।",
+   "show": "*Ek* rassi?",
+   "score": 8,
+   "style": "myth vs fact"
+  },
+  {
+   "say": "लिफ़्ट के ऊपर एक पहिया आपकी जान बचाता है।",
+   "show": "Upar *kya* hai?",
+   "score": 8,
+   "style": "something nobody notices"
+  },
+  {
+   "say": "लिफ़्ट गिरने से कौन रोकता है?",
+   "show": "*Free fall* kyun nahi?",
+   "score": 8,
+   "style": "why"
+  }
+ ]
+}
