@@ -1,4 +1,5 @@
 """Post one approved reel to YouTube as a public Short through Buffer. Usage: yt_post.py VIDEO SCRIPT.json"""
+import pathlib
 import base64
 import json
 import os
@@ -7,6 +8,7 @@ import time
 import requests
 
 AUTH = {}
+WIDE = json.loads((pathlib.Path(__file__).resolve().parent.parent / "config.json").read_text()).get("wide_hashtags", [])
 # The science channel, by name. Buffer also holds the kids' channel, which must never get these reels.
 CHANNEL_NAMES = {"abhishek jaiswal", "its ai abhishek"}
 
@@ -42,7 +44,7 @@ def upload(video, script):
     up.raise_for_status()
     asset = up.json()["id"]
 
-    text = script["caption"] + "\n\n" + " ".join(script["hashtags"] + ["#Shorts"])
+    text = script["caption"] + "\n\n" + " ".join(list(dict.fromkeys(script["hashtags"] + WIDE))[:14] + ["#Shorts"])
     q = """mutation($input: CreatePostInput!) { createPost(input: $input) {
       ... on PostActionSuccess { post { id status } } ... on MutationError { message } } }"""
     inp = {"channelId": channel, "text": text, "schedulingType": "automatic", "mode": "shareNow",

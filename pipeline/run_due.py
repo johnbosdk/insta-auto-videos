@@ -315,7 +315,10 @@ def process(path, cfg, dry_run=False):
             return fail(path, script, f"publish failed {script['attempts']} times: {e}")
         write_json(path, script)
         raise
-    fb = facebook.maybe_finish(cfg, fb_prep, caption)
+    # Instagram allows 5 hashtags; Facebook takes the extra ones too
+        extra = " ".join(t for t in cfg.get("wide_hashtags", []) if t not in script["hashtags"])
+        fb = facebook.maybe_finish(cfg, fb_prep, caption.replace(" ".join(script["hashtags"]),
+                                   " ".join(script["hashtags"] + [extra]).strip(), 1))
     rec = dict(script)
     rec.update(res)
     if fb is not None:
