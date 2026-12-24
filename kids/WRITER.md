@@ -20,6 +20,15 @@ The **parent** picks the video, the **child** decides whether to stay. Before th
 
 **Lessons from the first Short (looked at on 24 Dec 2026):** Pihu stood still with the mango for about 4 seconds, the whole story stayed in one place with people mostly standing, and the problem ("नहीं! ये मेरा है!") came only after about 10 seconds. So: the problem or funny mistake is on screen within 2 seconds, no pose is held longer than 1.5 seconds, the camera or place changes in every scene, and the title is short. A slow first line ("रात हो गई थी...") is cut or moved: for sheru_brush open on 1c, 2s ("शेरू, तुमने ब्रश किया?" "नहीं!") with Sheru sneaking off to bed; those voices exist.
 
+**Honest ways to be recommended (the user asked for this, 24 Dec 2026):**
+- Write 8 openings before the story: a funny mistake, a surprise, a question the child wants to shout the answer to, something hidden, something far too big or small. Use the strongest; the first picture alone, with no sound, must show the problem.
+- Loop: the last picture leads back into the first, so that it plays again without a jump. No goodbye, no logo at the end. Aim for 20-30 seconds.
+- One surprise in the middle, so there is a reason to stay.
+- Something to do along with it (count, copy, shout the answer).
+- Use the calendar: festivals, seasons, school days, made 2-3 days before. Next: New Year, Makar Sankranti (kites, 14 Jan), Republic Day (26 Jan), Holi.
+- What does well becomes a series with the same friend and a new problem.
+- Never: false or frightening titles or covers, tags that do not fit, bought views, the same video again, famous characters' names. They can cost the channel its recommendations or its earnings.
+
 ## Library
 See it: `python catalogue.py [place..]`, `python faces.py [a,b,c]`, `python thing_sheet.py [name,name]` draw into cat/.
 - **42 places.** places.py: meadow, beach, snow, night, bedroom, bathroom, classroom, jungle, farm, space, underwater, rainbow. places2.py: village, city, market, river, harbour, park, station, desert, mountain, kitchen, autumn, palace, rainy, living. places3.py: reading (library), checkup (doctor's room), playground (football), sunflowers, falls, isle, camp, mela (fair), polar, candy, dinoland, rooftop (kites), toyroom, stage_show, fairywood, works (building site). In story.py write `PLACE='river'`, or a list with one name a scene.
