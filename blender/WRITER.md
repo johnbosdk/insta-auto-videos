@@ -69,4 +69,4 @@ if), views, share of the length watched, comments, shares. After 7 reels, use th
 - The "next reel" line stays if followers grow by more than 3 in those 7 days (3 in total on 24 Dec).
 - What fails is removed from this file. Posted videos are never deleted or changed.
 
-Next topic (promised in the last reel): none yet
+Next topic (promised in the last reel): lift ki rassi toot jaaye to? (lift safety brakes: overspeed governor and safety gear)
