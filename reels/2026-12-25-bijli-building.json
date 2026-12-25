@@ -6,7 +6,7 @@
  "label": "Jaano Kyun",
  "gemini_voice": "Puck",
  "title": "Building par bijli gire, to current kahan jaata hai?",
- "caption": "Building par bijli gire, to current kahan jaata hai? ⚡\nRod use pakadti hai, moti patti neeche laati hai, earth pit zameen mein faila deta hai.\n\nAapki chhat par ye rod hai?",
+ "caption": "Building par bijli gire, to current kahan jaata hai? ⚡\nRod use pakadti hai, moti patti neeche laati hai, earth pit zameen mein faila deta hai.\n\nAapki building par ye rod hai?",
  "hashtags": [
   "#viralreels",
   "#trending",
@@ -51,8 +51,8 @@
   },
   {
    "show": "Bina *rod* ki chhat",
-   "say": "बिना सुरक्षा, करंट दीवार की नमी में घुसकर उसे भाप बना देता है।",
-   "say_roman": "Bina suraksha, current deewar ki nami mein ghuskar use bhaap bana deta hai.",
+   "say": "बिना सुरक्षा, करंट दीवार की नमी को भाप बना देता है।",
+   "say_roman": "Bina suraksha, current deewar ki nami ko bhaap bana deta hai.",
    "video_query": "lightning",
    "video_file": "blender-clips/s2.mp4"
   },
@@ -65,8 +65,8 @@
   },
   {
    "show": "Naam: *lightning conductor*",
-   "say": "इसलिए ऊँची इमारतों पर एक नुकीली धातु की छड़ लगती है।",
-   "say_roman": "Isliye oonchi imaaraton par ek nukeeli dhaatu ki chhad lagti hai.",
+   "say": "इसलिए ऊँची इमारतों पर नुकीली धातु की छड़ लगती है।",
+   "say_roman": "Isliye oonchi imaaraton par nukeeli dhaatu ki chhad lagti hai.",
    "video_query": "lightning",
    "video_file": "blender-clips/s4.mp4",
    "sfx": "rain/roof"
@@ -80,15 +80,15 @@
   },
   {
    "show": "Hawa mein *milan*",
-   "say": "बिजली टेढ़े कदमों में उतरती है, छड़ से चिंगारी ऊपर उठती है।",
-   "say_roman": "Bijli tedhe kadmon mein utarti hai, chhad se chingaari upar uthti hai.",
+   "say": "बिजली टेढ़े कदमों में उतरती है, छड़ से चिंगारी उठती है।",
+   "say_roman": "Bijli tedhe kadmon mein utarti hai, chhad se chingaari uthti hai.",
    "video_query": "lightning",
    "video_file": "blender-clips/s6.mp4"
   },
   {
    "show": "*Metal* ka aasaan rasta",
-   "say": "दोनों मिलते ही, पूरा करंट छड़ में उतरता है, ईंटों में नहीं।",
-   "say_roman": "Dono milte hi, poora current chhad mein utarta hai, eenton mein nahin.",
+   "say": "मिलते ही पूरा करंट धातु में उतरता है, ईंटों में नहीं।",
+   "say_roman": "Milte hi poora current dhaatu mein utarta hai, eenton mein nahin.",
    "video_query": "lightning",
    "video_file": "blender-clips/s7.mp4"
   },
@@ -107,9 +107,9 @@
    "video_file": "blender-clips/s9.mp4"
   },
   {
-   "show": "Karib *3 metre* gehra",
-   "say": "नीचे ज़मीन में अर्थ पिट है: गहरी छड़, कोयला और नमक।",
-   "say_roman": "Neeche zameen mein earth pit hai: gehri chhad, koyla aur namak.",
+   "show": "Karib *3 metre* gehra pipe",
+   "say": "नीचे अर्थ पिट में गहरे पाइप के चारों ओर कोयला और नमक होता है।",
+   "say_roman": "Neeche earth pit mein gehre pipe ke chaaron or koyla aur namak hota hai.",
    "video_query": "lightning",
    "video_file": "blender-clips/s10.mp4"
   },
@@ -122,8 +122,8 @@
   },
   {
    "show": "Aaj *chhat* dekhiye",
-   "say": "मोबाइल टावर पर भी यही छड़ होती है। आपकी छत पर है?",
-   "say_roman": "Mobile tower par bhi yahi chhad hoti hai. Aapki chhat par hai?",
+   "say": "मोबाइल टावर पर भी यही छड़ होती है। आपकी बिल्डिंग पर है?",
+   "say_roman": "Mobile tower par bhi yahi chhad hoti hai. Aapki building par hai?",
    "video_query": "lightning",
    "video_file": "blender-clips/s12.mp4"
   }
