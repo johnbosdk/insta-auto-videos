@@ -62,48 +62,69 @@
    "video_file": "blender-clips/s3.mp4"
   },
   {
+   "show": "Doosri taraf *counterweight*",
+   "say": "रस्सियों की दूसरी तरफ़ भारी काउंटरवेट लटका होता है, तराज़ू की तरह।",
+   "say_roman": "Rassiyon ki doosri taraf bhaari counterweight latka hota hai, taraazu ki tarah.",
+   "video_query": "elevator",
+   "video_file": "blender-clips/s4.mp4"
+  },
+  {
    "show": "*Free fall?*",
    "say": "मान लीजिए, सारी रस्सियाँ टूट गईं। [short pause] लिफ़्ट गिरने लगी!",
    "say_roman": "Maan lijiye, saari rassiyan toot gayin. Lift girne lagi!",
    "video_query": "elevator",
-   "video_file": "blender-clips/s4.mp4"
+   "video_file": "blender-clips/s5.mp4"
   },
   {
    "show": "Upar *machine room*",
    "say": "पर ऊपर लगा ये पहिया, गवर्नर, लिफ़्ट की रफ़्तार से घूमता है।",
    "say_roman": "Par upar laga ye pahiya, governor, lift ki raftaar se ghoomta hai.",
    "video_query": "elevator",
-   "video_file": "blender-clips/s5.mp4",
+   "video_file": "blender-clips/s6.mp4",
    "sfx": "fridge/hum"
+  },
+  {
+   "show": "*Speed* ka pehredaar",
+   "say": "इसकी अलग रस्सी लिफ़्ट से बँधी है, तो लिफ़्ट जितनी तेज़, ये उतना तेज़।",
+   "say_roman": "Iski alag rassi lift se bandhi hai, toh lift jitni tez, ye utna tez.",
+   "video_query": "elevator",
+   "video_file": "blender-clips/s7.mp4"
   },
   {
    "show": "Tez ghooma, to *atka*",
    "say": "रफ़्तार बढ़ी, तो भारी टुकड़े बाहर फैलकर पहिया रोक देते हैं।",
    "say_roman": "Raftaar badhi, toh bhaari tukde bahar phailkar pahiya rok dete hain.",
    "video_query": "elevator",
-   "video_file": "blender-clips/s6.mp4"
+   "video_file": "blender-clips/s8.mp4"
   },
   {
    "show": "Rail par *ragad*",
    "say": "रुकी रस्सी लिफ़्ट का लीवर खींचती है, [short pause] और ब्रेक पटरी को जकड़ लेते हैं।",
    "say_roman": "Ruki rassi lift ka lever kheenchti hai, aur brake patri ko jakad lete hain.",
    "video_query": "elevator",
-   "video_file": "blender-clips/s7.mp4",
+   "video_file": "blender-clips/s9.mp4",
    "sfx": "brake_drum/hit"
+  },
+  {
+   "show": "Gaddhe mein *buffer*",
+   "say": "सबसे नीचे स्प्रिंग वाले बफ़र भी होते हैं, अगर लिफ़्ट नीचे तक चली जाए।",
+   "say_roman": "Sabse neeche spring wale buffer bhi hote hain, agar lift neeche tak chali jaaye.",
+   "video_query": "elevator",
+   "video_file": "blender-clips/s10.mp4"
   },
   {
    "show": "*1854*, New York",
    "say": "लिफ़्ट जल्दी रुक जाती है। [short pause] अठारह सौ चौवन में ओटिस ने रस्सी कटवाकर यही दिखाया था।",
    "say_roman": "Lift jaldi ruk jaati hai. 1854 mein Otis ne rassi katwakar yahi dikhaya tha.",
    "video_query": "elevator",
-   "video_file": "blender-clips/s8.mp4"
+   "video_file": "blender-clips/s11.mp4"
   },
   {
    "show": "*Peela* alarm button",
    "say": "अटक जाए, तो अलार्म दबाइए, दरवाज़ा मत खोलिए। [short pause] आप लिफ़्ट लेते हैं, या सीढ़ियाँ?",
    "say_roman": "Atak jaaye, toh alarm dabaiye, darwaza mat kholiye. Aap lift lete hain, ya seedhiyan?",
    "video_query": "elevator",
-   "video_file": "blender-clips/s9.mp4"
+   "video_file": "blender-clips/s12.mp4"
   }
  ],
  "follow": {

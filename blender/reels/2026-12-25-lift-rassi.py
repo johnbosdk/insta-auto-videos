@@ -1,6 +1,6 @@
 """25 Dec 2026 (10:30) reel: what if the lift's ropes break? (overspeed governor and safety gear)
 One scene per run:  python blender/reels/2026-12-25-lift-rassi.py SCENE stills|full OUTDIR
-Everything is modelled here (building section, lift shaft, car, counterweight, machine room, governor, safety gear,
+Thirteen scenes (run order at the bottom). Everything is modelled here (building section, lift shaft, car, counterweight, machine room, governor, safety gear,
 an 1854-style hoist); no outside assets. Ten scenes. Units: 1 = 1 m."""
 import sys, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
@@ -191,12 +191,13 @@ def spring(m, loc, r, h, turns=5, wire=0.006, axis="z"):
 
 # ------------------------------------------------------------------ the shaft
 
-def shaft(M, z0=PIT, z1=MRZ - 0.3, bands=True, lamps=(), pit=True, top=True, mass=True):
+def shaft(M, z0=PIT, z1=MRZ - 0.3, bands=True, lamps=(), pit=True, top=True, mass=True, left=True):
     h, zm = z1 - z0, (z0 + z1) / 2
+    sides = (-1, 1) if left else (1,)
     if mass:                                     # the building beside the shaft, seen cut open
-        for s in (-1, 1):
+        for s in sides:
             box(M["cut"], (3.5, 2.55, h), (s * 3.3, 0.025, zm), bevel=0)
-    for s in (-1, 1):
+    for s in sides:
         box(M["conc"], (0.25, YB - YF + 0.45, h), (s * (XW + 0.125), (YF + YB) / 2, zm), bevel=0)
     box(M["conc"], (2 * XW + 0.5, 0.25, h), (0, YB + 0.125, zm), bevel=0)
     for s in (-1, 1):
@@ -932,4 +933,95 @@ def s9():
     return up
 
 
-run([s0, s1, s2, s3, s4, s5, s6, s7, s8, s9], world=world)
+# ------------------------------------------------------------------ three more scenes (13 in all)
+
+def n1():
+    """Rassi ke doosre sire par bhaari counterweight latka hota hai, taraazu ki tarah.  -- side cut: car up, weight down"""
+    M = mats()
+    shaft(M, 4.0, 17.0, bands=False, lamps=(6, 9, 12), mass=False, left=False); gov_ropes(M, 4.0, 17.0)
+    box(M["cut"], (3.0, 1.5, 13.0), (0.15, 2.05, 10.5), bevel=0)                         # building behind the shaft
+    box(M["cut"], (3.0, 1.5, 13.0), (0.15, -1.95, 10.5), bevel=0)                        # and in front of it
+    lift = Lift(M, 7.6)
+    light("AREA", (-4.0, -1.5, 12.5), 160, (0.9, 0.93, 1.0), 3.0, look=(0, 0.3, 10))
+    light("AREA", (-3.0, 2.5, 8.0), 60, (1.0, 0.88, 0.7), 2.0, look=(0, 0.5, 10))
+    cg = glow((1.0, 0.7, 0.15), 0.0)
+    for k in range(18):                                                                 # hazard stripes on the weight
+        o = box(cg if k % 2 == 0 else M["black"], (0.012, 0.172, 0.15), (-0.616, CWY, 0.075 + 0.15 * k), bevel=0)
+        o.parent = lift.cw; o.location = (-0.616, CWY, 0.075 + 0.15 * k)
+    def up(t):
+        lift.set(7.6 + 2.6 * smooth(0.0, 1.0, t))
+        strength(cg, 0.4 + 1.2 * smooth(0.15, 0.35, t))
+        camera((-3.4, 0.42, 9.8 + 0.6 * t), (0.0, 0.42, 9.9 + 0.6 * t), 27)
+    return up
+
+
+def n2():
+    """Iski alag rassi lift se bandhi hai, to lift jitni tez, ye utna tez.  -- the clamp on the car holds the governor rope"""
+    M = mats(); z0 = 9.0
+    shaft(M, 6.0, MRZ - 0.3, bands=False, lamps=(9, 12, 15)); lift = Lift(M, z0); P = lift.P
+    strands = [Rope(M["rope"], GX - GR, GY, 0.0055), Rope(M["rope"], GX + GR, GY, 0.0055)]
+    for r in strands:
+        r.set(6.0, MRZ)
+    mk = glow((1.0, 0.8, 0.1), 2.5)
+    marks = []
+    for side in (0, 1):
+        for k in range(14):
+            bpy.ops.mesh.primitive_cylinder_add(radius=0.009, depth=0.06, vertices=12)
+            marks.append((put(bpy.context.object, mk), side, k))
+    light("AREA", (0.0, -3.0, z0 + 5.0), 90, (0.9, 0.93, 1.0), 2.5, look=(0.9, -0.86, z0 + 4.0))
+    ring = glow((0.3, 0.8, 1.0), 0.0)
+    bpy.ops.mesh.primitive_torus_add(major_radius=0.07, minor_radius=0.006, location=(GX - GR, -0.86, 3.03),
+                                     rotation=(math.pi / 2, 0, 0))
+    rg = put(bpy.context.object, ring); rg.parent = P["root"]
+    def up(t):
+        d = 4.0 * t * 1.0                                  # the car goes up at 1 m/s
+        lift.set(z0 + d)
+        for o, side, k in marks:
+            if side == 0:
+                z = z0 + 3.03 + 0.9 * (k - 3) + d          # tied to the car: goes up with it
+            else:
+                z = z0 + 3.03 + ((0.9 * k - d) % 12.6) - 3.0   # the other strand comes down
+            o.location = (GX - GR if side == 0 else GX + GR, GY, z)
+        strength(ring, 4.0 * smooth(0.1, 0.25, t))
+        k = smooth(0, 1, t)
+        camera((0.35, -1.75, z0 + d + 2.75), (0.92, -0.86, z0 + d + 3.35 + 0.5 * k), 28)
+    return up
+
+
+def n3():
+    """Sabse neeche spring wale buffer bhi hote hain, agar lift neeche tak chali jaaye.  -- the pit: car settles on springs"""
+    M = mats()
+    shaft(M, PIT, 6.0, bands=False, lamps=(0,), pit=False); gov_ropes(M, PIT, 6.0)
+    box(M["conc"], (8.0, 9.0, 0.3), (0, -3.0, PIT - 0.15), bevel=0)
+    box(M["cut"], (8.0, 0.3, 1.2), (0, -6.0, PIT + 0.45), bevel=0)
+    lift = Lift(M, 0.6)
+    bufs = []
+    for x in (-0.4, 0.4):
+        cyl(M["red"], 0.12, 0.08, (x, 0, PIT + 0.04), v=24, bevel=0.01)
+        root = empty("buf", (x, 0, PIT + 0.08)); objs = spring(M["steel"], (x, 0, PIT + 0.08), 0.08, 0.5, 6, 0.012)
+        for o in objs:
+            o.parent = root; o.location = (0, 0, o.location.z - (PIT + 0.08))
+        top = cyl(M["red"], 0.1, 0.03, (x, 0, PIT + 0.6), v=24, bevel=0.005)
+        bufs.append((root, top))
+    cyl(M["red"], 0.12, 0.08, (0, CWY, PIT + 0.04), v=24, bevel=0.01)
+    spring(M["steel"], (0, CWY, PIT + 0.08), 0.08, 0.45, 6, 0.012)
+    cyl(M["steel"], GR, 0.04, (GX, GY, PIT + 0.45), (math.pi / 2, 0, 0), v=32, bevel=0.005)
+    box(M["iron"], (0.5, 0.05, 0.05), (GX - 0.2, GY + 0.05, PIT + 0.45), bevel=0.01)
+    box(M["lamp"], (0.22, 0.05, 0.07), (-0.9, YB - 0.03, PIT + 1.0), bevel=0.01)
+    point((-0.9, YB - 0.2, PIT + 1.0), 6)
+    light("AREA", (-1.5, -3.5, 1.0), 70, (0.9, 0.93, 1.0), 2.5, look=(0, 0, PIT + 0.4))
+    contact = PIT + 0.615 + 0.39                       # car floor height when the plank touches the buffers
+    def up(t):
+        k = smooth(0.0, 0.62, t)
+        zc = 0.6 + (contact - 0.6) * k
+        sq = 0.09 * smooth(0.58, 0.74, t) - 0.015 * math.exp(-max(0, t - 0.74) * 15) * math.sin(max(0, t - 0.74) * 50)
+        zc -= sq
+        lift.set(zc)
+        for root, top in bufs:
+            f = (0.5 - sq) / 0.5
+            root.scale = (1, 1, f); top.location.z = PIT + 0.08 + 0.5 * f + 0.015
+        camera((-0.75, -1.9, PIT + 1.05), (0.05, 0.0, PIT + 0.3), 24)
+    return up
+
+
+run([s0, s1, s2, s3, n1, s4, s5, n2, s6, s7, n3, s8, s9], world=world)

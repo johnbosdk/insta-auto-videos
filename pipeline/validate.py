@@ -142,8 +142,8 @@ def problems(script, path=None):
     if scenes and str(script.get("post_at", "")) >= "2026-12-19" and "?" not in TAG.sub(" ", scenes[-1].get("say", "")):
         p.append("the last scene must ask the viewer one genuine question (ending with ?) about their own life, "
                  "city or guess")
-    if scenes and not 55 <= total <= 120:
-        p.append(f"narration should total 55-120 words (has {total}); shorter reels get watched to the end")
+    if scenes and not 55 <= total <= 160:     # 25 Dec 2026: realistic reels are 45-60 s (140-160 words, blender/WRITER.md)
+        p.append(f"narration should total 55-160 words (has {total})")
     visual = sum(1 for sc in scenes if sc.get("image") or sc.get("image_query") or sc.get("svg")
                  or sc.get("three") or "same_as" in sc or sc.get("video") or sc.get("video_query"))
     if scenes and visual < len(scenes) / 2:
