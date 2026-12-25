@@ -1,0 +1,192 @@
+{
+  "id": "2026-12-25-bijli-building",
+  "post_at": "2026-12-25T20:30:00+05:30",
+  "lang": "hinglish",
+  "category": "nature",
+  "label": "Jaano Kyun",
+  "gemini_voice": "Puck",
+  "title": "Building par bijli gire, to current kahan jaata hai?",
+  "caption": "Building par bijli gire, to current kahan jaata hai? ⚡\nRod use pakadti hai, moti patti neeche laati hai, earth pit zameen mein faila deta hai.\n\nAapki building par ye rod hai?",
+  "hashtags": [
+    "#viralreels",
+    "#trending",
+    "#hindifacts",
+    "#lightning",
+    "#thunderstorm"
+  ],
+  "sources": [
+    "https://www.weather.gov/safety/lightning-power",
+    "https://www.weather.gov/safety/lightning-science-negative-charged-flash",
+    "https://stormhighway.com/lightning_rods_attract_lightning_myth.php",
+    "https://en.wikipedia.org/wiki/Lightning_rod",
+    "https://www.electricaltechnology.org/?p=62360"
+  ],
+  "audience": [
+    "Darr: toofaan mein chhat par the aur zor se bijli kadki",
+    "Darr: bijli giri to TV, fridge, wiring sab jal jaayega",
+    "Galti: bijli kadakte waqt chhat se kapde utaarne jaana",
+    "Galti: baarish mein ped ke neeche khade ho jaana",
+    "Pal: raat ko itni zor se kadki ki khidki hil gayi",
+    "Pal: kadak ke saath hi light chali gayi",
+    "Galat soch: chhat ki nukeeli rod bijli ko kheench laati hai",
+    "Galat soch: building par giri to poori building mein current daudega",
+    "Chuna (darr + what if): meri building par bijli giri to current kahan jaayega?"
+  ],
+  "scenes": [
+    {
+      "show": "Seedha *aapke ghar* mein?",
+      "say": "आपकी बिल्डिंग पर बिजली गिरी, तो करंट कहाँ जाएगा?",
+      "say_roman": "Aapki building par bijli giri, toh current kahan jaayega?",
+      "video_query": "lightning",
+      "video_file": "blender-clips/s0.mp4",
+      "sfx": "thunder/crack"
+    },
+    {
+      "show": "Suraj se *5 guna* garam",
+      "say": "उसमें अक्सर तीस हज़ार एम्पियर होते हैं, पंखे से लगभग लाख गुना।",
+      "say_roman": "Usmein aksar tees hazaar ampere hote hain, pankhe se lagbhag laakh guna.",
+      "video_query": "lightning",
+      "video_file": "blender-clips/s1.mp4",
+      "sfx": "rain/window"
+    },
+    {
+      "show": "Bina *rod* ki chhat",
+      "say": "बिना सुरक्षा, करंट दीवार की नमी को भाप बना देता है।",
+      "say_roman": "Bina suraksha, current deewar ki nami ko bhaap bana deta hai.",
+      "video_query": "lightning",
+      "video_file": "blender-clips/s2.mp4"
+    },
+    {
+      "show": "Bhaap ka *dhamaka*",
+      "say": "दीवार की ईंटें चटकती हैं, प्लास्टर उड़ता है, तारें जल सकती हैं।",
+      "say_roman": "Deewar ki eentein chatakti hain, plaster udta hai, taarein jal sakti hain.",
+      "video_query": "lightning",
+      "video_file": "blender-clips/s3.mp4"
+    },
+    {
+      "show": "Naam: *lightning conductor*",
+      "say": "इसलिए ऊँची इमारतों पर नुकीली धातु की छड़ लगती है।",
+      "say_roman": "Isliye oonchi imaaraton par nukeeli dhaatu ki chhad lagti hai.",
+      "video_query": "lightning",
+      "video_file": "blender-clips/s4.mp4",
+      "sfx": "rain/roof"
+    },
+    {
+      "show": "*Magnet* nahi hai",
+      "say": "पर ये छड़ बिजली को खींचती नहीं, पहले पकड़ लेती है।",
+      "say_roman": "Par ye chhad bijli ko kheenchti nahin, pehle pakad leti hai.",
+      "video_query": "lightning",
+      "video_file": "blender-clips/s5.mp4"
+    },
+    {
+      "show": "Hawa mein *milan*",
+      "say": "बिजली टेढ़े कदमों में उतरती है, छड़ से चिंगारी उठती है।",
+      "say_roman": "Bijli tedhe kadmon mein utarti hai, chhad se chingaari uthti hai.",
+      "video_query": "lightning",
+      "video_file": "blender-clips/s6.mp4"
+    },
+    {
+      "show": "*Metal* ka aasaan rasta",
+      "say": "मिलते ही पूरा करंट धातु में उतरता है, ईंटों में नहीं।",
+      "say_roman": "Milte hi poora current dhaatu mein utarta hai, eenton mein nahin.",
+      "video_query": "lightning",
+      "video_file": "blender-clips/s7.mp4"
+    },
+    {
+      "show": "Andar ki *taaron* se door",
+      "say": "मोटी पट्टी, दीवार के बाहर-बाहर, करंट ज़मीन तक ले जाती है।",
+      "say_roman": "Moti patti, deewar ke bahar-bahar, current zameen tak le jaati hai.",
+      "video_query": "lightning",
+      "video_file": "blender-clips/s8.mp4"
+    },
+    {
+      "show": "Patti: *25 mm* chaudi",
+      "say": "पतली तार इतने करंट से पिघल जाती, मोटी पट्टी नहीं।",
+      "say_roman": "Patli taar itne current se pighal jaati, moti patti nahin.",
+      "video_query": "lightning",
+      "video_file": "blender-clips/s9.mp4"
+    },
+    {
+      "show": "Karib *3 metre* gehra pipe",
+      "say": "अर्थ पिट में गहरे पाइप के चारों ओर कोयला और नमक होता है।",
+      "say_roman": "Earth pit mein gehre pipe ke chaaron or koyla aur namak hota hai.",
+      "video_query": "lightning",
+      "video_file": "blender-clips/s10.mp4"
+    },
+    {
+      "show": "Dharti sab *sokh* leti",
+      "say": "गीली मिट्टी में करंट फैलकर ख़त्म होता है, इमारत बचती है।",
+      "say_roman": "Geeli mitti mein current phailkar khatm hota hai, imaarat bachti hai.",
+      "video_query": "lightning",
+      "video_file": "blender-clips/s11.mp4"
+    },
+    {
+      "show": "Aaj *chhat* dekhiye",
+      "say": "मोबाइल टावर की चोटी पर भी यही छड़ है। आपकी बिल्डिंग पर है?",
+      "say_roman": "Mobile tower ki choti par bhi yahi chhad hai. Aapki building par hai?",
+      "video_query": "lightning",
+      "video_file": "blender-clips/s12.mp4"
+    }
+  ],
+  "follow": {
+    "show": "Agli reel: dam ki deewar neeche moti kyun? Follow aur subscribe karein",
+    "say": "अगली reel: बाँध की दीवार नीचे मोटी क्यों? देखने के लिए follow और subscribe करें।"
+  },
+  "hook_options": [
+    {
+      "say": "आपकी बिल्डिंग पर बिजली गिरी, तो करंट कहाँ जाएगा?",
+      "show": "Seedha *aapke ghar* mein?",
+      "score": 8,
+      "style": "what if"
+    },
+    {
+      "say": "आपकी बिल्डिंग पर तीस हज़ार एम्पियर की बिजली गिरे, तो?",
+      "show": "*30,000* ampere chhat par",
+      "score": 10,
+      "style": "what if"
+    },
+    {
+      "say": "छत की ये नुकीली छड़ बिजली को खींचती नहीं।",
+      "show": "*Magnet* nahi hai",
+      "score": 5,
+      "style": "myth vs fact"
+    },
+    {
+      "say": "आपकी छत पर लगी एक छड़ पूरी बिल्डिंग बचाती है।",
+      "show": "Upar *kya* laga hai?",
+      "score": 8,
+      "style": "something nobody notices"
+    },
+    {
+      "say": "बिल्डिंग पर बिजली गिरने से क्या होता है?",
+      "show": "Bijli *giri* to?",
+      "score": 8,
+      "style": "why"
+    }
+  ],
+  "approved_video": true,
+  "media_id": "17918842155285882",
+  "permalink": "https://www.instagram.com/reel/DhYB2Y4PUd3/",
+  "timestamp": "2026-12-25T15:00:04+0000",
+  "trial": false,
+  "facebook": {
+    "video_id": "1172551622414736",
+    "permalink": "https://www.facebook.com/reel/1172551622414736/"
+  },
+  "posted_at": "2026-12-25T15:00:47.447782+00:00",
+  "duration": 46.89,
+  "photo_credits": [],
+  "qa": {
+    "warnings": [],
+    "info": {
+      "duration": 46.89,
+      "loudness_lufs": -14.6,
+      "music_below_voice_db": 25.0,
+      "listen_back_worst": 1.0,
+      "headline_read": [
+        0.81
+      ]
+    }
+  },
+  "unclear_words": []
+}
