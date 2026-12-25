@@ -3,5 +3,49 @@
   "success": true,
   "message": "Video is Processing. To check the status of the video, please follow the instructions listed at https://developers.facebook.com/docs/page-stories-api.",
   "post_id": "1576297500976459"
+ },
+ "1225-s2": {
+  "success": true,
+  "message": "Video is Processing. To check the status of the video, please follow the instructions listed at https://developers.facebook.com/docs/page-stories-api.",
+  "post_id": "1069464709513748"
+ },
+ "1225-s3": {
+  "success": true,
+  "message": "Video is Processing. To check the status of the video, please follow the instructions listed at https://developers.facebook.com/docs/page-stories-api.",
+  "post_id": "2208839270517066"
+ },
+ "1225-s4": {
+  "success": true,
+  "message": "Video is Processing. To check the status of the video, please follow the instructions listed at https://developers.facebook.com/docs/page-stories-api.",
+  "post_id": "29788284940767949"
+ },
+ "1225-s5": {
+  "success": true,
+  "post_id": "1175094551789338"
+ },
+ "1225-s6": {
+  "success": true,
+  "post_id": "1039222142580238"
+ },
+ "1225-s7": {
+  "success": true,
+  "post_id": "1194595940204034"
+ },
+ "1225-p1": {
+  "id": "122101763439594149",
+  "post_id": "1513616035173534_122101763469594149",
+  "scheduled": false
+ },
+ "1225-p2": {
+  "id": "122101763595594149",
+  "scheduled": true
+ },
+ "1225-p3": {
+  "id": "122101763757594149",
+  "scheduled": true
+ },
+ "1225-p4": {
+  "id": "122101764057594149",
+  "scheduled": true
  }
 }
