@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25T16:00:06.693090+00:00",
+  "updated_at": "2026-12-25T16:40:50.096534+00:00",
   "account": {
     "username": "its.ai.abhishek",
     "followers_count": 3,
@@ -17,11 +17,11 @@
   "by_language": {
     "hinglish": {
       "videos": 31,
-      "avg_views": 539.4,
-      "avg_reach": 481.8,
+      "avg_views": 539.9,
+      "avg_reach": 482.2,
       "avg_shares": 0.2,
       "avg_saved": 0.4,
-      "avg_ig_reels_avg_watch_time": 12553.8
+      "avg_ig_reels_avg_watch_time": 12550.9
     },
     "en": {
       "videos": 1,
@@ -131,21 +131,21 @@
     },
     "10": {
       "videos": 3,
-      "avg_views": 643.7,
-      "avg_reach": 587.7,
+      "avg_views": 649.0,
+      "avg_reach": 591.7,
       "avg_shares": 0.0,
       "avg_saved": 0.0,
-      "avg_ig_reels_avg_watch_time": 11441.3
+      "avg_ig_reels_avg_watch_time": 11411.7
     }
   },
   "by_label": {
     "Jaano Kyun": {
       "videos": 18,
-      "avg_views": 666.0,
-      "avg_reach": 583.7,
+      "avg_views": 666.9,
+      "avg_reach": 584.3,
       "avg_shares": 0.3,
       "avg_saved": 0.6,
-      "avg_ig_reels_avg_watch_time": 12993.1
+      "avg_ig_reels_avg_watch_time": 12988.2
     },
     "Jaano Kaise": {
       "videos": 7,
@@ -241,15 +241,15 @@
       "hour_ist": 10,
       "duration": 59.96,
       "permalink": "https://www.instagram.com/reel/DhXA_GlpIyG/",
-      "views": 575,
-      "reach": 524,
+      "views": 591,
+      "reach": 536,
       "likes": 2,
       "comments": 0,
       "shares": 0,
       "saved": 0,
       "total_interactions": 2,
-      "ig_reels_avg_watch_time": 16505,
-      "ig_reels_video_view_total_time": 8847124
+      "ig_reels_avg_watch_time": 16416,
+      "ig_reels_video_view_total_time": 8996049
     },
     {
       "id": "2026-12-24-cooker-seeti",
