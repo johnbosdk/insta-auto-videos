@@ -32,3 +32,7 @@ YouTube does not pay for generic, templated, mass-produced videos. Every video m
 - No health, money, legal or political advice, and no AI persona posing as an expert.
 - Keep the AI disclosure and "Voice: AI" line as they are unless the user says otherwise.
 If it would look like a copy of an earlier one with a new topic, rework it or publish nothing.
+
+## Upload time (user, 25 Dec 2026)
+Publish at about 16:00 IST (YouTube evening traffic). Render and check first; if ready early, wait and dispatch the
+upload run at 15:50 IST. If ready later, upload at once.
