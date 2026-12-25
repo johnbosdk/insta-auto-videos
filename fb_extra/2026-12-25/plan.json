@@ -1,0 +1,57 @@
+{
+ "stories": [
+  {
+   "id": "1225-s1",
+   "video": "2026-12-25-lift-rassi.mp4"
+  },
+  {
+   "id": "1225-s2",
+   "video": "2026-12-24-cooker-seeti.mp4"
+  },
+  {
+   "id": "1225-s3",
+   "video": "2026-12-24-patri-patthar.mp4"
+  },
+  {
+   "id": "1225-s4",
+   "video": "blender-manhole-test.mp4"
+  },
+  {
+   "id": "1225-s5",
+   "image": "fb_extra/2026-12-25/story-webb-5.jpg"
+  },
+  {
+   "id": "1225-s6",
+   "image": "fb_extra/2026-12-25/story-webb-344.jpg"
+  },
+  {
+   "id": "1225-s7",
+   "image": "fb_extra/2026-12-25/story-webb-deep.jpg"
+  }
+ ],
+ "posts": [
+  {
+   "id": "1225-p1",
+   "image": "fb_extra/2026-12-25/post-manhole.jpg",
+   "caption": "Sadak ke dhakkan gol kyun? Gol dhakkan apne hi chhed mein gir nahi sakta, kyunki uski chaudai har taraf barabar hoti hai.\n\nAapki gali ka dhakkan gol hai ya chaukor?\n\n#viral #trending #explore #reels #facts #hindifacts #science #jaanokyun #maths #engineering"
+  },
+  {
+   "id": "1225-p2",
+   "image": "fb_extra/2026-12-25/post-patri.jpg",
+   "at": "2026-12-25T17:10:00+05:30",
+   "caption": "Patri ke neeche patthar kyun? Ye train ka wazan baantte hain, sleeper ko jakad kar rakhte hain aur paani nikalne dete hain.\n\nAapke ghar ke paas se kaunsi train guzarti hai?\n\n#viral #trending #explore #reels #facts #hindifacts #science #jaanokyun #railway #indianrailways"
+  },
+  {
+   "id": "1225-p3",
+   "image": "fb_extra/2026-12-25/post-cooker.jpg",
+   "at": "2026-12-26T13:20:00+05:30",
+   "caption": "Seeti ka chhed band ho jaaye to? Aam taur par cooker nahi phatta: safety valve khul jaata hai. Phir bhi chhed saaf rakhiye.\n\nAapke ghar dal kitni seeti mein pakti hai?\n\n#viral #trending #explore #reels #facts #hindifacts #science #jaanokyun #cooker #kitchen"
+  },
+  {
+   "id": "1225-p4",
+   "image": "fb_extra/2026-12-25/post-lift.jpg",
+   "at": "2026-12-26T17:10:00+05:30",
+   "caption": "Lift ki rassi toot jaaye to? Kai rassiyon ke saath safety brake bhi hota hai, jo lift ko patri par jakad leta hai.\n\nKya aap kabhi lift mein atke hain?\n\n#viral #trending #explore #reels #facts #hindifacts #science #jaanokyun #lift #engineering"
+  }
+ ]
+}
