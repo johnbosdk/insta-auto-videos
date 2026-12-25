@@ -1,47 +1,47 @@
 {
- "updated_at": "2026-12-24T06:30:53.704423+00:00",
+ "updated_at": "2026-12-25T00:25:26.802726+00:00",
  "accounts": [
   {
    "username": "atharv.decode",
-   "followers": 13300,
+   "followers": 15084,
    "reels_checked": 30,
-   "typical_views": 51393
+   "typical_views": 70465
   },
   {
    "username": "3dwalaguru",
-   "followers": 145298,
+   "followers": 151494,
    "reels_checked": 30,
-   "typical_views": 740116
+   "typical_views": 836223
   },
   {
    "username": "fact_radar_1888",
-   "followers": 1001572,
+   "followers": 1007435,
    "reels_checked": 28,
-   "typical_views": 2213509
+   "typical_views": 2221666
   },
   {
    "username": "meanwhilemayank",
-   "followers": 182672,
-   "reels_checked": 27,
-   "typical_views": 163354
+   "followers": 183096,
+   "reels_checked": 28,
+   "typical_views": 167697
   },
   {
    "username": "snapstudy0571",
-   "followers": 352721,
+   "followers": 352743,
    "reels_checked": 30,
-   "typical_views": 24594
+   "typical_views": 24811
   },
   {
    "username": "zedcreates.ai",
-   "followers": 41017,
+   "followers": 41003,
    "reels_checked": 15,
-   "typical_views": 40097
+   "typical_views": 40140
   },
   {
    "username": "ayushpediaa",
-   "followers": 132869,
+   "followers": 133144,
    "reels_checked": 30,
-   "typical_views": 97867
+   "typical_views": 97928
   }
  ],
  "errors": {},
@@ -49,223 +49,223 @@
  "top_reels": [
   {
    "account": "atharv.decode",
-   "followers": 13300,
+   "followers": 15084,
    "hook": "Agar Mumbai ke Marine Drive se ye saare concrete blocks hata diye jaayein, toh kya hoga? 🌊",
-   "views": 12172723,
-   "likes": 347692,
-   "comments": 391,
+   "views": 12585023,
+   "likes": 360559,
+   "comments": 411,
    "posted": "2026-12-15",
    "permalink": "https://www.instagram.com/reel/Dg9lfGZSmhy/",
-   "vs_usual": 236.86
+   "vs_usual": 178.6
   },
   {
    "account": "snapstudy0571",
-   "followers": 352721,
+   "followers": 352743,
    "hook": "Why does the petrol nozzle click and stop by itself? No sensor, just a tiny hole, a thin air tube and a spring. ⛽ 10 things you can see at every petrol pump, ex",
-   "views": 3173218,
-   "likes": 12170,
-   "comments": 28,
+   "views": 3184438,
+   "likes": 12730,
+   "comments": 30,
    "posted": "2026-12-17",
    "permalink": "https://www.instagram.com/reel/DhDUCecMc-1/",
-   "vs_usual": 129.02
+   "vs_usual": 128.35
   },
   {
    "account": "zedcreates.ai",
-   "followers": 41017,
+   "followers": 41003,
    "hook": "Santa is on another level 😭😂",
-   "views": 3126824,
-   "likes": 32366,
+   "views": 3126975,
+   "likes": 33904,
    "comments": 53,
    "posted": "2026-12-17",
    "permalink": "https://www.instagram.com/reel/DhDKEI6yfa2/",
-   "vs_usual": 77.98
+   "vs_usual": 77.9
   },
   {
    "account": "zedcreates.ai",
-   "followers": 41017,
+   "followers": 41003,
    "hook": "Dr. Doom ❌ Doom Bachhan ✅",
-   "views": 2632286,
-   "likes": 23775,
-   "comments": 33,
+   "views": 2632387,
+   "likes": 26350,
+   "comments": 32,
    "posted": "2026-12-19",
    "permalink": "https://www.instagram.com/reel/DhH80erSlO-/",
-   "vs_usual": 65.65
+   "vs_usual": 65.58
+  },
+  {
+   "account": "zedcreates.ai",
+   "followers": 41003,
+   "hook": "What happened if you never die?",
+   "views": 2393229,
+   "likes": 167449,
+   "comments": 4877,
+   "posted": "2026-11-10",
+   "permalink": "https://www.instagram.com/reel/DfkASytSXy2/",
+   "vs_usual": 59.62
   },
   {
    "account": "3dwalaguru",
-   "followers": 145298,
+   "followers": 151494,
    "hook": "Raat Ko Gas Regulator ON Chhodte Ho? 😨",
-   "views": 45752753,
-   "likes": 1102082,
-   "comments": 2230,
+   "views": 45804664,
+   "likes": 1102875,
+   "comments": 2233,
    "posted": "2026-12-16",
    "permalink": "https://www.instagram.com/reel/Dg_5TN6zlOv/",
-   "vs_usual": 61.82
-  },
-  {
-   "account": "zedcreates.ai",
-   "followers": 41017,
-   "hook": "What happened if you never die?",
-   "views": 2381080,
-   "likes": 166664,
-   "comments": 4863,
-   "posted": "2026-11-10",
-   "permalink": "https://www.instagram.com/reel/DfkASytSXy2/",
-   "vs_usual": 59.38
+   "vs_usual": 54.78
   },
   {
    "account": "snapstudy0571",
-   "followers": 352721,
+   "followers": 352743,
    "hook": "Why is AMBULANCE written backwards? Why are hospital bins in four colours? And why do surgeons wear green instead of white?",
-   "views": 1221995,
-   "likes": 58957,
-   "comments": 382,
+   "views": 1223381,
+   "likes": 58953,
+   "comments": 383,
    "posted": "2026-12-19",
    "permalink": "https://www.instagram.com/reel/DhIU0Iotw3p/",
-   "vs_usual": 49.69
+   "vs_usual": 49.31
   },
   {
    "account": "atharv.decode",
-   "followers": 13300,
-   "hook": "Brake fail ho jaaye toh chhote-chhote patthar itna bhaari truck kaise rok sakte hain? 🚛",
-   "views": 2285581,
-   "likes": 25293,
-   "comments": 56,
-   "posted": "2026-12-16",
-   "permalink": "https://www.instagram.com/reel/Dg_wIoxSObs/",
-   "vs_usual": 44.47
-  },
-  {
-   "account": "atharv.decode",
-   "followers": 13300,
-   "hook": "970 tonne ka concrete girder, 216 tyres aur saamne bridge ka khaali gap—ise pillars ke upar rakhte kaise hain? 🚄🏗",
-   "views": 2120711,
-   "likes": 39811,
-   "comments": 72,
-   "posted": "2026-12-14",
-   "permalink": "https://www.instagram.com/reel/Dg7SaG3SSER/",
-   "vs_usual": 41.26
+   "followers": 15084,
+   "hook": "Is helicopter ke blades ek hi jagah se guzarte hain. Phir takraate kyun nahi? 🚁",
+   "views": 3410499,
+   "likes": 58457,
+   "comments": 103,
+   "posted": "2026-12-23",
+   "permalink": "https://www.instagram.com/reel/DhSg98BoMPz/",
+   "vs_usual": 48.4
   },
   {
    "account": "fact_radar_1888",
-   "followers": 1001572,
+   "followers": 1007435,
    "hook": "गहरी नदी के ५० फुट बहते पानी के बीच Bridge का विशाल पिलर कैसे बनाया जाता है? 😱🌉🌊",
-   "views": 83382958,
-   "likes": 3661460,
-   "comments": 6203,
+   "views": 83857897,
+   "likes": 3681474,
+   "comments": 6245,
    "posted": "2026-12-05",
    "permalink": "https://www.instagram.com/reel/Dgj2Z4nMC61/",
-   "vs_usual": 37.67
-  },
-  {
-   "account": "atharv.decode",
-   "followers": 13300,
-   "hook": "Is helicopter ke blades ek hi jagah se guzarte hain. Phir takraate kyun nahi? 🚁",
-   "views": 1821747,
-   "likes": 28434,
-   "comments": 58,
-   "posted": "2026-12-23",
-   "permalink": "https://www.instagram.com/reel/DhSg98BoMPz/",
-   "vs_usual": 35.45
+   "vs_usual": 37.75
   },
   {
    "account": "snapstudy0571",
-   "followers": 352721,
+   "followers": 352743,
    "hook": "Your CNG tank holds gas at about 90 times the pressure of your car tyre. That is why the attendant asks everyone to step out. 🚗⛽",
-   "views": 854622,
-   "likes": 26458,
-   "comments": 99,
+   "views": 872770,
+   "likes": 27134,
+   "comments": 103,
    "posted": "2026-12-22",
    "permalink": "https://www.instagram.com/reel/DhQDL6kuZwk/",
-   "vs_usual": 34.75
+   "vs_usual": 35.18
+  },
+  {
+   "account": "atharv.decode",
+   "followers": 15084,
+   "hook": "Brake fail ho jaaye toh chhote-chhote patthar itna bhaari truck kaise rok sakte hain? 🚛",
+   "views": 2340117,
+   "likes": 26077,
+   "comments": 64,
+   "posted": "2026-12-16",
+   "permalink": "https://www.instagram.com/reel/Dg_wIoxSObs/",
+   "vs_usual": 33.21
+  },
+  {
+   "account": "atharv.decode",
+   "followers": 15084,
+   "hook": "970 tonne ka concrete girder, 216 tyres aur saamne bridge ka khaali gap—ise pillars ke upar rakhte kaise hain? 🚄🏗",
+   "views": 2157374,
+   "likes": 40682,
+   "comments": 72,
+   "posted": "2026-12-14",
+   "permalink": "https://www.instagram.com/reel/Dg7SaG3SSER/",
+   "vs_usual": 30.62
   },
   {
    "account": "meanwhilemayank",
-   "followers": 182672,
+   "followers": 183096,
    "hook": "Ek poora parivaar raat ko soya… aur subah koi nahi utha. Kamre mein sirf ek angithi thi. 😳",
-   "views": 4004563,
-   "likes": 105262,
+   "views": 4004847,
+   "likes": 105246,
    "comments": 413,
    "posted": "2026-11-13",
    "permalink": "https://www.instagram.com/reel/DfriecLzQFb/",
-   "vs_usual": 24.51
+   "vs_usual": 23.88
   },
   {
    "account": "ayushpediaa",
-   "followers": 132869,
+   "followers": 133144,
    "hook": "Bisleri",
-   "views": 2252847,
-   "likes": 54024,
+   "views": 2253118,
+   "likes": 54028,
    "comments": 622,
    "posted": "2026-11-24",
    "permalink": "https://www.instagram.com/reel/DgHbi1auO2G/",
-   "vs_usual": 23.02
+   "vs_usual": 23.01
   },
   {
    "account": "zedcreates.ai",
-   "followers": 41017,
+   "followers": 41003,
    "hook": "Santa giveaway this winter ❤️",
-   "views": 862235,
-   "likes": 7319,
+   "views": 862348,
+   "likes": 7078,
    "comments": 16,
    "posted": "2026-12-20",
    "permalink": "https://www.instagram.com/reel/DhLRCVkymEs/",
-   "vs_usual": 21.5
-  },
-  {
-   "account": "3dwalaguru",
-   "followers": 145298,
-   "hook": "Lift Achanak Kaise Gir Jaati Hai? 😨",
-   "views": 15695157,
-   "likes": 196914,
-   "comments": 449,
-   "posted": "2026-12-21",
-   "permalink": "https://www.instagram.com/reel/DhMtLiSRhKv/",
-   "vs_usual": 21.21
+   "vs_usual": 21.48
   },
   {
    "account": "ayushpediaa",
-   "followers": 132869,
+   "followers": 133144,
    "hook": "Chemotherapy Explained",
-   "views": 1931914,
-   "likes": 53168,
-   "comments": 323,
+   "views": 1935722,
+   "likes": 53320,
+   "comments": 325,
    "posted": "2026-12-07",
    "permalink": "https://www.instagram.com/reel/DgpgXiwISm1/",
-   "vs_usual": 19.74
+   "vs_usual": 19.77
+  },
+  {
+   "account": "snapstudy0571",
+   "followers": 352743,
+   "hook": "This tiny brass valve keeps your geyser from turning into a bomb. 💥",
+   "views": 489640,
+   "likes": 1507,
+   "comments": 9,
+   "posted": "2026-12-24",
+   "permalink": "https://www.instagram.com/reel/DhUG1-vhJPK/",
+   "vs_usual": 19.73
+  },
+  {
+   "account": "3dwalaguru",
+   "followers": 151494,
+   "hook": "Lift Achanak Kaise Gir Jaati Hai? 😨",
+   "views": 15848522,
+   "likes": 198861,
+   "comments": 457,
+   "posted": "2026-12-21",
+   "permalink": "https://www.instagram.com/reel/DhMtLiSRhKv/",
+   "vs_usual": 18.95
   },
   {
    "account": "atharv.decode",
-   "followers": 13300,
+   "followers": 15084,
    "hook": "Delhi ke Lotus Temple mein 9 pools kyun hain? 💧",
-   "views": 872250,
-   "likes": 29164,
+   "views": 915085,
+   "likes": 30564,
    "comments": 100,
    "posted": "2026-12-21",
    "permalink": "https://www.instagram.com/reel/DhMmzgJSBuO/",
-   "vs_usual": 16.97
+   "vs_usual": 12.99
   },
   {
-   "account": "atharv.decode",
-   "followers": 13300,
-   "hook": "Train chalti hai 2 patriyon par, phir is railway bridge par 4 kyun hain? 🚆",
-   "views": 725468,
-   "likes": 11022,
-   "comments": 40,
-   "posted": "2026-12-15",
-   "permalink": "https://www.instagram.com/reel/Dg-CAloy7D8/",
-   "vs_usual": 14.12
-  },
-  {
-   "account": "atharv.decode",
-   "followers": 13300,
-   "hook": "Kabhi escalator ke side mein lage brush se apne joote saaf kiye hain? 👟",
-   "views": 554546,
-   "likes": 9029,
-   "comments": 17,
-   "posted": "2026-12-18",
-   "permalink": "https://www.instagram.com/reel/DhFGVh7SukW/",
-   "vs_usual": 10.79
+   "account": "ayushpediaa",
+   "followers": 133144,
+   "hook": "Lasik Surgery Explained ayushpediaa",
+   "views": 1057802,
+   "likes": 34087,
+   "comments": 284,
+   "posted": "2026-11-27",
+   "permalink": "https://www.instagram.com/reel/DgPMJIFOjh0/",
+   "vs_usual": 10.8
   }
  ]
 }
