@@ -718,17 +718,20 @@ def s4():                       # ten metres down, a closed empty bottle is squa
     wall = mat("wet", (0.34, 0.36, 0.33), (0.20, 0.25, 0.21), 0.9, 0.75, bump=0.6, bscale=4)
     box(wall, (40, 2, 44), (0, 1.0, -18), bevel=0)
     jm = mat("joint", (0.08, 0.09, 0.08), rough=0.9)
-    for z in [0.5 - 1.5 * k for k in range(26)]:
+    for z in [-0.25 - 1.5 * k for k in range(26)]:
         box(jm, (40, 0.04, 0.05), (0, -0.01, z), bevel=0)
     paint = mat("paint", (0.85, 0.85, 0.80), (0.70, 0.72, 0.66), 3, 0.6)
-    box(paint, (0.24, 0.03, 15), (0.22, -0.02, -7), bevel=0)
+    box(paint, (0.16, 0.03, 15), (0.17, -0.02, -7), bevel=0)
     tick = mat("tick", (0.03, 0.03, 0.03), rough=0.7)
+    ink = mat("ink", (0.9, 0.9, 0.86), rough=0.6)
+    ink.node_tree.nodes["Principled BSDF"].inputs["Emission Color"].default_value = (0.9, 0.95, 0.9, 1)
+    ink.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = 0.35
     for d in range(0, 15):
-        box(tick, (0.2 if d % 5 == 0 else 0.11, 0.04, 0.03), (0.22 - (0.0 if d % 5 == 0 else 0.045), -0.03, -d), bevel=0)
+        box(tick, (0.14 if d % 5 == 0 else 0.08, 0.04, 0.03), (0.17 - (0.0 if d % 5 == 0 else 0.03), -0.03, -d), bevel=0)
         for h in (0.25, 0.5, 0.75):
-            box(tick, (0.05, 0.04, 0.012), (0.125, -0.03, -d - h), bevel=0)
+            box(tick, (0.04, 0.04, 0.012), (0.11, -0.03, -d - h), bevel=0)
         if d and d % 2 == 0:
-            label(f"{d} m", (0.45, -0.015, -d), 0.12, paint, rot=(math.pi / 2, 0, 0))
+            label(f"{d} m", (0.36, -0.015, -d), 0.12, ink, rot=(math.pi / 2, 0, 0))
     vol = bpy.data.meshes.new("uw")
     v = [(x, y, z) for x in (-30.0, 30.0) for y in (-40.0, -0.06) for z in (-40.0, 0.0)]
     vol.from_pydata(v, [], [(0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3)])
@@ -769,7 +772,7 @@ def s4():                       # ten metres down, a closed empty bottle is squa
     bpy.context.scene.world.node_tree.nodes["Background"].inputs["Strength"].default_value = 0.06
 
     def up(t):
-        d = 1.5 + 9.5 * smooth(0.0, 0.92, t)
+        d = 1.5 + 8.5 * smooth(0.0, 0.92, t)
         c = 0.62 * smooth(1.5, 11, d) ** 1.1
         co = []
         for p in base:
@@ -783,7 +786,7 @@ def s4():                       # ten metres down, a closed empty bottle is squa
         bot.data.vertices.foreach_set("co", co); bot.data.update()
         rig.location = (-0.05, -0.3, -d - 0.17)
         rig.rotation_euler = (0.05 * math.sin(6 * t), 0.08 * math.sin(4 * t + 1), 0.4 * t)
-        cam((-0.06, -0.95, -d + 0.1), (0.1, -0.22, -d - 0.02), 26, 3.2)
+        cam((-0.06, -0.95, -d + 0.1), (0.12, -0.22, -d - 0.02), 26, 3.2)
     return up
 
 
@@ -991,12 +994,39 @@ def street(M):
             ball(M["leaf"], r.uniform(0.9, 1.5), (x + r.uniform(-1, 1), -4 + r.uniform(-1, 1), 3.8 + r.uniform(0, 1.2)))
 
 
+def sweep(me, pts, radii, seg=14):
+    """Fills mesh `me` with one smooth tube through pts (a stream of water)."""
+    verts, faces, n = [], [], len(pts)
+    for i, p in enumerate(pts):
+        q = (pts[min(i + 1, n - 1)] - pts[max(i - 1, 0)]).to_track_quat("Z", "Y")
+        verts += [p + q @ Vector((math.cos(TAU * s / seg) * radii[i], math.sin(TAU * s / seg) * radii[i], 0))
+                  for s in range(seg)]
+    faces = [(i * seg + s, i * seg + (s + 1) % seg, (i + 1) * seg + (s + 1) % seg, (i + 1) * seg + s)
+             for i in range(n - 1) for s in range(seg)]
+    me.clear_geometry(); me.from_pydata(verts, [], faces)
+    me.polygons.foreach_set("use_smooth", [True] * len(me.polygons)); me.update()
+
+
+def pool_mat():
+    m = bpy.data.materials.new("pool"); m.use_nodes = True
+    nt = m.node_tree; b = nt.nodes["Principled BSDF"]
+    b.inputs["Base Color"].default_value = (0.8, 0.9, 1.0, 1); b.inputs["Roughness"].default_value = 0.03
+    b.inputs["Transmission Weight"].default_value = 1.0; b.inputs["IOR"].default_value = 1.33
+    geo = nt.nodes.new("ShaderNodeNewGeometry"); mp = nt.nodes.new("ShaderNodeMapping")
+    nt.links.new(geo.outputs["Position"], mp.inputs["Vector"])
+    wv = node(nt, "ShaderNodeTexWave", Scale=40.0, Distortion=3.0, Detail=2.0)
+    wv.wave_type = "RINGS"; nt.links.new(mp.outputs[0], wv.inputs["Vector"])
+    bp = node(nt, "ShaderNodeBump", Strength=0.4, Distance=0.01)
+    nt.links.new(wv.outputs["Fac"], bp.inputs["Height"]); nt.links.new(bp.outputs["Normal"], b.inputs["Normal"])
+    return m
+
+
 def water_mat():
     m = bpy.data.materials.new("jet"); m.use_nodes = True
     nt = m.node_tree; b = nt.nodes["Principled BSDF"]
     b.inputs["Base Color"].default_value = (0.85, 0.93, 1.0, 1); b.inputs["Roughness"].default_value = 0.04
     b.inputs["Transmission Weight"].default_value = 1.0; b.inputs["IOR"].default_value = 1.33
-    b.inputs["Emission Color"].default_value = (0.75, 0.88, 1.0, 1); b.inputs["Emission Strength"].default_value = 0.35
+    b.inputs["Emission Color"].default_value = (0.75, 0.88, 1.0, 1); b.inputs["Emission Strength"].default_value = 0.15
     return m
 
 
@@ -1015,7 +1045,7 @@ def bucket(m, loc, r=0.17, h=0.3):
 
 def taps_scene(M, open_k=None):
     taps = house(M); street(M)
-    jm = water_mat()
+    jm = water_mat(); pool = pool_mat(); foam = glow((0.92, 0.96, 1.0), 0.6)
     colors = [mat(f"b{k}", c, tuple(x * 0.85 for x in c), 4, 0.35) for k, c in enumerate(
         [(0.05, 0.25, 0.65), (0.65, 0.08, 0.06), (0.10, 0.45, 0.15)])]
     out = []
@@ -1024,11 +1054,15 @@ def taps_scene(M, open_k=None):
         pts = jet_points(p0, v, floor=FL[k] + 0.25)
         land = pts[-1]
         top = bucket(colors[k], (land.x, land.y, FL[k] + 0.02))
-        pts = jet_points(p0, v, floor=top)
+        pts = jet_points(p0, v, floor=top, n=36)
         r = 0.004 + 0.0065 * v
-        segs = [tube(jm, a, b, r * (1 + 0.15 * j / len(pts)), v=12) for j, (a, b) in enumerate(zip(pts, pts[1:]))]
-        surf = cyl(jm, 0.15, 0.01, (pts[-1].x, pts[-1].y, top), v=32, bevel=0)
-        drops = [ball(jm, 0.006 + 0.004 * v, (0, 0, -99), 1) for _ in range(int(6 + 8 * v))]
+        me = bpy.data.meshes.new("jet"); me.materials.append(jm)
+        stream = link(bpy.data.objects.new("jet", me))
+        surf = cyl(pool, 0.135 + 0.01 * k, 0.01, (pts[-1].x, pts[-1].y, top), v=48, bevel=0)
+        bpy.ops.mesh.primitive_torus_add(major_radius=r * 2.2, minor_radius=r * 0.9, location=(pts[-1].x, pts[-1].y, top + 0.004))
+        put(bpy.context.object, foam)
+        drops = [ball(jm, 0.005 + 0.003 * v, (0, 0, -99), 2) for _ in range(int(6 + 8 * v))]
+        segs = (stream, r)
         mug = mat(f"mug{k}", (0.9, 0.55, 0.1), rough=0.3)
         cyl(mug, 0.05, 0.1, (p0.x - 0.42, pts[-1].y + 0.1, FL[k] + 0.07), v=24, bevel=0.005)
         out.append((pts, segs, drops, v, handle, top))
@@ -1040,9 +1074,13 @@ def splash(jets, t, open_k=1.0):
     for pts, segs, drops, v, handle, top in jets:
         end = pts[-1]
         on = open_k > 0.05
-        for j, o in enumerate(segs):
-            o.hide_render = not on or j / len(segs) > open_k * 1.2
-            o.scale = (1 + r.uniform(-0.12, 0.12), 1 + r.uniform(-0.12, 0.12), 1)
+        stream, rad = segs
+        cnt = int(len(pts) * min(1.0, open_k * 1.2))
+        stream.hide_render = not on or cnt < 2
+        if cnt >= 2:
+            ph = r.uniform(0, TAU)
+            sweep(stream.data, pts[:cnt], [rad * (1 + 0.25 * j / len(pts)) * (1 + 0.07 * math.sin(1.7 * j + ph))
+                                            for j in range(cnt)])
         for d in drops:
             a = r.uniform(0, TAU); rr = r.uniform(0.01, 0.03 + 0.03 * v)
             d.location = (end.x + rr * math.cos(a), end.y + rr * math.sin(a), top + r.uniform(0.0, 0.04 + 0.05 * v))
@@ -1078,7 +1116,7 @@ def s12():                      # today: is the top tap or the bottom tap strong
     def up(t):
         splash(jets, t, smooth(0.12, 0.45, t))
         k = smooth(0, 1, t)
-        cam(lerp((0.05, 0.05, 1.35), (0.0, -0.25, 1.45), k), lerp((0.4, 1.2, 0.84), (0.35, 1.05, 0.8), k), 26, 2.4)
+        cam(lerp((0.05, 0.05, 1.35), (0.0, -0.25, 1.45), k), lerp((0.4, 1.2, 0.74), (0.35, 1.05, 0.7), k), 26, 2.4)
     return up
 
 
