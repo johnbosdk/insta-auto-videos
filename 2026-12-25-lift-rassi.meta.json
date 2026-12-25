@@ -1,0 +1,164 @@
+{
+  "id": "2026-12-25-lift-rassi",
+  "duration": 59.96,
+  "thumb_offset_ms": 400,
+  "lang": "hinglish",
+  "video": "2026-12-25-lift-rassi.mp4",
+  "photo_credits": [],
+  "voice_engine": [
+    "gemini"
+  ],
+  "listen_back": [
+    {
+      "scene": 0,
+      "expected": "लिफ़्ट की रस्सी टूट जाए, तो क्या आप सीधे नीचे गिरेंगे?",
+      "voice_text": "lift की रस्सी टूट जाए, तो क्या आप सीधे नीचे गिरेंगे?",
+      "heard": "लिफ्ट की रसी टूट जाए, तो क्या आप सीधे नीचे किरेंगे?",
+      "unclear_words": [],
+      "match": 1.0,
+      "tail_cut": null
+    },
+    {
+      "scene": 1,
+      "expected": "रोज़ लिफ़्ट लेते हैं, पर सुरक्षा दिखती नहीं।",
+      "voice_text": "रोज़ lift लेते हैं, पर सुरक्षा दिखती नहीं।",
+      "heard": "रोज लिफ्ट लेते हैं पर सुरक्षा दिखती नहीं",
+      "unclear_words": [],
+      "match": 1.0,
+      "tail_cut": null
+    },
+    {
+      "scene": 2,
+      "expected": "लिफ़्ट को चार से आठ स्टील रस्सियाँ पकड़े रहती हैं।",
+      "voice_text": "lift को चार से आठ steel रस्सियाँ पकड़े रहती हैं।",
+      "heard": "लिफ्ट को चार से आठ स्टील रसियां पकड़े रहती हैं",
+      "unclear_words": [],
+      "match": 1.0,
+      "tail_cut": null
+    },
+    {
+      "scene": 3,
+      "expected": "हर रस्सी अकेले पूरी लिफ़्ट का वज़न सँभाल सकती है।",
+      "voice_text": "हर रस्सी अकेले पूरी lift का वज़न सँभाल सकती है।",
+      "heard": "हर रस्सी अकेले पूरी लिफ्ट का वजन संबाल सकती है.",
+      "unclear_words": [],
+      "match": 1.0,
+      "tail_cut": null
+    },
+    {
+      "scene": 4,
+      "expected": "रस्सियों की दूसरी तरफ़ भारी वज़न लटका होता है, तराज़ू की तरह।",
+      "voice_text": "रस्सियों की दूसरी तरफ़ भारी वज़न लटका होता है, तराज़ू की तरह।",
+      "heard": "रस्यों की दूसरी तरफ भारी वजन लटका होता है तराजू की तरह",
+      "unclear_words": [],
+      "match": 1.0,
+      "tail_cut": null
+    },
+    {
+      "scene": 5,
+      "expected": "मान लीजिए, सारी रस्सियाँ टूट गईं। [short pause] लिफ़्ट गिरने लगी!",
+      "voice_text": "मान लीजिए, सारी रस्सियाँ टूट गईं। <short pause> lift गिरने लगी!",
+      "heard": "मान लीजिये सारी रसियां तूट गई लिफ्ट किरने लगी",
+      "unclear_words": [],
+      "match": 1.0,
+      "tail_cut": null
+    },
+    {
+      "scene": 6,
+      "expected": "पर ऊपर लगा ये पहिया, गवर्नर, लिफ़्ट की रफ़्तार से घूमता है।",
+      "voice_text": "पर ऊपर लगा ये पहिया, गवर्नर, lift की रफ़्तार से घूमता है।",
+      "heard": "पर उपर लगा ये पहिया, गवनर, लिफ्ट की रफ्तार से घूमता है.",
+      "unclear_words": [],
+      "match": 1.0,
+      "tail_cut": null
+    },
+    {
+      "scene": 7,
+      "expected": "इसकी अलग रस्सी लिफ़्ट से बँधी है, लिफ़्ट जितनी तेज़, ये उतना तेज़।",
+      "voice_text": "इसकी अलग रस्सी lift से बँधी है, lift जितनी तेज़, ये उतना तेज़।",
+      "heard": "इसकी अलग रसी लिफ्ट से बंधी है, लिफ्ट जितनी तेज, ये उतना तेज.",
+      "unclear_words": [],
+      "match": 1.0,
+      "tail_cut": null
+    },
+    {
+      "scene": 8,
+      "expected": "रफ़्तार बढ़ी, तो भारी टुकड़े बाहर फैलकर पहिया रोक देते हैं।",
+      "voice_text": "रफ़्तार बढ़ी, तो भारी टुकड़े बाहर फैलकर पहिया रोक देते हैं।",
+      "heard": "रफ्तार बढ़ी तो भारी टुकडे बाहर फैल कर पहिया रोब देते हैं",
+      "unclear_words": [],
+      "match": 1.0,
+      "tail_cut": null
+    },
+    {
+      "scene": 9,
+      "expected": "रुकी रस्सी लिफ़्ट का लीवर खींचती है, [short pause] और ब्रेक पटरी को जकड़ लेते हैं।",
+      "voice_text": "रुकी रस्सी lift का लीवर खींचती है, <short pause> और brake पटरी को जकड़ लेते हैं।",
+      "heard": "रुकी रसी लिफ्ट का लीवर केचती है और ब्रेक पटरी को जकड लेते हैं",
+      "unclear_words": [],
+      "match": 1.0,
+      "tail_cut": null
+    },
+    {
+      "scene": 10,
+      "expected": "सबसे नीचे स्प्रिंग वाले बफ़र भी होते हैं, अगर लिफ़्ट नीचे तक चली जाए।",
+      "voice_text": "सबसे नीचे स्प्रिंग वाले बफ़र भी होते हैं, अगर lift नीचे तक चली जाए।",
+      "heard": "सबसे नीचे स्प्रिंग वाले बफर भी होते हैं आगर लिफ्ट नीचे तक चली जाए।",
+      "unclear_words": [],
+      "match": 1.0,
+      "tail_cut": null
+    },
+    {
+      "scene": 11,
+      "expected": "लिफ़्ट जल्दी रुक जाती है। [short pause] ओटिस ने रस्सी कटवाकर यही दिखाया था।",
+      "voice_text": "lift जल्दी रुक जाती है। <short pause> ओटिस ने रस्सी कटवाकर यही दिखाया था।",
+      "heard": "लिफ्ट जल्दी रुख जाती है। ओटिस ने रस्सी कटवा कर यही दिखाया था।",
+      "unclear_words": [],
+      "match": 1.0,
+      "tail_cut": null
+    },
+    {
+      "scene": 12,
+      "expected": "अगली reel: बिल्डिंग पर बिजली गिरे तो? देखने के लिए follow और subscribe करें। [short pause] अटक जाए, तो अलार्म दबाइए, दरवाज़ा मत खोलिए। आप लिफ़्ट लेते हैं, या सीढ़ियाँ?",
+      "voice_text": "अगली reel: building पर बिजली गिरे तो? देखने के लिए follow और subscribe करें। <short pause> अटक जाए, तो alarm दबाइए, दरवाज़ा मत खोलिए। आप lift लेते हैं, या सीढ़ियाँ?",
+      "heard": "अगली रील, बिल्डिंग पर बिजली गिरे तो, देखने के लिए फॉलो और सब्सक्राइब करें अटक जाए तो अलाम दबाईए, तरवाजा मत खोलिए, आप लिफ्ट लेते हैं या सीडियां",
+      "unclear_words": [],
+      "match": 1.0,
+      "tail_cut": null
+    }
+  ],
+  "layouts": [
+    "full",
+    "full",
+    "full",
+    "full",
+    "full",
+    "full",
+    "full",
+    "full",
+    "full",
+    "full",
+    "full",
+    "full",
+    "full"
+  ],
+  "ai_visuals": 0,
+  "qa": {
+    "ok": true,
+    "errors": [],
+    "warnings": [
+      "background music fairly loud: 21.7 dB under the voice",
+      "sound effects left out: they couldn't be quiet enough under this voice"
+    ],
+    "info": {
+      "duration": 59.96,
+      "loudness_lufs": -14.6,
+      "music_below_voice_db": 21.7,
+      "listen_back_worst": 1.0,
+      "headline_read": [
+        1.0
+      ]
+    }
+  },
+  "edit_note": "Whole video sped up 1.65% (pitch kept) after rendering so it fits 60 s; listen-back of this take: no unclear words."
+}
