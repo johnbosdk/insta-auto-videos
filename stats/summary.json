@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24T21:33:04.419234+00:00",
+  "updated_at": "2026-12-25T00:40:47.956779+00:00",
   "account": {
     "username": "its.ai.abhishek",
     "followers_count": 3,
@@ -21,7 +21,7 @@
       "avg_reach": 493.0,
       "avg_shares": 0.2,
       "avg_saved": 0.4,
-      "avg_ig_reels_avg_watch_time": 12458.6
+      "avg_ig_reels_avg_watch_time": 12457.8
     },
     "en": {
       "videos": 1,
@@ -37,7 +37,7 @@
       "avg_reach": 574.1,
       "avg_shares": 0.5,
       "avg_saved": 0.5,
-      "avg_ig_reels_avg_watch_time": 14219.7
+      "avg_ig_reels_avg_watch_time": 14220.0
     }
   },
   "by_hour_ist": {
@@ -55,7 +55,7 @@
       "avg_reach": 786.3,
       "avg_shares": 0.3,
       "avg_saved": 1.0,
-      "avg_ig_reels_avg_watch_time": 16650.7
+      "avg_ig_reels_avg_watch_time": 16651.7
     },
     "23": {
       "videos": 2,
@@ -87,7 +87,7 @@
       "avg_reach": 497.0,
       "avg_shares": 0.2,
       "avg_saved": 0.2,
-      "avg_ig_reels_avg_watch_time": 14950.6
+      "avg_ig_reels_avg_watch_time": 14946.2
     },
     "17": {
       "videos": 3,
@@ -145,7 +145,7 @@
       "avg_reach": 616.7,
       "avg_shares": 0.3,
       "avg_saved": 0.6,
-      "avg_ig_reels_avg_watch_time": 12860.4
+      "avg_ig_reels_avg_watch_time": 12859.0
     },
     "Jaano Kaise": {
       "videos": 7,
@@ -169,7 +169,7 @@
       "avg_reach": 646.8,
       "avg_shares": 0.6,
       "avg_saved": 0.6,
-      "avg_ig_reels_avg_watch_time": 14351.6
+      "avg_ig_reels_avg_watch_time": 14352.0
     },
     "जानिए": {
       "videos": 1,
@@ -229,8 +229,8 @@
       "shares": 0,
       "saved": 0,
       "total_interactions": 0,
-      "ig_reels_avg_watch_time": 9016,
-      "ig_reels_video_view_total_time": 1072940
+      "ig_reels_avg_watch_time": 8994,
+      "ig_reels_video_view_total_time": 1079350
     },
     {
       "id": "2026-12-24-patri-patthar",
@@ -324,8 +324,8 @@
       "shares": 1,
       "saved": 0,
       "total_interactions": 4,
-      "ig_reels_avg_watch_time": 7676,
-      "ig_reels_video_view_total_time": 1458618
+      "ig_reels_avg_watch_time": 7679,
+      "ig_reels_video_view_total_time": 1466868
     },
     {
       "id": "2026-12-22-07-ramanujan-1729",
