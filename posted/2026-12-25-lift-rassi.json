@@ -165,5 +165,32 @@
   ],
   "approved_video": true,
   "attempts": 1,
-  "last_error": "POST https://rupload.facebook.com/ig-api-upload/v27.0/17936341101225640 -> 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}"
+  "media_id": "17952534453386096",
+  "permalink": "https://www.instagram.com/reel/DhXA_GlpIyG/",
+  "timestamp": "2026-12-25T05:22:29+0000",
+  "trial": false,
+  "facebook": {
+    "video_id": "1799501761140573",
+    "permalink": "https://www.facebook.com/reel/1799501761140573/"
+  },
+  "posted_at": "2026-12-25T05:23:10.582839+00:00",
+  "duration": 59.96,
+  "photo_credits": [],
+  "qa": {
+    "warnings": [
+      "background music fairly loud: 21.7 dB under the voice",
+      "sound effects left out: they couldn't be quiet enough under this voice"
+    ],
+    "info": {
+      "duration": 59.96,
+      "loudness_lufs": -14.6,
+      "music_below_voice_db": 21.7,
+      "listen_back_worst": 1.0,
+      "headline_read": [
+        1.0
+      ]
+    }
+  },
+  "unclear_words": [],
+  "youtube": "https://www.youtube.com/watch?v=RN6l-fSJPyU"
 }
