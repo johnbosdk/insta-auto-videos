@@ -1,0 +1,29 @@
+name: Kids take back a waiting post
+
+# Runs when a file is added to kids_post/cancel/ on the "kids" branch. Only takes back a post that has not gone out yet.
+on:
+  push:
+    branches: [kids]
+    paths: ["kids_post/cancel/*.json"]
+
+permissions:
+  contents: read
+
+concurrency: kids-youtube-post
+
+jobs:
+  cancel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 2 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: |
+          pip install -q requests
+          S=$(git diff --name-only --diff-filter=A HEAD^ HEAD -- 'kids_post/cancel/*.json')
+          [ "$(printf '%s\n' "$S" | grep -c .)" = 1 ] || { echo "need exactly one new file"; exit 1; }
+          python kids_post/cancel.py "$S"
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}

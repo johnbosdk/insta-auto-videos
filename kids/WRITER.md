@@ -1,6 +1,6 @@
 # Nanhe Munne Bacche: how to make one Short
 
-Hindi cartoon Shorts (30-45 s, 1080x1920) for children aged 3-7, YouTube @NanheMunneBacchee, one every other day.
+Hindi cartoon Shorts (**about 45 s: the user asked, 25 Dec 2026**; 42-48 s, 1080x1920) for children aged 3-7, YouTube @NanheMunneBacchee, one every other day.
 Everything lives on the **`kids` branch**. Never touch `main` (it runs the Its Ai Abhishek reels).
 
 ## Rules
@@ -8,7 +8,7 @@ Everything lives on the **`kids` branch**. Never touch `main` (it runs the Its A
 - Only our own characters, never known ones (when you change colours, do not end up near a film or TV character: no orange-and-white fish, blue genie, green one-eyed creature, pink pig family), and no known songs, rhymes or brands. Music only from `assets/music`; change the track too (it is set in audio.py).
 - One small idea a story: a moral, a good habit, a simple "why", counting, colours, letters. Rotate; see the log below. Facts must be right.
 - Kind and calm. Nothing scary, violent or sad at the end. Nothing unsafe a child might copy (heights, fire, water, plugs, medicine, sharp things, going off alone, strangers). Brushing, crossing roads and the like: a grown-up is there or mentioned.
-- 7 scenes or so, 8-12 short spoken lines, simple words. Start with action or a question in the first 2 seconds. End on a short, catchy line (`big` in lines.json).
+- 10-11 scenes, 14-17 short spoken lines, simple words. Start with action or a question in the first 2 seconds. End on a short, catchy line (`big` in lines.json).
 - Made for Kids: comments are off, so never ask to comment, like, share, follow or subscribe.
 - **Never post without the user's clear yes for that exact video.**
 
@@ -22,7 +22,7 @@ The **parent** picks the video, the **child** decides whether to stay. Before th
 
 **Honest ways to be recommended (the user asked for this, 24 Dec 2026):**
 - Write 8 openings before the story: a funny mistake, a surprise, a question the child wants to shout the answer to, something hidden, something far too big or small. Use the strongest; the first picture alone, with no sound, must show the problem.
-- Loop: the last picture leads back into the first, so that it plays again without a jump. No goodbye, no logo at the end. Aim for 20-30 seconds.
+- Loop: the last picture leads back into the first, so that it plays again without a jump. No goodbye, no logo at the end. Aim for about 45 seconds, filled with story (a reason why, a funny surprise, something to copy), never with slower pictures or pauses.
 - One surprise in the middle, so there is a reason to stay.
 - Something to do along with it (count, copy, shout the answer).
 - Use the calendar: festivals, seasons, school days, made 2-3 days before. Next: New Year, Makar Sankranti (kites, 14 Jan), Republic Day (26 Jan), Holi.
@@ -59,7 +59,7 @@ See it: `python catalogue.py [place..]`, `python faces.py [a,b,c]`, `python thin
    **To change only part of a finished film** (its pictures are kept 2 days): `{"story":..,"stage":"film","reuse":<film run id>,"only":[3,4]}` draws scenes 3 and 4 again and takes the rest from that run; `"only":[]` = new sound or captions, no drawing (about 3 minutes).
 6. Stage `film` (about 30-40 min; wait in long sleeps, no tight polling). Download `short.mp4`: look at a sheet of frames and the fastest moments, and run a listen-back on the final sound.
 7. Send the video to the user with the title and description. Wait for a clear yes.
-8. After the yes: add `kids_post/<date>-<id>.json` (copy the last one: title up to 100 letters, caption, hashtags, `run` = the film run's id, `sha256` of short.mp4), commit only that file, push once. Add `"at": "2026-12-24T18:00:00+05:30"` to have Buffer post it at that time. Buffer takes only 1 YouTube post a day for this channel (seen 24 Dec 2026), so never plan two for one day. `.github/workflows/kids-post.yml` posts it to Nanhe Munne Bacche only, public, Made for Kids, AI label on. Check it on YouTube, add it to the log.
+8. After the yes: add `kids_post/<date>-<id>.json` (copy the last one: title up to 100 letters, caption, hashtags, `run` = the film run's id, `sha256` of short.mp4), commit only that file, push once. Add `"at": "2026-12-24T18:00:00+05:30"` to have Buffer post it at that time. Buffer takes only 1 YouTube post a day for this channel (seen 24 Dec 2026), so never plan two for one day. `.github/workflows/kids-post.yml` posts it to Nanhe Munne Bacche only, public, Made for Kids, AI label on. Check it on YouTube, add it to the log. To take back a post that is still waiting in Buffer (only when the user asks): add `kids_post/cancel/<date>-<id>.json` with its `post` id and `title`.
 
 ## Check before sending (the user asked for this, 24 Dec 2026: no small mistakes)
 Look at 6 full-size frames, one a scene, and at the edges: anything cut off, hands or feet through things, mouths loose from the face in side view (turn people at most .65 plus head .22), gaps behind hats, corners on round things, a line on the ground, text or numbers touching something. Listen-back on the FINISHED film: no effect may cover the end of a word. Numbers and other one-word lines: record them together ("एक... दो... तीन!") and cut the pieces apart. `SAMPLES=12` in story.py gives cleaner faces; `"snow":1` in lines.json adds falling snow; `MUSIC` and `START` in sound.py choose the music; `sack()` is a big bag.
@@ -69,6 +69,6 @@ Look at 6 full-size frames, one a scene, and at the edges: anything cut off, han
 |---|---|---|---|
 | 24 Dec 2026 | meetha_aam (Pihu, Gappu, Mithu; meadow) | Sharing | https://youtube.com/shorts/-jN2CUzsf6k |
 | 25 Dec 2026, 8 am (EXTRA festival video; does not count for the alternate-day rule: still make sheru_brush on 25 Dec) | xmas_thaila (Aarav, Tara, Chunmun; xmas) | Christmas surprise, counting to 3 | https://www.youtube.com/shorts/vTiXW0gEpVE |
-| 26 Dec 2026, 8 am | sheru_brush (Chintu, Sheru, Dadi; bedroom + bathroom, yellow/teal/pink) | Brushing morning and night | approved by the user and scheduled in Buffer (post 6b2e446820526577bb4bae0a, run 51766275549); YouTube link to be added after 8 am |
+| 26 Dec 2026, 8 am | sheru_brush (Chintu, Sheru, Dadi; bedroom + bathroom, yellow/teal/pink) | Brushing morning and night | NOT posted: on 25 Dec the user asked for a 45 s version instead of the 25 s one, so the waiting post was taken back; being remade, then needs a new yes |
 
 Ideas: आसमान नीला क्यों है?; मिट्ठू की गिनती (1-5); colours of a rainbow; saying धन्यवाद; washing hands; helping a friend who fell; day and night; अ आ इ ई.
