@@ -69,6 +69,6 @@ Look at 6 full-size frames, one a scene, and at the edges: anything cut off, han
 |---|---|---|---|
 | 24 Dec 2026 | meetha_aam (Pihu, Gappu, Mithu; meadow) | Sharing | https://youtube.com/shorts/-jN2CUzsf6k |
 | 25 Dec 2026, 8 am (EXTRA festival video; does not count for the alternate-day rule: still make sheru_brush on 25 Dec) | xmas_thaila (Aarav, Tara, Chunmun; xmas) | Christmas surprise, counting to 3 | https://www.youtube.com/shorts/vTiXW0gEpVE |
-| **WAITING for the user's yes** (sent 25 Dec 2026, for 26 Dec 8 am) | sheru_brush, 45 s version (Chintu, Sheru, Dadi; bedroom + bathroom, yellow/teal/pink) | Brushing morning and night | NOT posted. run 51785469884 (kept until 8 Jan), sha256 6962337fe8540a5bbcab83905ab0f8f434cad1ddad644f1742b4839b6d229690. Title, caption, hashtags: as in kids_post/2026-12-26-sheru_brush.json (that 25 s post was taken back; the new one needs a NEW file name) |
+| 26 Dec 2026, 6 pm | sheru_brush, 45 s version (Chintu, Sheru, Dadi; bedroom + bathroom, yellow/teal/pink) | Brushing morning and night | approved by the user, scheduled in Buffer (post 6b2e93f120526577bb670631, run 51785469884); YouTube link to be added |
 
 Ideas: आसमान नीला क्यों है?; मिट्ठू की गिनती (1-5); colours of a rainbow; saying धन्यवाद; washing hands; helping a friend who fell; day and night; अ आ इ ई.
