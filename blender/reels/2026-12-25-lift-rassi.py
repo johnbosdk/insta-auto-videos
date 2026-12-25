@@ -984,7 +984,7 @@ def n2():
             o.location = (GX - GR if side == 0 else GX + GR, GY, z)
         strength(ring, 4.0 * smooth(0.1, 0.25, t))
         k = smooth(0, 1, t)
-        camera((0.35, -1.75, z0 + d + 2.75), (0.92, -0.86, z0 + d + 3.35 + 0.5 * k), 28)
+        camera((0.35, -1.75, z0 + d + 2.85), (0.9, -0.86, z0 + d + 2.85 + 0.2 * k), 30)
     return up
 
 
