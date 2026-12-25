@@ -69,6 +69,6 @@ Look at 6 full-size frames, one a scene, and at the edges: anything cut off, han
 |---|---|---|---|
 | 24 Dec 2026 | meetha_aam (Pihu, Gappu, Mithu; meadow) | Sharing | https://youtube.com/shorts/-jN2CUzsf6k |
 | 25 Dec 2026, 8 am (EXTRA festival video; does not count for the alternate-day rule: still make sheru_brush on 25 Dec) | xmas_thaila (Aarav, Tara, Chunmun; xmas) | Christmas surprise, counting to 3 | https://www.youtube.com/shorts/vTiXW0gEpVE |
-| next, for 26 Dec | sheru_brush (Chintu, Sheru, Dadi; bathroom) | Brushing morning and night | lines and voices done and checked 24 Dec (saved in voice/); story.py and sound.py still to write. Title idea: बच्चा ब्रश नहीं करता? शेरू की कहानी दिखाइए 🦁. Opening: sleepy Sheru yawns and tiptoes past the brush |
+| **WAITING for the user's yes** (sent 25 Dec 2026, for 26 Dec) | sheru_brush (Chintu, Sheru, Dadi; bedroom + bathroom, yellow/teal/pink) | Brushing morning and night | NOT posted. run 51766275549 (kept until 8 Jan), sha256 b41b77e78f99548723ebcc84003538770735f7e8afa606f57668cf2ccedd290e. Title: बच्चा ब्रश नहीं करता? शेरू की कहानी दिखाइए 🦁. Caption: रात को ब्रश करने में आनाकानी? देखिए नन्हा शेरू कैसे सीखता है: ऊपर, नीचे, गोल-गोल! बच्चों के साथ ब्रश करते हुए चलाइए। Hashtags: #HindiKahani #KidsStories #GoodHabits |
 
 Ideas: आसमान नीला क्यों है?; मिट्ठू की गिनती (1-5); colours of a rainbow; saying धन्यवाद; washing hands; helping a friend who fell; day and night; अ आ इ ई.
