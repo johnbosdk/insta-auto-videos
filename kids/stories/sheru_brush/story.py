@@ -64,7 +64,7 @@ def s3():                                                              # Dadi co
         act(s,'stand',t,(.92,-.1,.04*abs(S(t*6))*sm(e-.9,e-.7,t)),-.32,face='surprised' if g<.5 else('sad' if t<e-.9 else 'happy'),bl=blink(t,1.2),armL=(-.2,-.62,1.1),armR=mix((.2,-.62,1.1),(.12,-.68,1.42),g*(1-sm(e-1.0,e-.8,t))),head=(nod+.05*g,.05*S(t*2.3),-.12))
     return up
 def s4():                                                              # why? food hides between the teeth
-    d=dadi(); s=sheru(); td=teddy((0,0,0),.58,par=s['R']); cam((0,-8.9,1.92),(0,0,1.76),50,3); P=[f((0,0,-9),1) for f in(apple,carrot,banana)]
+    d=dadi(); s=sheru(); td=teddy((0,0,0),.58,par=s['R']); cam((0,-9.8,1.95),(0,0,1.78),50,3); P=[f((0,0,-9),1) for f in(apple,carrot,banana)]
     def up(t):
         C=TL[3]['cues']; a=C['3s']; c=C['3e']; hugt(td); q=sm(c[0]-.3,c[0],t); tl=sm(a[0]-.1,a[0]+.15,t)*(1-sm(c[0],c[0]+.3,t)); e=c[0]+c[1]
         for i,o in enumerate(P):
