@@ -63,8 +63,8 @@
   },
   {
    "show": "Doosri taraf *counterweight*",
-   "say": "दूसरी तरफ़ भारी काउंटरवेट लटका है, तराज़ू की तरह।",
-   "say_roman": "Doosri taraf bhaari counterweight latka hai, taraazu ki tarah.",
+   "say": "रस्सियों की दूसरी तरफ़ एक भारी वज़न लटका होता है, तराज़ू की तरह।",
+   "say_roman": "Rassiyon ki doosri taraf ek bhaari wazan latka hota hai, taraazu ki tarah.",
    "video_query": "elevator",
    "video_file": "blender-clips/s4.mp4"
   },
@@ -85,8 +85,8 @@
   },
   {
    "show": "*Speed* ka pehredaar",
-   "say": "इसकी अलग रस्सी लिफ़्ट से बँधी है, तो दोनों साथ चलते हैं।",
-   "say_roman": "Iski alag rassi lift se bandhi hai, toh dono saath chalte hain.",
+   "say": "इसकी अलग रस्सी लिफ़्ट से बँधी है, तो लिफ़्ट जितनी तेज़, ये उतना तेज़।",
+   "say_roman": "Iski alag rassi lift se bandhi hai, toh lift jitni tez, ye utna tez.",
    "video_query": "elevator",
    "video_file": "blender-clips/s7.mp4"
   },
@@ -106,9 +106,9 @@
    "sfx": "brake_drum/hit"
   },
   {
-   "show": "Gaddhe mein *buffer*",
-   "say": "नीचे गड्ढे में स्प्रिंग वाले बफ़र भी होते हैं।",
-   "say_roman": "Neeche gaddhe mein spring wale buffer bhi hote hain.",
+   "show": "Neeche *spring* buffer",
+   "say": "सबसे नीचे स्प्रिंग वाले बफ़र भी होते हैं, अगर लिफ़्ट नीचे तक चली जाए।",
+   "say_roman": "Sabse neeche spring wale buffer bhi hote hain, agar lift neeche tak chali jaaye.",
    "video_query": "elevator",
    "video_file": "blender-clips/s10.mp4"
   },
@@ -128,8 +128,8 @@
   }
  ],
  "follow": {
-  "show": "Agli reel: building par bijli gire to? Follow ya subscribe karein",
-  "say": "अगली reel: बिल्डिंग पर बिजली गिरे तो? देखने के लिए follow या subscribe करें।"
+  "show": "Agli reel: building par bijli gire to? Follow aur subscribe karein",
+  "say": "अगली reel: बिल्डिंग पर बिजली गिरे तो? देखने के लिए follow और subscribe करें।"
  },
  "hook_options": [
   {
