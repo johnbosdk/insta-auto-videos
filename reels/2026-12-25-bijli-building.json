@@ -73,8 +73,8 @@
   },
   {
    "show": "*Magnet* nahi hai",
-   "say": "पर ये छड़ बिजली को खींचती नहीं! [short pause] बस पकड़ लेती है।",
-   "say_roman": "Par ye chhad bijli ko kheenchti nahin! Bas pakad leti hai.",
+   "say": "पर ये छड़ बिजली को खींचती नहीं, बस पकड़ लेती है।",
+   "say_roman": "Par ye chhad bijli ko kheenchti nahin, bas pakad leti hai.",
    "video_query": "lightning",
    "video_file": "blender-clips/s5.mp4"
   },
