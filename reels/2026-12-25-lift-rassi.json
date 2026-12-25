@@ -42,8 +42,8 @@
   },
   {
    "show": "Deewar ke *peeche*",
-   "say": "रोज़ लिफ़्ट लेते हैं, पर इसकी सुरक्षा दिखती नहीं।",
-   "say_roman": "Roz lift lete hain, par iski suraksha dikhti nahin.",
+   "say": "रोज़ लिफ़्ट लेते हैं, पर सुरक्षा दिखती नहीं।",
+   "say_roman": "Roz lift lete hain, par suraksha dikhti nahin.",
    "video_query": "elevator",
    "video_file": "blender-clips/s1.mp4"
   },
@@ -56,15 +56,15 @@
   },
   {
    "show": "*Ek* rassi bhi kaafi",
-   "say": "और हर रस्सी अकेले पूरी लिफ़्ट का वज़न सँभाल सकती है।",
-   "say_roman": "Aur har rassi akele poori lift ka wazan sambhaal sakti hai.",
+   "say": "हर रस्सी अकेले पूरी लिफ़्ट का वज़न सँभाल सकती है।",
+   "say_roman": "Har rassi akele poori lift ka wazan sambhaal sakti hai.",
    "video_query": "elevator",
    "video_file": "blender-clips/s3.mp4"
   },
   {
    "show": "Doosri taraf *counterweight*",
-   "say": "रस्सियों की दूसरी तरफ़ एक भारी वज़न लटका होता है, तराज़ू की तरह।",
-   "say_roman": "Rassiyon ki doosri taraf ek bhaari wazan latka hota hai, taraazu ki tarah.",
+   "say": "रस्सियों की दूसरी तरफ़ भारी वज़न लटका होता है, तराज़ू की तरह।",
+   "say_roman": "Rassiyon ki doosri taraf bhaari wazan latka hota hai, taraazu ki tarah.",
    "video_query": "elevator",
    "video_file": "blender-clips/s4.mp4"
   },
@@ -85,8 +85,8 @@
   },
   {
    "show": "*Speed* ka pehredaar",
-   "say": "इसकी अलग रस्सी लिफ़्ट से बँधी है, तो लिफ़्ट जितनी तेज़, ये उतना तेज़।",
-   "say_roman": "Iski alag rassi lift se bandhi hai, toh lift jitni tez, ye utna tez.",
+   "say": "इसकी अलग रस्सी लिफ़्ट से बँधी है, लिफ़्ट जितनी तेज़, ये उतना तेज़।",
+   "say_roman": "Iski alag rassi lift se bandhi hai, lift jitni tez, ye utna tez.",
    "video_query": "elevator",
    "video_file": "blender-clips/s7.mp4"
   },
@@ -114,8 +114,8 @@
   },
   {
    "show": "*1854*, New York",
-   "say": "लिफ़्ट जल्दी रुक जाती है। [short pause] ओटिस ने सबके सामने रस्सी कटवाकर यही दिखाया था।",
-   "say_roman": "Lift jaldi ruk jaati hai. Otis ne sabke saamne rassi katwakar yahi dikhaya tha.",
+   "say": "लिफ़्ट जल्दी रुक जाती है। [short pause] ओटिस ने रस्सी कटवाकर यही दिखाया था।",
+   "say_roman": "Lift jaldi ruk jaati hai. Otis ne rassi katwakar yahi dikhaya tha.",
    "video_query": "elevator",
    "video_file": "blender-clips/s11.mp4"
   },
