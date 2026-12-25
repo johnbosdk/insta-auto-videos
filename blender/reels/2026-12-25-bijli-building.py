@@ -796,7 +796,7 @@ def s7():                       # the two meet: the whole current goes into the 
     R = Rain((-2, -6, 18), (8, 6, 8), 360, r=0.005)
     L, meet = leader(M)
     for o, f in L.segs: o.data.materials[0] = M["bolt"]
-    lk = zigzag(meet, TIP, 6, 0.25, random.Random(2)); lk[-1] = TIP.copy()
+    lk = zigzag(meet, TIP, 9, 0.55, random.Random(2)); lk[-1] = TIP.copy()
     link_ = [rod(M["bolt"], a, b, 0.07) for a, b in zip(lk, lk[1:])]
     spans = [(0.10, 0.36), (0.42, 0.62), (0.86, 1.0)]
 
