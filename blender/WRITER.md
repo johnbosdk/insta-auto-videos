@@ -1,8 +1,8 @@
 # Two realistic reels a day (user: only videos like the manhole reel; 24 Dec: at least 2 a day)
 
-Each run makes ONE reel for one slot: 10:30 or 20:30 IST, the next slot today that has nothing queued or posted.
-If both are filled, stop. If the reel is ready after its slot, post it at once; after 22:30 IST, set post_at to
-10:30 tomorrow instead. The two reels of a day must differ in topic area and in set and camera work.
+Each run makes ONE reel for one slot: 18:00 or 20:30 IST, the next slot today that has nothing queued or posted.
+If both are filled, stop. If the reel is ready after its slot, post it at once; after 21:30 IST, set post_at to
+18:00 tomorrow instead. The two reels of a day must differ in topic area and in set and camera work.
 
 Only this style gets posted. Never queue the old code-drawn reels.
 
@@ -21,7 +21,7 @@ Only this style gets posted. Never queue the old code-drawn reels.
    artifact; check the listen-back report has no unclear words and view frames; ffprobe
    the length, it must be 45-60 seconds (shorter: add explanation and render again). Not clean: don't post, say why.
 6. Publish: add <id>.mp4 and <id>.meta.json to the `approved` branch, put the JSON in queue/ with
-   "approved_video": true, push. Update the "Next topic" line in the same push. The normal timer posts it (Instagram, Facebook, YouTube Short only for the 10:30 one: Buffer allows one
+   "approved_video": true, push. Update the "Next topic" line in the same push. The normal timer posts it (Instagram, Facebook, YouTube Short only for the 18:00 one: Buffer allows one
    YouTube post a day).
 
 ## Length and completeness (user, 25 Dec 2026: longer reels do better on Facebook)
