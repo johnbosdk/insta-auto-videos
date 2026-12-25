@@ -182,7 +182,7 @@ def mats():
         leader=glow((0.66, 0.70, 1.0), 14),
         cur=glow((0.55, 0.78, 1.0), 25),
         red=glow((1.0, 0.05, 0.02), 30),
-        bulb=glow((1.0, 0.8, 0.55), 30),
+        bulb=glow((1.0, 0.8, 0.55), 8),
         cloud=cloud_mat(),
         lit=[emit(mat(f"lit{k}", (0.05, 0.04, 0.03), rough=0.1), c, p) for k, (c, p) in enumerate(
             [((1.0, 0.68, 0.38), 2.6), ((1.0, 0.80, 0.55), 2.0), ((0.85, 0.92, 1.0), 2.2)])],
@@ -401,14 +401,14 @@ def tower(M, cx, cy, z0, h=12.0, b=1.2, top=0.4):
         return (cx + sx * hw, cy + sy * hw, z)
 
     for i in range(4):
-        rod(M["gi"], corner(i, z0), corner(i, z0 + h), 0.045)
+        rod(M["gi"], corner(i, z0), corner(i, z0 + h), 0.07)
         rod(M["gi"], corner(i, z0 + h), (cx, cy, z0 + h), 0.02)
     for k in range(lv + 1):
         z = z0 + h * k / lv
         for i in range(4):
-            rod(M["gi"], corner(i, z), corner((i + 1) % 4, z), 0.02)
+            rod(M["gi"], corner(i, z), corner((i + 1) % 4, z), 0.03)
             if k < lv:
-                rod(M["gi"], corner(i, z), corner((i + 1) % 4, z + h / lv), 0.014)
+                rod(M["gi"], corner(i, z), corner((i + 1) % 4, z + h / lv), 0.022)
     zt = z0 + h - 1.0
     for i in range(3):
         a = i * TAU / 3 + 0.3
@@ -455,7 +455,7 @@ def town(M, rod_strip=True, overlay=False, flash_dir=(-40, -60, 140)):
         if -42 < cy < -4: continue
         sx, sy, h = rng.uniform(10, 26), rng.uniform(10, 26), rng.uniform(8, 42)
         block(M, rng.choice(M["far"]), cx - sx / 2, cx + sx / 2, cy - sy / 2, cy + sy / 2, h, tank=rng.random() < 0.5)
-    for x, y, s in ((-12.0, -8.4, 1.0), (9.0, -8.5, 0.9), (-16.0, -8.2, 1.1)):
+    for x, y, s in ((-16.0, -8.4, 1.0), (9.0, -8.5, 0.9), (-20.0, -8.2, 1.1)):
         tree(M, x, y, s)
     for x in (-8.5, 7.5):
         cyl(M["gi"], 0.07, 7.0, (x, -8.4, 3.5), v=12, bevel=0)
@@ -490,7 +490,7 @@ def s0():                       # hook: a bolt hits the building at night
     def up(t):
         sky_flash(T, M, pulses(t, spans), B); R.at(t)
         k = smooth(0, 1, t)
-        camera((-8 + 1.5 * k, -24 + 2 * k, 1.7 + 0.3 * k), (-3.6, -3, 14.0 + 1.0 * k), 22)
+        camera((-8 + 1.5 * k, -24 + 2 * k, 3.5 + 0.2 * k), (-3.6, -3, 14.5 + 1.0 * k), 22)
     return up
 
 
@@ -552,7 +552,7 @@ def room(M):
     # tube light and room light
     cyl(glow((0.9, 0.95, 1.0), 4), 0.018, 1.2, (W0 + 0.07, 0.4, 2.45), rot=(math.pi / 2, 0, 0), v=16, bevel=0)
     box(M["white"], (0.04, 1.26, 0.05), (W0 + 0.03, 0.4, 2.45), bevel=0.005)
-    lamp("AREA", (W0 + 0.35, 0.4, 2.4), 22, (0.92, 0.96, 1.0), 1.0, look=(1.0, 0.4, 1.0))
+    lamp("AREA", (W0 + 0.35, 0.4, 2.4), 14, (0.92, 0.96, 1.0), 1.0, look=(1.0, 0.4, 1.0))
     # outside: far buildings, rain, clouds
     box(mat("ground", (0.03, 0.03, 0.03), rough=0.3), (400, 400, 0.1), (0, 0, -9.0), bevel=0)
     rng = random.Random(8)
@@ -569,8 +569,8 @@ def s1():                       # 30,000 amperes: the ceiling fan and the storm 
     M = mats()
     fan = room(M)
     R = Rain((0, 4.6, -1.5), (7, 3.2, 6), 260, r=0.004)
-    B = Bolt((-7, 38, 59), (-5, 40, -9), M["bolt"], r=0.3, n=30, branches=5, seed=7)
-    bpy.context.scene.view_settings.exposure = 0.7
+    B = Bolt((-3.5, 16, 59), (-2.5, 17, -9), M["bolt"], r=0.16, n=30, branches=5, seed=7)
+    bpy.context.scene.view_settings.exposure = 0.25
     fl = lamp("AREA", (0.3, 5.5, 3.0), 0, COLD, 3.0, look=(0, 0, 0.5))
     spans = [(0.30, 0.40), (0.44, 0.62), (0.90, 0.99)]
 
@@ -740,16 +740,16 @@ def s4():                       # so tall buildings get a pointed metal rod on t
     def up(t):
         sky_flash(T, M, pulses(t, [(0.9, 0.98)]) * 0.4); R.at(t)
         k = smooth(0, 1, t)
-        loc = Vector((-15, -16, 11)).lerp(Vector((MX - 1.3, MY - 1.9, 24.0)), k)
-        look = Vector((-4, -3, 17)).lerp(Vector((MX, MY, 23.75)), k)
-        camera(loc, look, 30)
+        loc = Vector((-15, -16, 11)).lerp(Vector((MX - 0.75, MY - 1.05, 24.15)), k)
+        look = Vector((-4, -3, 17)).lerp(Vector((MX, MY, 23.95)), k)
+        camera(loc, look, 32)
     return up
 
 
 def s5():                       # it does not pull lightning: the strike starts far up in the cloud
     M = mats(); T = town(M)
     R = Rain((MX + 1, MY - 1, 22), (8, 8, 10), 120, r=0.005)
-    L = Bolt((MX + 60, MY + 110, 149), (MX + 40, MY + 75, 95), M["leader"], r=0.35, n=14, branches=3, seed=21)
+    L = Bolt((-30, 80, 149), (-22, 60, 100), M["leader"], r=0.3, n=14, branches=3, seed=21)
     cam0 = TIP + Vector((1.0, -1.4, -1.6))
 
     def up(t):
@@ -764,7 +764,7 @@ def s5():                       # it does not pull lightning: the strike starts 
 
 
 def leader(M):
-    meet = TIP + Vector((0, 0, 2.3))
+    meet = TIP + Vector((0, 0, 5.0))
     return Bolt(TIP + Vector((8, 12, 124)), meet, M["leader"], r=0.07, n=44, branches=7, seed=4), meet
 
 
@@ -781,7 +781,7 @@ def s6():                       # the leader comes down in steps; a spark rises 
         p = math.floor(smooth(0.0, 0.85, t) * steps + 1e-6) / steps
         L.reveal(p); strength(M["leader"], 10 + 14 * (1 - (smooth(0, 0.85, t) * steps) % 1))
         g = smooth(0.55, 0.95, t)
-        streak.scale = (1, 1, max(0.01, 2.3 * g)); streak.location = TIP + Vector((0, 0, 1.15 * g))
+        streak.scale = (1, 1, max(0.01, 3.0 * g)); streak.location = TIP + Vector((0, 0, 1.5 * g))
         streak.hide_render = g < 0.01
         for o in side:
             o.hide_render = g < 0.3; o.scale = (1, 1, 0.5 + 0.5 * g)
@@ -796,15 +796,17 @@ def s7():                       # the two meet: the whole current goes into the 
     R = Rain((-2, -6, 18), (8, 6, 8), 360, r=0.005)
     L, meet = leader(M)
     for o, f in L.segs: o.data.materials[0] = M["bolt"]
-    link_ = rod(M["bolt"], TIP, meet, 0.07)
-    spans = [(0.10, 0.36), (0.42, 0.62), (0.80, 0.96)]
+    lk = zigzag(meet, TIP, 6, 0.25, random.Random(2)); lk[-1] = TIP.copy()
+    link_ = [rod(M["bolt"], a, b, 0.07) for a, b in zip(lk, lk[1:])]
+    spans = [(0.10, 0.36), (0.42, 0.62), (0.86, 1.0)]
 
     def up(t):
         e = pulses(t, spans)
-        L.reveal(1.0 if e > 0.03 else -1.0); link_.hide_render = e <= 0.03
+        L.reveal(1.0 if e > 0.03 else -1.0)
+        for o in link_: o.hide_render = e <= 0.03
         strength(M["bolt"], 25 + 100 * e)
         T["flash"].energy = 3.2 * e; strength(M["cloud"], 1 + 28 * e)
-        c = max(e, 0.0)
+        c = pulses(t, spans, 0.6)
         for o in T["over"]:
             o.hide_render = c < 0.04
         strength(M["cur"], 40 * c)
@@ -886,10 +888,10 @@ def pit(M):
     """Cutaway of the ground at the foot of the wall: earth pit chamber, a 3 m pipe, layers of charcoal and salt."""
     soil, coal = soil_mat(), mat("coal", (0.015, 0.015, 0.016), (0.06, 0.055, 0.05), 25, 0.6, bump=1.0, bscale=40)
     salt = mat("salt", (0.85, 0.85, 0.82), (0.62, 0.63, 0.61), 40, 0.5, bump=0.6, bscale=90)
-    for x0, x1, y0, z0, z1 in ((-3.2, -0.75, 0, -4, 0), (-0.05, 3.2, 0, -4, 0), (-0.75, -0.05, 0.7, -4, -0.5),
-                               (-0.75, -0.05, 0, -4, -3.3), (-0.75, -0.05, 0.4, -0.5, 0)):
+    for x0, x1, y0, z0, z1 in ((-7, -0.75, 0, -8, 0), (-0.05, 7, 0, -8, 0), (-0.75, -0.05, 0.7, -8, -0.5),
+                               (-0.75, -0.05, 0, -8, -3.3), (-0.75, -0.05, 0.4, -0.5, 0)):
         box(soil, (x1 - x0, 4 - y0, z1 - z0), ((x0 + x1) / 2, (y0 + 4) / 2, (z0 + z1) / 2), bevel=0)
-    box(M["pave"], (6.4, 4, 0.06), (0, 2, 0.03), bevel=0)
+    box(M["pave"], (14, 4, 0.06), (0, 2, 0.03), bevel=0)
     box(M["conc"], (0.8, 0.12, 0.58), (-0.4, 0.34, -0.21), bevel=0.005)
     for x in (-0.74, -0.06):
         box(M["conc"], (0.12, 0.4, 0.58), (x, 0.2, -0.21), bevel=0.005)
@@ -909,10 +911,12 @@ def pit(M):
     put(bpy.context.object, M["gi"])
     box(M["gi"], (0.12, 0.1, 0.05), (-0.4, 0.0, -0.2), bevel=0.005)
     # the wall of the building and its strip coming down to the pit
-    box(M["plaster"], (6.4, 2.4, 3.6), (0, 2.8, 1.8), bevel=0.01)
-    box(M["band"], (6.45, 2.45, 0.5), (0, 2.8, 0.25), bevel=0.01)
+    box(M["plaster"], (14, 2.4, 6.0), (0, 2.8, 3.0), bevel=0.01)
+    box(M["band"], (14.05, 2.45, 0.5), (0, 2.8, 0.25), bevel=0.01)
+    box(M["band"], (14.05, 2.5, 0.16), (0, 2.8, 3.0), bevel=0.01)
+    window(M, (1.9, 1.6, 4.6), 1, -1, random.Random(4))
     window(M, (-1.7, 1.6, 2.3), 1, -1, random.Random(2))
-    bar(M["copper"], (0.9, 1.535, 3.6), (0.9, 1.535, 0.064), 0.05, 0.008, 1)
+    bar(M["copper"], (0.9, 1.535, 6.0), (0.9, 1.535, 0.064), 0.05, 0.008, 1)
     box(M["frame"], (0.14, 0.06, 0.2), (0.9, 1.52, 1.0), bevel=0.01)
     bar(M["copper"], (0.9, 1.535, 0.064), (0.9, -0.004, 0.064), 0.05, 0.008, 2)
     bar(M["copper"], (0.9, -0.004, 0.064), (0.9, -0.004, -0.25), 0.05, 0.008, 1)
@@ -958,10 +962,13 @@ def s11():                      # in the wet soil the current spreads out and di
 def s12():                      # the same rod on mobile towers; is there one on your roof?
     M = mats(); T = town(M, flash_dir=(-40, -60, 140))
 
+    lamp("AREA", (19.5, -2.5, 15.6), 500, (1.0, 0.85, 0.65), 1.5, look=(17, 1, 24))
+    lamp("AREA", (21, -6, 30), 300, (0.75, 0.82, 1.0), 4, look=(17, 1, 26))
+
     def up(t):
         sky_flash(T, M, 0.0, base=1.4)
         k = smooth(0, 1, t)
-        camera((-1 + 3 * k, -34, 5 + 11 * k), (6.5, 0, 18.5 + 1.5 * k), 24)
+        camera((21.5 - 1.2 * k, -6.5 + 1.5 * k, 18.5 + 9.0 * k), (17, 1, 20.5 + 7.8 * k), 28)
     return up
 
 
