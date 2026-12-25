@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25T16:40:50.096534+00:00",
+  "updated_at": "2026-12-25T21:37:06.903435+00:00",
   "account": {
     "username": "its.ai.abhishek",
     "followers_count": 3,
@@ -17,11 +17,11 @@
   "by_language": {
     "hinglish": {
       "videos": 31,
-      "avg_views": 539.9,
-      "avg_reach": 482.2,
+      "avg_views": 544.9,
+      "avg_reach": 487.2,
       "avg_shares": 0.2,
       "avg_saved": 0.4,
-      "avg_ig_reels_avg_watch_time": 12550.9
+      "avg_ig_reels_avg_watch_time": 12549.8
     },
     "en": {
       "videos": 1,
@@ -37,7 +37,7 @@
       "avg_reach": 574.5,
       "avg_shares": 0.5,
       "avg_saved": 0.5,
-      "avg_ig_reels_avg_watch_time": 14221.4
+      "avg_ig_reels_avg_watch_time": 14219.0
     }
   },
   "by_hour_ist": {
@@ -47,15 +47,15 @@
       "avg_reach": 590.2,
       "avg_shares": 0.0,
       "avg_saved": 0.8,
-      "avg_ig_reels_avg_watch_time": 12978.6
+      "avg_ig_reels_avg_watch_time": 12973.8
     },
     "22": {
       "videos": 3,
-      "avg_views": 906.0,
-      "avg_reach": 786.7,
+      "avg_views": 906.3,
+      "avg_reach": 787.0,
       "avg_shares": 0.3,
       "avg_saved": 1.0,
-      "avg_ig_reels_avg_watch_time": 16636.3
+      "avg_ig_reels_avg_watch_time": 16628.0
     },
     "23": {
       "videos": 2,
@@ -83,11 +83,11 @@
     },
     "20": {
       "videos": 6,
-      "avg_views": 430.2,
-      "avg_reach": 432.7,
+      "avg_views": 430.3,
+      "avg_reach": 432.8,
       "avg_shares": 0.2,
       "avg_saved": 0.2,
-      "avg_ig_reels_avg_watch_time": 14411.8
+      "avg_ig_reels_avg_watch_time": 14371.3
     },
     "17": {
       "videos": 3,
@@ -127,33 +127,33 @@
       "avg_reach": 120.5,
       "avg_shares": 0.0,
       "avg_saved": 0.0,
-      "avg_ig_reels_avg_watch_time": 9805.0
+      "avg_ig_reels_avg_watch_time": 9786.5
     },
     "10": {
       "videos": 3,
-      "avg_views": 649.0,
-      "avg_reach": 591.7,
+      "avg_views": 700.3,
+      "avg_reach": 642.3,
       "avg_shares": 0.0,
       "avg_saved": 0.0,
-      "avg_ig_reels_avg_watch_time": 11411.7
+      "avg_ig_reels_avg_watch_time": 11501.7
     }
   },
   "by_label": {
     "Jaano Kyun": {
       "videos": 18,
-      "avg_views": 666.9,
-      "avg_reach": 584.3,
+      "avg_views": 675.5,
+      "avg_reach": 592.8,
       "avg_shares": 0.3,
       "avg_saved": 0.6,
-      "avg_ig_reels_avg_watch_time": 12988.2
+      "avg_ig_reels_avg_watch_time": 12989.7
     },
     "Jaano Kaise": {
       "videos": 7,
-      "avg_views": 298.4,
-      "avg_reach": 256.0,
+      "avg_views": 298.6,
+      "avg_reach": 256.1,
       "avg_shares": 0.0,
       "avg_saved": 0.4,
-      "avg_ig_reels_avg_watch_time": 12143.1
+      "avg_ig_reels_avg_watch_time": 12134.3
     },
     "Space": {
       "videos": 3,
@@ -169,7 +169,7 @@
       "avg_reach": 647.0,
       "avg_shares": 0.6,
       "avg_saved": 0.6,
-      "avg_ig_reels_avg_watch_time": 14339.6
+      "avg_ig_reels_avg_watch_time": 14336.6
     },
     "जानिए": {
       "videos": 1,
@@ -222,15 +222,15 @@
       "hour_ist": 20,
       "duration": 46.89,
       "permalink": "https://www.instagram.com/reel/DhYB2Y4PUd3/",
-      "views": 124,
-      "reach": 110,
+      "views": 125,
+      "reach": 111,
       "likes": 1,
       "comments": 0,
       "shares": 0,
       "saved": 0,
       "total_interactions": 1,
-      "ig_reels_avg_watch_time": 11902,
-      "ig_reels_video_view_total_time": 1356895
+      "ig_reels_avg_watch_time": 11663,
+      "ig_reels_video_view_total_time": 1364656
     },
     {
       "id": "2026-12-25-lift-rassi",
@@ -241,15 +241,15 @@
       "hour_ist": 10,
       "duration": 59.96,
       "permalink": "https://www.instagram.com/reel/DhXA_GlpIyG/",
-      "views": 591,
-      "reach": 536,
-      "likes": 2,
+      "views": 745,
+      "reach": 688,
+      "likes": 3,
       "comments": 0,
       "shares": 0,
       "saved": 0,
-      "total_interactions": 2,
-      "ig_reels_avg_watch_time": 16416,
-      "ig_reels_video_view_total_time": 8996049
+      "total_interactions": 3,
+      "ig_reels_avg_watch_time": 16686,
+      "ig_reels_video_view_total_time": 11597278
     },
     {
       "id": "2026-12-24-cooker-seeti",
@@ -267,8 +267,8 @@
       "shares": 0,
       "saved": 0,
       "total_interactions": 0,
-      "ig_reels_avg_watch_time": 8890,
-      "ig_reels_video_view_total_time": 1084607
+      "ig_reels_avg_watch_time": 8886,
+      "ig_reels_video_view_total_time": 1093000
     },
     {
       "id": "2026-12-24-patri-patthar",
@@ -286,8 +286,8 @@
       "shares": 0,
       "saved": 0,
       "total_interactions": 0,
-      "ig_reels_avg_watch_time": 5841,
-      "ig_reels_video_view_total_time": 718552
+      "ig_reels_avg_watch_time": 5847,
+      "ig_reels_video_view_total_time": 725038
     },
     {
       "id": "2026-12-23-02-flyover-dhad-dhad",
@@ -343,8 +343,8 @@
       "shares": 0,
       "saved": 0,
       "total_interactions": 9,
-      "ig_reels_avg_watch_time": 11978,
-      "ig_reels_video_view_total_time": 13356242
+      "ig_reels_avg_watch_time": 11972,
+      "ig_reels_video_view_total_time": 13361182
     },
     {
       "id": "2026-12-22-08-tootta-tara-ret-ka-dana",
@@ -419,8 +419,8 @@
       "shares": 0,
       "saved": 0,
       "total_interactions": 0,
-      "ig_reels_avg_watch_time": 6090,
-      "ig_reels_video_view_total_time": 736938
+      "ig_reels_avg_watch_time": 6053,
+      "ig_reels_video_view_total_time": 738584
     },
     {
       "id": "2026-12-22-03-gend-pant-par-ragadna-part-1",
@@ -913,8 +913,8 @@
       "shares": 0,
       "saved": 1,
       "total_interactions": 7,
-      "ig_reels_avg_watch_time": 12140,
-      "ig_reels_video_view_total_time": 5499431
+      "ig_reels_avg_watch_time": 12116,
+      "ig_reels_video_view_total_time": 5501050
     },
     {
       "id": "2026-12-16-02-dew-factor-cricket",
@@ -982,15 +982,15 @@
       "hour_ist": 22,
       "duration": 41.29,
       "permalink": "https://www.instagram.com/reel/Dg-kKkmuiRd/",
-      "views": 1300,
-      "reach": 1074,
+      "views": 1301,
+      "reach": 1075,
       "likes": 13,
       "comments": 0,
       "shares": 0,
       "saved": 3,
       "total_interactions": 16,
-      "ig_reels_avg_watch_time": 27699,
-      "ig_reels_video_view_total_time": 29666083
+      "ig_reels_avg_watch_time": 27674,
+      "ig_reels_video_view_total_time": 29667496
     },
     {
       "id": "2026-12-15-01-tower-red-light",
