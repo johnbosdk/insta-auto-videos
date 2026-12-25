@@ -58,8 +58,8 @@
   },
   {
    "show": "Bhaap ka *dhamaka*",
-   "say": "ईंटें चटकती हैं, प्लास्टर उड़ता है, तारें जल सकती हैं।",
-   "say_roman": "Eentein chatakti hain, plaster udta hai, taarein jal sakti hain.",
+   "say": "दीवार की ईंटें चटकती हैं, प्लास्टर उड़ता है, तारें जल सकती हैं।",
+   "say_roman": "Deewar ki eentein chatakti hain, plaster udta hai, taarein jal sakti hain.",
    "video_query": "lightning",
    "video_file": "blender-clips/s3.mp4"
   },
