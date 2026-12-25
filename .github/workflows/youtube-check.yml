@@ -3,6 +3,8 @@ name: YouTube connection check
 # Read only: lists connected channels. Posts nothing.
 on:
   workflow_dispatch:
+    inputs:
+      post: { description: "Buffer post id (optional): show how it went", default: "" }
 
 permissions:
   contents: read
@@ -19,4 +21,9 @@ jobs:
       - run: pip install -q requests && python pipeline/yt_check.py
         env:
           ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+      - if: inputs.post != ''
+        run: python kids_post/status.py "$POST"
+        env:
+          POST: ${{ inputs.post }}
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
