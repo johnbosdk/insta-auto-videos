@@ -73,8 +73,8 @@
   },
   {
    "show": "*Magnet* nahi hai",
-   "say": "पर ये छड़ बिजली को खींचती नहीं, बस पकड़ लेती है।",
-   "say_roman": "Par ye chhad bijli ko kheenchti nahin, bas pakad leti hai.",
+   "say": "पर ये छड़ बिजली को खींचती नहीं, पहले पकड़ लेती है।",
+   "say_roman": "Par ye chhad bijli ko kheenchti nahin, pehle pakad leti hai.",
    "video_query": "lightning",
    "video_file": "blender-clips/s5.mp4"
   },
@@ -122,8 +122,8 @@
   },
   {
    "show": "Aaj *chhat* dekhiye",
-   "say": "मोबाइल टावर पर भी यही छड़ होती है। आपकी बिल्डिंग पर है?",
-   "say_roman": "Mobile tower par bhi yahi chhad hoti hai. Aapki building par hai?",
+   "say": "मोबाइल टावर की चोटी पर भी यही छड़ है। आपकी बिल्डिंग पर है?",
+   "say_roman": "Mobile tower ki choti par bhi yahi chhad hai. Aapki building par hai?",
    "video_query": "lightning",
    "video_file": "blender-clips/s12.mp4"
   }
