@@ -314,6 +314,138 @@ def shot_clip(img, S, t, p, sc):
     img[y:y + h, x:x + w] = f[:h, :w]
 
 
+# ---------------------------------------------------------------- Webb telescope diagrams (25 Dec 2026)
+GOLD, GOLD_EDGE = (50, 184, 240), (20, 96, 150)
+
+
+def mirror_cells():
+    """Axial positions of the 18 segments: two rings of hexagons around an empty centre."""
+    cells = [(q, r) for q in range(-2, 3) for r in range(-2, 3) if 1 <= max(abs(q), abs(r), abs(q + r)) <= 2]
+    return sorted(cells, key=lambda c: math.atan2(c[1] + c[0] / 2, c[0] * 0.87))
+
+
+def hexagon(img, cx, cy, size, fill, edge, t=5):
+    pts = np.array([(cx + size * math.cos(k * math.pi / 3), cy + size * math.sin(k * math.pi / 3))
+                    for k in range(6)], np.int32)
+    cv2.fillConvexPoly(img, pts, fill, cv2.LINE_AA)
+    cv2.polylines(img, [pts], True, edge, t, cv2.LINE_AA)
+
+
+def cell_xy(cx, cy, size, c):
+    return cx + size * 1.5 * c[0], cy + size * math.sqrt(3) * (c[1] + c[0] / 2)
+
+
+def mirror(img, cx, cy, size, shine=0.0):
+    for k, c in enumerate(mirror_cells()):
+        x, y = cell_xy(cx, cy, size, c)
+        v = 0.86 + 0.14 * math.sin(shine * 2.2 + (x - cx + y - cy) / (size * 2.2))
+        hexagon(img, x, y, size * 0.97, tuple(int(a * v) for a in GOLD), GOLD_EDGE, max(2, int(size) // 18))
+
+
+def shot_l2(img, S, t, p, sc):
+    ex, ey, moon = 430, 600, 240                      # Moon and Webb distances are to scale (1 : 3.9)
+    lx = ex + moon * 3.9
+    glow(img, -40, ey, 300, (40, 170, 255), 1.1)
+    text(img, "SOORAJ", 120, ey + 200, 40, YELLOW)
+    cv2.circle(img, (ex, ey), moon, (130, 120, 110), 2, cv2.LINE_AA)
+    S.draw(img, "earth", ex, ey, 62, t * 0.05)
+    a = -1.9 + t * 0.12
+    S.draw(img, "moon", ex + moon * math.cos(a), ey + moon * math.sin(a), 26, 0.0)
+    text(img, "CHAAND: 3.84 LAKH km", ex, ey + moon + 45, 36)
+    if p > 0.55:                                       # Hubble hugs the Earth
+        h = t * 1.6
+        cv2.circle(img, (ex, ey), 70, (255, 220, 120), 2, cv2.LINE_AA)
+        cv2.circle(img, (int(ex + 70 * math.cos(h)), int(ey + 70 * math.sin(h))), 8, (255, 230, 150), -1, cv2.LINE_AA)
+        text(img, "HUBBLE: ~500 km", ex + 40, ey - 105, 34, CYAN)
+    go = ease(p * 1.7)
+    wx = ex + 80 + (lx - ex - 80) * go
+    cv2.arrowedLine(img, (ex + 80, ey), (int(wx), ey), (64, 214, 255), 6, cv2.LINE_AA, tipLength=0.03)
+    if go > 0.98:
+        cv2.ellipse(img, (int(lx), ey), (70, 200), 0, 0, 360, (90, 110, 140), 2, cv2.LINE_AA)
+        q = t * 0.9
+        mirror(img, lx + 70 * math.cos(q), ey + 200 * math.sin(q), 14, t)
+        text(img, "WEBB", lx + 190, ey - 40, 56, YELLOW)
+        text(img, "15 LAKH km", lx + 190, ey + 30, 44)
+
+
+def shot_pins(img, S, t, p, sc):
+    cols, rows, total = 43, 8, 344
+    lit = int(total * ease(p * 2.2))
+    split = p > 0.56
+    bad = 137
+    for i in range(total):
+        x = 204 + (i % cols) * 36
+        y = 330 + (i // cols) * 62
+        if i >= lit:
+            cv2.circle(img, (x, y), 9, (70, 60, 55), -1, cv2.LINE_AA)
+            continue
+        col = (255, 255, 255) if not split else ((64, 214, 255) if i < 275 else (190, 190, 190))
+        cv2.circle(img, (x, y), 11, col, -1, cv2.LINE_AA)
+    if lit > bad and p > 0.34:
+        x, y = 204 + (bad % cols) * 36, 330 + (bad // cols) * 62
+        beat = 0.5 + 0.5 * math.sin(t * 7)
+        glow(img, x, y, 40 + 30 * beat, (30, 30, 255), 1.4)
+        cv2.circle(img, (x, y), int(16 + 6 * beat), (40, 40, 255), -1, cv2.LINE_AA)
+    if split:
+        text(img, "PEELE: ~80% KHULNE SE JUDE", 960, 850, 56, YELLOW)
+    else:
+        text(img, f"{lit}", 960, 850, 90)
+
+
+def shot_align(img, S, t, p, sc):
+    mirror(img, 470, 600, 74, t)
+    cx, cy = 1360, 600
+    join = ease((p - 0.3) / 0.55)
+    layer = np.zeros_like(img)
+    for k, c in enumerate(mirror_cells()):
+        x, y = cell_xy(0, 0, 66, c)
+        wob = (1 - join) * 10
+        sx = cx + x * (1 - join) + wob * math.sin(t * 2 + k)
+        sy = cy + y * (1 - join) + wob * math.cos(t * 1.7 + k * 2)
+        cv2.circle(layer, (int(sx), int(sy)), int(11 + 6 * join), (170, 230, 255), -1, cv2.LINE_AA)
+    img[:] = cv2.add(img, cv2.add(layer, cv2.GaussianBlur(layer, (0, 0), 9)))
+    if join > 0.97:
+        glow(img, cx, cy, 90, (150, 220, 255), 1.5)
+        for k in range(6):                             # the six long spikes of a Webb star
+            a = math.pi / 2 + k * math.pi / 3
+            cv2.line(img, (cx, cy), (int(cx + 250 * math.cos(a)), int(cy + 250 * math.sin(a))), (200, 235, 255), 4,
+                     cv2.LINE_AA)
+        cv2.line(img, (cx - 120, cy), (cx + 120, cy), (200, 235, 255), 3, cv2.LINE_AA)
+        cv2.circle(img, (cx, cy), 26, (255, 255, 255), -1, cv2.LINE_AA)
+    text(img, "18 SHEESHE", 470, 920, 44)
+    text(img, "1 TAARA" if join > 0.97 else "18 TASVEEREIN", 1360, 920, 44, YELLOW)
+
+
+def shot_hit(img, S, t, p, sc):
+    cx, cy, size = 880, 610, 96
+    mirror(img, cx, cy, size, t)
+    tx, ty = cell_xy(cx, cy, size, (2, -1))            # one outer segment
+    tx, ty = tx + 18, ty - 10
+    fly = min(1.0, max(0.0, (p - 0.3) / 0.34))
+    if 0 < fly < 1:
+        x, y = 1900 + (tx - 1900) * fly, 80 + (ty - 80) * fly
+        cv2.line(img, (int(x + (1900 - tx) * 0.12), int(y - (ty - 80) * 0.12)), (int(x), int(y)), (200, 220, 255), 5,
+                 cv2.LINE_AA)
+        cv2.circle(img, (int(x), int(y)), 9, (255, 255, 255), -1, cv2.LINE_AA)
+    if fly >= 1:
+        since = p - 0.64
+        if since < 0.07:
+            glow(img, tx, ty, 90 + 2200 * since, (200, 240, 255), 1.8 * (1 - since / 0.07))
+        for k in range(3):
+            r = int(((t * 0.8 + k / 3) % 1.0) * 120) + 10
+            cv2.circle(img, (int(tx), int(ty)), r, (40, 40, 255), 3, cv2.LINE_AA)
+        cv2.circle(img, (int(tx), int(ty)), 7, (10, 10, 40), -1, cv2.LINE_AA)
+        text(img, "NANHA KAN, TEZ TAKKAR", 1520, 790, 46, YELLOW)
+
+
+def shot_ask(img, S, t, p, sc):
+    glow(img, 1380, 600, 480, (30, 120, 200), 0.6)
+    mirror(img, 1380, 600, 100 + 6 * p, t)
+    for k, line in enumerate(sc.get("lines", [])):
+        if p * 3 >= k * 0.5:
+            text(img, line, 500, 360 + 150 * k, 68 if k == 0 else 84, YELLOW if k == 0 else WHITE)
+
+
 SHOTS = {n[5:]: f for n, f in globals().items() if n.startswith("shot_")}
 
 
@@ -419,6 +551,22 @@ def captions(scenes, starts, durs, path):
 
 
 def thumbnail(S, bg, script, path):
+    if script.get("thumb_frame"):                      # a NASA frame drawn large on the right, words on the left
+        import nasa_clips
+        part = script["thumb_frame"]
+        frame = nasa_clips.still(part, part["start"])
+        img = bg.copy()
+        glow(img, 1420, 560, 520, (30, 110, 190), 0.75)
+        moved = cv2.warpAffine(frame, np.float32([[1, 0, 450], [0, 1, 20]]), (W, H))
+        dark = (moved.max(axis=2) <= 14).astype(np.uint8)     # black sky = dark area joined to the left edge
+        for corner in ((0, 0), (W - 1, 0), (0, H - 1), (W - 1, H - 1)):
+            if dark[corner[1], corner[0]] == 1:
+                cv2.floodFill(dark, None, corner, 2)
+        img[dark != 2] = moved[dark != 2]
+        for k, (line, size, color) in enumerate(zip(script["thumb"], (330, 165, 82), (YELLOW, WHITE, CYAN))):
+            text(img, line, 530, (300, 610, 840)[k], size, color)
+        cv2.imwrite(str(path), cv2.resize(img, (1280, 720), interpolation=cv2.INTER_AREA), [cv2.IMWRITE_JPEG_QUALITY, 92])
+        return
     img = bg.copy()
     glow(img, 1370, 540, 470, (120, 190, 230), 0.6)
     S.draw(img, "moon", 1370, 540, 430, 0.0, (-0.3, -0.2, 0.9), tint=(200, 232, 255))
@@ -448,9 +596,17 @@ def main(script_path, out_dir, silent=False):
     credits = []
     if any(sc["shot"] == "clip" for sc in scenes):
         import footage
+        import nasa_clips
         used = []
-        for sc, c in zip(scenes, clips):
+        for n, (sc, c) in enumerate(zip(scenes, clips)):
             if sc["shot"] != "clip":
+                continue
+            if sc.get("clips"):                        # exact NASA clips; a missing one stops the render
+                dur = len(c) / SR + 0.45 + (0.3 if n == 0 else 0) + (4.0 if n == len(scenes) - 1 else 0)
+                sc["_clip"] = footage.Clip(nasa_clips.build(sc["clips"], dur, out / "footage"))
+                for part in sc["clips"]:
+                    if nasa_clips.credit(part) not in credits:
+                        credits.append(nasa_clips.credit(part))
                 continue
             got = footage.find(sc["query"], sc.get("exact"), len(c) / SR + 0.6, out / "footage", 1920, 1080,
                                lambda w, h: (min(1600, int(760 * w / h)) // 2 * 2, min(760, int(1600 * h / w)) // 2 * 2),
