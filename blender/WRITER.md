@@ -73,7 +73,9 @@ if), views, share of the length watched, comments, shares. After 7 reels, use th
 
 Next topic (promised in the last reel): building par bijli gire to? (lightning conductor: metal rod on the roof, thick metal strip down the wall, earth pit that sends the current into the ground)
 
-Caption: at most 220 characters before the hashtags (Facebook wants the whole caption under 400).
+Caption (Facebook: 10-400 characters in total): at most 220 before the hashtags, in 3 short lines: a curiosity hook
+that differs from the spoken opening, one line of useful value without giving away the whole answer, and one easy
+question the viewer can answer from their own life. Simple Hinglish, at most one emoji, no links, few capitals.
 
 ## Hashtags (user, 25 Dec 2026: use viral hashtags)
 Instagram allows 5. Use: #viralreels #trending (general) + #hindifacts + 2 tags people would search for this exact
