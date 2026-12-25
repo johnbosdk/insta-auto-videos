@@ -740,7 +740,7 @@ def s5():
                                      rotation=(math.pi / 2, 0, 0), major_segments=64)
     put(bpy.context.object, ring)
     def up(t):
-        gset(4.0 * 4.0 * t, 0.0)
+        gset(2.4 * 4.0 * t, 0.0)
         strength(ring, 6.0 * smooth(0.3, 0.45, t) * (0.85 + 0.15 * math.sin(t * 30)))
         k = smooth(0, 1, t)
         camera((-1.25 + 0.7 * k, -2.55 + 0.3 * k, MRZ + 1.7 - 0.3 * k), (0.35 + 0.45 * k, -0.25 - 0.4 * k, MRZ + 0.3 + 0.05 * k), 25 + 13 * k)
@@ -755,7 +755,7 @@ def s6():
     point((GX - 0.3, GY - 0.7, GZ + 0.5), 8, (1, 0.95, 0.9), 0.2)
     trip = 0.5
     def omega(u):
-        return 2.5 + 4.5 * smooth(0.0, trip, u)
+        return 1.2 + 2.3 * smooth(0.0, trip, u)          # slow enough for the frame interpolation
     def theta(t):
         n, s, u = 60, 0.0, min(t, trip)
         for i in range(n):

@@ -49,8 +49,8 @@
   },
   {
    "show": "Is lift mein *6*",
-   "say": "लिफ़्ट चार से आठ स्टील रस्सियों पर लटकी होती है।",
-   "say_roman": "Lift chaar se aath steel rassiyon par latki hoti hai.",
+   "say": "लिफ़्ट को चार से आठ स्टील रस्सियाँ पकड़े रहती हैं।",
+   "say_roman": "Lift ko chaar se aath steel rassiyan pakde rehti hain.",
    "video_query": "elevator",
    "video_file": "blender-clips/s2.mp4"
   },
