@@ -105,8 +105,8 @@
    "shot": "clip",
    "tag": "PEHLE MODA, PHIR KHOLA",
    "big": "",
-   "say": "तो इसे काग़ज़ के खिलौने की तरह मोड़ दिया गया। मतलब अंतरिक्ष में पहुँचकर, इसे अपने आप खुलना था।",
-   "say_roman": "To ise kaagaz ke khilaune ki tarah mod diya gaya. Matlab antariksh mein pahunchkar, ise apne aap khulna tha.",
+   "say": "तो इंजीनियरों ने इसे तह करके छोटा कर दिया। मतलब अंतरिक्ष में पहुँचकर, इसे अपने आप खुलना था।",
+   "say_roman": "To engineers ne ise tah karke chhota kar diya. Matlab antariksh mein pahunchkar, ise apne aap khulna tha.",
    "clips": [
     {
      "url": "https://assets.science.nasa.gov/content/dam/science/cds/svs/a020000/a020300/a020339/WEBB_Deployment_v2_30fps_4k_h264.mp4",
@@ -123,8 +123,8 @@
    "shot": "clip",
    "tag": "HUBBLE KI GALTI",
    "big": "SIRF 500 km UPAR THA",
-   "say": "आप कहेंगे, कुछ बिगड़ता तो अंतरिक्ष यात्री ठीक कर देते। हबल टेलीस्कोप की धुँधली नज़र ऐसे ही सुधारी गई थी। पर हबल धरती से सिर्फ़ करीब पाँच सौ किलोमीटर ऊपर घूमता है।",
-   "say_roman": "Aap kahenge, kuch bigadta to antariksh yatri theek kar dete. Hubble telescope ki dhundhli nazar aise hi sudhari gayi thi. Par Hubble dharti se sirf kareeb 500 km upar ghoomta hai.",
+   "say": "आप कहेंगे, कुछ बिगड़ता तो अंतरिक्ष यात्री ठीक कर देते। हबल टेलीस्कोप की धुँधली नज़र ऐसे ही सुधारी गई थी। पर हबल धरती से सिर्फ़ करीब पाँच सौ किलोमीटर ऊपर चक्कर लगाता है।",
+   "say_roman": "Aap kahenge, kuch bigadta to antariksh yatri theek kar dete. Hubble telescope ki dhundhli nazar aise hi sudhari gayi thi. Par Hubble dharti se sirf kareeb 500 km upar chakkar lagata hai.",
    "clips": [
     {
      "url": "https://images-assets.nasa.gov/video/GSFC_20080822_HST_m10327_Astro_Glove/GSFC_20080822_HST_m10327_Astro_Glove~orig.mp4",
@@ -150,8 +150,8 @@
    "shot": "l2",
    "tag": "WEBB KAHAN GAYA?",
    "big": "",
-   "say": "वेब को जाना था पंद्रह लाख किलोमीटर दूर, यानी चाँद से भी करीब चार गुना दूर। वहाँ मदद भेजने का कोई इंतज़ाम ही नहीं है।",
-   "say_roman": "Webb ko jaana tha 15 lakh km door, yaani chaand se bhi kareeb 4 guna door. Wahan madad bhejne ka koi intezaam hi nahi hai."
+   "say": "वेब को जाना था पंद्रह लाख किलोमीटर दूर, यानी चंद्रमा से भी करीब चार गुना दूर। वहाँ मदद भेजने का कोई इंतज़ाम ही नहीं है।",
+   "say_roman": "Webb ko jaana tha 15 lakh km door, yaani chandrama se bhi kareeb 4 guna door. Wahan madad bhejne ka koi intezaam hi nahi hai."
   },
   {
    "shot": "pins",
@@ -164,8 +164,8 @@
    "shot": "clip",
    "tag": "LAUNCH",
    "big": "5:50 PM IST",
-   "say": "पच्चीस दिसंबर दो हज़ार इक्कीस, भारत में शाम के पाँच बजकर पचास मिनट। रॉकेट उड़ा, और अब वापसी का कोई रास्ता नहीं था।",
-   "say_roman": "25 December 2021, Bharat mein shaam ke 5 bajkar 50 minute. Rocket uda, aur ab wapsi ka koi raasta nahi tha.",
+   "say": "पच्चीस दिसंबर दो हज़ार इक्कीस, भारत में शाम के पाँच पचास हो रहे थे। रॉकेट उड़ा, और अब वापसी का कोई रास्ता नहीं था।",
+   "say_roman": "25 December 2021, Bharat mein shaam ke 5:50 ho rahe the. Rocket uda, aur ab wapsi ka koi raasta nahi tha.",
    "clips": [
     {
      "url": "https://images-assets.nasa.gov/video/Mission_Overview_MASTER-h264/Mission_Overview_MASTER-h264~large.mp4",
@@ -182,8 +182,8 @@
    "shot": "clip",
    "tag": "DIN 1",
    "big": "SOLAR PANEL",
-   "say": "उड़ान के सिर्फ़ उनतीस मिनट बाद सोलर पैनल खुलना था। ये न खुलता, तो बिजली ही नहीं मिलती। पैनल खुल गया। पहला ख़तरा पार।",
-   "say_roman": "Udaan ke sirf 29 minute baad solar panel khulna tha. Ye na khulta, to bijli hi nahi milti. Panel khul gaya. Pehla khatra paar.",
+   "say": "उड़ान के करीब आधे घंटे बाद सोलर पैनल खुलना था। ये न खुलता, तो बिजली ही नहीं मिलती। पैनल खुल गया। पहला ख़तरा पार।",
+   "say_roman": "Udaan ke kareeb aadhe ghante baad solar panel khulna tha. Ye na khulta, to bijli hi nahi milti. Panel khul gaya. Pehla khatra paar.",
    "clips": [
     {
      "url": "https://assets.science.nasa.gov/content/dam/science/cds/svs/a020000/a020300/a020339/WEBB_Solar_Array_Deployment_4k_30fps_h264.mp4",
@@ -227,8 +227,8 @@
    "shot": "clip",
    "tag": "DIN 6",
    "big": "400 PULLEY, 90 TAAR",
-   "say": "छठे दिन, दोनों तरफ़ से लंबे डंडे निकले और छतरी को खींचने लगे। पूरी छतरी में करीब चार सौ पुली और नब्बे तार लगे थे। घर के पर्दे की तो एक पुली भी अटक जाती है।",
-   "say_roman": "Chhathe din, dono taraf se lambe dande nikle aur chhatri ko kheenchne lage. Poori chhatri mein kareeb 400 pulley aur 90 taar lage the. Ghar ke parde ki to ek pulley bhi atak jati hai.",
+   "say": "छठे दिन, दोनों तरफ़ से लंबे डंडे निकले और छतरी को खींचने लगे। पूरी छतरी में करीब चार सौ पुली और नब्बे तार लगे थे। घर में तो एक पुली भी कभी कभी अटक जाती है।",
+   "say_roman": "Chhathe din, dono taraf se lambe dande nikle aur chhatri ko kheenchne lage. Poori chhatri mein kareeb 400 pulley aur 90 taar lage the. Ghar mein to ek pulley bhi kabhi kabhi atak jati hai.",
    "clips": [
     {
      "url": "https://assets.science.nasa.gov/content/dam/science/cds/svs/a020000/a020300/a020339/WEBB_JmBoom1_4k_30fps_h264.mp4",
@@ -245,8 +245,8 @@
    "shot": "clip",
    "tag": "DIN 9 AUR 10",
    "big": "5 PARTEIN, EK EK KARKE",
-   "say": "फिर आया सबसे नाज़ुक काम, पाँच परतों को तानना। पहली परत इंसान के बाल से भी पतली है, और बाक़ी चार उससे भी आधी। ज़रा सी चूक में ये महीन परतें फँस सकती थीं।",
-   "say_roman": "Phir aaya sabse naazuk kaam, 5 parton ko taanna. Pehli parat insaan ke baal se bhi patli hai, aur baaki 4 usse bhi aadhi. Zara si chook mein ye maheen partein phans sakti thin.",
+   "say": "फिर आया सबसे नाज़ुक काम, पाँच परतों को तानना। पहली परत इंसान के बाल से भी पतली है, और बाक़ी चार उससे भी आधी। ज़रा सी गलती से ये महीन परतें फँस सकती थीं।",
+   "say_roman": "Phir aaya sabse naazuk kaam, 5 parton ko taanna. Pehli parat insaan ke baal se bhi patli hai, aur baaki 4 usse bhi aadhi. Zara si galti se ye maheen partein phans sakti thin.",
    "clips": [
     {
      "url": "https://assets.science.nasa.gov/content/dam/science/cds/svs/a020000/a020300/a020339/WEBB_SS_qtr_4k_30fps_h264.mp4",
@@ -263,8 +263,8 @@
    "shot": "clip",
    "tag": "EK TARAF GARMI, DOOSRI TARAF THAND",
    "big": "+85°C  |  -233°C",
-   "say": "पाँचों परतें तन गईं। अब धूप वाली तरफ़ करीब पचासी डिग्री की गर्मी रहती है, और छाँव वाली तरफ़ शून्य से दो सौ तैंतीस डिग्री नीचे की ठंड।",
-   "say_roman": "Paanchon partein tan gayin. Ab dhoop wali taraf kareeb 85 degree ki garmi rehti hai, aur chhaanv wali taraf shoonya se 233 degree neeche ki thand.",
+   "say": "पाँचों परतें तन गईं। अब धूप वाली तरफ़ करीब पचासी डिग्री की गर्मी रहती है, और दूसरी तरफ़ शून्य से दो सौ तैंतीस डिग्री नीचे की ठंड।",
+   "say_roman": "Paanchon partein tan gayin. Ab dhoop wali taraf kareeb 85 degree ki garmi rehti hai, aur doosri taraf shoonya se 233 degree neeche ki thand.",
    "clips": [
     {
      "url": "https://assets.science.nasa.gov/content/dam/science/cds/svs/a020000/a020300/a020339/WEBB_SS_front_4k_30fps_h264.mp4",
@@ -300,8 +300,8 @@
    "shot": "clip",
    "tag": "DIN 11",
    "big": "CHHOTA SHEESHA",
-   "say": "ग्यारहवें दिन, छोटा शीशा तीन लंबी टाँगों के सहारे अपनी जगह पहुँचा। यही सारी रोशनी कैमरों तक भेजता है। ये अटकता, तो एक भी तस्वीर नहीं आती।",
-   "say_roman": "11ve din, chhota sheesha teen lambi taangon ke sahare apni jagah pahuncha. Yahi saari roshni cameron tak bhejta hai. Ye atakta, to ek bhi tasveer nahi aati.",
+   "say": "ग्यारहवें दिन, छोटा शीशा तीन लंबी टाँगों के सहारे अपनी जगह पहुँचा। यही सारी रोशनी कैमरों तक भेजता है। अटक जाता, तो एक भी तस्वीर नहीं मिलती।",
+   "say_roman": "11ve din, chhota sheesha teen lambi taangon ke sahare apni jagah pahuncha. Yahi saari roshni cameron tak bhejta hai. Atak jata, to ek bhi tasveer nahi milti.",
    "clips": [
     {
      "url": "https://assets.science.nasa.gov/content/dam/science/cds/svs/a020000/a020300/a020339/WEBB_SMA_CU_4k_30fps_h264.mp4",
@@ -354,8 +354,8 @@
    "shot": "align",
    "tag": "18 TASVEER SE 1 TASVEER",
    "big": "",
-   "say": "लेकिन नज़र अभी साफ़ नहीं थी। अठारह टुकड़े, एक ही तारे की अठारह तस्वीरें बना रहे थे। नन्ही मोटरों से महीनों तक इन्हें सरकाया गया, तब जाकर तस्वीर एक हुई।",
-   "say_roman": "Lekin nazar abhi saaf nahi thi. 18 tukde, ek hi taare ki 18 tasveerein bana rahe the. Nanhi motoron se mahino tak inhein sarkaya gaya, tab jaakar tasveer ek hui."
+   "say": "लेकिन नज़र अभी साफ़ नहीं थी। अठारह टुकड़े, एक ही तारे की अठारह तस्वीरें बना रहे थे। छोटी छोटी मोटरों से महीनों तक इन्हें सरकाया गया, तब जाकर तस्वीर एक हुई।",
+   "say_roman": "Lekin nazar abhi saaf nahi thi. 18 tukde, ek hi taare ki 18 tasveerein bana rahe the. Chhoti chhoti motoron se mahino tak inhein sarkaya gaya, tab jaakar tasveer ek hui."
   },
   {
    "shot": "clip",
@@ -415,15 +415,15 @@
    "shot": "hit",
    "tag": "AUR PHIR... TAKKAR!",
    "big": "MAY 2022",
-   "say": "अब वो अधूरी बात। लॉन्च के पाँच महीने बाद, धूल का एक नन्हा कण ज़बरदस्त रफ़्तार से आया, और शीशे के एक टुकड़े से टकराया। टक्कर तय अंदाज़े से भी बड़ी निकली।",
-   "say_roman": "Ab wo adhoori baat. Launch ke 5 mahine baad, dhool ka ek nanha kan zabardast raftaar se aaya, aur sheeshe ke ek tukde se takraya. Takkar tay andaaze se bhi badi nikli."
+   "say": "अब वो अधूरी बात। लॉन्च के पाँच महीने बाद, धूल का एक बहुत छोटा कण ज़बरदस्त रफ़्तार से आया, और शीशे के एक टुकड़े से टकराया। टक्कर तय अंदाज़े से भी बड़ी निकली।",
+   "say_roman": "Ab wo adhoori baat. Launch ke 5 mahine baad, dhool ka ek bahut chhota kan zabardast raftaar se aaya, aur sheeshe ke ek tukde se takraya. Takkar tay andaaze se bhi badi nikli."
   },
   {
    "shot": "clip",
    "tag": "NUKSAAN KITNA HUA?",
    "big": "PHIR BHI LAKSHYA SE BEHTAR",
-   "say": "नुकसान हुआ, पर छोटा। उस टुकड़े को थोड़ा सरकाकर असर कुछ कम किया गया। और नासा के मुताबिक, टेलीस्कोप तब भी हर तय लक्ष्य से बेहतर चल रहा था।",
-   "say_roman": "Nuksaan hua, par chhota. Us tukde ko thoda sarkakar asar kuch kam kiya gaya. Aur NASA ke mutabik, telescope tab bhi har tay lakshya se behtar chal raha tha.",
+   "say": "नुकसान हुआ, पर छोटा। उस टुकड़े को थोड़ा सरकाकर असर कुछ कम किया गया। और नासा के मुताबिक, मशीन तब भी हर तय लक्ष्य से बेहतर चल रही थी।",
+   "say_roman": "Nuksaan hua, par chhota. Us tukde ko thoda sarkakar asar kuch kam kiya gaya. Aur NASA ke mutabik, machine tab bhi har tay lakshya se behtar chal rahi thi.",
    "clips": [
     {
      "url": "https://assets.science.nasa.gov/content/dam/science/cds/svs/a020000/a020300/a020339/WEBB_360_4k_30fps_Sudio_h264.mp4",
