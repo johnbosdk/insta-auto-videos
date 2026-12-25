@@ -68,18 +68,18 @@ def s4():                                                              # why? fo
     def up(t):
         C=TL[3]['cues']; a=C['3s']; c=C['3e']; hugt(td); q=sm(c[0]-.3,c[0],t); tl=sm(a[0]-.1,a[0]+.15,t)*(1-sm(c[0],c[0]+.3,t)); e=c[0]+c[1]
         for i,o in enumerate(P):
-            z=sm(c[0]+.35+.18*i,c[0]+.6+.18*i,t); g=sm(c[0]+1.15+.2*i,c[0]+1.65+.2*i,t); A=Vector((-.18+.42*i,-.35,2.78+.10*S(t*4+i*2)+.10*(i==1))); M_=Vector((.80,-.85,1.42)); o.location=A.lerp(M_,g); v=.62*z*(1-g); o.scale=(max(.001,v),)*3; o.rotation_euler=(0,.25*S(t*5+i)+2*g,0)
+            z=sm(c[0]+.35+.18*i,c[0]+.6+.18*i,t); g=sm(c[0]+1.15+.2*i,c[0]+1.65+.2*i,t); A=Vector((-.02+.42*i,-.35,2.80+.10*S(t*4+i*2)+.10*(i==1))); M_=Vector((.80,-.85,1.42)); o.location=A.lerp(M_,g); v=.62*z*(1-g); o.scale=(max(.001,v),)*3; o.rotation_euler=(0,.25*S(t*5+i)+2*g,0)
         h=mix((.42,-.5,1.15+.03*S(t*4)),(.40,-.55,1.42+.06*S(t*7)),q)
         act(d,'stand',t,(-.88,-.05,0),.34,op=talk('3e',3,t),bl=blink(t,.9),armR=h,armL=mix((-.5,-.2,1.0),(-.60,-.38,1.25-.05*S(t*7)),q),head=(.04+.05*S(t*3.4)*q,.05*S(t*2.2),.16))
         eat=sm(c[0]+1.2,c[0]+1.5,t); act(s,'stand',t,(.86,-.1,.05*S(math.pi*min(1,max(0,t-a[0])/.3))),-.30,op=max(talk('3s',3,t),.55*eat*(1-sm(e+.1,e+.3,t))),face='think' if t<c[0]+.3 else 'surprised',bl=blink(t,1.7),armL=(-.2,-.62,1.1),armR=mix((.2,-.62,1.1),(.55,-.45,1.38),tl),head=(-.10*q,.20*tl+.05*S(t*2.7),-.12))
     return up
 def s5():                                                              # surprise: spinach on his tooth!
-    k=chintu(); s=sheru(); cam((0,-8.1,1.72),(0,0,1.60),50,3); lf=empty('leaf',(0,0,0),s['H']); m=M('#3FAF3A',.5); ell(m,(0,0,0),(.062,.018,.045),(0,.5,0),lf,20); ell(m,(.045,0,.035),(.04,.016,.03),(0,-.6,0),lf,16); q0=mouth(s)-Vector(s['H'].location)
+    k=chintu(); s=sheru(); cam((0,-9.1,1.75),(0,0,1.62),50,3); lf=empty('leaf',(0,0,0),s['H']); m=M('#3FAF3A',.5); ell(m,(0,0,0),(.062,.018,.045),(0,.5,0),lf,20); ell(m,(.045,0,.035),(.04,.016,.03),(0,-.6,0),lf,16); q0=mouth(s)-Vector(s['H'].location)
     def up(t):
         C=TL[4]['cues']; a,c=C['4a'],C['4s']; pt=sm(.0,.3,t); wo=sm(c[0]-.1,c[0]+.15,t); pop=1+.5*math.exp(-5*max(0,t-a[0]-.9))*S(max(0,t-a[0]-.9)*18)*(t>a[0]+.9)
-        lf.location=q0+Vector((.065,-.055,.035)); lf.scale=(pop,)*3; h=mix((.4,-.5,1.1),(.70,-.62,1.52+.03*S(t*9)),pt)
-        act(k,'stand',t,(-.98,.05,.09*abs(S(t*7))*(t<a[0]+.5)),.48,op=talk('4a',4,t),bl=blink(t,.8),face='surprised' if t<a[0]+.5 else('laugh' if t>c[0]+c[1]+.1 else 'happy'),armR=h,armL=(-.58,-.3,1.15+.06*S(t*5)),head=(0,.06*S(t*3),.18))
-        act(s,'stand',t,(.52,-.15,.12*S(math.pi*min(1,max(0,t-c[0])/.35))),-.10,op=max(.62+.12*S(t*4) if t<c[0]-.05 else .42,talk('4s',4,t)),bl=blink(t,1.9),face='happy' if t<a[0]+a[1]*.8 else 'surprised',armL=mix((-.55,-.2,1.0),(-.60,-.45,1.35),wo),armR=mix((.55,-.2,1.0+.04*S(t*5)),(.62,-.45,1.38+.05*S(t*8)),wo),head=(-.12*(1-wo)+.02,.07*S(t*2.6),-.05+.12*S(t*5)*wo))
+        lf.location=q0+Vector((.06,-.055,.012)); lf.scale=(pop,)*3; h=mix((.4,-.5,1.1),(.56,-.66,1.46+.03*S(t*9)),pt)
+        act(k,'stand',t,(-.98,.05,.09*abs(S(t*7))*(t<a[0]+.5)),.36,op=talk('4a',4,t),bl=blink(t,.8),face='surprised' if t<a[0]+.5 else('laugh' if t>c[0]+c[1]+.1 else 'happy'),armR=h,armL=(-.58,-.3,1.15+.06*S(t*5)),head=(0,.06*S(t*3),.18))
+        act(s,'stand',t,(.62,-.15,.12*S(math.pi*min(1,max(0,t-c[0])/.35))),-.10,op=max(.62+.12*S(t*4) if t<c[0]-.05 else .42,talk('4s',4,t)),bl=blink(t,1.9),face='happy' if t<a[0]+a[1]*.8 else 'surprised',armL=mix((-.55,-.2,1.0),(-.60,-.45,1.35),wo),armR=mix((.55,-.2,1.0+.04*S(t*5)),(.62,-.45,1.38+.05*S(t*8)),wo),head=(-.12*(1-wo)+.02,.07*S(t*2.6),-.05+.12*S(t*5)*wo))
     return up
 def s6():                                                              # off to the bathroom together
     k=chintu(); s=sheru(); b=brush(k,BC); b2=brush(s,BS); cam((0,-9.5,1.8),(0,0,1.62),50,3); B=bubbles(7,4)
@@ -94,9 +94,9 @@ def s7():                                                              # up, dow
     k=chintu(); s=sheru(); b=brush(k,BC); b2=brush(s,BS); F=foam(k,2,15,1.0); G=foam(s,5,21,1.75); cam((0,-9.4,1.84),(0,0,1.65),50,3); B=bubbles(12,8)
     def up(t):
         C=TL[6]['cues']; a=C['5n'][0]; a2=C['5b'][0]; B(t); ph=t*TAU*1.7; tr=S(ph*2)*.02
-        E=[(a,'u'),(a+.75,'d'),(a+1.45,'r'),(a2-.15,'r'),(a2+1.25,'u'),(a2+1.72,'d'),(a2+2.15,'r')]; m,t0=('r',0) if t<a else [(m,q) for q,m in E if q<=t][-1]; w=sm(0,.15,t-t0); hump=S(math.pi*min(1,(t-t0)/.55))
+        E=[(a,'u'),(a+.80,'d'),(a+1.55,'r'),(a2+1.42,'u'),(a2+1.97,'d'),(a2+2.52,'r')]; m,t0=('r',0) if t<a else [(m,q) for q,m in E if q<=t][-1]; w=sm(0,.15,t-t0); hump=S(math.pi*min(1,(t-t0)/.55))
         dx,dz=(tr,.08*hump) if m=='u' else(tr,-.085*hump) if m=='d' else(.075*math.cos(ph)*w,.065*S(ph)*w)
-        hd=(-1.0*dz,.35*dx,0); g=sm(a,a2+2.6,t); F(g*.8,t); G(g*.75,t); inv=sm(a2-.1,a2+.2,t)*(1-sm(a2+1.0,a2+1.3,t))
+        hd=(-1.0*dz,.35*dx,0); g=sm(a,a2+2.6,t); F(g*.8,t); G(g*.75,t); inv=sm(a2-.1,a2+.2,t)*(1-sm(a2+1.15,a2+1.4,t))
         hk=scrub(k,b,dx,dz); hs=scrub(s,b2,dx,dz)
         act(k,'stand',t,(-.88,-.1,.05*abs(S(t*5.3))),.16,op=.5,bl=blink(t,.6),face='happy',armR=hk,armL=mix((-.55,-.25,1.05+.05*S(t*6)),(-.66,-.4,1.45+.12*S(t*12)),inv),head=hd,tilt=.03*S(t*5))
         act(s,'stand',t,(.86,-.1,.05*abs(S(t*5.3+1))),-.16,op=.5,bl=blink(t,1.6),face='happy',armR=hs,armL=(-.55,-.25,1.05-.05*S(t*6)),head=hd,tilt=-.03*S(t*5))
