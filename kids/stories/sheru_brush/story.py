@@ -39,9 +39,9 @@ def shine(n,seed,c='#FFF3A0'):
     return up
 def hugt(td,k=0): td.location=(0,-.58,.62+k); td.rotation_euler=(0,.12,0)
 def s1():                                                              # Sheru sneaks off to bed; Chintu holds out the brush
-    s=sheru(); k=chintu(); b=brush(k,BS,1.0); td=teddy((0,0,0),.58,par=s['R']); cam((0,-9.3,1.75),(0,0,1.58),50,3)
+    s=sheru(); k=chintu(); b=brush(k,BS,1.0); td=teddy((0,0,0),.58,par=s['R']); cam((0,-10.1,1.78),(0,0,1.62),50,3)
     def up(t):
-        c=TL[0]['cues']['1c']; stop=c[0]+c[1]-.35; loc,rz,on_=go((.66,-.2,0),(1.04,-.1,0),t,-.3,stop); w=sm(stop,stop+.2,t); hugt(td)
+        c=TL[0]['cues']['1c']; stop=c[0]+c[1]-.35; loc,rz,on_=go((.60,-.2,0),(.90,-.1,0),t,-.3,stop); w=sm(stop,stop+.2,t); hugt(td)
         y=S(math.pi*min(1,max(0,t+.25)/1.5))
         act(s,'tiptoe' if t<stop else 'stand',t+.2,loc,.62*(1-w)-.30*w,op=.75*max(0,y)*(t<1.2),face='sleepy' if w<.5 else 'surprised',armL=(-.2,-.62,1.1),armR=(.2,-.62,1.1),head=(-.10*y,.04*S(t*4),.12*(1-w)-.15*w),bend=.10*(1-w))
         r=sm(0,.35,t); h=mix((.45,-.55,1.2),(.70,-.50,1.42),r); h=(h[0],h[1],h[2]+.05*S(t*7)); upright(b,h,.12+.14*S(t*7),1.0)
@@ -73,7 +73,7 @@ def s4():                                                              # off to 
         g=mix((.45,-.45,1.15),(.50,-.38,1.62-.06*S(t*9)),sm(1.0,1.25,t)); upright(b2,g,-.15*S(t*9)); act(s,'march' if o2 else 'stand',t+.2,(ls[0],ls[1],hp2),min(.6,r2) if o2 else -.22,op=.45*sm(1.1,1.3,t),face='happy',bl=blink(t,1.7),armR=g,armL=(-.6,-.2,1.2-.15*S(t*5)),head=(-.05,-.08*S(t*4),-.12))
     return up
 def s5():                                                              # up, down, round and round ... and a foam beard!
-    k=chintu(); s=sheru(); b=brush(k,BC); b2=brush(s,BS); F=foam(k,2,15,1.0); G=foam(s,5,21,1.75); cam((0,-8.9,1.82),(0,0,1.62),50,3); B=bubbles(12,8)
+    k=chintu(); s=sheru(); b=brush(k,BC); b2=brush(s,BS); F=foam(k,2,15,1.0); G=foam(s,5,21,1.75); cam((0,-9.5,1.84),(0,0,1.65),50,3); B=bubbles(12,8)
     def up(t):
         c=TL[4]['cues']['5n']; a,e=c[0],c[0]+c[1]; u=t-a; B(t)
         ph=t*TAU*1.7
@@ -83,7 +83,7 @@ def s5():                                                              # up, dow
         end=sm(e+.35,e+.6,t); j=max(0,t-e-.35); bou=.07*abs(S(j*8))*end
         hd=(-1.0*dz,.35*dx,0); g=sm(a,e+.2,t); F(g*.75,t); G(g*.62+.6*sm(e+.15,e+.5,t),t)
         hk=scrub(k,b,dx,dz); hs=scrub(s,b2,dx,dz)
-        ht=(.72,-.35,1.55+.06*S(t*9))
+        ht=(.60,-.42,1.45+.06*S(t*9))
         if end>.5: upright(b2,ht,.1*S(t*9)); hs=ht
         if end>.5: hk=(.55,-.5,1.30); upright(b,hk,.2)
         act(k,'stand',t,(-.88,-.1,bou),.16+.26*end,op=.5 if end<.5 else .8,bl=blink(t,.6),face='laugh' if end>.5 else 'happy',armR=hk,armL=(-.55,-.25,1.05+.05*S(t*6)),head=(hd[0]-.05*end,hd[1]+.07*S(t*9)*end,.2*end),tilt=.03*S(t*5))
