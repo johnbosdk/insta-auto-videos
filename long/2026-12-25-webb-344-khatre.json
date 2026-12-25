@@ -76,8 +76,8 @@
    "shot": "clip",
    "tag": "PEHLI MUSHKIL: AAKAAR",
    "big": "TENNIS COURT JITNI CHHATRI",
-   "say": "पहली मुश्किल थी आकार। इसकी छतरी टेनिस कोर्ट जितनी बड़ी है, और शीशा करीब साढ़े छह मीटर चौड़ा। ये किसी रॉकेट में समा ही नहीं सकता था।",
-   "say_roman": "Pehli mushkil thi aakaar. Iski chhatri tennis court jitni badi hai, aur sheesha kareeb saade 6 meter chauda. Ye kisi rocket mein sama hi nahi sakta tha.",
+   "say": "पहली मुश्किल थी आकार। इसकी छतरी टेनिस कोर्ट जितनी बड़ी है, और शीशा छह मीटर से भी चौड़ा। ये किसी रॉकेट में समा ही नहीं सकता था।",
+   "say_roman": "Pehli mushkil thi aakaar. Iski chhatri tennis court jitni badi hai, aur sheesha 6 meter se bhi chauda. Ye kisi rocket mein sama hi nahi sakta tha.",
    "clips": [
     {
      "url": "https://images-assets.nasa.gov/video/Webb_Beauty_Last Sunshield Deploy on Earth/Webb_Beauty_Last Sunshield Deploy on Earth~large.mp4",
@@ -263,8 +263,8 @@
    "shot": "clip",
    "tag": "EK TARAF GARMI, DOOSRI TARAF THAND",
    "big": "+85°C  |  -233°C",
-   "say": "पाँचों परतें तन गईं। अब धूप वाली तरफ़ करीब पचासी डिग्री की गर्मी रहती है, और दूसरी तरफ़ शून्य से दो सौ तैंतीस डिग्री नीचे की ठंड।",
-   "say_roman": "Paanchon partein tan gayin. Ab dhoop wali taraf kareeb 85 degree ki garmi rehti hai, aur doosri taraf shoonya se 233 degree neeche ki thand.",
+   "say": "पाँचों परतें तन गईं। अब धूप वाली तरफ़ करीब पचासी डिग्री की गर्मी रहती है, और दूसरी तरफ़ माइनस दो सौ तैंतीस डिग्री की ठंड।",
+   "say_roman": "Paanchon partein tan gayin. Ab dhoop wali taraf kareeb 85 degree ki garmi rehti hai, aur doosri taraf minus 233 degree ki thand.",
    "clips": [
     {
      "url": "https://assets.science.nasa.gov/content/dam/science/cds/svs/a020000/a020300/a020339/WEBB_SS_front_4k_30fps_h264.mp4",
@@ -415,8 +415,8 @@
    "shot": "hit",
    "tag": "AUR PHIR... TAKKAR!",
    "big": "MAY 2022",
-   "say": "अब वो अधूरी बात। लॉन्च के पाँच महीने बाद, धूल का एक बहुत छोटा कण ज़बरदस्त रफ़्तार से आया, और शीशे के एक टुकड़े से टकराया। टक्कर तय अंदाज़े से भी बड़ी निकली।",
-   "say_roman": "Ab wo adhoori baat. Launch ke 5 mahine baad, dhool ka ek bahut chhota kan zabardast raftaar se aaya, aur sheeshe ke ek tukde se takraya. Takkar tay andaaze se bhi badi nikli."
+   "say": "अब वो अधूरी बात। लॉन्च के पाँच महीने बाद, अंतरिक्ष का एक बहुत छोटा पत्थर, बहुत तेज़ रफ़्तार से आया, और शीशे के एक टुकड़े से टकराया। टक्कर तय अंदाज़े से भी बड़ी निकली।",
+   "say_roman": "Ab wo adhoori baat. Launch ke 5 mahine baad, antariksh ka ek bahut chhota patthar, bahut tez raftaar se aaya, aur sheeshe ke ek tukde se takraya. Takkar tay andaaze se bhi badi nikli."
   },
   {
    "shot": "clip",
