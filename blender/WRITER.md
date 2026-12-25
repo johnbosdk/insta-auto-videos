@@ -71,7 +71,7 @@ if), views, share of the length watched, comments, shares. After 7 reels, use th
 - The "next reel" line stays if followers grow by more than 3 in those 7 days (3 in total on 24 Dec).
 - What fails is removed from this file. Posted videos are never deleted or changed.
 
-Next topic (promised in the last reel): lift ki rassi toot jaaye to? (lift safety brakes: overspeed governor and safety gear)
+Next topic (promised in the last reel): building par bijli gire to? (lightning conductor: metal rod on the roof, thick metal strip down the wall, earth pit that sends the current into the ground)
 
 Caption: at most 220 characters before the hashtags (Facebook wants the whole caption under 400).
 
