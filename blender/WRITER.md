@@ -71,7 +71,7 @@ if), views, share of the length watched, comments, shares. After 7 reels, use th
 - The "next reel" line stays if followers grow by more than 3 in those 7 days (3 in total on 24 Dec).
 - What fails is removed from this file. Posted videos are never deleted or changed.
 
-Next topic (promised in the last reel): fridge ka darwaza band karte hi turant dobara kyun nahi khulta? (the warm room air that came in cools and shrinks, the pressure inside drops, the rubber seal holds the door shut; within a minute air seeps back in and it opens easily)
+Next topic (promised in the last reel): lohe ka jahaz itna bhaari hokar bhi doobta kyun nahi? (the hull is hollow and wide, so it pushes aside water that weighs as much as the whole ship; the same iron as a solid lump pushes aside far less water and sinks)
 
 Caption (Facebook: 10-400 characters in total): at most 220 before the hashtags, in 3 short lines: a curiosity hook
 that differs from the spoken opening, one line of useful value without giving away the whole answer, and one easy
