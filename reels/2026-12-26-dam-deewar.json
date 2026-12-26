@@ -50,15 +50,15 @@
   },
   {
    "show": "Kheti + *bijli*",
-   "say": "इन्हीं बाँधों से खेतों को पानी, घरों को बिजली मिलती है।",
-   "say_roman": "Inhin baandhon se kheton ko paani, gharon ko bijli milti hai.",
+   "say": "इन्हीं बाँधों से खेतों को पानी, घरों को बिजली।",
+   "say_roman": "Inhin baandhon se kheton ko paani, gharon ko bijli.",
    "video_query": "dam",
    "video_file": "blender-clips/s2.mp4"
   },
   {
    "show": "*Gehrai* = zyada dhakka",
-   "say": "पानी दीवार को धकेलता है, और जितना गहरा, उतना ज़्यादा।",
-   "say_roman": "Paani deewar ko dhakelta hai, aur jitna gehra, utna zyada.",
+   "say": "पानी दीवार को धकेलता है, जितना गहरा, उतना ज़्यादा।",
+   "say_roman": "Paani deewar ko dhakelta hai, jitna gehra, utna zyada.",
    "video_query": "dam",
    "video_file": "blender-clips/s3.mp4"
   },
@@ -86,15 +86,15 @@
   },
   {
    "show": "Apna *vazan* hi taakat",
-   "say": "बाँध इसे किसी खंभे से नहीं, अपने वज़न से रोकता है।",
-   "say_roman": "Baandh ise kisi khambhe se nahin, apne vazan se rokta hai.",
+   "say": "बाँध इसे खंभे से नहीं, अपने वज़न से रोकता है।",
+   "say_roman": "Baandh ise khambhe se nahin, apne vazan se rokta hai.",
    "video_query": "dam",
    "video_file": "blender-clips/s7.mp4"
   },
   {
    "show": "Concrete: paani se *2.4 guna* bhaari",
-   "say": "ये वज़न उसे चट्टान पर दबाए रखता है: न फिसले, न पलटे।",
-   "say_roman": "Ye vazan use chattan par dabaaye rakhta hai: na phisle, na palte.",
+   "say": "वज़न उसे चट्टान पर दबाए रखता है: न फिसले, न पलटे।",
+   "say_roman": "Vazan use chattan par dabaaye rakhta hai: na phisle, na palte.",
    "video_query": "dam",
    "video_file": "blender-clips/s8.mp4"
   },
@@ -115,22 +115,22 @@
   },
   {
    "show": "Har m² par *200 tonne*",
-   "say": "दो सौ मीटर नीचे ये धक्का दो सौ टन है, इसलिए वहीं दीवार सबसे मोटी।",
-   "say_roman": "Do sau metre neeche ye dhakka do sau ton hai, isliye wahin deewar sabse moti.",
+   "say": "दो सौ मीटर नीचे धक्का दो सौ टन है, इसलिए वहीं दीवार सबसे मोटी।",
+   "say_roman": "Do sau metre neeche dhakka do sau ton hai, isliye wahin deewar sabse moti.",
    "video_query": "dam",
    "video_file": "blender-clips/s11.mp4"
   },
   {
    "show": "Aaj *nal* check karein",
-   "say": "आज देखिए: आपके घर में ऊपर का नल तेज़ है या नीचे का?",
-   "say_roman": "Aaj dekhiye: aapke ghar mein upar ka nal tez hai ya neeche ka?",
+   "say": "आपके घर में ऊपर का नल तेज़ है या नीचे का?",
+   "say_roman": "Aapke ghar mein upar ka nal tez hai ya neeche ka?",
    "video_query": "dam",
    "video_file": "blender-clips/s12.mp4"
   }
  ],
  "follow": {
-  "show": "Agli reel: fridge ka darwaza turant dobara kyun nahi khulta? Follow aur subscribe karein",
-  "say": "अगली reel: फ़्रिज का दरवाज़ा फ़ौरन दोबारा क्यों नहीं खुलता? Follow और subscribe करें।"
+  "show": "Agli reel: fridge ka darwaza turant kyun nahi khulta? Follow aur subscribe karein",
+  "say": "अगली reel: फ़्रिज का दरवाज़ा फ़ौरन क्यों नहीं खुलता? Follow और subscribe करें।"
  },
  "hook_options": [
   {

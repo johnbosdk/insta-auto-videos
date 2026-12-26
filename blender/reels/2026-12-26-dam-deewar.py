@@ -796,8 +796,8 @@ def s5():                       # every 10 m deeper, each square metre of wall g
     tags = []
     for d in (50, 100, 150, 200):
         z = WL - d; y = tail_y(d)
-        tags.append((d, label(f"{d} m = {d} t", (XA + 1, y - 62, z), 14, M["white"]),
-                     tube(M["white"], (XA, y - 13, z), (XA, y - 3, z), 0.4, v=8, shadow=False)))
+        tags.append((d, label(f"{d} m = {d} t", (XA + 1, y - 82, z), 14, M["white"]),
+                     tube(M["white"], (XA, y - 24, z), (XA, y - 5, z), 0.4, v=8, shadow=False)))
 
     def up(t):
         show_pressure(arrows, env, 1.0)
