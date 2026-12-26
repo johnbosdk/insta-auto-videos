@@ -1220,7 +1220,7 @@ def s9():                       # a ship settles until the water it pushes aside
     ups = [Arrow(M["up"], (x, CUTY + 1.0, -T - 0.3), (0, 0, 1), 5.5, 0.75) for x in xs]
     dn = Arrow(M["down"], (2, 0, 22.5), (0, 0, -1), 14, 0.7)
     l1 = label("JAHAZ 50,000 T", (-4, -B / 2 - 0.35, T + 3.6), 2.2, M["txto"]); l1.parent = S.root
-    l2 = label("HATA PAANI\n50,000 T", (0, CUTY - 0.3, -24), 2.6, M["txtb"])
+    l2 = label("HATA PAANI\n50,000 T", (0, CUTY - 0.3, -22.6), 2.4, M["txtb"])
 
     def up(t):
         s = smooth(0.08, 0.62, t)
@@ -1233,7 +1233,7 @@ def s9():                       # a ship settles until the water it pushes aside
         dn.move((2, 0, 22.5 + dz)); dn.grow(smooth(0.04, 0.18, t))
         show(l1, smooth(0.1, 0.22, t)); show(l2, smooth(0.6, 0.72, t))
         q = smooth(0, 1, t)
-        cam(lerp((-14, -112, 6.0), (-8, -101, 4.5), q), lerp((0, 0, 7.0), (0, 0, 6.0), q), 45)
+        cam(lerp((-14, -112, 6.0), (-8, -101, 4.5), q), lerp((0, 0, 4.0), (0, 0, 3.0), q), 45)
     return up
 
 
