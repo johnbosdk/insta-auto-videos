@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-26T16:40:47.158853+00:00",
+  "updated_at": "2026-12-26T20:28:40.245864+00:00",
   "account": {
     "username": "its.ai.abhishek",
     "followers_count": 3,
@@ -17,11 +17,11 @@
   "by_language": {
     "hinglish": {
       "videos": 32,
-      "avg_views": 536.5,
-      "avg_reach": 479.9,
+      "avg_views": 541.2,
+      "avg_reach": 484.3,
       "avg_shares": 0.2,
       "avg_saved": 0.4,
-      "avg_ig_reels_avg_watch_time": 12538.0
+      "avg_ig_reels_avg_watch_time": 12515.7
     },
     "en": {
       "videos": 1,
@@ -83,11 +83,11 @@
     },
     "20": {
       "videos": 7,
-      "avg_views": 389.3,
-      "avg_reach": 389.1,
+      "avg_views": 411.0,
+      "avg_reach": 409.1,
       "avg_shares": 0.1,
       "avg_saved": 0.1,
-      "avg_ig_reels_avg_watch_time": 14125.9
+      "avg_ig_reels_avg_watch_time": 14026.3
     },
     "17": {
       "videos": 3,
@@ -131,21 +131,21 @@
     },
     "10": {
       "videos": 3,
-      "avg_views": 744.3,
-      "avg_reach": 685.0,
+      "avg_views": 744.7,
+      "avg_reach": 685.3,
       "avg_shares": 0.0,
       "avg_saved": 0.0,
-      "avg_ig_reels_avg_watch_time": 11503.0
+      "avg_ig_reels_avg_watch_time": 11497.7
     }
   },
   "by_label": {
     "Jaano Kyun": {
       "videos": 19,
-      "avg_views": 654.4,
-      "avg_reach": 575.1,
+      "avg_views": 662.5,
+      "avg_reach": 582.5,
       "avg_shares": 0.3,
       "avg_saved": 0.5,
-      "avg_ig_reels_avg_watch_time": 12962.7
+      "avg_ig_reels_avg_watch_time": 12925.2
     },
     "Jaano Kaise": {
       "videos": 7,
@@ -222,15 +222,15 @@
       "hour_ist": 20,
       "duration": 52.92,
       "permalink": "https://www.instagram.com/reel/DhaojyJNFeK/",
-      "views": 143,
-      "reach": 127,
+      "views": 295,
+      "reach": 267,
       "likes": 0,
       "comments": 0,
       "shares": 0,
       "saved": 0,
       "total_interactions": 0,
-      "ig_reels_avg_watch_time": 12723,
-      "ig_reels_video_view_total_time": 1666821
+      "ig_reels_avg_watch_time": 12026,
+      "ig_reels_video_view_total_time": 3283175
     },
     {
       "id": "2026-12-25-bijli-building",
@@ -260,15 +260,15 @@
       "hour_ist": 10,
       "duration": 59.96,
       "permalink": "https://www.instagram.com/reel/DhXA_GlpIyG/",
-      "views": 877,
-      "reach": 816,
+      "views": 878,
+      "reach": 817,
       "likes": 3,
       "comments": 0,
       "shares": 0,
       "saved": 0,
       "total_interactions": 3,
-      "ig_reels_avg_watch_time": 16690,
-      "ig_reels_video_view_total_time": 13719227
+      "ig_reels_avg_watch_time": 16674,
+      "ig_reels_video_view_total_time": 13723087
     },
     {
       "id": "2026-12-24-cooker-seeti",
