@@ -79,9 +79,9 @@
    "video_file": "blender-clips/s5.mp4"
   },
   {
-   "show": "Hawa ka zor: *7 tonne*",
-   "say": "कमरे की हवा इस दरवाज़े को करीब सात टन से दबाती है!",
-   "say_roman": "Kamre ki hawa is darwaze ko kareeb saat ton se dabaati hai!",
+   "show": "*7 tonne* ka dabav",
+   "say": "कमरे की हवा इस दरवाज़े को करीब सात हज़ार किलो से दबाती है!",
+   "say_roman": "Kamre ki hawa is darwaze ko kareeb saat hazaar kilo se dabaati hai!",
    "video_query": "fridge",
    "video_file": "blender-clips/s6.mp4",
    "sfx": "boom/heavy"
@@ -123,8 +123,8 @@
   },
   {
    "show": "Jhatka nahi, *bas ruko*",
-   "say": "अटके तो झटका नहीं, बस रुकिए। आपका फ़्रिज भी ऐसे ही अटकता है?",
-   "say_roman": "Atke toh jhatka nahin, bas rukiye. Aapka fridge bhi aise hi atakta hai?",
+   "say": "अटके तो झटका नहीं, बस रुकिए। आपका फ़्रिज भी कभी अटकता है?",
+   "say_roman": "Atke toh jhatka nahin, bas rukiye. Aapka fridge bhi kabhi atakta hai?",
    "video_query": "fridge",
    "video_file": "blender-clips/s12.mp4"
   }
