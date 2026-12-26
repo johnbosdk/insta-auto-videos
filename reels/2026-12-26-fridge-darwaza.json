@@ -102,8 +102,8 @@
   },
   {
    "show": "Farak = *7 kilo*",
-   "say": "पूरे दरवाज़े पर ये सात किलो का फ़र्क है, दरवाज़ा अटक गया।",
-   "say_roman": "Poore darwaze par ye saat kilo ka farak hai, darwaza atak gaya.",
+   "say": "पूरे दरवाज़े पर यह सात किलो का फ़र्क है, दरवाज़ा अटक गया।",
+   "say_roman": "Poore darwaze par yeh saat kilo ka farak hai, darwaza atak gaya.",
    "video_query": "fridge",
    "video_file": "blender-clips/s9.mp4"
   },
