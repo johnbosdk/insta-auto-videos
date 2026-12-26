@@ -556,9 +556,12 @@ def world():
     ct.links.new(rl.outputs["Image"], g.inputs["Image"]); ct.links.new(g.outputs["Image"], out.inputs["Image"])
 
 
-def setup(cut=False, balloon=False):
+def setup(cut=False, balloon=False, strain=False):
     M = mats(); kitchen(M, counter=not cut)
-    return M, Fridge(M, cut, balloon)
+    F = Fridge(M, cut, balloon)
+    for o in F.mounts + [F.strain_seal]:
+        o.hide_render = not strain                      # the red strain marks are only for scene 1
+    return M, F
 
 
 # ------------------------------------------------------------------ the scenes
@@ -575,7 +578,7 @@ def s0():                       # hook: shut it, pull it again at once: the door
 
 
 def s1():                       # yanking it strains the rubber seal and the handle
-    M, F = setup()
+    M, F = setup(strain=True)
     st = M["strain"].node_tree.nodes["Principled BSDF"].inputs["Emission Strength"]
 
     def up(t):
@@ -620,7 +623,7 @@ def s4():                       # door shut: within seconds the warm air inside 
     M, F = setup(cut=True)
     air = Air(M, 190, 7)
     tm = M["txto"].node_tree.nodes["Principled BSDF"]
-    lab = label("25°C", (-0.42, -0.05, 1.42), 0.09, M["txto"], SIDE)
+    lab = label("25°C", (-0.42, -0.05, 1.4), 0.085, M["txto"], SIDE)
 
     def up(t):
         F.open(55 * (1 - smooth(0.0, 0.25, t)))
@@ -632,7 +635,7 @@ def s4():                       # door shut: within seconds the warm air inside 
             ck = smooth(0.25 + 0.3 * r[5], 0.55 + 0.37 * r[5], t)
             air.put(i, inside(r, t, 0.045 * (1 - 0.6 * ck)), lerp(WARM, COLD, ck))
         k = smooth(0, 1, t)
-        cam(lerp((-1.5, -0.72, 0.88), (-1.32, -0.58, 0.86), k), lerp((0.0, -0.1, 0.7), (0.0, -0.08, 0.7), k), 30)
+        cam(lerp((-1.52, -0.74, 0.9), (-1.44, -0.66, 0.88), k), lerp((0.0, -0.1, 0.72), (0.0, -0.08, 0.73), k), 30)
     return up
 
 
@@ -646,7 +649,7 @@ def s5():                       # cold air shrinks: a blown-up balloon in the fr
         b.scale = (s, s, 1.08 * s)
         b.location.z = 1.106 + F.r0 * 1.08 * s
         q = smooth(0, 1, t)
-        cam(lerp((-0.62, -0.42, 1.24), (-0.55, -0.36, 1.22), q), lerp((0.02, 0.0, 1.14), (0.02, 0.02, 1.15), q), 40, 3.5)
+        cam(lerp((-0.62, -0.42, 1.24), (-0.6, -0.4, 1.23), q), lerp((0.02, 0.0, 1.14), (0.02, 0.02, 1.15), q), 40, 3.5)
     return up
 
 
@@ -719,7 +722,7 @@ def s8():                       # cooling lowers the push inside; even one part 
 def s9():                       # still, on the whole door that is a 7 kg difference: the door stays shut
     M, F = setup(); weights(M)
     net = Arrow(M["push"], (-0.02, YO - 0.015, DZC + 0.05), (0, 1, 0), 0.4, 0.022)
-    lab = label("7 KG", (-0.02, YO - 0.05, DZC + 0.2), 0.08, M["txto"])
+    lab = label("7 KG", (0.06, YO - 0.05, DZC + 0.2), 0.08, M["txto"])
 
     def up(t):
         net.grow(smooth(0.3, 0.55, t)); lab.scale = (smooth(0.45, 0.6, t),) * 3
