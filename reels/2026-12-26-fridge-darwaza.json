@@ -44,9 +44,9 @@
    "sfx": "fridge/hum"
   },
   {
-   "show": "Patti + handle par *zor*",
-   "say": "झटका देने से रबर और हैंडल पर ज़ोर पड़ता है।",
-   "say_roman": "Jhatka dene se rubber aur handle par zor padta hai.",
+   "show": "Patti + handle *dheele*",
+   "say": "झटका देने से रबर की पट्टी और हैंडल ढीले पड़ सकते हैं।",
+   "say_roman": "Jhatka dene se rubber ki patti aur handle dheele pad sakte hain.",
    "video_query": "fridge",
    "video_file": "blender-clips/s1.mp4"
   },
@@ -66,15 +66,15 @@
   },
   {
    "show": "25°C se *4°C*",
-   "say": "दरवाज़ा बंद, और ये गर्म हवा सेकंडों में ठंडी होने लगती है।",
-   "say_roman": "Darwaza band, aur ye garam hawa secondon mein thandi hone lagti hai.",
+   "say": "दरवाज़ा बंद, ये गर्म हवा सेकंडों में ठंडी होने लगती है।",
+   "say_roman": "Darwaza band, ye garam hawa secondon mein thandi hone lagti hai.",
    "video_query": "fridge",
    "video_file": "blender-clips/s4.mp4"
   },
   {
    "show": "Thandi hawa *sikudti* hai",
-   "say": "ठंडी हवा सिकुड़ती है, फ़्रीज़र में गुब्बारा भी थोड़ा छोटा होता है।",
-   "say_roman": "Thandi hawa sikudti hai, freezer mein gubbara bhi thoda chhota hota hai.",
+   "say": "ठंडी हवा सिकुड़ती है, फ़्रीज़र में गुब्बारा थोड़ा छोटा होता है।",
+   "say_roman": "Thandi hawa sikudti hai, freezer mein gubbara thoda chhota hota hai.",
    "video_query": "fridge",
    "video_file": "blender-clips/s5.mp4"
   },
@@ -95,8 +95,8 @@
   },
   {
    "show": "Sirf *0.1%* kam bhi kaafi",
-   "say": "ठंडी होकर अंदर का धक्का घटता है, हज़ार में एक हिस्सा भी काफ़ी है।",
-   "say_roman": "Thandi hokar andar ka dhakka ghatta hai, hazaar mein ek hissa bhi kaafi hai.",
+   "say": "अब ठंडी हवा का धक्का घटता है, और हज़ार में एक हिस्सा भी काफ़ी है।",
+   "say_roman": "Ab thandi hawa ka dhakka ghatta hai, aur hazaar mein ek hissa bhi kaafi hai.",
    "video_query": "fridge",
    "video_file": "blender-clips/s8.mp4"
   },
@@ -116,8 +116,8 @@
   },
   {
    "show": "*1 minute* mein aasaan",
-   "say": "पर हवा धीरे-धीरे रिसती है, और मिनट भर में दरवाज़ा आराम से खुलता है।",
-   "say_roman": "Par hawa dheere-dheere risti hai, aur minute bhar mein darwaza aaraam se khulta hai.",
+   "say": "पर हवा धीरे-धीरे रिसती है, मिनट भर में दरवाज़ा आराम से खुलता है।",
+   "say_roman": "Par hawa dheere-dheere risti hai, minute bhar mein darwaza aaraam se khulta hai.",
    "video_query": "fridge",
    "video_file": "blender-clips/s11.mp4"
   },
