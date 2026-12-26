@@ -816,7 +816,7 @@ def s6():                       # surprise: a long lake or a short one, the push
         f = smooth(0.15, 0.8, t)
         w.scale.y = 2650 * (1 - f) + 45 * f
         k = smooth(0, 1, t)
-        cam(lerp((1150, -1200, 900), (820, -600, 330), k), lerp((-250, -650, 40), (-60, -130, 70), k), 28)
+        cam(lerp((950, -900, 620), (820, -600, 330), k), lerp((-150, -420, 60), (-60, -130, 70), k), 28)
     return up
 
 
@@ -885,7 +885,7 @@ def s9():                       # so it is a triangle: most concrete where the p
 FL = [0.45, 3.45, 6.45]          # floor levels
 ROOF = 9.45
 TANKZ = ROOF + 0.15 + 0.5        # tank bottom
-SPEED = [2.55, 1.75, 0.95]       # jet speed at each floor's tap (lower floor, more water above it)
+SPEED = [2.8, 1.6, 0.7]       # jet speed at each floor's tap (lower floor, more water above it)
 
 
 def jet_points(p0, v, ang=0.42, floor=0.0, n=16):
@@ -1055,7 +1055,7 @@ def taps_scene(M, open_k=None):
         land = pts[-1]
         top = bucket(colors[k], (land.x, land.y, FL[k] + 0.02))
         pts = jet_points(p0, v, floor=top, n=36)
-        r = 0.004 + 0.0065 * v
+        r = 0.005 + 0.007 * v
         me = bpy.data.meshes.new("jet"); me.materials.append(jm)
         stream = link(bpy.data.objects.new("jet", me))
         surf = cyl(pool, 0.135 + 0.01 * k, 0.01, (pts[-1].x, pts[-1].y, top), v=48, bevel=0)
@@ -1094,8 +1094,8 @@ def s10():                      # at home too: the lower the tap below the tank,
     def up(t):
         splash(jets, t)
         k = smooth(0, 1, t)
-        k = 0.75 * t + 0.25 * smooth(0, 1, t)
-        cam(lerp((0.75, -1.75, 10.6), (0.55, -1.75, 1.45), k), lerp((0.7, 1.0, 9.7), (0.4, 1.0, 0.62), k), 32)
+        k = smooth(0, 1, t)
+        cam(lerp((0.7, -3.6, 3.75), (0.65, -3.4, 3.55), k), lerp((0.5, 1.0, 2.95), (0.45, 1.0, 2.8), k), 26)
     return up
 
 
@@ -1105,7 +1105,7 @@ def s11():                      # at the bottom the push is about 200 tonnes per
     def up(t):
         flow(riv, t)
         k = smooth(0, 1, t)
-        cam(lerp((40, 420, 200), (30, 330, 16), k), lerp((0, 60, 170), (0, 120, 60), k), 24)
+        cam(lerp((38, 400, 120), (30, 330, 16), k), lerp((0, 80, 120), (0, 120, 60), k), 24)
     return up
 
 

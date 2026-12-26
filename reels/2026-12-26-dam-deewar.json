@@ -43,15 +43,15 @@
   },
   {
    "show": "*226 m* ooncha",
-   "say": "भाखड़ा बाँध ऊपर नौ मीटर चौड़ा, नीचे करीब एक सौ नब्बे मीटर!",
-   "say_roman": "Bhakra baandh upar nau metre chauda, neeche kareeb ek sau nabbe metre!",
+   "say": "भाखड़ा बाँध ऊपर नौ मीटर चौड़ा, नीचे एक सौ नब्बे मीटर!",
+   "say_roman": "Bhakra baandh upar nau metre chauda, neeche ek sau nabbe metre!",
    "video_query": "dam",
    "video_file": "blender-clips/s1.mp4"
   },
   {
    "show": "Kheti + *bijli*",
-   "say": "इन्हीं बाँधों से खेतों को पानी और घरों को बिजली मिलती है।",
-   "say_roman": "Inhin baandhon se kheton ko paani aur gharon ko bijli milti hai.",
+   "say": "इन्हीं बाँधों से खेतों को पानी, घरों को बिजली मिलती है।",
+   "say_roman": "Inhin baandhon se kheton ko paani, gharon ko bijli milti hai.",
    "video_query": "dam",
    "video_file": "blender-clips/s2.mp4"
   },
@@ -71,15 +71,15 @@
   },
   {
    "show": "10 m = *10 tonne*",
-   "say": "हर दस मीटर नीचे, एक मीटर लंबे-चौड़े हिस्से पर दस टन धक्का बढ़ता है।",
-   "say_roman": "Har das metre neeche, ek metre lambe-chaude hisse par das ton dhakka badhta hai.",
+   "say": "हर दस मीटर नीचे, एक मीटर लंबे-चौड़े हिस्से पर दस हज़ार किलो धक्का बढ़ता है।",
+   "say_roman": "Har das metre neeche, ek metre lambe-chaude hisse par das hazaar kilo dhakka badhta hai.",
    "video_query": "dam",
    "video_file": "blender-clips/s5.mp4"
   },
   {
    "show": "Lambai se *farak nahi*",
-   "say": "हैरानी की बात: झील छोटी हो या लंबी, धक्का गहराई तय करती है।",
-   "say_roman": "Hairaani ki baat: jheel chhoti ho ya lambi, dhakka gehrai tay karti hai.",
+   "say": "हैरानी की बात: झील छोटी हो या लंबी, धक्का बस गहराई से बढ़ता है।",
+   "say_roman": "Hairaani ki baat: jheel chhoti ho ya lambi, dhakka bas gehrai se badhta hai.",
    "video_query": "dam",
    "video_file": "blender-clips/s6.mp4",
    "sfx": "boom/heavy"
@@ -107,8 +107,8 @@
   },
   {
    "show": "Neeche ka nal *tez*",
-   "say": "घर में भी यही: टंकी से जितना नीचे नल, उतनी तेज़ धार।",
-   "say_roman": "Ghar mein bhi yahi: tanki se jitna neeche nal, utni tez dhaar.",
+   "say": "घर में भी ऐसा: टंकी से जितना नीचे नल, उतनी तेज़ धार।",
+   "say_roman": "Ghar mein bhi aisa: tanki se jitna neeche nal, utni tez dhaar.",
    "video_query": "dam",
    "video_file": "blender-clips/s10.mp4",
    "sfx": "shower/run"
