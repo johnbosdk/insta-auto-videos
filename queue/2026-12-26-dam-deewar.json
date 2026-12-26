@@ -171,6 +171,6 @@
     }
   ],
   "approved_video": true,
-  "attempts": 1,
-  "last_error": "POST https://rupload.facebook.com/ig-api-upload/v27.0/17936728776225640 -> 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}"
+  "attempts": 2,
+  "last_error": "POST https://rupload.facebook.com/ig-api-upload/v27.0/17936731638225640 -> 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}"
 }
