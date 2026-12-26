@@ -80,8 +80,8 @@
   },
   {
    "show": "Hawa ka zor: *7 tonne*",
-   "say": "हैरानी की बात: कमरे की हवा इस दरवाज़े को करीब सात टन से दबाती है!",
-   "say_roman": "Hairaani ki baat: kamre ki hawa is darwaze ko kareeb saat ton se dabaati hai!",
+   "say": "कमरे की हवा ही इस दरवाज़े को करीब सात टन से दबाती है!",
+   "say_roman": "Kamre ki hawa hi is darwaze ko kareeb saat ton se dabaati hai!",
    "video_query": "fridge",
    "video_file": "blender-clips/s6.mp4",
    "sfx": "boom/heavy"
@@ -131,7 +131,7 @@
  ],
  "follow": {
   "show": "Agli reel: lohe ka jahaz doobta kyun nahi? Follow aur subscribe karein",
-  "say": "अगली reel: लोहे का जहाज़ डूबता क्यों नहीं? Follow और subscribe करें।"
+  "say": "अगली reel में लोहे का जहाज़ क्यों नहीं डूबता, follow और subscribe करें।"
  },
  "hook_options": [
   {
