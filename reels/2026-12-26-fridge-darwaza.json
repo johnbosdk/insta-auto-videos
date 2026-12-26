@@ -45,15 +45,15 @@
   },
   {
    "show": "Patti + handle *dheele*",
-   "say": "झटका देने से रबर की पट्टी और हैंडल ढीले पड़ सकते हैं।",
-   "say_roman": "Jhatka dene se rubber ki patti aur handle dheele pad sakte hain.",
+   "say": "झटके से रबर की पट्टी और हैंडल ढीले पड़ सकते हैं।",
+   "say_roman": "Jhatke se rubber ki patti aur handle dheele pad sakte hain.",
    "video_query": "fridge",
    "video_file": "blender-clips/s1.mp4"
   },
   {
    "show": "*Thandi* hawa = bhaari",
-   "say": "दरवाज़ा खुलते ही ठंडी, भारी हवा नीचे से गिरती है।",
-   "say_roman": "Darwaza khulte hi thandi, bhaari hawa neeche se girti hai.",
+   "say": "दरवाज़ा खुलते ही ठंडी, भारी हवा नीचे गिरती है।",
+   "say_roman": "Darwaza khulte hi thandi, bhaari hawa neeche girti hai.",
    "video_query": "fridge",
    "video_file": "blender-clips/s2.mp4"
   },
@@ -66,15 +66,15 @@
   },
   {
    "show": "25°C se *4°C*",
-   "say": "दरवाज़ा बंद, ये गर्म हवा जल्दी ठंडी होने लगती है।",
-   "say_roman": "Darwaza band, ye garam hawa jaldi thandi hone lagti hai.",
+   "say": "अब अंदर की ये गर्म हवा जल्दी ठंडी होने लगती है।",
+   "say_roman": "Ab andar ki ye garam hawa jaldi thandi hone lagti hai.",
    "video_query": "fridge",
    "video_file": "blender-clips/s4.mp4"
   },
   {
    "show": "Thandi hawa *sikudti* hai",
-   "say": "ठंडी हवा सिकुड़ती है, फ़्रीज़र में गुब्बारा थोड़ा छोटा होता है।",
-   "say_roman": "Thandi hawa sikudti hai, freezer mein gubbara thoda chhota hota hai.",
+   "say": "हवा ठंडी होकर सिकुड़ती है, फ़्रीज़र में गुब्बारा थोड़ा छोटा होता है।",
+   "say_roman": "Hawa thandi hokar sikudti hai, freezer mein gubbara thoda chhota hota hai.",
    "video_query": "fridge",
    "video_file": "blender-clips/s5.mp4"
   },
