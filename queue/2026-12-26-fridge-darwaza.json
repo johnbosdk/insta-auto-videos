@@ -1,175 +1,177 @@
 {
- "id": "2026-12-26-fridge-darwaza",
- "post_at": "2026-12-26T20:30:00+05:30",
- "lang": "hinglish",
- "category": "everyday",
- "label": "Jaano Kyun",
- "gemini_voice": "Puck",
- "title": "Fridge band kiya, phir khola to atak gaya?",
- "caption": "Fridge ke darwaze ko 7 tonne ki hawa dabati hai 🧊\nAtke to jhatka na dein, bas thoda rukein.\n\nAapke ghar ka fridge bhi aise atakta hai?",
- "hashtags": [
-  "#viralreels",
-  "#trending",
-  "#hindifacts",
-  "#fridge",
-  "#science"
- ],
- "sources": [
-  "https://producthelp.kitchenaid.com/Refrigeration/Full-Size_Refrigerators/Freestanding_Refrigerator/Door_Concerns/Hard_to_Open/Door_Hard_to_Open_-_Refrigerator",
-  "https://www.lg.com/us/support/help-library/doors-are-hard-to-open--1338414272549",
-  "https://www.beko.co.uk/support/faqs/fridges/fridge-door-hard-to-open",
-  "https://thenakedscientists.com/articles/questions/why-are-fridges-hard-open-once-closed",
-  "https://www.first4magnets.com/us/blog/remagnetise-a-refrigerator-door-seal/",
-  "https://en.wikipedia.org/wiki/Atmospheric_pressure",
-  "https://en.wikipedia.org/wiki/Charles%27s_law"
- ],
- "audience": [
-  "Darr: zor se kheencha to handle toot na jaaye",
-  "Darr: fridge kharab to nahi ho gaya, rubber chipak gayi?",
-  "Galti: atakne par jhatke se baar-baar kheenchna",
-  "Galti: sochna ki fridge andar se hawa kheench leta hai, motor ka kaam hai",
-  "Pal: paani ki bottle rakhi, dobara kholne gaye to darwaza atak gaya",
-  "Pal: freezer band kiya, turant khola to poora zor lagana pada",
-  "Sawal: thodi der baad khud aasaani se kyun khul jaata hai?",
-  "Sawal: band darwaze par itna zor aata kahan se hai?",
-  "Chuna (moment): fridge abhi band kiya, phir khola to atak gaya"
- ],
- "scenes": [
-  {
-   "show": "Fridge *kharab* nahi hai",
-   "say": "फ़्रिज का दरवाज़ा लगाया, फिर खोला, तो अटक गया? ये ताला हवा का है।",
-   "say_roman": "Fridge ka darwaza lagaya, phir khola, toh atak gaya? Ye taala hawa ka hai.",
-   "video_query": "fridge",
-   "video_file": "blender-clips/s0.mp4",
-   "sfx": "fridge/hum"
+  "id": "2026-12-26-fridge-darwaza",
+  "post_at": "2026-12-26T20:30:00+05:30",
+  "lang": "hinglish",
+  "category": "everyday",
+  "label": "Jaano Kyun",
+  "gemini_voice": "Puck",
+  "title": "Fridge band kiya, phir khola to atak gaya?",
+  "caption": "Fridge ke darwaze ko 7 tonne ki hawa dabati hai 🧊\nAtke to jhatka na dein, bas thoda rukein.\n\nAapke ghar ka fridge bhi aise atakta hai?",
+  "hashtags": [
+    "#viralreels",
+    "#trending",
+    "#hindifacts",
+    "#fridge",
+    "#science"
+  ],
+  "sources": [
+    "https://producthelp.kitchenaid.com/Refrigeration/Full-Size_Refrigerators/Freestanding_Refrigerator/Door_Concerns/Hard_to_Open/Door_Hard_to_Open_-_Refrigerator",
+    "https://www.lg.com/us/support/help-library/doors-are-hard-to-open--1338414272549",
+    "https://www.beko.co.uk/support/faqs/fridges/fridge-door-hard-to-open",
+    "https://thenakedscientists.com/articles/questions/why-are-fridges-hard-open-once-closed",
+    "https://www.first4magnets.com/us/blog/remagnetise-a-refrigerator-door-seal/",
+    "https://en.wikipedia.org/wiki/Atmospheric_pressure",
+    "https://en.wikipedia.org/wiki/Charles%27s_law"
+  ],
+  "audience": [
+    "Darr: zor se kheencha to handle toot na jaaye",
+    "Darr: fridge kharab to nahi ho gaya, rubber chipak gayi?",
+    "Galti: atakne par jhatke se baar-baar kheenchna",
+    "Galti: sochna ki fridge andar se hawa kheench leta hai, motor ka kaam hai",
+    "Pal: paani ki bottle rakhi, dobara kholne gaye to darwaza atak gaya",
+    "Pal: freezer band kiya, turant khola to poora zor lagana pada",
+    "Sawal: thodi der baad khud aasaani se kyun khul jaata hai?",
+    "Sawal: band darwaze par itna zor aata kahan se hai?",
+    "Chuna (moment): fridge abhi band kiya, phir khola to atak gaya"
+  ],
+  "scenes": [
+    {
+      "show": "Fridge *kharab* nahi hai",
+      "say": "फ़्रिज का दरवाज़ा लगाया, फिर खोला, तो अटक गया? ये ताला हवा का है।",
+      "say_roman": "Fridge ka darwaza lagaya, phir khola, toh atak gaya? Ye taala hawa ka hai.",
+      "video_query": "fridge",
+      "video_file": "blender-clips/s0.mp4",
+      "sfx": "fridge/hum"
+    },
+    {
+      "show": "Patti + handle *dheele*",
+      "say": "झटके से रबर की पट्टी और हैंडल ढीले पड़ सकते हैं।",
+      "say_roman": "Jhatke se rubber ki patti aur handle dheele pad sakte hain.",
+      "video_query": "fridge",
+      "video_file": "blender-clips/s1.mp4"
+    },
+    {
+      "show": "*Thandi* hawa = bhaari",
+      "say": "दरवाज़ा खुलते ही ठंडी, भारी हवा नीचे गिरती है।",
+      "say_roman": "Darwaza khulte hi thandi, bhaari hawa neeche girti hai.",
+      "video_query": "fridge",
+      "video_file": "blender-clips/s2.mp4"
+    },
+    {
+      "show": "*Garam* hawa andar",
+      "say": "उसकी जगह कमरे की गर्म हवा भर जाती है।",
+      "say_roman": "Uski jagah kamre ki garam hawa bhar jaati hai.",
+      "video_query": "fridge",
+      "video_file": "blender-clips/s3.mp4"
+    },
+    {
+      "show": "25°C se *4°C*",
+      "say": "अब अंदर की गर्म हवा जल्दी ठंडी होने लगती है।",
+      "say_roman": "Ab andar ki garam hawa jaldi thandi hone lagti hai.",
+      "video_query": "fridge",
+      "video_file": "blender-clips/s4.mp4"
+    },
+    {
+      "show": "Thandi hawa *sikudti* hai",
+      "say": "हवा ठंडी होकर सिकुड़ती है, फ़्रीज़र में गुब्बारा थोड़ा छोटा होता है।",
+      "say_roman": "Hawa thandi hokar sikudti hai, freezer mein gubbara thoda chhota hota hai.",
+      "video_query": "fridge",
+      "video_file": "blender-clips/s5.mp4"
+    },
+    {
+      "show": "*7 tonne* ka dabav",
+      "say": "कमरे की हवा इस दरवाज़े को करीब सात हज़ार किलो से दबाती है!",
+      "say_roman": "Kamre ki hawa is darwaze ko kareeb saat hazaar kilo se dabaati hai!",
+      "video_query": "fridge",
+      "video_file": "blender-clips/s6.mp4",
+      "sfx": "boom/heavy"
+    },
+    {
+      "show": "Andar = bahar: *barabar*",
+      "say": "पर अंदर की हवा भी उतना ही धकेलती है, तो पता नहीं चलता।",
+      "say_roman": "Par andar ki hawa bhi utna hi dhakelti hai, toh pata nahin chalta.",
+      "video_query": "fridge",
+      "video_file": "blender-clips/s7.mp4"
+    },
+    {
+      "show": "Sirf *0.1%* kam bhi kaafi",
+      "say": "अब ठंडी हवा का धक्का घटता है, हज़ार में एक हिस्सा भी काफ़ी है।",
+      "say_roman": "Ab thandi hawa ka dhakka ghatta hai, hazaar mein ek hissa bhi kaafi hai.",
+      "video_query": "fridge",
+      "video_file": "blender-clips/s8.mp4"
+    },
+    {
+      "show": "Farak = *7 kilo*",
+      "say": "पूरे दरवाज़े पर सात किलो का फ़र्क बनता है, इसलिए दरवाज़ा नहीं खुलता।",
+      "say_roman": "Poore darwaze par saat kilo ka farak banta hai, isliye darwaza nahin khulta.",
+      "video_query": "fridge",
+      "video_file": "blender-clips/s9.mp4"
+    },
+    {
+      "show": "Patti mein *chumbak*",
+      "say": "चुंबक वाली नरम पट्टी नई हवा को रोकती है।",
+      "say_roman": "Chumbak wali naram patti nayi hawa ko rokti hai.",
+      "video_query": "fridge",
+      "video_file": "blender-clips/s10.mp4"
+    },
+    {
+      "show": "*1 minute* mein aasaan",
+      "say": "पर हवा थोड़ी रिसती रहती है, मिनट भर में दरवाज़ा आराम से खुलता है।",
+      "say_roman": "Par hawa thodi risti rehti hai, minute bhar mein darwaza aaraam se khulta hai.",
+      "video_query": "fridge",
+      "video_file": "blender-clips/s11.mp4"
+    },
+    {
+      "show": "Jhatka nahi, *bas ruko*",
+      "say": "अटके तो झटका नहीं, बस रुकिए। आपका फ़्रिज भी कभी अटकता है?",
+      "say_roman": "Atke toh jhatka nahin, bas rukiye. Aapka fridge bhi kabhi atakta hai?",
+      "video_query": "fridge",
+      "video_file": "blender-clips/s12.mp4"
+    }
+  ],
+  "follow": {
+    "show": "Agli reel: lohe ka jahaz doobta kyun nahi? Follow aur subscribe karein",
+    "say": "अगली reel में लोहे का जहाज़ क्यों नहीं डूबता, follow और subscribe करें।"
   },
-  {
-   "show": "Patti + handle *dheele*",
-   "say": "झटके से रबर की पट्टी और हैंडल ढीले पड़ सकते हैं।",
-   "say_roman": "Jhatke se rubber ki patti aur handle dheele pad sakte hain.",
-   "video_query": "fridge",
-   "video_file": "blender-clips/s1.mp4"
-  },
-  {
-   "show": "*Thandi* hawa = bhaari",
-   "say": "दरवाज़ा खुलते ही ठंडी, भारी हवा नीचे गिरती है।",
-   "say_roman": "Darwaza khulte hi thandi, bhaari hawa neeche girti hai.",
-   "video_query": "fridge",
-   "video_file": "blender-clips/s2.mp4"
-  },
-  {
-   "show": "*Garam* hawa andar",
-   "say": "उसकी जगह कमरे की गर्म हवा भर जाती है।",
-   "say_roman": "Uski jagah kamre ki garam hawa bhar jaati hai.",
-   "video_query": "fridge",
-   "video_file": "blender-clips/s3.mp4"
-  },
-  {
-   "show": "25°C se *4°C*",
-   "say": "अब अंदर की गर्म हवा जल्दी ठंडी होने लगती है।",
-   "say_roman": "Ab andar ki garam hawa jaldi thandi hone lagti hai.",
-   "video_query": "fridge",
-   "video_file": "blender-clips/s4.mp4"
-  },
-  {
-   "show": "Thandi hawa *sikudti* hai",
-   "say": "हवा ठंडी होकर सिकुड़ती है, फ़्रीज़र में गुब्बारा थोड़ा छोटा होता है।",
-   "say_roman": "Hawa thandi hokar sikudti hai, freezer mein gubbara thoda chhota hota hai.",
-   "video_query": "fridge",
-   "video_file": "blender-clips/s5.mp4"
-  },
-  {
-   "show": "*7 tonne* ka dabav",
-   "say": "कमरे की हवा इस दरवाज़े को करीब सात हज़ार किलो से दबाती है!",
-   "say_roman": "Kamre ki hawa is darwaze ko kareeb saat hazaar kilo se dabaati hai!",
-   "video_query": "fridge",
-   "video_file": "blender-clips/s6.mp4",
-   "sfx": "boom/heavy"
-  },
-  {
-   "show": "Andar = bahar: *barabar*",
-   "say": "पर अंदर की हवा भी उतना ही धकेलती है, तो पता नहीं चलता।",
-   "say_roman": "Par andar ki hawa bhi utna hi dhakelti hai, toh pata nahin chalta.",
-   "video_query": "fridge",
-   "video_file": "blender-clips/s7.mp4"
-  },
-  {
-   "show": "Sirf *0.1%* kam bhi kaafi",
-   "say": "अब ठंडी हवा का धक्का घटता है, हज़ार में एक हिस्सा भी काफ़ी है।",
-   "say_roman": "Ab thandi hawa ka dhakka ghatta hai, hazaar mein ek hissa bhi kaafi hai.",
-   "video_query": "fridge",
-   "video_file": "blender-clips/s8.mp4"
-  },
-  {
-   "show": "Farak = *7 kilo*",
-   "say": "पूरे दरवाज़े पर सात किलो का फ़र्क बनता है, इसलिए दरवाज़ा नहीं खुलता।",
-   "say_roman": "Poore darwaze par saat kilo ka farak banta hai, isliye darwaza nahin khulta.",
-   "video_query": "fridge",
-   "video_file": "blender-clips/s9.mp4"
-  },
-  {
-   "show": "Patti mein *chumbak*",
-   "say": "चुंबक वाली नरम पट्टी नई हवा को रोकती है।",
-   "say_roman": "Chumbak wali naram patti nayi hawa ko rokti hai.",
-   "video_query": "fridge",
-   "video_file": "blender-clips/s10.mp4"
-  },
-  {
-   "show": "*1 minute* mein aasaan",
-   "say": "पर हवा थोड़ी रिसती रहती है, मिनट भर में दरवाज़ा आराम से खुलता है।",
-   "say_roman": "Par hawa thodi risti rehti hai, minute bhar mein darwaza aaraam se khulta hai.",
-   "video_query": "fridge",
-   "video_file": "blender-clips/s11.mp4"
-  },
-  {
-   "show": "Jhatka nahi, *bas ruko*",
-   "say": "अटके तो झटका नहीं, बस रुकिए। आपका फ़्रिज भी कभी अटकता है?",
-   "say_roman": "Atke toh jhatka nahin, bas rukiye. Aapka fridge bhi kabhi atakta hai?",
-   "video_query": "fridge",
-   "video_file": "blender-clips/s12.mp4"
-  }
- ],
- "follow": {
-  "show": "Agli reel: lohe ka jahaz doobta kyun nahi? Follow aur subscribe karein",
-  "say": "अगली reel में लोहे का जहाज़ क्यों नहीं डूबता, follow और subscribe करें।"
- },
- "hook_options": [
-  {
-   "say": "फ़्रिज का दरवाज़ा लगाया, फिर खोला, तो अटक गया? ये ताला हवा का है।",
-   "show": "Fridge *kharab* nahi hai",
-   "score": 10,
-   "style": "a moment everyone has lived"
-  },
-  {
-   "say": "बंद फ़्रिज के दरवाज़े को हवा सात टन से दबाती है!",
-   "show": "*7 tonne* ka dabav",
-   "score": 9,
-   "style": "a striking number"
-  },
-  {
-   "say": "फ़्रिज खुद दरवाज़ा नहीं पकड़ता, हवा पकड़ती है।",
-   "show": "Asli *taala* kaun?",
-   "score": 8,
-   "style": "myth vs fact"
-  },
-  {
-   "say": "फ़्रिज का दरवाज़ा तुरंत दोबारा क्यों नहीं खुलता?",
-   "show": "Fridge ka *raaz*",
-   "score": 7,
-   "style": "why does ... ?"
-  },
-  {
-   "say": "फ़्रिज बंद करते ही दोबारा खींचा, और दरवाज़ा जैसे जाम!",
-   "show": "Darwaza *jaam*?",
-   "score": 8,
-   "style": "a moment everyone has lived"
-  },
-  {
-   "say": "अगर फ़्रिज की रबर में चुंबक न होता, तो ये ताला कभी न लगता।",
-   "show": "Rubber ka *raaz*",
-   "score": 6,
-   "style": "what if"
-  }
- ],
- "approved_video": true
+  "hook_options": [
+    {
+      "say": "फ़्रिज का दरवाज़ा लगाया, फिर खोला, तो अटक गया? ये ताला हवा का है।",
+      "show": "Fridge *kharab* nahi hai",
+      "score": 10,
+      "style": "a moment everyone has lived"
+    },
+    {
+      "say": "बंद फ़्रिज के दरवाज़े को हवा सात टन से दबाती है!",
+      "show": "*7 tonne* ka dabav",
+      "score": 9,
+      "style": "a striking number"
+    },
+    {
+      "say": "फ़्रिज खुद दरवाज़ा नहीं पकड़ता, हवा पकड़ती है।",
+      "show": "Asli *taala* kaun?",
+      "score": 8,
+      "style": "myth vs fact"
+    },
+    {
+      "say": "फ़्रिज का दरवाज़ा तुरंत दोबारा क्यों नहीं खुलता?",
+      "show": "Fridge ka *raaz*",
+      "score": 7,
+      "style": "why does ... ?"
+    },
+    {
+      "say": "फ़्रिज बंद करते ही दोबारा खींचा, और दरवाज़ा जैसे जाम!",
+      "show": "Darwaza *jaam*?",
+      "score": 8,
+      "style": "a moment everyone has lived"
+    },
+    {
+      "say": "अगर फ़्रिज की रबर में चुंबक न होता, तो ये ताला कभी न लगता।",
+      "show": "Rubber ka *raaz*",
+      "score": 6,
+      "style": "what if"
+    }
+  ],
+  "approved_video": true,
+  "attempts": 1,
+  "last_error": "POST https://rupload.facebook.com/ig-api-upload/v27.0/17936763762225640 -> 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}"
 }
