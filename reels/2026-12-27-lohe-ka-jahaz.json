@@ -1,0 +1,172 @@
+{
+ "id": "2026-12-27-lohe-ka-jahaz",
+ "post_at": "2026-12-27T18:00:00+05:30",
+ "lang": "hinglish",
+ "category": "transport",
+ "label": "Jaano Kyun",
+ "gemini_voice": "Puck",
+ "title": "Jahaz ka loha gola bana do, to seedha doobega?",
+ "caption": "Ek kil doob jaati hai, par 50,000 tonne ka jahaz nahi 🚢\nRaaz loha nahi, jahaz ka aakaar hai.\n\nAapne katori ko paani mein tairte dekha hai?",
+ "hashtags": [
+  "#viralreels",
+  "#trending",
+  "#hindifacts",
+  "#ship",
+  "#science"
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Archimedes%27_principle",
+  "https://en.wikipedia.org/wiki/Buoyancy",
+  "https://en.wikipedia.org/wiki/Iron",
+  "https://en.wikipedia.org/wiki/Displacement_(ship)",
+  "https://en.wikipedia.org/wiki/Waterline"
+ ],
+ "audience": [
+  "Darr: zyada maal bhar diya to jahaz doob to nahi jaayega?",
+  "Darr: beech samundar mein jahaz mein chhed ho gaya to?",
+  "Galti: sochna ki bhaari cheez hamesha doobti hai, halki tairti hai",
+  "Galti: sochna ki jahaz kisi khaas halke loha se banta hai",
+  "Pal: balti mein chammach turant doob gayi, par katori tairti rahi",
+  "Pal: talaab mein patthar phenka, seedha neeche chala gaya",
+  "Sawal: hazaaron tonne ka loha paani par tika kaise rehta hai?",
+  "Sawal: jahaz ke neeche aisa kya hai jo use upar rakhta hai?",
+  "Chuna (what if): jahaz ka loha gola bana do to seedha doob jaayega"
+ ],
+ "scenes": [
+  {
+   "show": "Phir ye *tairta* kaise?",
+   "say": "इस जहाज़ का लोहा पिघलाकर गोला बना दो, तो डूब जाएगा।",
+   "say_roman": "Is jahaz ka loha pighlakar gola bana do, toh doob jaayega.",
+   "video_query": "ship",
+   "video_file": "blender-clips/s0.mp4",
+   "sfx": "waves/rocks"
+  },
+  {
+   "show": "1 loha = *8 paani*",
+   "say": "एक ही नाप का लोहा, पानी से आठ गुना भारी है।",
+   "say_roman": "Ek hi naap ka loha, paani se aath guna bhaari hai.",
+   "video_query": "ship",
+   "video_file": "blender-clips/s1.mp4"
+  },
+  {
+   "show": "Chhoti kil, *seedha* neeche",
+   "say": "इसलिए लोहे की छोटी सी कील भी फ़ौरन डूबती है।",
+   "say_roman": "Isliye lohe ki chhoti si keel bhi fauran doobti hai.",
+   "video_query": "ship",
+   "video_file": "blender-clips/s2.mp4"
+  },
+  {
+   "show": "Itna loha, *phir bhi* upar",
+   "say": "फिर भी पचास हज़ार टन का जहाज़ तैरता है।",
+   "say_roman": "Phir bhi pachaas hazaar ton ka jahaz tairta hai.",
+   "video_query": "ship",
+   "video_file": "blender-clips/s3.mp4"
+  },
+  {
+   "show": "Paani ka level *upar*",
+   "say": "पानी में उतरती हर चीज़ पानी को हटाती है।",
+   "say_roman": "Paani mein utarti har cheez paani ko hataati hai.",
+   "video_query": "ship",
+   "video_file": "blender-clips/s4.mp4"
+  },
+  {
+   "show": "Dhakka = *hata paani*",
+   "say": "और पानी उसे ऊपर धकेलता है, हटे पानी के वज़न जितना।",
+   "say_roman": "Aur paani use upar dhakelta hai, hate paani ke wazan jitna.",
+   "video_query": "ship",
+   "video_file": "blender-clips/s5.mp4"
+  },
+  {
+   "show": "Dhakka sirf *127 kg*",
+   "say": "एक टन का ठोस गोला करीब सवा सौ किलो पानी हटाता है, और डूबता है।",
+   "say_roman": "Ek ton ka thos gola kareeb sawa sau kilo paani hataata hai, aur doobta hai.",
+   "video_query": "ship",
+   "video_file": "blender-clips/s6.mp4",
+   "sfx": "boom/deep"
+  },
+  {
+   "show": "Wahi 1 tonne, *tair gaya*",
+   "say": "पर वही एक टन लोहा, खोखला डिब्बा बनाओ, तो तैरता है!",
+   "say_roman": "Par wahi ek ton loha, khokhla dibba banao, toh tairta hai!",
+   "video_query": "ship",
+   "video_file": "blender-clips/s7.mp4"
+  },
+  {
+   "show": "*1000 kg* paani hataya",
+   "say": "अंदर हवा से वो बड़ी जगह घेरकर हज़ार किलो पानी हटाता है।",
+   "say_roman": "Andar hawa se woh badi jagah gherkar hazaar kilo paani hataata hai.",
+   "video_query": "ship",
+   "video_file": "blender-clips/s8.mp4"
+  },
+  {
+   "show": "Jahaz = *hata paani*",
+   "say": "जहाज़ तब तक नीचे जाता है, जब तक हटा पानी उसके वज़न जितना न हो।",
+   "say_roman": "Jahaz tab tak neeche jaata hai, jab tak hata paani uske wazan jitna na ho.",
+   "video_query": "ship",
+   "video_file": "blender-clips/s9.mp4"
+  },
+  {
+   "show": "*Load line*: isse zyada nahi",
+   "say": "माल भरो तो और नीचे जाता है, इसलिए बाहर हद का निशान होता है।",
+   "say_roman": "Maal bharo toh aur neeche jaata hai, isliye baahar hadd ka nishaan hota hai.",
+   "video_query": "ship",
+   "video_file": "blender-clips/s10.mp4"
+  },
+  {
+   "show": "Paani bhara, *hawa gayi*",
+   "say": "पर अंदर पानी भर जाए, तो हवा की जगह पानी, और वो डूबता है।",
+   "say_roman": "Par andar paani bhar jaaye, toh hawa ki jagah paani, aur woh doobta hai.",
+   "video_query": "ship",
+   "video_file": "blender-clips/s11.mp4"
+  },
+  {
+   "show": "Katori = *chhota jahaz*",
+   "say": "बर्तन धोते वक़्त कटोरी तैरती है, भरते ही डूबती है। आपने देखा है?",
+   "say_roman": "Bartan dhote waqt katori tairti hai, bharte hi doobti hai. Aapne dekha hai?",
+   "video_query": "ship",
+   "video_file": "blender-clips/s12.mp4"
+  }
+ ],
+ "follow": {
+  "show": "Agli reel: garam chai se glass kyun toot-ta hai? Follow ya subscribe karein",
+  "say": "अगली reel: गर्म चाय से गिलास क्यों टूटता है? Follow या subscribe करें।"
+ },
+ "hook_options": [
+  {
+   "say": "इस जहाज़ का लोहा पिघलाकर गोला बना दो, तो डूब जाएगा।",
+   "show": "Phir ye *tairta* kaise?",
+   "score": 10,
+   "style": "what if"
+  },
+  {
+   "say": "एक कील डूब जाती है, पर पचास हज़ार टन का जहाज़ नहीं!",
+   "show": "*50,000 tonne* loha",
+   "score": 9,
+   "style": "a striking number"
+  },
+  {
+   "say": "बाल्टी में चम्मच डूब गई, पर कटोरी तैरती रही?",
+   "show": "Katori ka *raaz*",
+   "score": 8,
+   "style": "a moment everyone has lived"
+  },
+  {
+   "say": "भारी चीज़ डूबती है? ये जहाज़ कुछ और कहता है।",
+   "show": "Bhaari = *doobega*?",
+   "score": 7,
+   "style": "myth vs fact"
+  },
+  {
+   "say": "लोहे का जहाज़ डूबता क्यों नहीं?",
+   "show": "Jahaz ka *raaz*",
+   "score": 6,
+   "style": "why does ... ?"
+  },
+  {
+   "say": "अगर जहाज़ में पानी भर जाए, तो वही जहाज़ डूब जाता है।",
+   "show": "Hawa = *zindagi*",
+   "score": 6,
+   "style": "what if"
+  }
+ ]
+}
