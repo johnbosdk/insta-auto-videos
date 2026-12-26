@@ -109,8 +109,8 @@
   },
   {
    "show": "Patti mein *chumbak*",
-   "say": "चुंबक वाली नरम पट्टी नई हवा को रोक देती है।",
-   "say_roman": "Chumbak wali naram patti nayi hawa ko rok deti hai.",
+   "say": "चुंबक वाली नरम पट्टी नई हवा को रोकती है।",
+   "say_roman": "Chumbak wali naram patti nayi hawa ko rokti hai.",
    "video_query": "fridge",
    "video_file": "blender-clips/s10.mp4"
   },
