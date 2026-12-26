@@ -1,174 +1,176 @@
 {
- "id": "2026-12-26-dam-deewar",
- "post_at": "2026-12-26T18:00:00+05:30",
- "lang": "hinglish",
- "category": "science",
- "label": "Jaano Kyun",
- "gemini_voice": "Puck",
- "title": "Dam ki deewar seedhi aur patli hoti, to kya hota?",
- "caption": "Dam ki deewar upar patli aur neeche pahaad jaisi kyun hoti hai? 🌊\nRaaz paani ki gehrai mein hai, jheel ki lambai mein nahi.\n\nAapke ghar mein upar ka nal tez chalta hai ya neeche ka?",
- "hashtags": [
-  "#viralreels",
-  "#trending",
-  "#hindifacts",
-  "#dam",
-  "#engineering"
- ],
- "sources": [
-  "https://en.wikipedia.org/wiki/Bhakra_Dam",
-  "https://sethna.lassp.cornell.edu/SimScience/cracks/beginning/dams_gravity.html",
-  "https://voer.edu.vn/m/variation-of-pressure-with-depth-in-a-fluid/4961f679",
-  "https://byjus.com/question-answer/explain-why-water-comes-out-more-slowly-from-an-upstairs-tap-than-from-a-similar",
-  "https://en.wikipedia.org/wiki/Gravity_dam"
- ],
- "audience": [
-  "Darr: dam toot gaya to neeche ke gaon doob jaayenge",
-  "Darr: baarish mein dam bhar gaya, ab kya hoga",
-  "Galti: sochna ki dam ko andar se lohe ke khambe pakad ke rakhte hain",
-  "Galti: sochna ki jheel jitni badi, deewar par utna zyada zor",
-  "Pal: picnic par dam dekha, upar patli sadak, neeche pahaad jaisi deewar",
-  "Pal: swimming pool mein neeche jaate hi kaan dabne lage",
-  "Sawal: neeche itna cement kyun lagaya, upar kam kyun?",
-  "Sawal: tanki se neeche wali manzil ka nal tez kyun chalta hai?",
-  "Chuna (what if): agar dam ki deewar seedhi aur patli hoti to?"
- ],
- "scenes": [
-  {
-   "show": "Neeche *20 guna* mota",
-   "say": "अगर बाँध की दीवार सीधी और पतली होती, तो पानी उसे गिरा देता।",
-   "say_roman": "Agar baandh ki deewar seedhi aur patli hoti, toh paani use gira deta.",
-   "video_query": "dam",
-   "video_file": "blender-clips/s0.mp4",
-   "sfx": "stream/river"
+  "id": "2026-12-26-dam-deewar",
+  "post_at": "2026-12-26T18:00:00+05:30",
+  "lang": "hinglish",
+  "category": "science",
+  "label": "Jaano Kyun",
+  "gemini_voice": "Puck",
+  "title": "Dam ki deewar seedhi aur patli hoti, to kya hota?",
+  "caption": "Dam ki deewar upar patli aur neeche pahaad jaisi kyun hoti hai? 🌊\nRaaz paani ki gehrai mein hai, jheel ki lambai mein nahi.\n\nAapke ghar mein upar ka nal tez chalta hai ya neeche ka?",
+  "hashtags": [
+    "#viralreels",
+    "#trending",
+    "#hindifacts",
+    "#dam",
+    "#engineering"
+  ],
+  "sources": [
+    "https://en.wikipedia.org/wiki/Bhakra_Dam",
+    "https://sethna.lassp.cornell.edu/SimScience/cracks/beginning/dams_gravity.html",
+    "https://voer.edu.vn/m/variation-of-pressure-with-depth-in-a-fluid/4961f679",
+    "https://byjus.com/question-answer/explain-why-water-comes-out-more-slowly-from-an-upstairs-tap-than-from-a-similar",
+    "https://en.wikipedia.org/wiki/Gravity_dam"
+  ],
+  "audience": [
+    "Darr: dam toot gaya to neeche ke gaon doob jaayenge",
+    "Darr: baarish mein dam bhar gaya, ab kya hoga",
+    "Galti: sochna ki dam ko andar se lohe ke khambe pakad ke rakhte hain",
+    "Galti: sochna ki jheel jitni badi, deewar par utna zyada zor",
+    "Pal: picnic par dam dekha, upar patli sadak, neeche pahaad jaisi deewar",
+    "Pal: swimming pool mein neeche jaate hi kaan dabne lage",
+    "Sawal: neeche itna cement kyun lagaya, upar kam kyun?",
+    "Sawal: tanki se neeche wali manzil ka nal tez kyun chalta hai?",
+    "Chuna (what if): agar dam ki deewar seedhi aur patli hoti to?"
+  ],
+  "scenes": [
+    {
+      "show": "Neeche *20 guna* mota",
+      "say": "अगर बाँध की दीवार सीधी और पतली होती, तो पानी उसे गिरा देता।",
+      "say_roman": "Agar baandh ki deewar seedhi aur patli hoti, toh paani use gira deta.",
+      "video_query": "dam",
+      "video_file": "blender-clips/s0.mp4",
+      "sfx": "stream/river"
+    },
+    {
+      "show": "*226 m* ooncha",
+      "say": "भाखड़ा बाँध ऊपर नौ मीटर चौड़ा, नीचे एक सौ नब्बे मीटर!",
+      "say_roman": "Bhakra baandh upar nau metre chauda, neeche ek sau nabbe metre!",
+      "video_query": "dam",
+      "video_file": "blender-clips/s1.mp4"
+    },
+    {
+      "show": "Kheti + *bijli*",
+      "say": "इन्हीं बाँधों से खेतों को पानी, घरों को बिजली।",
+      "say_roman": "Inhin baandhon se kheton ko paani, gharon ko bijli.",
+      "video_query": "dam",
+      "video_file": "blender-clips/s2.mp4"
+    },
+    {
+      "show": "*Gehrai* = zyada dhakka",
+      "say": "पानी दीवार को धक्का देता है, जितना गहरा, उतना ज़्यादा।",
+      "say_roman": "Paani deewar ko dhakka deta hai, jitna gehra, utna zyada.",
+      "video_query": "dam",
+      "video_file": "blender-clips/s3.mp4"
+    },
+    {
+      "show": "10 m par *dugna* dabav",
+      "say": "दस मीटर नीचे, बंद खाली बोतल पानी के बोझ से पिचक जाती है।",
+      "say_roman": "Das metre neeche, band khaali bottle paani ke bojh se pichak jaati hai.",
+      "video_query": "dam",
+      "video_file": "blender-clips/s4.mp4"
+    },
+    {
+      "show": "10 m = *10 tonne*",
+      "say": "हर दस मीटर नीचे, एक मीटर लंबे-चौड़े हिस्से पर दस हज़ार किलो धक्का बढ़ता है।",
+      "say_roman": "Har das metre neeche, ek metre lambe-chaude hisse par das hazaar kilo dhakka badhta hai.",
+      "video_query": "dam",
+      "video_file": "blender-clips/s5.mp4"
+    },
+    {
+      "show": "Lambai se *farak nahi*",
+      "say": "हैरानी की बात: झील छोटी हो या लंबी, धक्का बस गहराई से बढ़ता है।",
+      "say_roman": "Hairaani ki baat: jheel chhoti ho ya lambi, dhakka bas gehrai se badhta hai.",
+      "video_query": "dam",
+      "video_file": "blender-clips/s6.mp4",
+      "sfx": "boom/heavy"
+    },
+    {
+      "show": "Apna *vazan* hi taakat",
+      "say": "बाँध इसे खंभे से नहीं, अपने वज़न से रोकता है।",
+      "say_roman": "Baandh ise khambhe se nahin, apne vazan se rokta hai.",
+      "video_query": "dam",
+      "video_file": "blender-clips/s7.mp4"
+    },
+    {
+      "show": "Concrete: paani se *2.4 guna* bhaari",
+      "say": "ये वज़न उसे चट्टान पर दबाए रखता है: न फिसले, न पलटे।",
+      "say_roman": "Ye vazan use chattan par dabaaye rakhta hai: na phisle, na palte.",
+      "video_query": "dam",
+      "video_file": "blender-clips/s8.mp4"
+    },
+    {
+      "show": "Upar *kam*, neeche zyada",
+      "say": "इसलिए आकार तिकोना: जहाँ धक्का ज़्यादा, वहाँ ज़्यादा कंक्रीट।",
+      "say_roman": "Isliye aakaar tikona: jahan dhakka zyada, wahan zyada concrete.",
+      "video_query": "dam",
+      "video_file": "blender-clips/s9.mp4"
+    },
+    {
+      "show": "Neeche ka nal *tez*",
+      "say": "घर में भी ऐसा: टंकी से जितना नीचे नल, उतनी तेज़ धार।",
+      "say_roman": "Ghar mein bhi aisa: tanki se jitna neeche nal, utni tez dhaar.",
+      "video_query": "dam",
+      "video_file": "blender-clips/s10.mp4",
+      "sfx": "shower/run"
+    },
+    {
+      "show": "Har m² par *200 tonne*",
+      "say": "दो सौ मीटर नीचे धक्का दो सौ टन है, इसलिए वहीं दीवार सबसे मोटी।",
+      "say_roman": "Do sau metre neeche dhakka do sau ton hai, isliye wahin deewar sabse moti.",
+      "video_query": "dam",
+      "video_file": "blender-clips/s11.mp4"
+    },
+    {
+      "show": "Aaj *nal* check karein",
+      "say": "आपके घर में ऊपर का नल तेज़ है या नीचे का?",
+      "say_roman": "Aapke ghar mein upar ka nal tez hai ya neeche ka?",
+      "video_query": "dam",
+      "video_file": "blender-clips/s12.mp4"
+    }
+  ],
+  "follow": {
+    "show": "Agli reel: fridge ka darwaza turant kyun nahi khulta? Follow aur subscribe karein",
+    "say": "अगली reel: फ़्रिज का दरवाज़ा फ़ौरन क्यों नहीं खुलता? Follow और subscribe करें।"
   },
-  {
-   "show": "*226 m* ooncha",
-   "say": "भाखड़ा बाँध ऊपर नौ मीटर चौड़ा, नीचे एक सौ नब्बे मीटर!",
-   "say_roman": "Bhakra baandh upar nau metre chauda, neeche ek sau nabbe metre!",
-   "video_query": "dam",
-   "video_file": "blender-clips/s1.mp4"
-  },
-  {
-   "show": "Kheti + *bijli*",
-   "say": "इन्हीं बाँधों से खेतों को पानी, घरों को बिजली।",
-   "say_roman": "Inhin baandhon se kheton ko paani, gharon ko bijli.",
-   "video_query": "dam",
-   "video_file": "blender-clips/s2.mp4"
-  },
-  {
-   "show": "*Gehrai* = zyada dhakka",
-   "say": "पानी दीवार को धक्का देता है, जितना गहरा, उतना ज़्यादा।",
-   "say_roman": "Paani deewar ko dhakka deta hai, jitna gehra, utna zyada.",
-   "video_query": "dam",
-   "video_file": "blender-clips/s3.mp4"
-  },
-  {
-   "show": "10 m par *dugna* dabav",
-   "say": "दस मीटर नीचे, बंद खाली बोतल पानी के बोझ से पिचक जाती है।",
-   "say_roman": "Das metre neeche, band khaali bottle paani ke bojh se pichak jaati hai.",
-   "video_query": "dam",
-   "video_file": "blender-clips/s4.mp4"
-  },
-  {
-   "show": "10 m = *10 tonne*",
-   "say": "हर दस मीटर नीचे, एक मीटर लंबे-चौड़े हिस्से पर दस हज़ार किलो धक्का बढ़ता है।",
-   "say_roman": "Har das metre neeche, ek metre lambe-chaude hisse par das hazaar kilo dhakka badhta hai.",
-   "video_query": "dam",
-   "video_file": "blender-clips/s5.mp4"
-  },
-  {
-   "show": "Lambai se *farak nahi*",
-   "say": "हैरानी की बात: झील छोटी हो या लंबी, धक्का बस गहराई से बढ़ता है।",
-   "say_roman": "Hairaani ki baat: jheel chhoti ho ya lambi, dhakka bas gehrai se badhta hai.",
-   "video_query": "dam",
-   "video_file": "blender-clips/s6.mp4",
-   "sfx": "boom/heavy"
-  },
-  {
-   "show": "Apna *vazan* hi taakat",
-   "say": "बाँध इसे खंभे से नहीं, अपने वज़न से रोकता है।",
-   "say_roman": "Baandh ise khambhe se nahin, apne vazan se rokta hai.",
-   "video_query": "dam",
-   "video_file": "blender-clips/s7.mp4"
-  },
-  {
-   "show": "Concrete: paani se *2.4 guna* bhaari",
-   "say": "ये वज़न उसे चट्टान पर दबाए रखता है: न फिसले, न पलटे।",
-   "say_roman": "Ye vazan use chattan par dabaaye rakhta hai: na phisle, na palte.",
-   "video_query": "dam",
-   "video_file": "blender-clips/s8.mp4"
-  },
-  {
-   "show": "Upar *kam*, neeche zyada",
-   "say": "इसलिए आकार तिकोना: जहाँ धक्का ज़्यादा, वहाँ ज़्यादा कंक्रीट।",
-   "say_roman": "Isliye aakaar tikona: jahan dhakka zyada, wahan zyada concrete.",
-   "video_query": "dam",
-   "video_file": "blender-clips/s9.mp4"
-  },
-  {
-   "show": "Neeche ka nal *tez*",
-   "say": "घर में भी ऐसा: टंकी से जितना नीचे नल, उतनी तेज़ धार।",
-   "say_roman": "Ghar mein bhi aisa: tanki se jitna neeche nal, utni tez dhaar.",
-   "video_query": "dam",
-   "video_file": "blender-clips/s10.mp4",
-   "sfx": "shower/run"
-  },
-  {
-   "show": "Har m² par *200 tonne*",
-   "say": "दो सौ मीटर नीचे धक्का दो सौ टन है, इसलिए वहीं दीवार सबसे मोटी।",
-   "say_roman": "Do sau metre neeche dhakka do sau ton hai, isliye wahin deewar sabse moti.",
-   "video_query": "dam",
-   "video_file": "blender-clips/s11.mp4"
-  },
-  {
-   "show": "Aaj *nal* check karein",
-   "say": "आपके घर में ऊपर का नल तेज़ है या नीचे का?",
-   "say_roman": "Aapke ghar mein upar ka nal tez hai ya neeche ka?",
-   "video_query": "dam",
-   "video_file": "blender-clips/s12.mp4"
-  }
- ],
- "follow": {
-  "show": "Agli reel: fridge ka darwaza turant kyun nahi khulta? Follow aur subscribe karein",
-  "say": "अगली reel: फ़्रिज का दरवाज़ा फ़ौरन क्यों नहीं खुलता? Follow और subscribe करें।"
- },
- "hook_options": [
-  {
-   "say": "अगर बाँध की दीवार सीधी और पतली होती, तो पानी उसे गिरा देता।",
-   "show": "Neeche *20 guna* mota",
-   "score": 10,
-   "style": "what if"
-  },
-  {
-   "say": "बाँध की दीवार ऊपर नौ मीटर, नीचे एक सौ नब्बे मीटर। क्यों?",
-   "show": "*20 guna* farak",
-   "score": 10,
-   "style": "a striking number"
-  },
-  {
-   "say": "बड़ी झील दीवार को ज़्यादा धकेलती है? नहीं!",
-   "show": "Lambai se *farak nahi*",
-   "score": 8,
-   "style": "myth vs fact"
-  },
-  {
-   "say": "डैम देखा है? ऊपर पतली सड़क, नीचे पहाड़ जैसी दीवार।",
-   "show": "Neeche itna *mota* kyun?",
-   "score": 8,
-   "style": "something everyone sees but nobody notices"
-  },
-  {
-   "say": "बाँध की दीवार नीचे मोटी क्यों होती है?",
-   "show": "Dam ka *raaz*",
-   "score": 8,
-   "style": "why does ... ?"
-  },
-  {
-   "say": "दो सौ मीटर नीचे, हर मीटर पर दो सौ टन का धक्का!",
-   "show": "*200 tonne* ka zor",
-   "score": 7,
-   "style": "a striking number"
-  }
- ],
- "approved_video": true
+  "hook_options": [
+    {
+      "say": "अगर बाँध की दीवार सीधी और पतली होती, तो पानी उसे गिरा देता।",
+      "show": "Neeche *20 guna* mota",
+      "score": 10,
+      "style": "what if"
+    },
+    {
+      "say": "बाँध की दीवार ऊपर नौ मीटर, नीचे एक सौ नब्बे मीटर। क्यों?",
+      "show": "*20 guna* farak",
+      "score": 10,
+      "style": "a striking number"
+    },
+    {
+      "say": "बड़ी झील दीवार को ज़्यादा धकेलती है? नहीं!",
+      "show": "Lambai se *farak nahi*",
+      "score": 8,
+      "style": "myth vs fact"
+    },
+    {
+      "say": "डैम देखा है? ऊपर पतली सड़क, नीचे पहाड़ जैसी दीवार।",
+      "show": "Neeche itna *mota* kyun?",
+      "score": 8,
+      "style": "something everyone sees but nobody notices"
+    },
+    {
+      "say": "बाँध की दीवार नीचे मोटी क्यों होती है?",
+      "show": "Dam ka *raaz*",
+      "score": 8,
+      "style": "why does ... ?"
+    },
+    {
+      "say": "दो सौ मीटर नीचे, हर मीटर पर दो सौ टन का धक्का!",
+      "show": "*200 tonne* ka zor",
+      "score": 7,
+      "style": "a striking number"
+    }
+  ],
+  "approved_video": true,
+  "attempts": 1,
+  "last_error": "POST https://rupload.facebook.com/ig-api-upload/v27.0/17936728776225640 -> 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}"
 }
