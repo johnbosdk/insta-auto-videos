@@ -37,8 +37,8 @@
  "scenes": [
   {
    "show": "Fridge *kharab* nahi hai",
-   "say": "फ़्रिज बंद किया, फिर खोला, तो दरवाज़ा अटक गया? ये ताला हवा का है।",
-   "say_roman": "Fridge band kiya, phir khola, toh darwaza atak gaya? Ye taala hawa ka hai.",
+   "say": "फ़्रिज का दरवाज़ा लगाया, फिर खोला, तो अटक गया? ये ताला हवा का है।",
+   "say_roman": "Fridge ka darwaza lagaya, phir khola, toh atak gaya? Ye taala hawa ka hai.",
    "video_query": "fridge",
    "video_file": "blender-clips/s0.mp4",
    "sfx": "fridge/hum"
@@ -66,8 +66,8 @@
   },
   {
    "show": "25°C se *4°C*",
-   "say": "अब अंदर की ये गर्म हवा जल्दी ठंडी होने लगती है।",
-   "say_roman": "Ab andar ki ye garam hawa jaldi thandi hone lagti hai.",
+   "say": "अब अंदर की गर्म हवा जल्दी ठंडी होने लगती है।",
+   "say_roman": "Ab andar ki garam hawa jaldi thandi hone lagti hai.",
    "video_query": "fridge",
    "video_file": "blender-clips/s4.mp4"
   },
@@ -135,7 +135,7 @@
  },
  "hook_options": [
   {
-   "say": "फ़्रिज बंद किया, फिर खोला, तो दरवाज़ा अटक गया? ये ताला हवा का है।",
+   "say": "फ़्रिज का दरवाज़ा लगाया, फिर खोला, तो अटक गया? ये ताला हवा का है।",
    "show": "Fridge *kharab* nahi hai",
    "score": 10,
    "style": "a moment everyone has lived"
