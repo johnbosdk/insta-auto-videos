@@ -71,7 +71,7 @@ if), views, share of the length watched, comments, shares. After 7 reels, use th
 - The "next reel" line stays if followers grow by more than 3 in those 7 days (3 in total on 24 Dec).
 - What fails is removed from this file. Posted videos are never deleted or changed.
 
-Next topic (promised in the last reel): dam ki deewar neeche moti kyun? (water pressure grows with depth, so a gravity dam is a triangle, wide at the bottom; its own weight holds the water back)
+Next topic (promised in the last reel): fridge ka darwaza band karte hi turant dobara kyun nahi khulta? (the warm room air that came in cools and shrinks, the pressure inside drops, the rubber seal holds the door shut; within a minute air seeps back in and it opens easily)
 
 Caption (Facebook: 10-400 characters in total): at most 220 before the hashtags, in 3 short lines: a curiosity hook
 that differs from the spoken opening, one line of useful value without giving away the whole answer, and one easy

@@ -1,5 +1,7 @@
 # What this channel has learned (newest first; the daily writer adds one line a day)
 
+- 2026-12-25 (Blender reels): 10:53 lift ropes, 'what if' (fear) hook: 745 views, 28% of 60.0 s watched, 0 comments, 0 shares. 20:30 lightning conductor, 'what if' hook: 125 views, 25% of 46.9 s watched, 0 comments, 0 shares (stats taken about 16 h and 7 h after they went up).
+
 - 2026-12-24 (Blender reels): 10:30 rail ballast, plain 'why' hook (before the hook rules): 135 views, 30% of 19.6 s watched, 0 comments, 0 shares. 20:30 cooker safety valve, 'what if' hook: 126 views, 22% of 40.3 s watched, 0 comments, 0 shares (stats taken about 6 h after it went up).
 
 - 2026-12-23: On 22 Dec the three afternoon winners (Manali snow vs Delhi 1,236 views, IAF's Ankur trainer 1,241 with 4 shares, the India-Sri Lanka ball-shine Part 1 1,144) each tied a physical thing people could picture to that day's news and held viewers 15-19 s; the four evening reels (ChatGPT tokens 128 views and only 6.2 s watched, swing Part 2 132, Ramanujan 1729 134, Ursid meteors 194) were abstract (words, numbers, a faint sky event) or a second Part, and the two longest (52 s) were watched least. Keep every reel concrete, visual and short (55-75 words), and make each Part 2 strong enough to stand alone.
