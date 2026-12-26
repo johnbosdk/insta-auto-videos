@@ -173,5 +173,28 @@
   ],
   "approved_video": true,
   "attempts": 1,
-  "last_error": "POST https://rupload.facebook.com/ig-api-upload/v27.0/17936763762225640 -> 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}"
+  "media_id": "17939604816144633",
+  "permalink": "https://www.instagram.com/reel/DhaojyJNFeK/",
+  "timestamp": "2026-12-26T15:06:01+0000",
+  "trial": false,
+  "facebook": {
+    "video_id": "2930949323943964",
+    "permalink": "https://www.facebook.com/reel/2930949323943964/"
+  },
+  "posted_at": "2026-12-26T15:06:47.649487+00:00",
+  "duration": 52.92,
+  "photo_credits": [],
+  "qa": {
+    "warnings": [],
+    "info": {
+      "duration": 52.92,
+      "loudness_lufs": -14.6,
+      "music_below_voice_db": 25.6,
+      "listen_back_worst": 1.0,
+      "headline_read": [
+        0.96
+      ]
+    }
+  },
+  "unclear_words": []
 }
