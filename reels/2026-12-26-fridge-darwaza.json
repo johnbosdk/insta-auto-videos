@@ -80,8 +80,8 @@
   },
   {
    "show": "Hawa ka zor: *7 tonne*",
-   "say": "कमरे की हवा ही इस दरवाज़े को करीब सात टन से दबाती है!",
-   "say_roman": "Kamre ki hawa hi is darwaze ko kareeb saat ton se dabaati hai!",
+   "say": "कमरे की हवा इस दरवाज़े को करीब सात टन से दबाती है!",
+   "say_roman": "Kamre ki hawa is darwaze ko kareeb saat ton se dabaati hai!",
    "video_query": "fridge",
    "video_file": "blender-clips/s6.mp4",
    "sfx": "boom/heavy"
@@ -95,15 +95,15 @@
   },
   {
    "show": "Sirf *0.1%* kam bhi kaafi",
-   "say": "अब ठंडी हवा का धक्का घटता है, और हज़ार में एक हिस्सा भी काफ़ी है।",
-   "say_roman": "Ab thandi hawa ka dhakka ghatta hai, aur hazaar mein ek hissa bhi kaafi hai.",
+   "say": "अब ठंडी हवा का धक्का घटता है, हज़ार में एक हिस्सा भी काफ़ी है।",
+   "say_roman": "Ab thandi hawa ka dhakka ghatta hai, hazaar mein ek hissa bhi kaafi hai.",
    "video_query": "fridge",
    "video_file": "blender-clips/s8.mp4"
   },
   {
    "show": "Farak = *7 kilo*",
-   "say": "पूरे दरवाज़े पर सात किलो का फ़र्क बनता है, दरवाज़ा अटक गया।",
-   "say_roman": "Poore darwaze par saat kilo ka farak banta hai, darwaza atak gaya.",
+   "say": "पूरे दरवाज़े पर सात किलो का फ़र्क बनता है, इसलिए दरवाज़ा नहीं खुलता।",
+   "say_roman": "Poore darwaze par saat kilo ka farak banta hai, isliye darwaza nahin khulta.",
    "video_query": "fridge",
    "video_file": "blender-clips/s9.mp4"
   },
@@ -123,8 +123,8 @@
   },
   {
    "show": "Jhatka nahi, *bas ruko*",
-   "say": "अटके तो झटका नहीं, बस रुकिए। आपका फ़्रिज भी ऐसे अटकता है?",
-   "say_roman": "Atke toh jhatka nahin, bas rukiye. Aapka fridge bhi aise atakta hai?",
+   "say": "अटके तो झटका नहीं, बस रुकिए। आपका फ़्रिज भी ऐसे ही अटकता है?",
+   "say_roman": "Atke toh jhatka nahin, bas rukiye. Aapka fridge bhi aise hi atakta hai?",
    "video_query": "fridge",
    "video_file": "blender-clips/s12.mp4"
   }
