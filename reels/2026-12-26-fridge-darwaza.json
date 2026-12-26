@@ -66,8 +66,8 @@
   },
   {
    "show": "25°C se *4°C*",
-   "say": "दरवाज़ा बंद, ये गर्म हवा सेकंडों में ठंडी होने लगती है।",
-   "say_roman": "Darwaza band, ye garam hawa secondon mein thandi hone lagti hai.",
+   "say": "दरवाज़ा बंद, ये गर्म हवा जल्दी ठंडी होने लगती है।",
+   "say_roman": "Darwaza band, ye garam hawa jaldi thandi hone lagti hai.",
    "video_query": "fridge",
    "video_file": "blender-clips/s4.mp4"
   },
@@ -109,15 +109,15 @@
   },
   {
    "show": "Patti mein *chumbak*",
-   "say": "चुंबक वाली नरम पट्टी नई हवा अंदर नहीं आने देती।",
-   "say_roman": "Chumbak wali naram patti nayi hawa andar nahin aane deti.",
+   "say": "चुंबक वाली नरम पट्टी बाहर की हवा रोक देती है।",
+   "say_roman": "Chumbak wali naram patti bahar ki hawa rok deti hai.",
    "video_query": "fridge",
    "video_file": "blender-clips/s10.mp4"
   },
   {
    "show": "*1 minute* mein aasaan",
-   "say": "पर हवा धीरे-धीरे रिसती है, मिनट भर में दरवाज़ा आराम से खुलता है।",
-   "say_roman": "Par hawa dheere-dheere risti hai, minute bhar mein darwaza aaraam se khulta hai.",
+   "say": "पर हवा थोड़ी रिसती रहती है, मिनट भर में दरवाज़ा आराम से खुलता है।",
+   "say_roman": "Par hawa thodi risti rehti hai, minute bhar mein darwaza aaraam se khulta hai.",
    "video_query": "fridge",
    "video_file": "blender-clips/s11.mp4"
   },
