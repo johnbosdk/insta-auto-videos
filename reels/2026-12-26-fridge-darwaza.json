@@ -122,9 +122,9 @@
    "video_file": "blender-clips/s11.mp4"
   },
   {
-   "show": "Jhatka nahi, *thoda ruko*",
-   "say": "अटके तो झटका नहीं, थोड़ा रुकें। आपके घर का फ़्रिज भी ऐसे अटकता है?",
-   "say_roman": "Atke toh jhatka nahin, thoda rukein. Aapke ghar ka fridge bhi aise atakta hai?",
+   "show": "Jhatka nahi, *bas ruko*",
+   "say": "अटके तो झटका नहीं, बस रुकिए। आपका फ़्रिज भी ऐसे अटकता है?",
+   "say_roman": "Atke toh jhatka nahin, bas rukiye. Aapka fridge bhi aise atakta hai?",
    "video_query": "fridge",
    "video_file": "blender-clips/s12.mp4"
   }
