@@ -171,6 +171,8 @@
     }
   ],
   "approved_video": true,
-  "attempts": 2,
-  "last_error": "POST https://rupload.facebook.com/ig-api-upload/v27.0/17936731638225640 -> 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}"
+  "attempts": 3,
+  "last_error": "POST https://rupload.facebook.com/ig-api-upload/v27.0/17936735646225640 -> 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}",
+  "failed_reason": "publish failed 3 times: POST https://rupload.facebook.com/ig-api-upload/v27.0/17936735646225640 -> 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}",
+  "failed_at": "2026-12-26T12:53:32.674634+00:00"
 }
