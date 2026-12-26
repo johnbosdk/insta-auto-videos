@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-26T06:41:28.660339+00:00",
+  "updated_at": "2026-12-26T15:17:38.176310+00:00",
   "account": {
     "username": "its.ai.abhishek",
     "followers_count": 3,
-    "media_count": 42,
+    "media_count": 43,
     "account_type": "PROFESSIONAL"
   },
   "follower_countries": {},
@@ -16,12 +16,12 @@
   },
   "by_language": {
     "hinglish": {
-      "videos": 31,
-      "avg_views": 549.1,
-      "avg_reach": 491.2,
+      "videos": 32,
+      "avg_views": 532.0,
+      "avg_reach": 475.9,
       "avg_shares": 0.2,
       "avg_saved": 0.4,
-      "avg_ig_reels_avg_watch_time": 12542.5
+      "avg_ig_reels_avg_watch_time": 12140.4
     },
     "en": {
       "videos": 1,
@@ -33,11 +33,11 @@
     },
     "hi": {
       "videos": 10,
-      "avg_views": 639.7,
-      "avg_reach": 574.5,
+      "avg_views": 639.8,
+      "avg_reach": 574.7,
       "avg_shares": 0.5,
       "avg_saved": 0.5,
-      "avg_ig_reels_avg_watch_time": 14205.3
+      "avg_ig_reels_avg_watch_time": 14203.9
     }
   },
   "by_hour_ist": {
@@ -71,23 +71,23 @@
       "avg_reach": 144.7,
       "avg_shares": 0.0,
       "avg_saved": 0.0,
-      "avg_ig_reels_avg_watch_time": 12449.0
+      "avg_ig_reels_avg_watch_time": 12407.7
     },
     "14": {
       "videos": 8,
-      "avg_views": 831.5,
-      "avg_reach": 719.6,
+      "avg_views": 831.6,
+      "avg_reach": 719.9,
       "avg_shares": 0.5,
       "avg_saved": 0.2,
-      "avg_ig_reels_avg_watch_time": 12706.6
+      "avg_ig_reels_avg_watch_time": 12698.6
     },
     "20": {
-      "videos": 6,
-      "avg_views": 430.3,
-      "avg_reach": 432.8,
-      "avg_shares": 0.2,
-      "avg_saved": 0.2,
-      "avg_ig_reels_avg_watch_time": 14368.5
+      "videos": 7,
+      "avg_views": 368.9,
+      "avg_reach": 371.0,
+      "avg_shares": 0.1,
+      "avg_saved": 0.1,
+      "avg_ig_reels_avg_watch_time": 12308.3
     },
     "17": {
       "videos": 3,
@@ -95,7 +95,7 @@
       "avg_reach": 223.3,
       "avg_shares": 0.0,
       "avg_saved": 0.0,
-      "avg_ig_reels_avg_watch_time": 12518.7
+      "avg_ig_reels_avg_watch_time": 12495.7
     },
     "19": {
       "videos": 2,
@@ -131,21 +131,21 @@
     },
     "10": {
       "videos": 3,
-      "avg_views": 744.0,
-      "avg_reach": 684.0,
+      "avg_views": 744.3,
+      "avg_reach": 685.0,
       "avg_shares": 0.0,
       "avg_saved": 0.0,
-      "avg_ig_reels_avg_watch_time": 11512.3
+      "avg_ig_reels_avg_watch_time": 11503.0
     }
   },
   "by_label": {
     "Jaano Kyun": {
-      "videos": 18,
-      "avg_views": 682.8,
-      "avg_reach": 599.8,
+      "videos": 19,
+      "avg_views": 646.9,
+      "avg_reach": 568.4,
       "avg_shares": 0.3,
-      "avg_saved": 0.6,
-      "avg_ig_reels_avg_watch_time": 12987.3
+      "avg_saved": 0.5,
+      "avg_ig_reels_avg_watch_time": 12293.1
     },
     "Jaano Kaise": {
       "videos": 7,
@@ -153,7 +153,7 @@
       "avg_reach": 256.1,
       "avg_shares": 0.0,
       "avg_saved": 0.4,
-      "avg_ig_reels_avg_watch_time": 12120.7
+      "avg_ig_reels_avg_watch_time": 12113.1
     },
     "Space": {
       "videos": 3,
@@ -165,11 +165,11 @@
     },
     "विज्ञान": {
       "videos": 8,
-      "avg_views": 719.1,
-      "avg_reach": 647.0,
+      "avg_views": 719.2,
+      "avg_reach": 647.2,
       "avg_shares": 0.6,
       "avg_saved": 0.6,
-      "avg_ig_reels_avg_watch_time": 14330.6
+      "avg_ig_reels_avg_watch_time": 14328.9
     },
     "जानिए": {
       "videos": 1,
@@ -193,7 +193,7 @@
       "avg_reach": 102.0,
       "avg_shares": 0.0,
       "avg_saved": 0.0,
-      "avg_ig_reels_avg_watch_time": 9708.0
+      "avg_ig_reels_avg_watch_time": 9639.0
     },
     "Science": {
       "videos": 1,
@@ -213,6 +213,25 @@
     }
   },
   "videos": [
+    {
+      "id": "2026-12-26-fridge-darwaza",
+      "lang": "hinglish",
+      "label": "Jaano Kyun",
+      "title": "Fridge band kiya, phir khola to atak gaya?",
+      "posted_at_ist": "2026-12-26 20:36",
+      "hour_ist": 20,
+      "duration": 52.92,
+      "permalink": "https://www.instagram.com/reel/DhaojyJNFeK/",
+      "views": 0,
+      "reach": 0,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "saved": 0,
+      "total_interactions": 0,
+      "ig_reels_avg_watch_time": 0,
+      "ig_reels_video_view_total_time": 0
+    },
     {
       "id": "2026-12-25-bijli-building",
       "lang": "hinglish",
@@ -241,15 +260,15 @@
       "hour_ist": 10,
       "duration": 59.96,
       "permalink": "https://www.instagram.com/reel/DhXA_GlpIyG/",
-      "views": 876,
-      "reach": 813,
+      "views": 877,
+      "reach": 816,
       "likes": 3,
       "comments": 0,
       "shares": 0,
       "saved": 0,
       "total_interactions": 3,
-      "ig_reels_avg_watch_time": 16718,
-      "ig_reels_video_view_total_time": 13709155
+      "ig_reels_avg_watch_time": 16690,
+      "ig_reels_video_view_total_time": 13719227
     },
     {
       "id": "2026-12-24-cooker-seeti",
@@ -514,8 +533,8 @@
       "shares": 0,
       "saved": 0,
       "total_interactions": 0,
-      "ig_reels_avg_watch_time": 11403,
-      "ig_reels_video_view_total_time": 1402656
+      "ig_reels_avg_watch_time": 11350,
+      "ig_reels_video_view_total_time": 1407515
     },
     {
       "id": "2026-12-21-04-bhukamp-mein-jhoolti-imarat",
@@ -564,15 +583,15 @@
       "hour_ist": 14,
       "duration": 42.04,
       "permalink": "https://www.instagram.com/reel/DhNFo8KNnDn/",
-      "views": 1227,
-      "reach": 1141,
+      "views": 1228,
+      "reach": 1143,
       "likes": 4,
       "comments": 0,
       "shares": 0,
       "saved": 0,
       "total_interactions": 4,
-      "ig_reels_avg_watch_time": 17670,
-      "ig_reels_video_view_total_time": 19897343
+      "ig_reels_avg_watch_time": 17656,
+      "ig_reels_video_view_total_time": 19898742
     },
     {
       "id": "2026-12-21-01-ek-ghadi-do-shaam",
@@ -761,8 +780,8 @@
       "shares": 0,
       "saved": 0,
       "total_interactions": 2,
-      "ig_reels_avg_watch_time": 10945,
-      "ig_reels_video_view_total_time": 1565240
+      "ig_reels_avg_watch_time": 10908,
+      "ig_reels_video_view_total_time": 1570875
     },
     {
       "id": "2026-12-18-03-why-snow-white",
@@ -799,8 +818,8 @@
       "shares": 0,
       "saved": 0,
       "total_interactions": 1,
-      "ig_reels_avg_watch_time": 9708,
-      "ig_reels_video_view_total_time": 1019344
+      "ig_reels_avg_watch_time": 9639,
+      "ig_reels_video_view_total_time": 1021739
     },
     {
       "id": "2026-12-18-02-ipl-28-crore-18",
@@ -894,8 +913,8 @@
       "shares": 0,
       "saved": 0,
       "total_interactions": 3,
-      "ig_reels_avg_watch_time": 11451,
-      "ig_reels_video_view_total_time": 1385592
+      "ig_reels_avg_watch_time": 11369,
+      "ig_reels_video_view_total_time": 1387127
     },
     {
       "id": "2026-12-16-04-diamond-to-graphite",
@@ -932,8 +951,8 @@
       "shares": 0,
       "saved": 1,
       "total_interactions": 17,
-      "ig_reels_avg_watch_time": 15830,
-      "ig_reels_video_view_total_time": 18552979
+      "ig_reels_avg_watch_time": 15817,
+      "ig_reels_video_view_total_time": 18554092
     },
     {
       "id": "2026-12-16-01-phone-cold-battery",
@@ -951,8 +970,8 @@
       "shares": 0,
       "saved": 0,
       "total_interactions": 0,
-      "ig_reels_avg_watch_time": 13216,
-      "ig_reels_video_view_total_time": 2088245
+      "ig_reels_avg_watch_time": 13174,
+      "ig_reels_video_view_total_time": 2094737
     },
     {
       "id": "2026-12-15-03-geminids-asteroid",
