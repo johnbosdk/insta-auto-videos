@@ -102,15 +102,15 @@
   },
   {
    "show": "Farak = *7 kilo*",
-   "say": "पूरे दरवाज़े पर यह सात किलो का फ़र्क है, दरवाज़ा अटक गया।",
-   "say_roman": "Poore darwaze par yeh saat kilo ka farak hai, darwaza atak gaya.",
+   "say": "पूरे दरवाज़े पर सात किलो का फ़र्क बनता है, दरवाज़ा अटक गया।",
+   "say_roman": "Poore darwaze par saat kilo ka farak banta hai, darwaza atak gaya.",
    "video_query": "fridge",
    "video_file": "blender-clips/s9.mp4"
   },
   {
    "show": "Patti mein *chumbak*",
-   "say": "चुंबक वाली रबर की पट्टी नई हवा अंदर नहीं आने देती।",
-   "say_roman": "Chumbak wali rubber ki patti nayi hawa andar nahin aane deti.",
+   "say": "चुंबक वाली नरम पट्टी नई हवा अंदर नहीं आने देती।",
+   "say_roman": "Chumbak wali naram patti nayi hawa andar nahin aane deti.",
    "video_query": "fridge",
    "video_file": "blender-clips/s10.mp4"
   },
