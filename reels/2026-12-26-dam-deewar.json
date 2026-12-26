@@ -57,8 +57,8 @@
   },
   {
    "show": "*Gehrai* = zyada dhakka",
-   "say": "पानी दीवार को धकेलता है, जितना गहरा, उतना ज़्यादा।",
-   "say_roman": "Paani deewar ko dhakelta hai, jitna gehra, utna zyada.",
+   "say": "पानी दीवार को धक्का देता है, जितना गहरा, उतना ज़्यादा।",
+   "say_roman": "Paani deewar ko dhakka deta hai, jitna gehra, utna zyada.",
    "video_query": "dam",
    "video_file": "blender-clips/s3.mp4"
   },
@@ -93,8 +93,8 @@
   },
   {
    "show": "Concrete: paani se *2.4 guna* bhaari",
-   "say": "वज़न उसे चट्टान पर दबाए रखता है: न फिसले, न पलटे।",
-   "say_roman": "Vazan use chattan par dabaaye rakhta hai: na phisle, na palte.",
+   "say": "ये वज़न उसे चट्टान पर दबाए रखता है: न फिसले, न पलटे।",
+   "say_roman": "Ye vazan use chattan par dabaaye rakhta hai: na phisle, na palte.",
    "video_query": "dam",
    "video_file": "blender-clips/s8.mp4"
   },
