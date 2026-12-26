@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25T21:37:06.903435+00:00",
+  "updated_at": "2026-12-26T00:40:49.338838+00:00",
   "account": {
     "username": "its.ai.abhishek",
     "followers_count": 3,
@@ -17,11 +17,11 @@
   "by_language": {
     "hinglish": {
       "videos": 31,
-      "avg_views": 544.9,
-      "avg_reach": 487.2,
+      "avg_views": 545.1,
+      "avg_reach": 487.4,
       "avg_shares": 0.2,
       "avg_saved": 0.4,
-      "avg_ig_reels_avg_watch_time": 12549.8
+      "avg_ig_reels_avg_watch_time": 12546.1
     },
     "en": {
       "videos": 1,
@@ -37,7 +37,7 @@
       "avg_reach": 574.5,
       "avg_shares": 0.5,
       "avg_saved": 0.5,
-      "avg_ig_reels_avg_watch_time": 14219.0
+      "avg_ig_reels_avg_watch_time": 14216.3
     }
   },
   "by_hour_ist": {
@@ -47,7 +47,7 @@
       "avg_reach": 590.2,
       "avg_shares": 0.0,
       "avg_saved": 0.8,
-      "avg_ig_reels_avg_watch_time": 12973.8
+      "avg_ig_reels_avg_watch_time": 12968.8
     },
     "22": {
       "videos": 3,
@@ -95,7 +95,7 @@
       "avg_reach": 223.3,
       "avg_shares": 0.0,
       "avg_saved": 0.0,
-      "avg_ig_reels_avg_watch_time": 12550.7
+      "avg_ig_reels_avg_watch_time": 12541.7
     },
     "19": {
       "videos": 2,
@@ -103,7 +103,7 @@
       "avg_reach": 133.5,
       "avg_shares": 0.0,
       "avg_saved": 1.0,
-      "avg_ig_reels_avg_watch_time": 9306.0
+      "avg_ig_reels_avg_watch_time": 9293.0
     },
     "12": {
       "videos": 3,
@@ -131,21 +131,21 @@
     },
     "10": {
       "videos": 3,
-      "avg_views": 700.3,
-      "avg_reach": 642.3,
+      "avg_views": 702.7,
+      "avg_reach": 644.7,
       "avg_shares": 0.0,
       "avg_saved": 0.0,
-      "avg_ig_reels_avg_watch_time": 11501.7
+      "avg_ig_reels_avg_watch_time": 11480.7
     }
   },
   "by_label": {
     "Jaano Kyun": {
       "videos": 18,
-      "avg_views": 675.5,
-      "avg_reach": 592.8,
+      "avg_views": 675.9,
+      "avg_reach": 593.2,
       "avg_shares": 0.3,
       "avg_saved": 0.6,
-      "avg_ig_reels_avg_watch_time": 12989.7
+      "avg_ig_reels_avg_watch_time": 12984.8
     },
     "Jaano Kaise": {
       "videos": 7,
@@ -153,7 +153,7 @@
       "avg_reach": 256.1,
       "avg_shares": 0.0,
       "avg_saved": 0.4,
-      "avg_ig_reels_avg_watch_time": 12134.3
+      "avg_ig_reels_avg_watch_time": 12130.6
     },
     "Space": {
       "videos": 3,
@@ -161,7 +161,7 @@
       "avg_reach": 558.7,
       "avg_shares": 0.0,
       "avg_saved": 0.0,
-      "avg_ig_reels_avg_watch_time": 14447.3
+      "avg_ig_reels_avg_watch_time": 14438.3
     },
     "विज्ञान": {
       "videos": 8,
@@ -241,15 +241,15 @@
       "hour_ist": 10,
       "duration": 59.96,
       "permalink": "https://www.instagram.com/reel/DhXA_GlpIyG/",
-      "views": 745,
-      "reach": 688,
+      "views": 752,
+      "reach": 695,
       "likes": 3,
       "comments": 0,
       "shares": 0,
       "saved": 0,
       "total_interactions": 3,
-      "ig_reels_avg_watch_time": 16686,
-      "ig_reels_video_view_total_time": 11597278
+      "ig_reels_avg_watch_time": 16623,
+      "ig_reels_video_view_total_time": 11669533
     },
     {
       "id": "2026-12-24-cooker-seeti",
@@ -628,8 +628,8 @@
       "shares": 0,
       "saved": 0,
       "total_interactions": 1,
-      "ig_reels_avg_watch_time": 10126,
-      "ig_reels_video_view_total_time": 1174637
+      "ig_reels_avg_watch_time": 10100,
+      "ig_reels_video_view_total_time": 1181747
     },
     {
       "id": "2026-12-20-02-tidal-locking",
@@ -647,8 +647,8 @@
       "shares": 0,
       "saved": 0,
       "total_interactions": 6,
-      "ig_reels_avg_watch_time": 17971,
-      "ig_reels_video_view_total_time": 8176949
+      "ig_reels_avg_watch_time": 17944,
+      "ig_reels_video_view_total_time": 8182911
     },
     {
       "id": "2026-12-20-01-goose-bumps",
@@ -704,8 +704,8 @@
       "shares": 0,
       "saved": 0,
       "total_interactions": 0,
-      "ig_reels_avg_watch_time": 12877,
-      "ig_reels_video_view_total_time": 1558221
+      "ig_reels_avg_watch_time": 12852,
+      "ig_reels_video_view_total_time": 1567974
     },
     {
       "id": "2026-12-19-03-band-kamre-angithi",
