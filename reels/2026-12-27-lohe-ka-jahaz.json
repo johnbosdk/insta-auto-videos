@@ -107,8 +107,8 @@
   },
   {
    "show": "*Load line*: isse zyada nahi",
-   "say": "माल भरो तो और नीचे जाता है, इसलिए बाहर हद का निशान होता है।",
-   "say_roman": "Maal bharo toh aur neeche jaata hai, isliye baahar hadd ka nishaan hota hai.",
+   "say": "माल भरो तो और नीचे जाता है, इसलिए जहाज़ पर हद का निशान होता है।",
+   "say_roman": "Maal bharo toh aur neeche jaata hai, isliye jahaz par hadd ka nishaan hota hai.",
    "video_query": "ship",
    "video_file": "blender-clips/s10.mp4"
   },
@@ -121,8 +121,8 @@
   },
   {
    "show": "Katori = *chhota jahaz*",
-   "say": "बर्तन धोते वक़्त कटोरी तैरती है, भरते ही डूबती है। आपने देखा है?",
-   "say_roman": "Bartan dhote waqt katori tairti hai, bharte hi doobti hai. Aapne dekha hai?",
+   "say": "बर्तन धोते वक़्त कटोरी तैरती है, भरते ही डूबती है। आपने कभी देखा है?",
+   "say_roman": "Bartan dhote waqt katori tairti hai, bharte hi doobti hai. Aapne kabhi dekha hai?",
    "video_query": "ship",
    "video_file": "blender-clips/s12.mp4"
   }
