@@ -171,5 +171,56 @@
   ],
   "approved_video": true,
   "attempts": 1,
-  "last_error": "POST https://rupload.facebook.com/ig-api-upload/v27.0/17936987091225640 -> 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}"
+  "media_id": "18450634630182773",
+  "permalink": "https://www.instagram.com/reel/Dhc8I-Oye4e/",
+  "timestamp": "2026-12-27T12:35:35+0000",
+  "trial": false,
+  "facebook": {
+    "video_id": "1645250037285370",
+    "permalink": "https://www.facebook.com/reel/1645250037285370/"
+  },
+  "posted_at": "2026-12-27T12:36:16.800950+00:00",
+  "duration": 50.76,
+  "photo_credits": [],
+  "qa": {
+    "warnings": [
+      "background music fairly loud: 22.1 dB under the voice",
+      "unclear words: है पर अंदर ही",
+      "sound effects left out: they couldn't be quiet enough under this voice"
+    ],
+    "info": {
+      "duration": 50.76,
+      "loudness_lufs": -15.2,
+      "music_below_voice_db": 22.1,
+      "listen_back_worst": 0.86,
+      "headline_read": [
+        0.68
+      ]
+    }
+  },
+  "unclear_words": [
+    {
+      "scene": 4,
+      "words": [
+        "है"
+      ],
+      "heard": "पानी में उतरती हर चीज पानी को हटा दिये."
+    },
+    {
+      "scene": 11,
+      "words": [
+        "पर",
+        "अंदर"
+      ],
+      "heard": "परंदर पानी भर जाए तो हवागी जगे पानी और वो डूपता है."
+    },
+    {
+      "scene": 12,
+      "words": [
+        "ही"
+      ],
+      "heard": "अगली रील, गरम पानी से ग्लास क्यों टूडता है, फॉलो और सब्सक्राइब करें भरतान दोते वक्क कटोरी तैरती है, भरती डूपती है, आपने कभी देखे है?"
+    }
+  ],
+  "youtube": "https://www.youtube.com/watch?v=x3HGhMWeDaA"
 }
