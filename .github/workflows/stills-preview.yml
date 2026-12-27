@@ -1,0 +1,32 @@
+name: Stills preview
+
+# Puts the test pictures of a Blender run on the preview branch so they can be looked at. Posts nothing.
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        required: true
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  stills:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: scene-*
+          merge-multiple: true
+          path: out
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ github.token }}
+      - run: |
+          sudo apt-get install -y -q ffmpeg >/dev/null 2>&1 || true
+          cd out
+          ffmpeg -v error -pattern_type glob -i '*.png' -vf "scale=240:-2,tile=7x4" -frames:v 1 ../sheet.jpg
+          mkdir ../p && cp ../sheet.jpg ../p && cd ../p
+          git init -q -b preview && git add . 
+          git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -q -m stills
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" preview
