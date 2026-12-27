@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T00:40:50.306821+00:00",
+  "updated_at": "2026-12-27T06:35:39.652497+00:00",
   "account": {
     "username": "its.ai.abhishek",
     "followers_count": 3,
@@ -17,11 +17,11 @@
   "by_language": {
     "hinglish": {
       "videos": 32,
-      "avg_views": 541.2,
-      "avg_reach": 484.4,
+      "avg_views": 541.4,
+      "avg_reach": 484.6,
       "avg_shares": 0.2,
       "avg_saved": 0.4,
-      "avg_ig_reels_avg_watch_time": 12515.7
+      "avg_ig_reels_avg_watch_time": 12511.5
     },
     "en": {
       "videos": 1,
@@ -83,11 +83,11 @@
     },
     "20": {
       "videos": 7,
-      "avg_views": 411.0,
-      "avg_reach": 409.6,
+      "avg_views": 411.6,
+      "avg_reach": 410.1,
       "avg_shares": 0.1,
       "avg_saved": 0.1,
-      "avg_ig_reels_avg_watch_time": 14026.3
+      "avg_ig_reels_avg_watch_time": 14007.0
     },
     "17": {
       "videos": 3,
@@ -132,7 +132,7 @@
     "10": {
       "videos": 3,
       "avg_views": 744.7,
-      "avg_reach": 685.3,
+      "avg_reach": 685.7,
       "avg_shares": 0.0,
       "avg_saved": 0.0,
       "avg_ig_reels_avg_watch_time": 11497.7
@@ -141,11 +141,11 @@
   "by_label": {
     "Jaano Kyun": {
       "videos": 19,
-      "avg_views": 662.5,
-      "avg_reach": 582.6,
+      "avg_views": 662.7,
+      "avg_reach": 582.9,
       "avg_shares": 0.3,
       "avg_saved": 0.5,
-      "avg_ig_reels_avg_watch_time": 12925.2
+      "avg_ig_reels_avg_watch_time": 12918.1
     },
     "Jaano Kaise": {
       "videos": 7,
@@ -222,15 +222,15 @@
       "hour_ist": 20,
       "duration": 52.92,
       "permalink": "https://www.instagram.com/reel/DhaojyJNFeK/",
-      "views": 295,
-      "reach": 270,
+      "views": 299,
+      "reach": 274,
       "likes": 0,
       "comments": 0,
       "shares": 0,
       "saved": 0,
       "total_interactions": 0,
-      "ig_reels_avg_watch_time": 12026,
-      "ig_reels_video_view_total_time": 3283175
+      "ig_reels_avg_watch_time": 11891,
+      "ig_reels_video_view_total_time": 3294008
     },
     {
       "id": "2026-12-25-bijli-building",
@@ -261,7 +261,7 @@
       "duration": 59.96,
       "permalink": "https://www.instagram.com/reel/DhXA_GlpIyG/",
       "views": 878,
-      "reach": 817,
+      "reach": 818,
       "likes": 3,
       "comments": 0,
       "shares": 0,
