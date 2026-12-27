@@ -71,8 +71,8 @@
   },
   {
    "show": "Khinchaav = *crack*",
-   "say": "काँच दबाव सह लेता है, पर खिंचाव में कमज़ोर है। बस, चटक!",
-   "say_roman": "Kaanch dabaav sah leta hai, par khinchaav mein kamzor hai. Bas, chatak!",
+   "say": "काँच दबाव सह लेता है, पर खिंचाव उससे बिल्कुल नहीं सहा जाता।",
+   "say_roman": "Kaanch dabaav sah leta hai, par khinchaav usse bilkul nahi saha jaata.",
    "video_query": "glass",
    "video_file": "blender-clips/s7.mp4"
   },
