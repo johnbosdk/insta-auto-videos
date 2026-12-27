@@ -38,22 +38,22 @@ def clear(tint, rough=0.02, ior=1.45):
     return m
 
 def M():
-    return dict(wood=mat("wood", (0.33, 0.17, 0.07), (0.48, 0.28, 0.12), scale=3, rough=0.45, bump=0.2, bscale=30),
-                tile=mat("tile", (0.55, 0.70, 0.72), (0.60, 0.75, 0.76), scale=1, rough=0.25),
+    return dict(wood=mat("wood", (0.11, 0.045, 0.015), (0.22, 0.10, 0.035), scale=3, rough=0.45, bump=0.2, bscale=30),
+                tile=mat("tile", (0.012, 0.045, 0.075), (0.02, 0.07, 0.11), scale=1, rough=0.35),
                 glass=clear((0.93, 0.98, 0.97)), water=clear((0.80, 0.93, 0.98), 0.0, 1.33),
                 steel=mat("steel", (0.62, 0.62, 0.64), rough=0.22, metal=1.0),
                 dark=mat("dark", (0.02, 0.02, 0.025), rough=0.4),
-                hot=glow((1.0, 0.16, 0.02), 0.8), cold=glow((0.03, 0.30, 1.0), 0.8),
-                warm=glow((1.0, 0.45, 0.05), 0.5), white=glow((1, 1, 1), 2.2),
-                orange=glow((1.0, 0.40, 0.03), 2.2), blue=glow((0.25, 0.70, 1.0), 2.2))
+                hot=glow((0.8, 0.04, 0.0), 0.55), cold=glow((0.0, 0.10, 0.8), 0.55),
+                warm=glow((0.75, 0.22, 0.0), 0.28), white=glow((1, 1, 1), 1.6),
+                orange=glow((1.0, 0.30, 0.0), 1.1), blue=glow((0.08, 0.50, 1.0), 1.2))
 
 def room(m):
-    box(m["wood"], (14, 8, 0.4), (0, 1, -0.2))
+    box(m["wood"], (16, 22, 0.4), (0, -6, -0.2))
     for i in range(-5, 6):
         for k in range(7):
             box(m["tile"], (0.97, 0.1, 0.97), (i, 4.2, 0.5 + k), bevel=0.03)
-    light("AREA", (-3, -4, 6), 260, (1.0, 0.92, 0.82), 3.0, (0, 0, 1))
-    light("AREA", (4, -2, 3), 90, (0.8, 0.9, 1.0), 2.0, (0, 0, 1))
+    light("AREA", (-3, -4, 6), 170, (1.0, 0.90, 0.78), 3.0, (0, 0, 1))
+    light("AREA", (4, -2, 3), 60, (0.7, 0.85, 1.0), 2.0, (0, 0, 1))
 
 def label(m, text, loc, size=0.42):
     c = bpy.data.curves.new("t", "FONT"); c.body = text; c.size = size; c.extrude = 0.012
@@ -203,5 +203,10 @@ def s_end():
     def up(t): look(t, (-2.2, -8, 3.2), (2.0, -9.5, 4.0), 1.2)
     return up
 
+def dim():
+    bg = bpy.context.scene.world.node_tree.nodes["Background"]
+    bg.inputs["Color"].default_value = (0.10, 0.13, 0.18, 1); bg.inputs["Strength"].default_value = 1.0
+    bpy.context.scene.view_settings.exposure = 0.0
+
 run([opening(0), opening(1.0), opening(-1.0), opening(0.5), s_inner, s_outer, s_push, s_crack, s_thick, s_boro,
-     s_steel, s_warm, s_end])
+     s_steel, s_warm, s_end], world=dim)
