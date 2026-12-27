@@ -294,19 +294,58 @@ def whoosh(seed):
     return (noise * env * 0.45).astype(np.float32)
 
 
+def true_peaks(x, blk, up=4):
+    """Peak of each block of blk samples, measured on a 4x oversampled copy (peaks between samples count too)."""
+    n = len(x)
+    X = np.fft.rfft(x.astype(np.float64))
+    y = np.fft.irfft(np.concatenate([X, np.zeros(n * up // 2 + 1 - len(X))]), n * up) * up
+    nb = int(math.ceil(n / blk))
+    return np.pad(np.abs(y), (0, nb * blk * up - len(y))).reshape(nb, blk * up).max(axis=1)
+
+
+def peak_limit(x, ceiling=0.79, attack_ms=5, release_db_per_ms=0.1):
+    """Look-ahead true-peak limiter: turns the gain down smoothly just before a peak instead of bending the waveform.
+    27 Dec 2026: the old tanh curve let peaks reach 0 dBFS and the AAC encode then went to +3.3..+3.8 dBFS on
+    every Blender reel (57-109 clipped spots each, heard as crackle on loud words). Ceiling 0.79 = -2 dBTP."""
+    x = np.asarray(x, np.float32)
+    if len(x) < 2:
+        return np.clip(x, -ceiling, ceiling)
+    blk = max(1, SR // 1000)                                       # 1 ms blocks
+    nb = int(math.ceil(len(x) / blk))
+    a = true_peaks(x, blk)
+    need = np.minimum(1.0, ceiling / np.maximum(a, 1e-9))          # gain each block needs
+    A = max(2, int(attack_ms))
+    pad = np.pad(need, (A, A), constant_values=1.0)
+    gmin = np.lib.stride_tricks.sliding_window_view(pad, 2 * A + 1).min(axis=1)   # look ahead and behind
+    h = A - 1
+    k = np.ones(2 * h + 1) / (2 * h + 1)
+    g = np.convolve(np.pad(gmin, (h, h), constant_values=1.0), k, mode="valid")    # smooth attack, still <= need
+    rel = 10 ** (release_db_per_ms * (blk * 1000 / SR) / 20)
+    for i in range(1, nb):                                         # slow release: gain may only rise gently
+        if g[i] > g[i - 1] * rel:
+            g[i] = g[i - 1] * rel
+    centers = (np.arange(nb) + 0.5) * blk
+    gs = np.interp(np.arange(len(x)), centers, g).astype(np.float32)
+    return np.clip(x * gs, -ceiling, ceiling).astype(np.float32)
+
+
 def normalize_loudness(x, target=-14.0):
-    """One gain for the whole video (keeps the natural loud/soft variation), then a soft peak limiter."""
+    """One gain for the whole video (keeps the natural loud/soft variation), then a look-ahead peak limiter."""
     try:
         import pyloudnorm as pyln
         lufs = pyln.Meter(SR).integrated_loudness(x.astype(np.float64))
         if np.isfinite(lufs):
             x = x * (10 ** ((target - lufs) / 20))
     except Exception:  # noqa: BLE001
-        x = x / max(1e-6, np.max(np.abs(x))) * 0.8
-    lim = 0.72                                                     # about -2.9 dBFS (AAC adds a little)
-    over = np.abs(x) > lim
-    x[over] = np.sign(x[over]) * (lim + (1 - lim) * np.tanh((np.abs(x[over]) - lim) / (1 - lim)))
-    return x.astype(np.float32)
+        return peak_limit(x / max(1e-6, np.max(np.abs(x))) * 0.8)
+    y = peak_limit(x)
+    try:                                                           # limiting made it quieter: one top-up, limited again
+        short = target - pyln.Meter(SR).integrated_loudness(y.astype(np.float64))
+        if np.isfinite(short) and 0.2 < short < 3:
+            y = peak_limit(x * (10 ** (short / 20)))
+    except Exception:  # noqa: BLE001
+        pass
+    return y
 
 
 MUSIC_LIB = ROOT / "assets" / "music"
