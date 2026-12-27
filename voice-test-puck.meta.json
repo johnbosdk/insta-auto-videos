@@ -1,0 +1,160 @@
+{
+  "id": "voice-test-puck",
+  "duration": 46.18,
+  "thumb_offset_ms": 400,
+  "lang": "hinglish",
+  "video": "voice-test-puck.mp4",
+  "photo_credits": [],
+  "voice_engine": [
+    "azure"
+  ],
+  "listen_back": [
+    {
+      "scene": 0,
+      "expected": "आज रात इंडिया-श्रीलंका मैच में, बॉलर गेंद पैंट पर क्यों रगड़ेंगे?",
+      "voice_text": "आज रात India-श्रीलंका match में, bowler गेंद pant पर क्यों रगड़ेंगे?",
+      "heard": "आज रात इंडिया श्रिलंका मैच में बोलर गेंद बोलर गेंद पैंट पर क्यों रगडेंगे?",
+      "unclear_words": [
+        "extra words: पउलर कएत पएट"
+      ],
+      "match": 0.5,
+      "tail_cut": null
+    },
+    {
+      "scene": 1,
+      "expected": "ध्यान दीजिए, वो सिर्फ़ एक तरफ़ चमकाते हैं।",
+      "voice_text": "ध्यान दीजिए, वो सिर्फ़ एक तरफ़ चमकाते हैं।",
+      "heard": "ध्यान दीजिए, वो सिर्फ एक तरफ चमकाते हैं.",
+      "unclear_words": [],
+      "match": 1.0,
+      "tail_cut": null
+    },
+    {
+      "scene": 2,
+      "expected": "<laugh> अंदर कॉर्क है, और उस पर कसकर लिपटा धागा।",
+      "voice_text": "<laugh> अंदर cork है, और उस पर कसकर लिपटा धागा।",
+      "heard": "अंदर कौर्क है और उस पर कसकर लिप्टा धागा.",
+      "unclear_words": [],
+      "match": 1.0,
+      "tail_cut": null
+    },
+    {
+      "scene": 3,
+      "expected": "ऊपर चमड़ा है, बीच में छह लाइनों की उभरी सिलाई।",
+      "voice_text": "ऊपर चमड़ा है, बीच में छह lines की उभरी सिलाई।",
+      "heard": "उपर चमड़ा है, बीच में छे लाइन्स की उबरी से लाई.",
+      "unclear_words": [],
+      "match": 1.0,
+      "tail_cut": null
+    },
+    {
+      "scene": 4,
+      "expected": "नई गेंद चिकनी होती है, पर खेल में घिसती है।",
+      "voice_text": "नई गेंद चिकनी होती है, पर खेल में घिसती है।",
+      "heard": "नई गेंद चिकनी होती है, पर खेल में घिस्ती है.",
+      "unclear_words": [],
+      "match": 1.0,
+      "tail_cut": null
+    },
+    {
+      "scene": 5,
+      "expected": "इसलिए बॉलर एक तरफ़ पसीने से चमकाते रहते हैं।",
+      "voice_text": "इसलिए bowler एक तरफ़ पसीने से चमकाते रहते हैं।",
+      "heard": "इसलिए बोलर एक तरफ पसीने से चमकम काते रहते हैं.",
+      "unclear_words": [],
+      "match": 1.0,
+      "tail_cut": null
+    },
+    {
+      "scene": 6,
+      "expected": "दूसरी तरफ़ छोड़ देते हैं, ताकि खुरदुरी होती जाए।",
+      "voice_text": "दूसरी तरफ़ छोड़ देते हैं, ताकि खुरदुरी होती जाए।",
+      "heard": "दूसरी तरफ छोड़ देते हैं, ताकि खुर्दूरी होती जाए.",
+      "unclear_words": [],
+      "match": 1.0,
+      "tail_cut": 3.19
+    },
+    {
+      "scene": 7,
+      "expected": "जैसे एक जूता पॉलिश से चमके, दूसरा धूल खाए।",
+      "voice_text": "जैसे एक जूता polish से चमके, दूसरा धूल खाए।",
+      "heard": "जैसे एक जूता पॉलिश से चमके, दूसरा धूल खाए.",
+      "unclear_words": [],
+      "match": 1.0,
+      "tail_cut": null
+    },
+    {
+      "scene": 8,
+      "expected": "पसीने के अलावा कुछ भी लगाना, बॉल टैंपरिंग है।",
+      "voice_text": "पसीने के अलावा कुछ भी लगाना, ball tampering है।",
+      "heard": "पसीने के अलावा कुछ भी लगाना, बॉल टैम्परिंग है.",
+      "unclear_words": [],
+      "match": 1.0,
+      "tail_cut": null
+    },
+    {
+      "scene": 9,
+      "expected": "यानी गेंद आधी चमकदार और आधी खुरदुरी रहती है।",
+      "voice_text": "यानी गेंद आधी चमकदार और आधी खुरदुरी रहती है।",
+      "heard": "यानि गेंद आधी चमकदार और आधी खुर्दूरी रहती है.",
+      "unclear_words": [],
+      "match": 1.0,
+      "tail_cut": null
+    },
+    {
+      "scene": 10,
+      "expected": "<sigh> पर ये चमक, गेंद को हवा में मोड़ती कैसे है?",
+      "voice_text": "<sigh> पर ये चमक, गेंद को हवा में मोड़ती कैसे है?",
+      "heard": "पर ये चमक गेंद को हवा में मोडती कैसे है?",
+      "unclear_words": [],
+      "match": 1.0,
+      "tail_cut": null
+    },
+    {
+      "scene": 11,
+      "expected": "रोज़ नए इंटरेस्टिंग फ़ैक्ट्स के लिए हमें फ़ॉलो करें। [short pause] जवाब पार्ट टू में, आज रात साढ़े आठ बजे। आपका अंदाज़ा क्या है?",
+      "voice_text": "रोज़ नए interesting facts के लिए हमें follow करें। [short pause] जवाब part two में, आज रात साढ़े आठ बजे। आपका अंदाज़ा क्या है?",
+      "heard": "रोज नए इंट्रेस्टिंग फैक्ट्स के लिए हमें फॉलो करें। जवाब पार्ट टू में, आज रात साड़े आठ बजे, आपका अंदाजा क्या है?",
+      "unclear_words": [],
+      "match": 1.0,
+      "tail_cut": null
+    }
+  ],
+  "layouts": [
+    "3d",
+    "3d",
+    "3d",
+    "3d",
+    "3d",
+    "3d",
+    "3d",
+    "3d",
+    "3d",
+    "3d",
+    "3d",
+    "3d"
+  ],
+  "ai_visuals": 0,
+  "qa": {
+    "ok": false,
+    "errors": [
+      "a scene is still unclear after retakes (50% heard correctly)"
+    ],
+    "warnings": [
+      "unclear words: extra words: पउलर कएत पएट",
+      "scene 7: cut babble after the last word",
+      "scene 11: the text reader couldn't read the headline well (33%)"
+    ],
+    "info": {
+      "duration": 46.18,
+      "loudness_lufs": -14.2,
+      "music_below_voice_db": 32.0,
+      "listen_back_worst": 0.5,
+      "headline_read": [
+        0.78,
+        0.58,
+        0.33
+      ]
+    }
+  }
+}
