@@ -99,8 +99,8 @@
   },
   {
    "show": "Pehle *gunguna*",
-   "say": "बचना हो, तो पहले गुनगुना पानी घुमाओ, फिर गर्म डालो।",
-   "say_roman": "Bachna ho, toh pehle gunguna paani ghumao, phir garam daalo.",
+   "say": "इसका आसान उपाय: पहले गुनगुना पानी घुमाओ, उसके बाद गर्म पानी डालो।",
+   "say_roman": "Iska aasaan upaay: pehle gunguna paani ghumao, uske baad garam paani daalo.",
    "video_query": "glass",
    "video_file": "blender-clips/s11.mp4"
   },
