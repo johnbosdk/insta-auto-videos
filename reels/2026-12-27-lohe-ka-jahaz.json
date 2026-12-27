@@ -78,8 +78,8 @@
   },
   {
    "show": "Dhakka sirf *127 kg*",
-   "say": "एक टन का ठोस गोला करीब सवा सौ किलो पानी हटाता है, और डूबता है।",
-   "say_roman": "Ek ton ka thos gola kareeb sawa sau kilo paani hataata hai, aur doobta hai.",
+   "say": "एक टन का ठोस गोला सिर्फ़ एक सौ सत्ताईस किलो पानी हटाता है, और डूबता है।",
+   "say_roman": "Ek ton ka thos gola sirf ek sau sattaees kilo paani hataata hai, aur doobta hai.",
    "video_query": "ship",
    "video_file": "blender-clips/s6.mp4",
    "sfx": "boom/deep"
@@ -93,8 +93,8 @@
   },
   {
    "show": "*1000 kg* paani hataya",
-   "say": "अंदर हवा से वो बड़ी जगह घेरकर हज़ार किलो पानी हटाता है।",
-   "say_roman": "Andar hawa se woh badi jagah gherkar hazaar kilo paani hataata hai.",
+   "say": "अंदर हवा से वो बड़ी जगह घेरकर एक हज़ार किलो पानी हटाता है।",
+   "say_roman": "Andar hawa se woh badi jagah gherkar ek hazaar kilo paani hataata hai.",
    "video_query": "ship",
    "video_file": "blender-clips/s8.mp4"
   },
@@ -128,8 +128,8 @@
   }
  ],
  "follow": {
-  "show": "Agli reel: garam chai se glass kyun toot-ta hai? Follow ya subscribe karein",
-  "say": "अगली reel: गर्म चाय से गिलास क्यों टूटता है? Follow या subscribe करें।"
+  "show": "Agli reel: garam paani se glass kyun toot-ta hai? Follow aur subscribe karein",
+  "say": "अगली reel: गर्म पानी से गिलास क्यों टूटता है? Follow और subscribe करें।"
  },
  "hook_options": [
   {

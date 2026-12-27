@@ -930,7 +930,7 @@ def ripple(M, key, center, k, t, speed=4.0):
 
 def s0():                       # hook: melt this ship's iron into a ball and it would sink
     M = mats(); S, cranes, _, _ = port(M)
-    BXY = (-15.0, -55.0)
+    BXY = (5.0, -50.0)
     blob = ball(M["molten"], 7.7, (BXY[0], BXY[1], 14), seg=64)
     heat = M["molten"].node_tree.nodes["Principled BSDF"].inputs["Emission Strength"]
     foam = ring(M["foam"], 1.0, 0.13, (BXY[0], BXY[1], 0.05))
@@ -1352,7 +1352,7 @@ def s12():                      # a katori floats while washing up, and sinks on
         stream.set(spout, (kx, BY - 0.01, max(kb + 0.02, surf)))
         ripple(M, "buckwater", (kx, BY, 0), 0.3 + 0.5 * pour, t, 3.0)
         q = smooth(0, 1, t)
-        cam(lerp((BX + 0.18, BY - 0.82, ZP + 1.22), (BX + 0.08, BY - 0.72, ZP + 1.12), q), lerp((BX + 0.03, BY, ZP + 0.26), (BX + 0.02, BY, ZP + 0.24), q), 45, 3.2)
+        cam(lerp((BX + 0.18, BY - 0.82, ZP + 1.22), (BX + 0.08, BY - 0.72, ZP + 1.12), q), lerp((BX + 0.03, BY - 0.12, ZP - 0.02), (BX + 0.02, BY - 0.1, ZP - 0.04), q), 45, 3.2)
     return up
 
 
