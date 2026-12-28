@@ -143,7 +143,8 @@ def publish_reel(token, ig_id, video_path, caption, thumb_offset_ms=0, trial=Fal
                                                        trial=trial, log=log, ai_label=ai_label))
 
 
-def prepare_reel(token, ig_id, video_path, caption, thumb_offset_ms=0, trial=False, log=print, ai_label=True):
+def prepare_reel(token, ig_id, video_path, caption, thumb_offset_ms=0, trial=False, log=print, ai_label=True,
+                 video_url=None):
     """Resumable upload straight to Meta and wait until Instagram has processed it, without publishing,
     so the reel can go live at the exact post time (19 Dec 2026). Returns {"cid", "trial"}.
 
@@ -187,7 +188,14 @@ def prepare_reel(token, ig_id, video_path, caption, thumb_offset_ms=0, trial=Fal
             break
         log(f"upload attempt {n + 1} refused ({r.status_code}: {r.text[:160]}), retrying with a new container")
         time.sleep(15 * (n + 1))
-    _check(r)
+    if not r.ok and video_url:
+        # 28 Dec 2026: the upload server kept refusing (ProcessingFailedError): let Instagram fetch the file itself
+        log("upload refused 4 times, asking Instagram to fetch the video from its public link instead")
+        fields.pop("upload_type")
+        fields["video_url"] = video_url
+        cid = new_container()["id"]
+    else:
+        _check(r)
     for _ in range(60):  # up to ~15 minutes of processing
         s = get(cid, token, fields="status_code,status")
         code = s.get("status_code")

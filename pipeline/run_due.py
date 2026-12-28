@@ -299,8 +299,11 @@ def process(path, cfg, dry_run=False):
     trial = use_trial(cfg, acct, script["id"])
     try:
         # 19 Dec 2026: upload and let Instagram process it before the post time, then publish on the minute
+        repo = os.environ.get("GITHUB_REPOSITORY")     # approved videos are public on their branch
+        url = (f"https://raw.githubusercontent.com/{repo}/approved/{meta['video']}"
+               if repo and script.get("approved_video") else None)
         prep = ig.prepare_reel(tok, acct["ig_id"], OUT / meta["video"], caption, meta["thumb_offset_ms"],
-                               trial=trial)
+                               trial=trial, video_url=url)
         fb_prep = facebook.maybe_prepare(cfg, OUT / meta["video"])
         wait = (parse_time(script["post_at"]) - now_utc()).total_seconds()
         if 0 < wait < 3 * 3600:
