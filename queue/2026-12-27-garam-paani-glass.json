@@ -1,120 +1,122 @@
 {
- "id": "2026-12-27-garam-paani-glass",
- "post_at": "2026-12-28T18:00:00+05:30",
- "lang": "hinglish",
- "category": "science",
- "label": "Jaano Kyun",
- "gemini_voice": "Puck",
- "title": "Garam paani se glass kyun toot-ta hai?",
- "caption": "Garam paani daalte hi glass chatak kyun jaata hai? 🔥\nAndar ka kaanch phailta hai, bahar ka abhi thanda rehta hai.\n\nAapke ghar kabhi hua hai?",
- "hashtags": [
-  "#viralreels",
-  "#trending",
-  "#hindifacts",
-  "#glass",
-  "#science"
- ],
- "sources": [
-  "https://en.wikipedia.org/wiki/Thermal_shock",
-  "https://en.wikipedia.org/wiki/Borosilicate_glass"
- ],
- "scenes": [
-  {
-   "show": "Toota *kyun?*",
-   "say": "काँच के गिलास में खौलता पानी डालो, और कट! वो चटक गया।",
-   "say_roman": "Kaanch ke glass mein khaulta paani daalo, aur kat! Woh chatak gaya.",
-   "video_query": "glass",
-   "video_file": "blender-clips/s0.mp4",
-   "sfx": "boom/deep"
+  "id": "2026-12-27-garam-paani-glass",
+  "post_at": "2026-12-28T18:00:00+05:30",
+  "lang": "hinglish",
+  "category": "science",
+  "label": "Jaano Kyun",
+  "gemini_voice": "Puck",
+  "title": "Garam paani se glass kyun toot-ta hai?",
+  "caption": "Garam paani daalte hi glass chatak kyun jaata hai? 🔥\nAndar ka kaanch phailta hai, bahar ka abhi thanda rehta hai.\n\nAapke ghar kabhi hua hai?",
+  "hashtags": [
+    "#viralreels",
+    "#trending",
+    "#hindifacts",
+    "#glass",
+    "#science"
+  ],
+  "sources": [
+    "https://en.wikipedia.org/wiki/Thermal_shock",
+    "https://en.wikipedia.org/wiki/Borosilicate_glass"
+  ],
+  "scenes": [
+    {
+      "show": "Toota *kyun?*",
+      "say": "काँच के गिलास में खौलता पानी डालो, और कट! वो चटक गया।",
+      "say_roman": "Kaanch ke glass mein khaulta paani daalo, aur kat! Woh chatak gaya.",
+      "video_query": "glass",
+      "video_file": "blender-clips/s0.mp4",
+      "sfx": "boom/deep"
+    },
+    {
+      "show": "Koi chot *nahi*",
+      "say": "पानी ने कोई चोट नहीं मारी, फिर भी दरार आ गई।",
+      "say_roman": "Paani ne koi chot nahi maari, phir bhi daraar aa gayi.",
+      "video_query": "glass",
+      "video_file": "blender-clips/s1.mp4"
+    },
+    {
+      "show": "Garmi = *phailna*",
+      "say": "असली वजह है गर्मी। गर्म होकर काँच थोड़ा फैलता है।",
+      "say_roman": "Asli wajah hai garmi. Garam hokar kaanch thoda phailta hai.",
+      "video_query": "glass",
+      "video_file": "blender-clips/s2.mp4"
+    },
+    {
+      "show": "Garmi *dheere* chalti",
+      "say": "पर काँच गर्मी को बहुत धीरे आगे बढ़ाता है।",
+      "say_roman": "Par kaanch garmi ko bahut dheere aage badhaata hai.",
+      "video_query": "glass",
+      "video_file": "blender-clips/s3.mp4"
+    },
+    {
+      "show": "Andar: *garam*",
+      "say": "इसलिए अंदर की परत तुरंत गर्म होकर फैलना चाहती है।",
+      "say_roman": "Isliye andar ki parat turant garam hokar phailna chaahti hai.",
+      "video_query": "glass",
+      "video_file": "blender-clips/s4.mp4"
+    },
+    {
+      "show": "Bahar: *thanda*",
+      "say": "और बाहर की परत अभी ठंडी है, वो अपनी जगह अड़ी रहती है।",
+      "say_roman": "Aur bahar ki parat abhi thandi hai, woh apni jagah adi rehti hai.",
+      "video_query": "glass",
+      "video_file": "blender-clips/s5.mp4"
+    },
+    {
+      "show": "Bahar *khinchaav*",
+      "say": "अंदर वाली धकेलती है, तो बाहर वाली परत खिंचने लगती है।",
+      "say_roman": "Andar wali dhakelti hai, toh bahar wali parat khinchne lagti hai.",
+      "video_query": "glass",
+      "video_file": "blender-clips/s6.mp4"
+    },
+    {
+      "show": "Khinchaav = *crack*",
+      "say": "काँच दबाव सह लेता है, पर खिंचाव उससे बिल्कुल नहीं सहा जाता।",
+      "say_roman": "Kaanch dabaav sah leta hai, par khinchaav usse bilkul nahi saha jaata.",
+      "video_query": "glass",
+      "video_file": "blender-clips/s7.mp4"
+    },
+    {
+      "show": "Mota = *zyada* khatra",
+      "say": "मोटे गिलास में अंदर और बाहर का फ़र्क ज़्यादा होता है, इसलिए ख़तरा भी ज़्यादा।",
+      "say_roman": "Mote glass mein andar aur bahar ka farq zyada hota hai, isliye khatra bhi zyada.",
+      "video_query": "glass",
+      "video_file": "blender-clips/s8.mp4"
+    },
+    {
+      "show": "3 guna *kam* phailta",
+      "say": "बोरोसिलिकेट काँच गर्मी से लगभग तीन गुना कम फैलता है, इसलिए बेहतर झेलता है।",
+      "say_roman": "Borosilicate kaanch garmi se lagbhag teen guna kam phailta hai, isliye behtar jhelta hai.",
+      "video_query": "glass",
+      "video_file": "blender-clips/s9.mp4"
+    },
+    {
+      "show": "Steel *safe*",
+      "say": "स्टील नहीं चटकता, वो गर्मी जल्दी फैलाता है और थोड़ा झुक भी लेता है।",
+      "say_roman": "Steel nahi chatakta, woh garmi jaldi phailata hai aur thoda jhuk bhi leta hai.",
+      "video_query": "glass",
+      "video_file": "blender-clips/s10.mp4"
+    },
+    {
+      "show": "Pehle *gunguna*",
+      "say": "इसका आसान उपाय: पहले गुनगुना पानी घुमाओ, उसके बाद गर्म पानी डालो।",
+      "say_roman": "Iska aasaan upaay: pehle gunguna paani ghumao, uske baad garam paani daalo.",
+      "video_query": "glass",
+      "video_file": "blender-clips/s11.mp4"
+    },
+    {
+      "show": "Aapke ghar *kabhi?*",
+      "say": "आपके घर में कभी ऐसे गिलास चटका है?",
+      "say_roman": "Aapke ghar mein kabhi aise glass chatka hai?",
+      "video_query": "glass",
+      "video_file": "blender-clips/s12.mp4"
+    }
+  ],
+  "follow": {
+    "show": "Agli reel: thande glass ke bahar paani kahan se aata hai? Follow aur subscribe karein",
+    "say": "अगली reel: ठंडे गिलास के बाहर पानी कहाँ से आता है? Follow और subscribe करें।"
   },
-  {
-   "show": "Koi chot *nahi*",
-   "say": "पानी ने कोई चोट नहीं मारी, फिर भी दरार आ गई।",
-   "say_roman": "Paani ne koi chot nahi maari, phir bhi daraar aa gayi.",
-   "video_query": "glass",
-   "video_file": "blender-clips/s1.mp4"
-  },
-  {
-   "show": "Garmi = *phailna*",
-   "say": "असली वजह है गर्मी। गर्म होकर काँच थोड़ा फैलता है।",
-   "say_roman": "Asli wajah hai garmi. Garam hokar kaanch thoda phailta hai.",
-   "video_query": "glass",
-   "video_file": "blender-clips/s2.mp4"
-  },
-  {
-   "show": "Garmi *dheere* chalti",
-   "say": "पर काँच गर्मी को बहुत धीरे आगे बढ़ाता है।",
-   "say_roman": "Par kaanch garmi ko bahut dheere aage badhaata hai.",
-   "video_query": "glass",
-   "video_file": "blender-clips/s3.mp4"
-  },
-  {
-   "show": "Andar: *garam*",
-   "say": "इसलिए अंदर की परत तुरंत गर्म होकर फैलना चाहती है।",
-   "say_roman": "Isliye andar ki parat turant garam hokar phailna chaahti hai.",
-   "video_query": "glass",
-   "video_file": "blender-clips/s4.mp4"
-  },
-  {
-   "show": "Bahar: *thanda*",
-   "say": "और बाहर की परत अभी ठंडी है, वो अपनी जगह अड़ी रहती है।",
-   "say_roman": "Aur bahar ki parat abhi thandi hai, woh apni jagah adi rehti hai.",
-   "video_query": "glass",
-   "video_file": "blender-clips/s5.mp4"
-  },
-  {
-   "show": "Bahar *khinchaav*",
-   "say": "अंदर वाली धकेलती है, तो बाहर वाली परत खिंचने लगती है।",
-   "say_roman": "Andar wali dhakelti hai, toh bahar wali parat khinchne lagti hai.",
-   "video_query": "glass",
-   "video_file": "blender-clips/s6.mp4"
-  },
-  {
-   "show": "Khinchaav = *crack*",
-   "say": "काँच दबाव सह लेता है, पर खिंचाव उससे बिल्कुल नहीं सहा जाता।",
-   "say_roman": "Kaanch dabaav sah leta hai, par khinchaav usse bilkul nahi saha jaata.",
-   "video_query": "glass",
-   "video_file": "blender-clips/s7.mp4"
-  },
-  {
-   "show": "Mota = *zyada* khatra",
-   "say": "मोटे गिलास में अंदर और बाहर का फ़र्क ज़्यादा होता है, इसलिए ख़तरा भी ज़्यादा।",
-   "say_roman": "Mote glass mein andar aur bahar ka farq zyada hota hai, isliye khatra bhi zyada.",
-   "video_query": "glass",
-   "video_file": "blender-clips/s8.mp4"
-  },
-  {
-   "show": "3 guna *kam* phailta",
-   "say": "बोरोसिलिकेट काँच गर्मी से लगभग तीन गुना कम फैलता है, इसलिए बेहतर झेलता है।",
-   "say_roman": "Borosilicate kaanch garmi se lagbhag teen guna kam phailta hai, isliye behtar jhelta hai.",
-   "video_query": "glass",
-   "video_file": "blender-clips/s9.mp4"
-  },
-  {
-   "show": "Steel *safe*",
-   "say": "स्टील नहीं चटकता, वो गर्मी जल्दी फैलाता है और थोड़ा झुक भी लेता है।",
-   "say_roman": "Steel nahi chatakta, woh garmi jaldi phailata hai aur thoda jhuk bhi leta hai.",
-   "video_query": "glass",
-   "video_file": "blender-clips/s10.mp4"
-  },
-  {
-   "show": "Pehle *gunguna*",
-   "say": "इसका आसान उपाय: पहले गुनगुना पानी घुमाओ, उसके बाद गर्म पानी डालो।",
-   "say_roman": "Iska aasaan upaay: pehle gunguna paani ghumao, uske baad garam paani daalo.",
-   "video_query": "glass",
-   "video_file": "blender-clips/s11.mp4"
-  },
-  {
-   "show": "Aapke ghar *kabhi?*",
-   "say": "आपके घर में कभी ऐसे गिलास चटका है?",
-   "say_roman": "Aapke ghar mein kabhi aise glass chatka hai?",
-   "video_query": "glass",
-   "video_file": "blender-clips/s12.mp4"
-  }
- ],
- "follow": {
-  "show": "Agli reel: thande glass ke bahar paani kahan se aata hai? Follow aur subscribe karein",
-  "say": "अगली reel: ठंडे गिलास के बाहर पानी कहाँ से आता है? Follow और subscribe करें।"
- },
- "approved_video": true
+  "approved_video": true,
+  "attempts": 1,
+  "last_error": "POST https://rupload.facebook.com/ig-api-upload/v27.0/17937225147225640 -> 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}"
 }
