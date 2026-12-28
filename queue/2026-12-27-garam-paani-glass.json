@@ -117,6 +117,6 @@
     "say": "अगली reel: ठंडे गिलास के बाहर पानी कहाँ से आता है? Follow और subscribe करें।"
   },
   "approved_video": true,
-  "attempts": 1,
-  "last_error": "POST https://rupload.facebook.com/ig-api-upload/v27.0/17937225147225640 -> 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}"
+  "attempts": 2,
+  "last_error": "POST https://rupload.facebook.com/ig-api-upload/v27.0/17937227655225640 -> 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}"
 }
