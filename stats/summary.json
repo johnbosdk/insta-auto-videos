@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-28T16:40:57.506898+00:00",
+  "updated_at": "2026-12-28T19:27:39.071589+00:00",
   "account": {
     "username": "its.ai.abhishek",
     "followers_count": 4,
@@ -18,10 +18,10 @@
     "hinglish": {
       "videos": 34,
       "avg_views": 516.9,
-      "avg_reach": 462.9,
+      "avg_reach": 463.0,
       "avg_shares": 0.2,
       "avg_saved": 0.4,
-      "avg_ig_reels_avg_watch_time": 12470.8
+      "avg_ig_reels_avg_watch_time": 12467.3
     },
     "en": {
       "videos": 1,
@@ -123,29 +123,29 @@
     },
     "18": {
       "videos": 4,
-      "avg_views": 125.0,
-      "avg_reach": 116.8,
+      "avg_views": 125.2,
+      "avg_reach": 117.0,
       "avg_shares": 0.0,
       "avg_saved": 0.0,
-      "avg_ig_reels_avg_watch_time": 10910.8
+      "avg_ig_reels_avg_watch_time": 10889.5
     },
     "10": {
       "videos": 3,
-      "avg_views": 745.3,
-      "avg_reach": 686.3,
+      "avg_views": 745.7,
+      "avg_reach": 686.7,
       "avg_shares": 0.0,
       "avg_saved": 0.0,
-      "avg_ig_reels_avg_watch_time": 11466.7
+      "avg_ig_reels_avg_watch_time": 11455.3
     }
   },
   "by_label": {
     "Jaano Kyun": {
       "videos": 21,
-      "avg_views": 611.4,
-      "avg_reach": 538.5,
+      "avg_views": 611.5,
+      "avg_reach": 538.6,
       "avg_shares": 0.2,
       "avg_saved": 0.5,
-      "avg_ig_reels_avg_watch_time": 12823.6
+      "avg_ig_reels_avg_watch_time": 12818.0
     },
     "Jaano Kaise": {
       "videos": 7,
@@ -222,15 +222,15 @@
       "hour_ist": 18,
       "duration": 51.4,
       "permalink": "https://www.instagram.com/reel/DhfkxNbHIij/",
-      "views": 117,
-      "reach": 115,
+      "views": 118,
+      "reach": 116,
       "likes": 0,
       "comments": 0,
       "shares": 0,
       "saved": 0,
       "total_interactions": 0,
-      "ig_reels_avg_watch_time": 10780,
-      "ig_reels_video_view_total_time": 1250490
+      "ig_reels_avg_watch_time": 10695,
+      "ig_reels_video_view_total_time": 1251347
     },
     {
       "id": "2026-12-27-lohe-ka-jahaz",
@@ -336,15 +336,15 @@
       "hour_ist": 10,
       "duration": 19.55,
       "permalink": "https://www.instagram.com/reel/DhUYig_HTx4/",
-      "views": 136,
-      "reach": 122,
+      "views": 137,
+      "reach": 123,
       "likes": 0,
       "comments": 0,
       "shares": 0,
       "saved": 0,
       "total_interactions": 0,
-      "ig_reels_avg_watch_time": 5820,
-      "ig_reels_video_view_total_time": 727623
+      "ig_reels_avg_watch_time": 5786,
+      "ig_reels_video_view_total_time": 729036
     },
     {
       "id": "2026-12-23-02-flyover-dhad-dhad",
