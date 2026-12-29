@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-29T07:41:12.487088+00:00",
+  "updated_at": "2026-12-29T16:40:51.806893+00:00",
   "account": {
     "username": "its.ai.abhishek",
     "followers_count": 4,
@@ -8,7 +8,7 @@
   },
   "follower_countries": {},
   "publishing_quota": {
-    "quota_usage": 1,
+    "quota_usage": 0,
     "config": {
       "quota_total": 100,
       "quota_duration": 86400
@@ -21,7 +21,7 @@
       "avg_reach": 463.0,
       "avg_shares": 0.2,
       "avg_saved": 0.4,
-      "avg_ig_reels_avg_watch_time": 12465.6
+      "avg_ig_reels_avg_watch_time": 12466.0
     },
     "en": {
       "videos": 1,
@@ -83,11 +83,11 @@
     },
     "20": {
       "videos": 7,
-      "avg_views": 413.1,
-      "avg_reach": 411.0,
+      "avg_views": 413.3,
+      "avg_reach": 411.1,
       "avg_shares": 0.1,
       "avg_saved": 0.1,
-      "avg_ig_reels_avg_watch_time": 13958.0
+      "avg_ig_reels_avg_watch_time": 13959.9
     },
     "17": {
       "videos": 3,
@@ -149,11 +149,11 @@
     },
     "Jaano Kaise": {
       "videos": 7,
-      "avg_views": 298.6,
-      "avg_reach": 256.1,
+      "avg_views": 298.7,
+      "avg_reach": 256.3,
       "avg_shares": 0.0,
       "avg_saved": 0.4,
-      "avg_ig_reels_avg_watch_time": 12087.4
+      "avg_ig_reels_avg_watch_time": 12089.3
     },
     "Space": {
       "videos": 3,
@@ -564,15 +564,15 @@
       "hour_ist": 20,
       "duration": 42.38,
       "permalink": "https://www.instagram.com/reel/DhNyRmyCa7c/",
-      "views": 138,
-      "reach": 125,
+      "views": 139,
+      "reach": 126,
       "likes": 0,
       "comments": 0,
       "shares": 0,
       "saved": 0,
       "total_interactions": 0,
-      "ig_reels_avg_watch_time": 11270,
-      "ig_reels_video_view_total_time": 1408832
+      "ig_reels_avg_watch_time": 11283,
+      "ig_reels_video_view_total_time": 1421770
     },
     {
       "id": "2026-12-21-04-bhukamp-mein-jhoolti-imarat",
