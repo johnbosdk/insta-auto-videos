@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-29T00:51:07.413934+00:00",
+  "updated_at": "2026-12-29T07:41:12.487088+00:00",
   "account": {
     "username": "its.ai.abhishek",
     "followers_count": 4,
@@ -21,7 +21,7 @@
       "avg_reach": 463.0,
       "avg_shares": 0.2,
       "avg_saved": 0.4,
-      "avg_ig_reels_avg_watch_time": 12467.3
+      "avg_ig_reels_avg_watch_time": 12465.6
     },
     "en": {
       "videos": 1,
@@ -127,7 +127,7 @@
       "avg_reach": 117.0,
       "avg_shares": 0.0,
       "avg_saved": 0.0,
-      "avg_ig_reels_avg_watch_time": 10889.5
+      "avg_ig_reels_avg_watch_time": 10875.0
     },
     "10": {
       "videos": 3,
@@ -145,7 +145,7 @@
       "avg_reach": 538.6,
       "avg_shares": 0.2,
       "avg_saved": 0.5,
-      "avg_ig_reels_avg_watch_time": 12818.0
+      "avg_ig_reels_avg_watch_time": 12815.2
     },
     "Jaano Kaise": {
       "videos": 7,
@@ -229,8 +229,8 @@
       "shares": 0,
       "saved": 0,
       "total_interactions": 0,
-      "ig_reels_avg_watch_time": 10695,
-      "ig_reels_video_view_total_time": 1251347
+      "ig_reels_avg_watch_time": 10637,
+      "ig_reels_video_view_total_time": 1255169
     },
     {
       "id": "2026-12-27-lohe-ka-jahaz",
