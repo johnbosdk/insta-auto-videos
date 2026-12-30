@@ -11,7 +11,7 @@ from pathlib import Path
 import requests
 
 API = "https://zernio.com/api/v1"
-CHANNEL_NAMES = {"abhishek jaiswal", "its ai abhishek"}
+CHANNEL_NAMES = {"abhishek jaiswal", "its ai abhishek", "it's ai abhishek"}
 
 
 def main(script_path, folder):

@@ -9,7 +9,7 @@ import requests
 API = "https://zernio.com/api/v1"
 WIDE = json.loads((pathlib.Path(__file__).resolve().parent.parent / "config.json").read_text()).get("wide_hashtags", [])
 # The science channel, by name. Zernio also holds the kids' channel, which must never get these reels.
-CHANNEL_NAMES = {"abhishek jaiswal", "its ai abhishek"}
+CHANNEL_NAMES = {"abhishek jaiswal", "its ai abhishek", "it's ai abhishek"}
 
 
 def upload(video, script):
