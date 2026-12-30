@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30T16:32:20.982962+00:00",
+  "updated_at": "2026-12-30T16:40:57.189774+00:00",
   "account": {
     "username": "its.ai.abhishek",
     "followers_count": 4,
@@ -17,11 +17,11 @@
   "by_language": {
     "hinglish": {
       "videos": 35,
-      "avg_views": 504.0,
+      "avg_views": 504.1,
       "avg_reach": 451.3,
       "avg_shares": 0.2,
       "avg_saved": 0.4,
-      "avg_ig_reels_avg_watch_time": 12502.6
+      "avg_ig_reels_avg_watch_time": 12495.7
     },
     "en": {
       "videos": 1,
@@ -123,11 +123,11 @@
     },
     "18": {
       "videos": 5,
-      "avg_views": 113.0,
-      "avg_reach": 103.8,
+      "avg_views": 114.0,
+      "avg_reach": 104.0,
       "avg_shares": 0.0,
       "avg_saved": 0.0,
-      "avg_ig_reels_avg_watch_time": 11449.6
+      "avg_ig_reels_avg_watch_time": 11401.2
     },
     "10": {
       "videos": 3,
@@ -141,11 +141,11 @@
   "by_label": {
     "Jaano Kyun": {
       "videos": 22,
-      "avg_views": 586.6,
+      "avg_views": 586.9,
       "avg_reach": 516.5,
       "avg_shares": 0.2,
       "avg_saved": 0.5,
-      "avg_ig_reels_avg_watch_time": 12857.6
+      "avg_ig_reels_avg_watch_time": 12846.6
     },
     "Jaano Kaise": {
       "videos": 7,
@@ -222,15 +222,15 @@
       "hour_ist": 18,
       "duration": 54.76,
       "permalink": "https://www.instagram.com/reel/DhkpMPbpMi9/",
-      "views": 64,
-      "reach": 51,
+      "views": 69,
+      "reach": 52,
       "likes": 0,
       "comments": 0,
       "shares": 0,
       "saved": 0,
       "total_interactions": 0,
-      "ig_reels_avg_watch_time": 13748,
-      "ig_reels_video_view_total_time": 756178
+      "ig_reels_avg_watch_time": 13506,
+      "ig_reels_video_view_total_time": 756358
     },
     {
       "id": "2026-12-27-garam-paani-glass",
