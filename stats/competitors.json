@@ -1,47 +1,47 @@
 {
- "updated_at": "2026-12-29T07:30:39.900348+00:00",
+ "updated_at": "2026-12-30T00:25:53.116660+00:00",
  "accounts": [
   {
    "username": "atharv.decode",
-   "followers": 21648,
+   "followers": 22553,
    "reels_checked": 30,
-   "typical_views": 196015
+   "typical_views": 223678
   },
   {
    "username": "3dwalaguru",
-   "followers": 172232,
+   "followers": 173647,
    "reels_checked": 30,
-   "typical_views": 980762
+   "typical_views": 904248
   },
   {
    "username": "fact_radar_1888",
-   "followers": 1041399,
+   "followers": 1045178,
    "reels_checked": 28,
-   "typical_views": 2267971
+   "typical_views": 2273496
   },
   {
    "username": "meanwhilemayank",
-   "followers": 186302,
+   "followers": 186571,
    "reels_checked": 27,
-   "typical_views": 118813
+   "typical_views": 118904
   },
   {
    "username": "snapstudy0571",
-   "followers": 353275,
+   "followers": 353351,
    "reels_checked": 30,
-   "typical_views": 27531
+   "typical_views": 27200
   },
   {
    "username": "zedcreates.ai",
-   "followers": 41072,
-   "reels_checked": 16,
-   "typical_views": 52818
+   "followers": 41184,
+   "reels_checked": 18,
+   "typical_views": 53201
   },
   {
    "username": "ayushpediaa",
-   "followers": 134527,
+   "followers": 134531,
    "reels_checked": 30,
-   "typical_views": 98220
+   "typical_views": 74845
   }
  ],
  "errors": {},
@@ -49,223 +49,223 @@
  "top_reels": [
   {
    "account": "atharv.decode",
-   "followers": 21648,
+   "followers": 22553,
    "hook": "Agar Mumbai ke Marine Drive se ye saare concrete blocks hata diye jaayein, toh kya hoga? 🌊",
-   "views": 14482887,
-   "likes": 418879,
-   "comments": 446,
+   "views": 14799501,
+   "likes": 428969,
+   "comments": 449,
    "posted": "2026-12-15",
    "permalink": "https://www.instagram.com/reel/Dg9lfGZSmhy/",
-   "vs_usual": 73.89
-  },
-  {
-   "account": "zedcreates.ai",
-   "followers": 41072,
-   "hook": "Santa is on another level 😭😂",
-   "views": 3128121,
-   "likes": 29412,
-   "comments": 65,
-   "posted": "2026-12-17",
-   "permalink": "https://www.instagram.com/reel/DhDKEI6yfa2/",
-   "vs_usual": 59.22
+   "vs_usual": 66.16
   },
   {
    "account": "snapstudy0571",
-   "followers": 353275,
+   "followers": 353351,
    "hook": "This tiny brass valve keeps your geyser from turning into a bomb. 💥",
-   "views": 1598954,
-   "likes": 3149,
+   "views": 1602135,
+   "likes": 3164,
    "comments": 17,
    "posted": "2026-12-24",
    "permalink": "https://www.instagram.com/reel/DhUG1-vhJPK/",
-   "vs_usual": 58.08
+   "vs_usual": 58.9
   },
   {
    "account": "zedcreates.ai",
-   "followers": 41072,
+   "followers": 41184,
+   "hook": "Santa is on another level 😭😂",
+   "views": 3128461,
+   "likes": 28683,
+   "comments": 65,
+   "posted": "2026-12-17",
+   "permalink": "https://www.instagram.com/reel/DhDKEI6yfa2/",
+   "vs_usual": 58.8
+  },
+  {
+   "account": "3dwalaguru",
+   "followers": 173647,
+   "hook": "Raat Ko Gas Regulator ON Chhodte Ho? 😨",
+   "views": 45996936,
+   "likes": 1105024,
+   "comments": 2240,
+   "posted": "2026-12-16",
+   "permalink": "https://www.instagram.com/reel/Dg_5TN6zlOv/",
+   "vs_usual": 50.87
+  },
+  {
+   "account": "zedcreates.ai",
+   "followers": 41184,
    "hook": "Dr. Doom ❌ Doom Bachhan ✅",
-   "views": 2633068,
-   "likes": 29847,
+   "views": 2633450,
+   "likes": 28869,
    "comments": 41,
    "posted": "2026-12-19",
    "permalink": "https://www.instagram.com/reel/DhH80erSlO-/",
-   "vs_usual": 49.85
-  },
-  {
-   "account": "3dwalaguru",
-   "followers": 172232,
-   "hook": "Raat Ko Gas Regulator ON Chhodte Ho? 😨",
-   "views": 45976337,
-   "likes": 1104935,
-   "comments": 2239,
-   "posted": "2026-12-16",
-   "permalink": "https://www.instagram.com/reel/Dg_5TN6zlOv/",
-   "vs_usual": 46.88
+   "vs_usual": 49.5
   },
   {
    "account": "snapstudy0571",
-   "followers": 353275,
+   "followers": 353351,
    "hook": "Why is AMBULANCE written backwards? Why are hospital bins in four colours? And why do surgeons wear green instead of white?",
-   "views": 1229050,
-   "likes": 59002,
+   "views": 1230049,
+   "likes": 59005,
    "comments": 386,
    "posted": "2026-12-19",
    "permalink": "https://www.instagram.com/reel/DhIU0Iotw3p/",
-   "vs_usual": 44.64
+   "vs_usual": 45.22
   },
   {
    "account": "zedcreates.ai",
-   "followers": 41072,
+   "followers": 41184,
    "hook": "Happy New Year in Advance 🎇",
-   "views": 2032426,
-   "likes": 47863,
-   "comments": 735,
+   "views": 2102617,
+   "likes": 49213,
+   "comments": 770,
    "posted": "2026-12-27",
    "permalink": "https://www.instagram.com/reel/DhdGhEUsh5D/",
-   "vs_usual": 38.48
+   "vs_usual": 39.52
   },
   {
    "account": "fact_radar_1888",
-   "followers": 1041399,
+   "followers": 1045178,
    "hook": "गहरी नदी के ५० फुट बहते पानी के बीच Bridge का विशाल पिलर कैसे बनाया जाता है? 😱🌉🌊",
-   "views": 87138879,
-   "likes": 3815726,
-   "comments": 6495,
+   "views": 87612524,
+   "likes": 3833807,
+   "comments": 6525,
    "posted": "2026-12-05",
    "permalink": "https://www.instagram.com/reel/Dgj2Z4nMC61/",
-   "vs_usual": 38.42
+   "vs_usual": 38.54
   },
   {
    "account": "snapstudy0571",
-   "followers": 353275,
+   "followers": 353351,
    "hook": "Your CNG tank holds gas at about 90 times the pressure of your car tyre. That is why the attendant asks everyone to step out. 🚗⛽",
-   "views": 931803,
-   "likes": 29732,
+   "views": 938661,
+   "likes": 30019,
    "comments": 110,
    "posted": "2026-12-22",
    "permalink": "https://www.instagram.com/reel/DhQDL6kuZwk/",
-   "vs_usual": 33.85
-  },
-  {
-   "account": "atharv.decode",
-   "followers": 21648,
-   "hook": "Is helicopter ke blades ek hi jagah se guzarte hain. Phir takraate kyun nahi? 🚁",
-   "views": 5629075,
-   "likes": 94643,
-   "comments": 165,
-   "posted": "2026-12-23",
-   "permalink": "https://www.instagram.com/reel/DhSg98BoMPz/",
-   "vs_usual": 28.72
+   "vs_usual": 34.51
   },
   {
    "account": "snapstudy0571",
-   "followers": 353275,
+   "followers": 353351,
    "hook": "On most phones the small hole near the charging port is the main microphone. It sits at the bottom because that is close to your mouth during a call. A second m",
-   "views": 770049,
-   "likes": 6150,
+   "views": 809244,
+   "likes": 6199,
    "comments": 13,
    "posted": "2026-12-25",
    "permalink": "https://www.instagram.com/reel/DhYK2Whuo8c/",
-   "vs_usual": 27.97
+   "vs_usual": 29.75
   },
   {
    "account": "ayushpediaa",
-   "followers": 134527,
-   "hook": "Bisleri",
-   "views": 2254950,
-   "likes": 53998,
-   "comments": 623,
-   "posted": "2026-11-24",
-   "permalink": "https://www.instagram.com/reel/DgHbi1auO2G/",
-   "vs_usual": 22.96
-  },
-  {
-   "account": "ayushpediaa",
-   "followers": 134527,
+   "followers": 134531,
    "hook": "Chemotherapy Explained",
-   "views": 1952321,
-   "likes": 53999,
+   "views": 1954972,
+   "likes": 54108,
    "comments": 328,
    "posted": "2026-12-07",
    "permalink": "https://www.instagram.com/reel/DgpgXiwISm1/",
-   "vs_usual": 19.88
-  },
-  {
-   "account": "3dwalaguru",
-   "followers": 172232,
-   "hook": "Lift Achanak Kaise Gir Jaati Hai? 😨",
-   "views": 16425991,
-   "likes": 205561,
-   "comments": 474,
-   "posted": "2026-12-21",
-   "permalink": "https://www.instagram.com/reel/DhMtLiSRhKv/",
-   "vs_usual": 16.75
-  },
-  {
-   "account": "zedcreates.ai",
-   "followers": 41072,
-   "hook": "Santa giveaway this winter ❤️",
-   "views": 863519,
-   "likes": 5714,
-   "comments": 16,
-   "posted": "2026-12-20",
-   "permalink": "https://www.instagram.com/reel/DhLRCVkymEs/",
-   "vs_usual": 16.35
-  },
-  {
-   "account": "meanwhilemayank",
-   "followers": 186302,
-   "hook": "Pair hilana sahi hai ya galat? 😳 Aapki calf aapka \"second heart\" hai: calf sikudti hai to veins ka khoon gravity ke khilaaf upar jaata hai, aur one-way valves u",
-   "views": 1687794,
-   "likes": 65963,
-   "comments": 298,
-   "posted": "2026-11-30",
-   "permalink": "https://www.instagram.com/reel/DgW0oFXT033/",
-   "vs_usual": 14.21
+   "vs_usual": 26.12
   },
   {
    "account": "atharv.decode",
-   "followers": 21648,
-   "hook": "Brake fail ho jaaye toh chhote-chhote patthar itna bhaari truck kaise rok sakte hain? 🚛",
-   "views": 2485262,
-   "likes": 28041,
-   "comments": 72,
-   "posted": "2026-12-16",
-   "permalink": "https://www.instagram.com/reel/Dg_wIoxSObs/",
-   "vs_usual": 12.68
+   "followers": 22553,
+   "hook": "Is helicopter ke blades ek hi jagah se guzarte hain. Phir takraate kyun nahi? 🚁",
+   "views": 5814745,
+   "likes": 97446,
+   "comments": 166,
+   "posted": "2026-12-23",
+   "permalink": "https://www.instagram.com/reel/DhSg98BoMPz/",
+   "vs_usual": 26.0
   },
   {
-   "account": "ayushpediaa",
-   "followers": 134527,
-   "hook": "Lasik Surgery Explained ayushpediaa",
-   "views": 1064981,
-   "likes": 34227,
-   "comments": 283,
-   "posted": "2026-11-27",
-   "permalink": "https://www.instagram.com/reel/DgPMJIFOjh0/",
-   "vs_usual": 10.84
+   "account": "3dwalaguru",
+   "followers": 173647,
+   "hook": "Lift Achanak Kaise Gir Jaati Hai? 😨",
+   "views": 16475813,
+   "likes": 206211,
+   "comments": 476,
+   "posted": "2026-12-21",
+   "permalink": "https://www.instagram.com/reel/DhMtLiSRhKv/",
+   "vs_usual": 18.22
   },
   {
    "account": "zedcreates.ai",
-   "followers": 41072,
-   "hook": "If Ambani doesn't own Jio 😂",
-   "views": 566866,
-   "likes": 9285,
-   "comments": 585,
-   "posted": "2026-12-18",
-   "permalink": "https://www.instagram.com/reel/DhGGHxySWy1/",
-   "vs_usual": 10.73
+   "followers": 41184,
+   "hook": "Santa giveaway this winter ❤️",
+   "views": 863878,
+   "likes": 5481,
+   "comments": 16,
+   "posted": "2026-12-20",
+   "permalink": "https://www.instagram.com/reel/DhLRCVkymEs/",
+   "vs_usual": 16.24
+  },
+  {
+   "account": "ayushpediaa",
+   "followers": 134531,
+   "hook": "Lasik Surgery Explained ayushpediaa",
+   "views": 1066150,
+   "likes": 34241,
+   "comments": 283,
+   "posted": "2026-11-27",
+   "permalink": "https://www.instagram.com/reel/DgPMJIFOjh0/",
+   "vs_usual": 14.24
   },
   {
    "account": "meanwhilemayank",
-   "followers": 186302,
+   "followers": 186571,
+   "hook": "Pair hilana sahi hai ya galat? 😳 Aapki calf aapka \"second heart\" hai: calf sikudti hai to veins ka khoon gravity ke khilaaf upar jaata hai, aur one-way valves u",
+   "views": 1690454,
+   "likes": 66021,
+   "comments": 299,
+   "posted": "2026-11-30",
+   "permalink": "https://www.instagram.com/reel/DgW0oFXT033/",
+   "vs_usual": 14.22
+  },
+  {
+   "account": "atharv.decode",
+   "followers": 22553,
+   "hook": "Brake fail ho jaaye toh chhote-chhote patthar itna bhaari truck kaise rok sakte hain? 🚛",
+   "views": 2492765,
+   "likes": 28141,
+   "comments": 72,
+   "posted": "2026-12-16",
+   "permalink": "https://www.instagram.com/reel/Dg_wIoxSObs/",
+   "vs_usual": 11.14
+  },
+  {
+   "account": "zedcreates.ai",
+   "followers": 41184,
+   "hook": "If Ambani doesn't own Jio 😂",
+   "views": 588016,
+   "likes": 9644,
+   "comments": 602,
+   "posted": "2026-12-18",
+   "permalink": "https://www.instagram.com/reel/DhGGHxySWy1/",
+   "vs_usual": 11.05
+  },
+  {
+   "account": "meanwhilemayank",
+   "followers": 186571,
    "hook": "Machli ke baad doodh peene se safed daag hote hain? 😳 Ye baat humne kai baar suni hai... lekin iska doodh, machli ya namak se koi taalluk nahi hai. Scotland mei",
-   "views": 1221327,
-   "likes": 58903,
+   "views": 1221805,
+   "likes": 58890,
    "comments": 142,
    "posted": "2026-11-20",
    "permalink": "https://www.instagram.com/reel/Df8xqvyTaaP/",
    "vs_usual": 10.28
+  },
+  {
+   "account": "fact_radar_1888",
+   "followers": 1045178,
+   "hook": "बिना एक बूँद सीमेंट के खुले पत्थरों पर ५००० टन की Train धँसती क्यों नहीं? 😱🚂🪨",
+   "views": 22826385,
+   "likes": 787089,
+   "comments": 1017,
+   "posted": "2026-12-06",
+   "permalink": "https://www.instagram.com/reel/DgnDZ4mN_K8/",
+   "vs_usual": 10.04
   }
  ]
 }
