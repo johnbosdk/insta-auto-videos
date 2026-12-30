@@ -1,0 +1,158 @@
+{
+ "id": "2026-12-29-pehli-january",
+ "post_at": "2026-12-30T18:00:00+05:30",
+ "lang": "hinglish",
+ "category": "everyday",
+ "label": "Jaano Kyun",
+ "gemini_voice": "Puck",
+ "title": "December ka matlab 10, to ye 12va mahina kyun?",
+ "caption": "December ka matlab dasvaan, phir ye aakhri mahina kaise? 📅\nSaal ki tareekh ek purane sarkari faisle se judi hai.\n\nAap naya saal kab manaate ho?",
+ "hashtags": [
+  "#viralreels",
+  "#trending",
+  "#hindifacts",
+  "#newyear",
+  "#history"
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/New_Year%27s_Day",
+  "https://www.nationalgeographic.com/history/article/the-new-year-once-started-in-march-heres-why",
+  "https://www.astronomy.com/observing/why-is-january-1-the-beginning-of-a-new-year/"
+ ],
+ "audience": [
+  "31 December ki raat countdown",
+  "New Year party ki planning",
+  "naya calendar ghar laana",
+  "galat belief: 1 January hamesha se tha",
+  "sawaal: December matlab das kyun",
+  "date likhte waqt purana saal likh dena",
+  "dar: resolution toot jaana",
+  "sawaal: India mein kai naye saal kyun"
+ ],
+ "scenes": [
+  {
+   "show": "December = *10?*",
+   "say": "दिसंबर मतलब दसवाँ। तो ये बारहवाँ महीना कैसे?",
+   "say_roman": "December matlab dasvaan. Toh ye baarahvaan mahina kaise?",
+   "video_query": "calendar",
+   "video_file": "blender-clips/s0.mp4",
+   "sfx": "boom/deep"
+  },
+  {
+   "show": "Naam mein *raaz*",
+   "say": "जवाब है पुराने रोम में।",
+   "say_roman": "Jawab hai puraane Rome mein.",
+   "video_query": "calendar",
+   "video_file": "blender-clips/s1.mp4"
+  },
+  {
+   "show": "Saal *March* se",
+   "say": "तब वहाँ साल मार्च से शुरू होता था।",
+   "say_roman": "Tab wahan saal March se shuru hota tha.",
+   "video_query": "calendar",
+   "video_file": "blender-clips/s2.mp4"
+  },
+  {
+   "show": "Sirf *10* mahine",
+   "say": "और उस कैलेंडर में सिर्फ़ दस महीने थे।",
+   "say_roman": "Aur us calendar mein sirf das mahine the.",
+   "video_query": "calendar",
+   "video_file": "blender-clips/s3.mp4"
+  },
+  {
+   "show": "Ginti *kholo*",
+   "say": "इसलिए सितंबर मतलब सात, अक्टूबर मतलब आठ, और दिसंबर मतलब दस।",
+   "say_roman": "Isliye September matlab saat, October matlab aath, aur December matlab das.",
+   "video_query": "calendar",
+   "video_file": "blender-clips/s4.mp4"
+  },
+  {
+   "show": "Do *naye* mahine",
+   "say": "बाद में जनवरी और फ़रवरी भी जोड़ दिए गए।",
+   "say_roman": "Baad mein January aur February bhi jod diye gaye.",
+   "video_query": "calendar",
+   "video_file": "blender-clips/s5.mp4"
+  },
+  {
+   "show": "Kursi ka *din*",
+   "say": "एक सौ तिरपन ईसा पूर्व से रोम के नए अधिकारी पहली जनवरी को पद सँभालने लगे।",
+   "say_roman": "153 BC se Rome ke naye adhikari pehli January ko pad sambhalne lage.",
+   "video_query": "calendar",
+   "video_file": "blender-clips/s6.mp4"
+  },
+  {
+   "show": "Mausam *nahi*",
+   "say": "यानी नया साल किसी मौसम से नहीं, एक सरकारी तारीख़ से जुड़ गया।",
+   "say_roman": "Yaani naya saal kisi mausam se nahi, ek sarkari tareekh se jud gaya.",
+   "video_query": "calendar",
+   "video_file": "blender-clips/s7.mp4"
+  },
+  {
+   "show": "Caesar ka *calendar*",
+   "say": "फिर Julius Caesar ने सूरज वाला नया कैलेंडर बनाया, और शुरुआत पहली जनवरी ही रखी।",
+   "say_roman": "Phir Julius Caesar ne sooraj wala naya calendar banaya, aur shuruaat pehli January hi rakhi.",
+   "video_query": "calendar",
+   "video_file": "blender-clips/s8.mp4"
+  },
+  {
+   "show": "Sabse *lamba* saal",
+   "say": "पुरानी गड़बड़ी सुधारने के लिए एक साल पूरे चार सौ पैंतालीस दिन चला!",
+   "say_roman": "Puraani gadbadi sudhaarne ke liye ek saal poore 445 din chala!",
+   "video_query": "calendar",
+   "video_file": "blender-clips/s9.mp4"
+  },
+  {
+   "show": "Phir *badla*",
+   "say": "बाद में यूरोप के कई देश पच्चीस मार्च जैसी दूसरी तारीख़ों पर नया साल मनाने लगे।",
+   "say_roman": "Baad mein Europe ke kai desh 25 March jaisi doosri tareekhon par naya saal manaane lage.",
+   "video_query": "calendar",
+   "video_file": "blender-clips/s10.mp4"
+  },
+  {
+   "show": "Wapas *1 January*",
+   "say": "पंद्रह सौ बयासी के सुधार से पहली जनवरी लौटी, और अंग्रेज़ी राज के साथ भारत पहुँची।",
+   "say_roman": "1582 ke sudhaar se pehli January lauti, aur angrezi raaj ke saath Bharat pahunchi.",
+   "video_query": "calendar",
+   "video_file": "blender-clips/s11.mp4"
+  },
+  {
+   "show": "Aap *kab?*",
+   "say": "आपके घर नया साल किस दिन धूम से मनता है?",
+   "say_roman": "Aapke ghar naya saal kis din dhoom se manta hai?",
+   "video_query": "calendar",
+   "video_file": "blender-clips/s12.mp4"
+  }
+ ],
+ "follow": {
+  "show": "Agli reel: pataakon mein itne rang kahan se aate hain? Follow karein",
+  "say": "अगली reel: पटाखों में इतने रंग कहाँ से आते हैं? Follow और subscribe करें।"
+ },
+ "hook_options": [
+  {
+   "say": "December मतलब दसवाँ, फिर बारहवाँ कैसे?",
+   "show": "December = 10?",
+   "score": 9
+  },
+  {
+   "say": "आपका calendar दो महीने खिसका हुआ है।",
+   "show": "2 mahine khiske",
+   "score": 8
+  },
+  {
+   "say": "साल कभी March से शुरू होता था।",
+   "show": "March se saal",
+   "score": 8
+  },
+  {
+   "say": "एक साल चार सौ पैंतालीस दिन का था।",
+   "show": "445 din ka saal",
+   "score": 7
+  },
+  {
+   "say": "नया साल पहली January को ही क्यों?",
+   "show": "1 January kyun",
+   "score": 5
+  }
+ ],
+ "approved_video": true
+}
