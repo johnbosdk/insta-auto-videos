@@ -1,0 +1,36 @@
+name: YouTube Short for a posted reel
+
+# Retries only the YouTube upload of a reel already posted elsewhere. Skips it if posted/<id>.json has a youtube link.
+on:
+  workflow_dispatch:
+    inputs:
+      id:
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -q requests
+      - name: Fetch the approved video and upload
+        env:
+          ID: ${{ inputs.id }}
+          ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
+        run: |
+          mkdir -p out
+          curl -fsSL -o "out/$ID.mp4" "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/approved/$ID.mp4"
+          python pipeline/yt_daily.py
+      - name: Save the link
+        run: |
+          git config user.name "insta-bot"
+          git config user.email "insta-bot@users.noreply.github.com"
+          git add posted
+          git diff --cached --quiet || (git commit -qm "bot: youtube link" && git pull -q --rebase origin main && git push -q)

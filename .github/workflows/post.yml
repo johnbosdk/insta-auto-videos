@@ -168,7 +168,7 @@ jobs:
         continue-on-error: true
         timeout-minutes: 20
         env:
-          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
         run: python pipeline/yt_daily.py
 
       - name: Save state
