@@ -1,14 +1,14 @@
 {
-  "updated_at": "2026-12-30T07:18:54.781409+00:00",
+  "updated_at": "2026-12-30T16:32:20.982962+00:00",
   "account": {
     "username": "its.ai.abhishek",
     "followers_count": 4,
-    "media_count": 45,
+    "media_count": 46,
     "account_type": "PROFESSIONAL"
   },
   "follower_countries": {},
   "publishing_quota": {
-    "quota_usage": 0,
+    "quota_usage": 1,
     "config": {
       "quota_total": 100,
       "quota_duration": 86400
@@ -16,12 +16,12 @@
   },
   "by_language": {
     "hinglish": {
-      "videos": 34,
-      "avg_views": 516.9,
-      "avg_reach": 463.0,
+      "videos": 35,
+      "avg_views": 504.0,
+      "avg_reach": 451.3,
       "avg_shares": 0.2,
       "avg_saved": 0.4,
-      "avg_ig_reels_avg_watch_time": 12466.0
+      "avg_ig_reels_avg_watch_time": 12502.6
     },
     "en": {
       "videos": 1,
@@ -122,12 +122,12 @@
       "avg_ig_reels_avg_watch_time": 12393.0
     },
     "18": {
-      "videos": 4,
-      "avg_views": 125.2,
-      "avg_reach": 117.0,
+      "videos": 5,
+      "avg_views": 113.0,
+      "avg_reach": 103.8,
       "avg_shares": 0.0,
       "avg_saved": 0.0,
-      "avg_ig_reels_avg_watch_time": 10875.0
+      "avg_ig_reels_avg_watch_time": 11449.6
     },
     "10": {
       "videos": 3,
@@ -140,12 +140,12 @@
   },
   "by_label": {
     "Jaano Kyun": {
-      "videos": 21,
-      "avg_views": 611.5,
-      "avg_reach": 538.6,
+      "videos": 22,
+      "avg_views": 586.6,
+      "avg_reach": 516.5,
       "avg_shares": 0.2,
       "avg_saved": 0.5,
-      "avg_ig_reels_avg_watch_time": 12815.2
+      "avg_ig_reels_avg_watch_time": 12857.6
     },
     "Jaano Kaise": {
       "videos": 7,
@@ -213,6 +213,25 @@
     }
   },
   "videos": [
+    {
+      "id": "2026-12-29-pehli-january",
+      "lang": "hinglish",
+      "label": "Jaano Kyun",
+      "title": "December ka matlab 10, to ye 12va mahina kyun?",
+      "posted_at_ist": "2026-12-30 18:00",
+      "hour_ist": 18,
+      "duration": 54.76,
+      "permalink": "https://www.instagram.com/reel/DhkpMPbpMi9/",
+      "views": 64,
+      "reach": 51,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "saved": 0,
+      "total_interactions": 0,
+      "ig_reels_avg_watch_time": 13748,
+      "ig_reels_video_view_total_time": 756178
+    },
     {
       "id": "2026-12-27-garam-paani-glass",
       "lang": "hinglish",
