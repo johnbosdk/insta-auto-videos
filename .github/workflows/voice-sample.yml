@@ -20,6 +20,7 @@ jobs:
       - env:
           KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
           KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_KEY }}
         run: python pipeline/voxcpm_sample.py
       - env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
