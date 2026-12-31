@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-31T07:23:29.768466+00:00",
+  "updated_at": "2026-12-31T16:40:48.780411+00:00",
   "account": {
     "username": "its.ai.abhishek",
     "followers_count": 4,
-    "media_count": 46,
+    "media_count": 47,
     "account_type": "PROFESSIONAL"
   },
   "follower_countries": {},
@@ -16,12 +16,12 @@
   },
   "by_language": {
     "hinglish": {
-      "videos": 35,
-      "avg_views": 506.5,
-      "avg_reach": 453.6,
+      "videos": 36,
+      "avg_views": 493.2,
+      "avg_reach": 441.8,
       "avg_shares": 0.2,
       "avg_saved": 0.4,
-      "avg_ig_reels_avg_watch_time": 12498.3
+      "avg_ig_reels_avg_watch_time": 12332.9
     },
     "en": {
       "videos": 1,
@@ -122,12 +122,12 @@
       "avg_ig_reels_avg_watch_time": 12393.0
     },
     "18": {
-      "videos": 5,
-      "avg_views": 130.2,
-      "avg_reach": 120.4,
+      "videos": 6,
+      "avg_views": 113.5,
+      "avg_reach": 104.8,
       "avg_shares": 0.0,
       "avg_saved": 0.0,
-      "avg_ig_reels_avg_watch_time": 11419.6
+      "avg_ig_reels_avg_watch_time": 10607.2
     },
     "10": {
       "videos": 3,
@@ -140,12 +140,12 @@
   },
   "by_label": {
     "Jaano Kyun": {
-      "videos": 22,
-      "avg_views": 590.5,
-      "avg_reach": 520.2,
+      "videos": 23,
+      "avg_views": 566.2,
+      "avg_reach": 498.8,
       "avg_shares": 0.2,
-      "avg_saved": 0.5,
-      "avg_ig_reels_avg_watch_time": 12850.8
+      "avg_saved": 0.4,
+      "avg_ig_reels_avg_watch_time": 12576.6
     },
     "Jaano Kaise": {
       "videos": 7,
@@ -214,6 +214,25 @@
   },
   "videos": [
     {
+      "id": "2026-12-31-pataakhe-rang",
+      "lang": "hinglish",
+      "label": "Jaano Kyun",
+      "title": "Pataakon mein itne rang kahan se aate hain?",
+      "posted_at_ist": "2026-12-31 18:00",
+      "hour_ist": 18,
+      "duration": 47.02,
+      "permalink": "https://www.instagram.com/reel/DhnOEFgncLj/",
+      "views": 27,
+      "reach": 24,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "saved": 0,
+      "total_interactions": 0,
+      "ig_reels_avg_watch_time": 6459,
+      "ig_reels_video_view_total_time": 161481
+    },
+    {
       "id": "2026-12-29-pehli-january",
       "lang": "hinglish",
       "label": "Jaano Kyun",
@@ -222,15 +241,15 @@
       "hour_ist": 18,
       "duration": 54.76,
       "permalink": "https://www.instagram.com/reel/DhkpMPbpMi9/",
-      "views": 150,
-      "reach": 134,
+      "views": 153,
+      "reach": 137,
       "likes": 0,
       "comments": 0,
       "shares": 0,
       "saved": 0,
       "total_interactions": 0,
-      "ig_reels_avg_watch_time": 13598,
-      "ig_reels_video_view_total_time": 1890180
+      "ig_reels_avg_watch_time": 13684,
+      "ig_reels_video_view_total_time": 1956920
     },
     {
       "id": "2026-12-27-garam-paani-glass",
