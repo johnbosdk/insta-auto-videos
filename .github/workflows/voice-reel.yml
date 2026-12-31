@@ -1,0 +1,34 @@
+name: Reel voice (VoxCPM on Kaggle)
+
+# Makes the voice wavs for one reel and commits them. Posts nothing.
+on:
+  workflow_dispatch:
+    inputs:
+      script: {description: "reels/<id>.json", required: true}
+      voice: {description: "file name in assets/voices without .wav", default: "C-deep"}
+      only: {description: "redo only these scenes, e.g. s3,s7", default: ""}
+
+permissions:
+  contents: write
+
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -q kaggle six
+      - env:
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+          KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_KEY }}
+          SCRIPT: ${{ inputs.script }}
+          VOICE: ${{ inputs.voice }}
+          ONLY: ${{ inputs.only }}
+        run: python pipeline/voxcpm_reel.py "$SCRIPT" "$VOICE" "$ONLY"
+      - run: |
+          git config user.name "insta-bot" && git config user.email "insta-bot@users.noreply.github.com"
+          git add assets/voice && git commit -qm "Voice for a reel" && git pull -q --rebase origin main && git push -q

@@ -1402,7 +1402,15 @@ def render(script_path, out_dir, crf=18):
     lang_ = script.get("lang", "en")
     who = script.get("gemini_voice") or (tts.GEMINI_REEL_VOICES[turn_count() % len(tts.GEMINI_REEL_VOICES)]
                                          if cfg.get("gemini_voice") and not script.get("voice") else None)
-    if who and lang_ in ("hi", "hinglish"):
+    if all(sc.get("voice_file") and (ROOT / sc["voice_file"]).exists() for sc in scenes):
+        # ready-made voice (VoxCPM, see voxcpm_reel.py): one wav per scene
+        raw = []
+        for sc in scenes:
+            a, sr = sf.read(ROOT / sc["voice_file"], dtype="float32")
+            raw.append(trim(np.asarray(tts._to_sr(a, sr), dtype=np.float32)))
+        VOICE_USED.extend(["file"] * len(raw))
+        SPOKEN.extend(sc["say"] for sc in scenes)
+    if raw is None and who and lang_ in ("hi", "hinglish"):
         try:
             raw, said = tts.gemini_reel(scenes, lang_, who, script.get("pronounce"))
             raw = [trim(np.asarray(a, dtype=np.float32)) for a in raw]
