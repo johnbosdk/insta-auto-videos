@@ -164,7 +164,7 @@ def s_sign():
 def s_blue():
     m = M(); set_(m); jar(m, 0, "blue", "COPPER (Cu)")
     b = burst(m, "blue", (0, .4, 3.5), 1.2, 60)
-    text(m["blue"], "SABSE MUSHKIL", (0, -.3, 5.0), .34)
+    text(m["blue"], "SABSE MUSHKIL", (-.25, -.3, 4.72), .28)
     def up(t): b(.1 + .9 * t); look(t, (1.2, -10.5, 2.6), (-1.0, -10, 2.8), 2.2)
     return up
 
