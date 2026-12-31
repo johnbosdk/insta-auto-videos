@@ -1,0 +1,30 @@
+name: Voice sample test (VoxCPM on Kaggle)
+
+# Test only: makes a short audio sample and puts it on the 'voice-sample' branch. Posts nothing.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sample:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -q kaggle six
+      - env:
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+          KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+        run: python pipeline/voxcpm_sample.py
+      - env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cd out/voice && git init -q -b voice-sample
+          git config user.name "insta-bot" && git config user.email "insta-bot@users.noreply.github.com"
+          git add *.wav report.json && git commit -qm sample
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" voice-sample
