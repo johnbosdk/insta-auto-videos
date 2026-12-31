@@ -14,7 +14,7 @@ def M():
              steel=mat("steel", (.35, .37, .42), rough=.3, metal=1.0), white=glow((1, 1, 1), 1.2),
              star=glow((1, .9, .7), .4), grain=mat("grain", (.10, .08, .09), rough=.8))
     for k, c in (("red", RED), ("green", GREEN), ("blue", BLUE), ("yel", YEL), ("ora", ORA), ("pur", PUR)):
-        d[k] = glow(c, 3.0)
+        d[k] = glow(c, 1.1)
     return d
 
 def text(m, body, loc, size=0.3):
@@ -125,7 +125,7 @@ def s_jump():
     for i in range(7):
         a = 2 * PI * i / 7
         rod(m["ora"], (1.0 * math.cos(a) * 1.9, .4, .05), (1.0 * math.cos(a) * 1.5, .4, .55), .05)
-    text(m["ora"], "GARMI", (0, -.5, .45), .42)
+    text(m["white"], "GARMI", (0, -1.4, .5), .42)
     up_t = text(m["white"], "ELECTRON UPAR!", (0, -.3, 4.15), .3)
     def up(t):
         k = smooth(.4, .55, t); place(e, c, .85 + .7 * k, .3 + 2.2 * t)
@@ -176,7 +176,7 @@ def s_hot():
     col = box(m["steel"], (.14, .1, 2.4), (-1.6, 0, 1.6), bevel=.03)
     def up(t):
         k = smooth(.35, .9, t)
-        fade.inputs["Emission Strength"].default_value = 3.0 * (1 - .93 * k)
+        fade.inputs["Emission Strength"].default_value = 1.1 * (1 - .9 * k)
         fade.inputs["Base Color"].default_value = (.02 + .25 * k, .12 + .16 * k, 1 - .7 * k, 1)
         b(.2 + .8 * t)
         h = .2 + 2.1 * smooth(0, .7, t)
