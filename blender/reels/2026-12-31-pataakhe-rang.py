@@ -125,11 +125,11 @@ def s_jump():
     for i in range(7):
         a = 2 * PI * i / 7
         rod(m["ora"], (1.0 * math.cos(a) * 1.9, .4, .05), (1.0 * math.cos(a) * 1.5, .4, .55), .05)
-    text(m["white"], "GARMI", (0, -1.4, .5), .42)
+    heat = text(m["ora"], "GARMI!", (0, -.3, 4.15), .42)
     up_t = text(m["white"], "ELECTRON UPAR!", (0, -.3, 4.15), .3)
     def up(t):
         k = smooth(.4, .55, t); place(e, c, .85 + .7 * k, .3 + 2.2 * t)
-        up_t.hide_render = t < .5
+        up_t.hide_render = t < .5; heat.hide_render = t >= .5
         look(t, (0, -11, 2.6), (.6, -10, 2.4), 2.2)
     return up
 
@@ -164,7 +164,7 @@ def s_sign():
 def s_blue():
     m = M(); set_(m); jar(m, 0, "blue", "COPPER (Cu)")
     b = burst(m, "blue", (0, .4, 3.5), 1.2, 60)
-    text(m["blue"], "SABSE MUSHKIL", (0, -1.5, .4), .3)
+    text(m["blue"], "SABSE MUSHKIL", (0, -.3, 5.0), .34)
     def up(t): b(.1 + .9 * t); look(t, (1.2, -10.5, 2.6), (-1.0, -10, 2.8), 2.2)
     return up
 
@@ -190,7 +190,7 @@ def s_mix():
     m = M(); set_(m)
     a = burst(m, "red", (-.9, .2, 3.1), .8, 46); b = burst(m, "blue", (.9, .2, 3.1), .8, 46)
     c = burst(m, "pur", (0, 0, 2.6), 1.5, 90)
-    t1 = text(m["white"], "RED + BLUE", (0, -.5, .9), .34); t2 = text(m["pur"], "BAINGANI!", (0, -.6, .9), .5)
+    t1 = text(m["white"], "RED + BLUE", (0, -.5, 4.5), .34); t2 = text(m["pur"], "BAINGANI!", (0, -.6, 4.5), .5)
     def up(t):
         a(smooth(0, .4, t) if t < .5 else 0); b(smooth(0, .4, t) if t < .5 else 0)
         c(smooth(.5, 1, t) if t >= .5 else 0)
