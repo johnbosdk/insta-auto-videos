@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-02T07:09:28.725122+00:00",
+  "updated_at": "2027-01-02T15:52:10.406772+00:00",
   "account": {
     "username": "its.ai.abhishek",
     "followers_count": 4,
@@ -21,7 +21,7 @@
       "avg_reach": 444.1,
       "avg_shares": 0.2,
       "avg_saved": 0.4,
-      "avg_ig_reels_avg_watch_time": 12413.9
+      "avg_ig_reels_avg_watch_time": 12421.2
     },
     "en": {
       "videos": 1,
@@ -33,11 +33,11 @@
     },
     "hi": {
       "videos": 10,
-      "avg_views": 641.1,
-      "avg_reach": 575.9,
+      "avg_views": 641.2,
+      "avg_reach": 576.0,
       "avg_shares": 0.5,
       "avg_saved": 0.5,
-      "avg_ig_reels_avg_watch_time": 14174.3
+      "avg_ig_reels_avg_watch_time": 14172.9
     }
   },
   "by_hour_ist": {
@@ -75,19 +75,19 @@
     },
     "14": {
       "videos": 8,
-      "avg_views": 833.0,
-      "avg_reach": 721.1,
+      "avg_views": 833.1,
+      "avg_reach": 721.2,
       "avg_shares": 0.5,
       "avg_saved": 0.2,
-      "avg_ig_reels_avg_watch_time": 12688.5
+      "avg_ig_reels_avg_watch_time": 12686.8
     },
     "20": {
       "videos": 7,
-      "avg_views": 413.3,
-      "avg_reach": 411.1,
+      "avg_views": 413.6,
+      "avg_reach": 411.3,
       "avg_shares": 0.1,
       "avg_saved": 0.1,
-      "avg_ig_reels_avg_watch_time": 13959.9
+      "avg_ig_reels_avg_watch_time": 13997.6
     },
     "17": {
       "videos": 3,
@@ -141,11 +141,11 @@
   "by_label": {
     "Jaano Kyun": {
       "videos": 23,
-      "avg_views": 570.3,
+      "avg_views": 570.4,
       "avg_reach": 502.4,
       "avg_shares": 0.2,
       "avg_saved": 0.4,
-      "avg_ig_reels_avg_watch_time": 12703.3
+      "avg_ig_reels_avg_watch_time": 12714.8
     },
     "Jaano Kaise": {
       "videos": 7,
@@ -165,11 +165,11 @@
     },
     "विज्ञान": {
       "videos": 8,
-      "avg_views": 720.9,
-      "avg_reach": 648.8,
+      "avg_views": 721.0,
+      "avg_reach": 648.9,
       "avg_shares": 0.6,
       "avg_saved": 0.6,
-      "avg_ig_reels_avg_watch_time": 14291.9
+      "avg_ig_reels_avg_watch_time": 14290.1
     },
     "जानिए": {
       "videos": 1,
@@ -317,15 +317,15 @@
       "hour_ist": 20,
       "duration": 46.89,
       "permalink": "https://www.instagram.com/reel/DhYB2Y4PUd3/",
-      "views": 126,
-      "reach": 112,
+      "views": 128,
+      "reach": 113,
       "likes": 1,
       "comments": 0,
       "shares": 0,
       "saved": 0,
       "total_interactions": 1,
-      "ig_reels_avg_watch_time": 11493,
-      "ig_reels_video_view_total_time": 1367757
+      "ig_reels_avg_watch_time": 11757,
+      "ig_reels_video_view_total_time": 1410941
     },
     {
       "id": "2026-12-25-lift-rassi",
@@ -659,15 +659,15 @@
       "hour_ist": 14,
       "duration": 42.04,
       "permalink": "https://www.instagram.com/reel/DhNFo8KNnDn/",
-      "views": 1238,
-      "reach": 1153,
+      "views": 1239,
+      "reach": 1154,
       "likes": 4,
       "comments": 0,
       "shares": 0,
       "saved": 0,
       "total_interactions": 4,
-      "ig_reels_avg_watch_time": 17618,
-      "ig_reels_video_view_total_time": 20014713
+      "ig_reels_avg_watch_time": 17604,
+      "ig_reels_video_view_total_time": 20015785
     },
     {
       "id": "2026-12-21-01-ek-ghadi-do-shaam",
