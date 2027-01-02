@@ -1,9 +1,8 @@
 name: Daily report email
 run-name: ${{ inputs.preview_only && 'Daily report (preview, not sent)' || 'Daily report email' }}
 
+# Started by post.yml at about 08:47 IST (GitHub's own timer ran it hours late).
 on:
-  schedule:
-    - cron: "10 3 * * *"   # 08:40 IST every morning
   workflow_dispatch:
     inputs:
       preview_only:

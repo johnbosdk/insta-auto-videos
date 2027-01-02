@@ -48,6 +48,23 @@ jobs:
         with:
           ref: main   # latest state when the job starts, not when it was queued (no double posts)
 
+      # GitHub's own timer started the 08:40 email 7-8 hours late, so this job (on the AWS timer) starts it.
+      - name: Start the daily report email
+        if: inputs.test_file == '' && !inputs.dry_run && !inputs.prerender && !inputs.pron_lab && !inputs.publish_check
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          now=$(TZ=Asia/Kolkata date +%H%M)
+          if [[ "$now" < "0838" || "$now" > "1300" ]]; then exit 0; fi
+          since=$(date -u -d "$(TZ=Asia/Kolkata date +%F) 00:00 +0530" +%Y-%m-%dT%H:%M:%SZ)
+          runs=$(gh run list -R "${{ github.repository }}" -w daily-report.yml -L 20 --json createdAt,displayTitle,conclusion)
+          sent=$(echo "$runs" | jq --arg since "$since" '[.[] | select(.createdAt >= $since and .displayTitle=="Daily report email" and .conclusion!="failure" and .conclusion!="cancelled")] | length')
+          if [ "$sent" = "0" ]; then
+            gh api -X POST "repos/${{ github.repository }}/actions/workflows/daily-report.yml/dispatches" -f ref=main
+            echo "started the daily report email"
+          fi
+
       - name: Anything due?
         id: check
         env:
