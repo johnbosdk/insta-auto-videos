@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-02T00:40:44.008765+00:00",
+  "updated_at": "2027-01-02T07:09:28.725122+00:00",
   "account": {
     "username": "its.ai.abhishek",
     "followers_count": 4,
@@ -33,11 +33,11 @@
     },
     "hi": {
       "videos": 10,
-      "avg_views": 641.0,
-      "avg_reach": 575.8,
+      "avg_views": 641.1,
+      "avg_reach": 575.9,
       "avg_shares": 0.5,
       "avg_saved": 0.5,
-      "avg_ig_reels_avg_watch_time": 14175.4
+      "avg_ig_reels_avg_watch_time": 14174.3
     }
   },
   "by_hour_ist": {
@@ -75,11 +75,11 @@
     },
     "14": {
       "videos": 8,
-      "avg_views": 832.9,
-      "avg_reach": 721.0,
+      "avg_views": 833.0,
+      "avg_reach": 721.1,
       "avg_shares": 0.5,
       "avg_saved": 0.2,
-      "avg_ig_reels_avg_watch_time": 12689.9
+      "avg_ig_reels_avg_watch_time": 12688.5
     },
     "20": {
       "videos": 7,
@@ -165,11 +165,11 @@
     },
     "विज्ञान": {
       "videos": 8,
-      "avg_views": 720.8,
-      "avg_reach": 648.6,
+      "avg_views": 720.9,
+      "avg_reach": 648.8,
       "avg_shares": 0.6,
       "avg_saved": 0.6,
-      "avg_ig_reels_avg_watch_time": 14293.2
+      "avg_ig_reels_avg_watch_time": 14291.9
     },
     "जानिए": {
       "videos": 1,
@@ -659,15 +659,15 @@
       "hour_ist": 14,
       "duration": 42.04,
       "permalink": "https://www.instagram.com/reel/DhNFo8KNnDn/",
-      "views": 1237,
-      "reach": 1152,
+      "views": 1238,
+      "reach": 1153,
       "likes": 4,
       "comments": 0,
       "shares": 0,
       "saved": 0,
       "total_interactions": 4,
-      "ig_reels_avg_watch_time": 17629,
-      "ig_reels_video_view_total_time": 20009990
+      "ig_reels_avg_watch_time": 17618,
+      "ig_reels_video_view_total_time": 20014713
     },
     {
       "id": "2026-12-21-01-ek-ghadi-do-shaam",
